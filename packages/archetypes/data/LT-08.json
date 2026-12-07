@@ -97,7 +97,25 @@
                     "type": "asbestos-corrugated"
                   }
                 },
-                "components": {}
+                "components": {
+                  "gutter": {
+                    "classRef": "roof.gutter@1",
+                    "props": {
+                      "type": "steel-galvanized",
+                      "color": "RAL9006",
+                      "size": 125,
+                      "downpipeDiameter": 90
+                    }
+                  },
+                  "eave": {
+                    "classRef": "roof.eave@1",
+                    "props": {
+                      "fascia": "board",
+                      "fasciaColor": "RAL8017",
+                      "fasciaHeight": 200
+                    }
+                  }
+                }
               }
             }
           ],
@@ -944,6 +962,30 @@
                 "assemblyId": "assembly.slab.timber-joists@1"
               },
               "components": {}
+            },
+            {
+              "id": "CH-1",
+              "kind": "chimney",
+              "classRef": "roof.chimney@1",
+              "geometry": {
+                "type": "generic",
+                "params": {
+                  "x": 3000,
+                  "y": 4500
+                }
+              },
+              "components": {
+                "chimney": {
+                  "classRef": "roof.chimney@1",
+                  "props": {
+                    "type": "brick.red",
+                    "width": 510,
+                    "depth": 510,
+                    "heightAboveRidge": 600,
+                    "cap": "metal-cap"
+                  }
+                }
+              }
             },
             {
               "id": "C-1",

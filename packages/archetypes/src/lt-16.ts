@@ -4,7 +4,7 @@
  * large terrace glazing, underfloor heating slab, timber deck.
  */
 import type { ProjectInput } from '@hc/schema';
-import { ElementList, finish, grow, project, pt, rect } from './helpers.ts';
+import { ElementList, eaveComponents, finish, grow, project, pt, rect } from './helpers.ts';
 
 export interface LT16Params {
   width: number;
@@ -80,7 +80,7 @@ export function buildLT16(input: Partial<LT16Params> = {}): ProjectInput {
         shape: 'gable', pitchDeg: p.pitchDeg, ridgeEdge: 0, eaveOverhang: 500, vergeOverhang: 400, thickness: 300,
         assembly: { assemblyId: 'assembly.roof.standing-seam-deck@1' },
         covering: { classRef: 'roof.covering@1', props: { type: p.covering, color: p.roofColor } },
-        components: {},
+        components: eaveComponents({ gutter: { type: 'steel-coated', color: p.roofColor }, fascia: { color: p.roofColor, kind: 'metal-clad' }, soffit: { color: p.roofColor } }),
       },
     }],
     elements: e.items,

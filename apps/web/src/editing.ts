@@ -274,3 +274,14 @@ export function moveZone(b: Building, id: string, dir: 1 | -1): void {
   if (a.priority === c.priority) { a.priority += dir; return; }
   [a.priority, c.priority] = [c.priority, a.priority];
 }
+
+/** A chimney at a plan point (plan 8.8): brick stack, 600 mm above the roof, metal cap. */
+export function addChimney(b: Building, at: Pt): string {
+  const id = nextId(b, 'CH-');
+  b.elements.push({
+    id, kind: 'chimney', classRef: 'roof.chimney@1',
+    geometry: { type: 'generic', params: { x: roundTo(at.x), y: roundTo(at.y) } },
+    components: { chimney: { classRef: 'roof.chimney@1', props: { type: 'brick.red', width: 520, depth: 520, heightAboveRidge: 600, cap: 'metal-cap' } } },
+  } as Element);
+  return id;
+}

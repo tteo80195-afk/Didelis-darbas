@@ -47,7 +47,7 @@ Reikia Node 22+ ir pnpm 10.
 | --- | --- |
 | Fasado zonavimas (9.1): visas, siena, tūris, aukšto ir aukščio juostos, frontonas, aplink angas, daugiakampis; prioritetai; cokolis iki žemės | ✔ geometrija, kiekiai, redaktorius |
 | Procedūrinės medžiagos su raštais (plytų rišimai, lentos, siūlės, spalvų sklaida) | ✔ 3D vaizde |
-| Apvadai, langinės, ornamentai, karnizai | — |
+| Apvadai (lentos, tinko, plytų, akmens, drožinėti), langinės; vėjalentės, pakalimai | ✔ (ornamentai – vėliau) |
 | Langai pilnai (9 komponentai), lauko durys, garažo vartai | — |
-| Balkonai, terasos, verandos, prieangiai, turėklai; stoglangiai, kaminai, lietvamzdžiai | — |
-| Būklės sluoksnis išorėje (14.2) | — |
+| Balkonai, terasos, verandos, prieangiai, turėklai; stoglangiai, kaminai, lietvamzdžiai | ✔ turėklai, kaminai, latakai ir lietvamzdžiai; stoglangiai – vėliau |
+| Būklės sluoksnis išorėje (14.2) | ✔ fasado zonoms (išblukęs, dėmėtas, nusidėvėjęs, pažeistas) |

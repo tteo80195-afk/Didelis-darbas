@@ -97,7 +97,32 @@
                     "color": "RAL7016"
                   }
                 },
-                "components": {}
+                "components": {
+                  "gutter": {
+                    "classRef": "roof.gutter@1",
+                    "props": {
+                      "type": "steel-coated",
+                      "color": "RAL7016",
+                      "size": 125,
+                      "downpipeDiameter": 90
+                    }
+                  },
+                  "eave": {
+                    "classRef": "roof.eave@1",
+                    "props": {
+                      "fascia": "metal-clad",
+                      "fasciaColor": "RAL7016",
+                      "fasciaHeight": 200
+                    }
+                  },
+                  "detail": {
+                    "classRef": "roof.eave.detail@1",
+                    "props": {
+                      "type": "soffit.boards",
+                      "soffitColor": "RAL7016"
+                    }
+                  }
+                }
               }
             }
           ],

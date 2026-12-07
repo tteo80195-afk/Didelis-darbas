@@ -24,6 +24,15 @@ export function finish(type: string, opts: { color?: string; pattern?: { id: str
   };
 }
 
+/** Roof eave components: gutters and downpipes, fascia board, boxed soffit (any may be omitted). */
+export function eaveComponents(o: { gutter?: { type: string; color: string }; fascia?: { color: string; kind?: 'board' | 'metal-clad' }; soffit?: { color: string } }) {
+  return {
+    ...(o.gutter ? { gutter: { classRef: 'roof.gutter@1', props: { type: o.gutter.type, color: o.gutter.color, size: 125, downpipeDiameter: 90 } } } : {}),
+    ...(o.fascia ? { eave: { classRef: 'roof.eave@1', props: { fascia: o.fascia.kind ?? 'board', fasciaColor: o.fascia.color, fasciaHeight: 200 } } } : {}),
+    ...(o.soffit ? { detail: { classRef: 'roof.eave.detail@1', props: { type: 'soffit.boards', soffitColor: o.soffit.color } } } : {}),
+  };
+}
+
 export class ElementList {
   readonly items: Element[] = [];
 
@@ -74,6 +83,25 @@ export class ElementList {
       assembly: { assemblyId: assembly },
       components: {},
     } as Element);
+    return this;
+  }
+
+  chimney(id: string, x: number, y: number, type = 'brick.red', size = 520): this {
+    this.items.push({
+      id, kind: 'chimney', classRef: 'roof.chimney@1',
+      geometry: { type: 'generic', params: { x, y } },
+      components: { chimney: { classRef: 'roof.chimney@1', props: { type, width: size, depth: size, heightAboveRidge: 600, cap: 'metal-cap' } } },
+    } as Element);
+    return this;
+  }
+
+  /** Add surrounds and/or shutters to existing openings. */
+  dress(ids: string[], o: { trim?: { type: string; color: string; width?: number }; shutters?: { type: string; color: string } }): this {
+    for (const e of this.items) {
+      if (!ids.includes(e.id)) continue;
+      if (o.trim) e.components.trim = { classRef: 'facade.trim@1', props: { type: o.trim.type, color: o.trim.color, width: o.trim.width ?? 120 } } as never;
+      if (o.shutters) e.components.shutters = { classRef: 'facade.shutter@1', props: { type: o.shutters.type, color: o.shutters.color } } as never;
+    }
     return this;
   }
 

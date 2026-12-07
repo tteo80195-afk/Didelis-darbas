@@ -298,6 +298,54 @@
       "volumeM3": 0.288
     }
   ],
+  "extras": [
+    {
+      "kind": "roof-accessories",
+      "owner": {
+        "kind": "roof",
+        "volumeId": "main"
+      },
+      "parts": [
+        [
+          "downpipe",
+          4
+        ],
+        [
+          "fascia",
+          2
+        ],
+        [
+          "gutter",
+          2
+        ],
+        [
+          "outlet",
+          4
+        ],
+        [
+          "swan-neck",
+          4
+        ]
+      ]
+    },
+    {
+      "kind": "chimney",
+      "owner": {
+        "kind": "element",
+        "id": "CH-1"
+      },
+      "parts": [
+        [
+          "cap",
+          1
+        ],
+        [
+          "stack",
+          1
+        ]
+      ]
+    }
+  ],
   "facade": [
     {
       "zone": "(wall finish)",
@@ -310,6 +358,24 @@
   ],
   "quantities": [
     {
+      "materialId": "accessory.downpipe",
+      "unit": "m",
+      "net": 15.604,
+      "source": "roof"
+    },
+    {
+      "materialId": "accessory.fascia",
+      "unit": "m",
+      "net": 22.02,
+      "source": "roof"
+    },
+    {
+      "materialId": "accessory.gutter",
+      "unit": "m",
+      "net": 22.02,
+      "source": "roof"
+    },
+    {
       "materialId": "material.block.fbs",
       "unit": "m3",
       "net": 34.704,
@@ -320,6 +386,12 @@
       "unit": "m3",
       "net": 8.18,
       "source": "wall"
+    },
+    {
+      "materialId": "material.brick.face-red",
+      "unit": "m3",
+      "net": 2.934,
+      "source": "chimney"
     },
     {
       "materialId": "material.brick.silicate-white",

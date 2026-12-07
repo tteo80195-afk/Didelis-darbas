@@ -4,6 +4,7 @@ export * from './roof/skeleton.ts';
 export * from './roof/roof.ts';
 export * from './roof/mesh.ts';
 export * from './roof/composite.ts';
+export * from './roof/accessories.ts';
 export * from './wall/layout.ts';
 export * from './wall/mesh.ts';
 export * from './openings.ts';

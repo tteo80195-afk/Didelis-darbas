@@ -12,7 +12,7 @@ import { colorHex } from './colors.ts';
 export interface PatternLook { patternId: string; unitW: number; unitH: number; joint: number; jointColor: string; variation: number }
 export interface Look { color: string; roughness: number; metalness: number; opacity: number; pattern?: PatternLook }
 export interface Owner { firstTri: number; sel: Exclude<Selection, null> }
-export type Category = 'wall' | 'opening' | 'slab' | 'roof' | 'box' | 'facade';
+export type Category = 'wall' | 'opening' | 'slab' | 'roof' | 'box' | 'facade' | 'extra';
 export interface Batch { key: string; look: Look; category: Category; positions: Float32Array; uvs: Float32Array; indices: Uint32Array; owners: Owner[] }
 
 const patternKey = (p?: PatternLook) => (p ? `${p.patternId}|${p.unitW}x${p.unitH}|${p.joint}|${p.jointColor}|${p.variation}` : '');
@@ -50,12 +50,35 @@ export function facadeLook(f: DerivedFacadePiece): Look {
   const base = look(f.materialId);
   const color = f.color ? colorOf(f.color, base.color) : base.color;
   const ps = f.finish?.pattern;
+  const cond = typeof f.finish?.props?.condition === 'string' ? f.finish.props.condition : 'new';
+  const aged = (l: Look): Look => withCondition(l, cond);
   if (ps && catalog.patterns[refId(ps.patternId)]) {
     const joint = ps.joint;
     const jointColor = joint ? colorOf(joint.colorRef, base.pattern?.jointColor ?? '#d0ccc4') : base.pattern?.jointColor ?? '#d0ccc4';
-    return { ...base, color, pattern: { patternId: refId(ps.patternId), unitW: ps.unitSize.w, unitH: ps.unitSize.h, joint: joint?.width ?? base.pattern?.joint ?? 10, jointColor, variation: base.pattern?.variation ?? 0.08 } };
+    return aged({ ...base, color, pattern: { patternId: refId(ps.patternId), unitW: ps.unitSize.w, unitH: ps.unitSize.h, joint: joint?.width ?? base.pattern?.joint ?? 10, jointColor, variation: base.pattern?.variation ?? 0.08 } });
   }
-  return { ...base, color };
+  return aged({ ...base, color });
+}
+
+function mix(hex: string, to: string, k: number): string {
+  const a = parseInt(hex.slice(1), 16), b = parseInt(to.slice(1), 16);
+  const ch = (sh: number) => Math.round(((a >> sh) & 255) * (1 - k) + ((b >> sh) & 255) * k);
+  return `#${[16, 8, 0].map((sh) => ch(sh).toString(16).padStart(2, '0')).join('')}`;
+}
+
+/**
+ * Condition layer outside (plan 14.2) at LOD 200: faded finishes wash out towards grey, stained and weathered
+ * ones darken and become patchier, damaged ones get strong patch variation.
+ */
+export function withCondition(l: Look, condition: string): Look {
+  const v = (extra: number) => (l.pattern ? { pattern: { ...l.pattern, variation: Math.min(0.6, l.pattern.variation + extra) } } : {});
+  switch (condition) {
+    case 'faded': return { ...l, color: mix(l.color, '#c9c6bf', 0.35), roughness: Math.min(1, l.roughness + 0.1), ...v(0.05) };
+    case 'stained': return { ...l, color: mix(l.color, '#5a5348', 0.15), ...v(0.12) };
+    case 'weathered': return { ...l, color: mix(l.color, '#6b6458', 0.28), roughness: 1, ...v(0.2) };
+    case 'damaged': return { ...l, color: mix(l.color, '#7a7266', 0.2), roughness: 1, ...v(0.35) };
+    default: return l;
+  }
 }
 
 /**
@@ -110,6 +133,10 @@ export function buildBatches(b: DerivedBuilding, opts: { showRoof: boolean }): B
   for (const s of b.slabs) add('slab', look(s.materialId), s.mesh, { kind: 'element', id: s.elementId });
   for (const x of b.boxes) add('box', look(x.materialId), x.mesh, { kind: 'element', id: x.elementId });
   if (opts.showRoof) for (const r of b.roofs) for (const m of r.meshes) add('roof', look(r.coveringMaterial, 'covering'), m.mesh, { kind: 'roof', volumeId: r.volumeId });
+  for (const x of b.extras) {
+    if (x.kind === 'roof-accessories' && !opts.showRoof) continue;
+    for (const p of x.parts) add('extra', partLook(p.material), p.mesh, x.owner);
+  }
   return [...acc.entries()].map(([key, a]) => ({
     key, look: a.look, category: a.category,
     positions: new Float32Array(a.pos), uvs: new Float32Array(a.uv), indices: new Uint32Array(a.idx), owners: a.owners,
@@ -129,8 +156,10 @@ export function ownerOf(batch: Batch, tri: number): Exclude<Selection, null> | u
 /** Meshes of the selected element (drawn again as a highlight overlay). */
 export function selectedMeshes(b: DerivedBuilding, sel: Selection): Mesh[] {
   if (!sel) return [];
-  if (sel.kind === 'roof') return b.roofs.filter((r) => r.volumeId === sel.volumeId).flatMap((r) => r.meshes.map((m) => m.mesh));
+  const extras = b.extras.filter((x) => (sel.kind === 'roof' ? x.owner.kind === 'roof' && x.owner.volumeId === sel.volumeId : x.owner.kind === 'element' && x.owner.id === sel.id)).flatMap((x) => x.parts.map((p) => p.mesh));
+  if (sel.kind === 'roof') return [...b.roofs.filter((r) => r.volumeId === sel.volumeId).flatMap((r) => r.meshes.map((m) => m.mesh)), ...extras];
   return [
+    ...extras,
     ...b.walls.filter((w) => w.elementId === sel.id).flatMap((w) => w.pieces.map((p) => p.mesh)),
     ...b.openings.filter((o) => o.elementId === sel.id).flatMap((o) => o.parts.map((p) => p.mesh)),
     ...b.slabs.filter((s) => s.elementId === sel.id).map((s) => s.mesh),

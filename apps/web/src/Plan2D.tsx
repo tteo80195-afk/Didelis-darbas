@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as
 import type { DerivedBuilding } from '@hc/geometry';
 import { building, useStore, type Tool } from './store.ts';
 import { assembliesFor, label, materialColor } from './catalog.ts';
-import { addOpening, addWall, applyNodeGrab, deleteElement, grabNode, moveOpening, snapPoint, translateWall, type NodeGrab, type Pt, type Snap } from './editing.ts';
+import { addChimney, addOpening, addWall, applyNodeGrab, deleteElement, grabNode, moveOpening, snapPoint, translateWall, type NodeGrab, type Pt, type Snap } from './editing.ts';
 import type { Project } from '@hc/schema';
 import { Select } from './Fields.tsx';
 
@@ -20,6 +20,7 @@ const TOOLS: { id: Tool; label: string; key: string }[] = [
   { id: 'wall', label: 'Siena', key: 'W' },
   { id: 'window', label: 'Langas', key: 'L' },
   { id: 'door', label: 'Durys', key: 'D' },
+  { id: 'chimney', label: 'Kaminas', key: 'K' },
 ];
 
 function fitBox(all: Pt[]): Box {
@@ -107,6 +108,12 @@ export function Plan2D({ derived }: { derived: DerivedBuilding }) {
     }
     if (e.button !== 0) return;
     const p = toPlan(e);
+    if (tool === 'chimney') {
+      let id: string | undefined;
+      edit((bb) => { id = addChimney(bb, p); });
+      if (id) { select({ kind: 'element', id }); setTool('select'); }
+      return;
+    }
     if (tool === 'wall') {
       const s = snapPoint(b, storeyId, p, { from: wallStart ?? undefined });
       if (!wallStart) { setWallStart(s.p); return; }
@@ -233,6 +240,15 @@ export function Plan2D({ derived }: { derived: DerivedBuilding }) {
               </g>
             );
           })}
+          {b.elements.filter((e) => e.kind === 'chimney' && e.geometry.type === 'generic').map((e) => {
+            const g = (e.geometry as { params: Record<string, number> }).params;
+            const c = e.components.chimney?.props as Record<string, number> | undefined;
+            const w = c?.width ?? 520, d = c?.depth ?? 520;
+            return (
+              <rect key={e.id} x={g.x! - w / 2} y={g.y! - d / 2} width={w} height={d} fill={selId === e.id ? '#fbbf24' : '#b45309'} stroke="#1f2937" strokeWidth={px}
+                className="cursor-pointer" onPointerDown={(ev) => { if (tool !== 'select') return; ev.stopPropagation(); select({ kind: 'element', id: e.id }); }} />
+            );
+          })}
           {sel && tool === 'select' && [sel.start, sel.end].map((p, i) => (
             <circle key={i} cx={p.x} cy={p.y} r={6 * px} fill="#fff" stroke="#d97706" strokeWidth={2 * px} className="cursor-move"
               onPointerDown={(e) => startNodeDrag(e, p)} data-testid={`handle-${i}`} />
@@ -256,6 +272,7 @@ export function Plan2D({ derived }: { derived: DerivedBuilding }) {
         {tool === 'select' && 'Tempkite sienos galus, sieną ar angą. Ratukas – mastelis, tempimas tuščioje vietoje – slinkimas. Delete – ištrinti.'}
         {tool === 'wall' && (wallStart ? 'Spustelėkite kitą tašką; Esc arba dešinys pelės mygtukas – baigti.' : 'Spustelėkite sienos pradžią (pritraukiama prie galų ir ašių).')}
         {(tool === 'window' || tool === 'door') && `Spustelėkite sieną, kurioje įdėti ${tool === 'window' ? 'langą' : 'duris'}.`}
+        {tool === 'chimney' && 'Spustelėkite plane vietą, kur kaminas eina pro stogą.'}
       </div>
     </div>
   );

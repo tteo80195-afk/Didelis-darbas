@@ -82,3 +82,25 @@ export function ClassProps({ classRef, values, onChange, only }: { classRef: str
     </div>
   );
 }
+
+/**
+ * An optional component of an element (gutters on a roof, shutters on a window…): a switch plus the catalog
+ * class editor. Turning it on stores `{ classRef, props: {} }`; the class defaults fill the rest.
+ */
+export function ComponentToggle({ title, classRef, value, onChange }: {
+  title: string;
+  classRef: string;
+  value: { classRef: string; props: Record<string, unknown>; enabled?: boolean } | undefined;
+  onChange(v: { classRef: string; props: Record<string, unknown>; enabled?: boolean } | undefined): void;
+}) {
+  const on = Boolean(value && value.enabled !== false);
+  return (
+    <div className="mt-2 rounded border border-stone-200 bg-white px-2 py-1">
+      <label className="flex items-center gap-2 text-sm font-medium">
+        <input type="checkbox" checked={on} onChange={(e) => onChange(e.target.checked ? { classRef, props: value?.props ?? {} } : undefined)} />
+        {title}
+      </label>
+      {on && value && <ClassProps classRef={value.classRef} values={value.props} onChange={(k, v) => onChange({ ...value, props: { ...value.props, [k]: v } })} />}
+    </div>
+  );
+}

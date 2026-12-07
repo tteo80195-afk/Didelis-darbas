@@ -72,7 +72,7 @@
     {
       "id": "O0-1",
       "host": "W01",
-      "parts": 19,
+      "parts": 29,
       "u": [
         1200,
         2400
@@ -98,7 +98,7 @@
     {
       "id": "O0-2",
       "host": "W01",
-      "parts": 19,
+      "parts": 29,
       "u": [
         7400,
         8600
@@ -111,7 +111,7 @@
     {
       "id": "O0-3",
       "host": "W02",
-      "parts": 19,
+      "parts": 23,
       "u": [
         1800,
         3000
@@ -124,7 +124,7 @@
     {
       "id": "O0-4",
       "host": "W03",
-      "parts": 19,
+      "parts": 23,
       "u": [
         2400,
         3600
@@ -137,7 +137,7 @@
     {
       "id": "O0-5",
       "host": "W03",
-      "parts": 13,
+      "parts": 17,
       "u": [
         7200,
         7800
@@ -150,7 +150,7 @@
     {
       "id": "O0-6",
       "host": "W04",
-      "parts": 19,
+      "parts": 23,
       "u": [
         4600,
         5800
@@ -265,6 +265,54 @@
     }
   ],
   "boxes": [],
+  "extras": [
+    {
+      "kind": "roof-accessories",
+      "owner": {
+        "kind": "roof",
+        "volumeId": "main"
+      },
+      "parts": [
+        [
+          "downpipe",
+          4
+        ],
+        [
+          "fascia",
+          2
+        ],
+        [
+          "gutter",
+          2
+        ],
+        [
+          "outlet",
+          4
+        ],
+        [
+          "swan-neck",
+          4
+        ]
+      ]
+    },
+    {
+      "kind": "chimney",
+      "owner": {
+        "kind": "element",
+        "id": "CH-1"
+      },
+      "parts": [
+        [
+          "cap",
+          1
+        ],
+        [
+          "stack",
+          1
+        ]
+      ]
+    }
+  ],
   "facade": [
     {
       "zone": "(wall finish)",
@@ -272,6 +320,24 @@
     }
   ],
   "quantities": [
+    {
+      "materialId": "accessory.downpipe",
+      "unit": "m",
+      "net": 11.025,
+      "source": "roof"
+    },
+    {
+      "materialId": "accessory.fascia",
+      "unit": "m",
+      "net": 22.02,
+      "source": "roof"
+    },
+    {
+      "materialId": "accessory.gutter",
+      "unit": "m",
+      "net": 22.02,
+      "source": "roof"
+    },
     {
       "materialId": "material.air.ventilated-cavity",
       "unit": "m3",
@@ -283,6 +349,12 @@
       "unit": "m3",
       "net": 4.427,
       "source": "wall"
+    },
+    {
+      "materialId": "material.brick.face-red",
+      "unit": "m3",
+      "net": 2.151,
+      "source": "chimney"
     },
     {
       "materialId": "material.brick.silicate-white",

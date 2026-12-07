@@ -133,6 +133,13 @@ export function buildLT08(input: Partial<LT08Params> = {}): ProjectInput {
   slab('SL-0', 'S0', 'assembly.slab.hollowcore-soviet-linoleum@1');
   slab('SL-1', 'S1', 'assembly.slab.timber-joists@1');
 
+  // brick chimney on the load-bearing spine, through the ridge
+  elements.push({
+    id: 'CH-1', kind: 'chimney', classRef: 'roof.chimney@1',
+    geometry: { type: 'generic', params: { x: Math.round(W * 0.3), y: Math.round(D / 2) } },
+    components: { chimney: { classRef: 'roof.chimney@1', props: { type: 'brick.red', width: 510, depth: 510, heightAboveRidge: 600, cap: 'metal-cap' } } },
+  } as Element);
+
   // reinforced-concrete entrance canopy above the door
   elements.push({
     id: 'C-1', kind: 'canopy', classRef: 'outdoor-space.entrance-canopy@1',
@@ -169,7 +176,10 @@ export function buildLT08(input: Partial<LT08Params> = {}): ProjectInput {
             shape: 'gable', pitchDeg: p.pitchDeg, ridgeEdge: 0, eaveOverhang: 450, vergeOverhang: 250, thickness: 250,
             assembly: { assemblyId: 'assembly.roof.rafters-insulated-200@1' },
             covering: { classRef: 'roof.covering@1', props: { type: p.covering } },
-            components: {},
+            components: {
+              gutter: { classRef: 'roof.gutter@1', props: { type: 'steel-galvanized', color: 'RAL9006', size: 125, downpipeDiameter: 90 } },
+              eave: { classRef: 'roof.eave@1', props: { fascia: 'board', fasciaColor: 'RAL8017', fasciaHeight: 200 } },
+            },
           },
         }],
         elements,

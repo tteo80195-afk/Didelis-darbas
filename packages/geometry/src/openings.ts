@@ -11,7 +11,7 @@ export type PartMaterial =
   | { kind: 'catalog'; id: string }
   | { kind: 'glass' };
 
-export interface Part { name: string; mesh: Mesh; material: PartMaterial }
+export interface Part { name: string; mesh: Mesh; material: PartMaterial; /** Running length for linear parts (gutters, rails), mm. */ lengthMm?: number }
 
 export interface OpeningFill {
   kind: 'window' | 'door' | 'garage-door' | 'skylight';
@@ -96,5 +96,64 @@ export function openingParts(f: WallFrame, o: OpeningFill): Part[] {
   };
   if (first && LINED_OUTSIDE.has(first.role)) lining('ext', 0, d, { kind: 'catalog', id: first.materialId }, !door && !o.sillOutside);
   if (last && LINED_INSIDE.has(last.role)) lining('int', d + fd, innerDepth, { kind: 'catalog', id: last.materialId }, !door && !o.sillInside);
+  return parts;
+}
+
+/** Window / door surround on the facade (plan 9.3 "apvadai"): jambs and a head, standing proud of the wall face. */
+export interface TrimSpec {
+  type: string;
+  /** Board / band width, mm. */
+  width: number;
+  /** Projection from the facade face, mm. */
+  projection: number;
+  /** Head height (a carved crown is taller than the jambs), mm. */
+  headHeight: number;
+  color: string;
+  /** Catalog material instead of a paint colour (brick or stone surrounds). */
+  materialId?: string;
+}
+
+export function trimParts(f: WallFrame, o: { u0: number; u1: number; z0: number; z1: number; door: boolean }, t: TrimSpec): Part[] {
+  const U: P3 = { x: f.u.x, y: f.u.y, z: 0 };
+  const N: P3 = { x: f.n.x, y: f.n.y, z: 0 };
+  const Z: P3 = { x: 0, y: 0, z: 1 };
+  // outside the facade skin (2 mm) the trim projects towards the exterior (smaller offsets)
+  const o0 = f.extFace - 2 - t.projection;
+  const box = (u: number, z: number, su: number, sw: number) => {
+    const p: P2 = add(add(f.origin, mul(f.u, u)), mul(f.n, o0));
+    return boxMesh({ x: p.x, y: p.y, z }, U, N, Z, su, t.projection, sw);
+  };
+  const mat: PartMaterial = t.materialId ? { kind: 'catalog', id: t.materialId } : { kind: 'color', code: t.color };
+  const w = t.width, W = o.u1 - o.u0;
+  const parts: Part[] = [
+    { name: 'trim-left', mesh: box(o.u0 - w, o.z0, w, o.z1 - o.z0), material: mat },
+    { name: 'trim-right', mesh: box(o.u1, o.z0, w, o.z1 - o.z0), material: mat },
+    { name: 'trim-head', mesh: box(o.u0 - w, o.z1, W + 2 * w, t.headHeight), material: mat },
+  ];
+  if (!o.door) parts.push({ name: 'trim-apron', mesh: box(o.u0 - w, o.z0 - 30 - w * 0.6, W + 2 * w, w * 0.6), material: mat });
+  return parts;
+}
+
+/** A pair of shutters folded open beside a window (plan 9.3 "langinės"). */
+export function shutterParts(f: WallFrame, o: { u0: number; u1: number; z0: number; z1: number }, color: string, type: string): Part[] {
+  const U: P3 = { x: f.u.x, y: f.u.y, z: 0 };
+  const N: P3 = { x: f.n.x, y: f.n.y, z: 0 };
+  const Z: P3 = { x: 0, y: 0, z: 1 };
+  const T = 30, gap = 4;
+  const o0 = f.extFace - 2 - gap - T;
+  const W = (o.u1 - o.u0) / 2, H = o.z1 - o.z0;
+  const box = (u: number, z: number, su: number, sv: number, sw: number, off = 0) => {
+    const p: P2 = add(add(f.origin, mul(f.u, u)), mul(f.n, o0 - off));
+    return boxMesh({ x: p.x, y: p.y, z }, U, N, Z, su, sv, sw);
+  };
+  const mat: PartMaterial = { kind: 'color', code: color };
+  const parts: Part[] = [];
+  for (const [side, u] of [['left', o.u0 - W - 20], ['right', o.u1 + 20]] as const) {
+    parts.push({ name: `shutter-${side}`, mesh: box(u, o.z0, W, T, H), material: mat });
+    if (type === 'board-ledged') {
+      // ledges on the face of a ledged board shutter
+      for (const zz of [o.z0 + H * 0.15, o.z0 + H * 0.78]) parts.push({ name: `shutter-${side}-ledge`, mesh: box(u + 20, zz, W - 40, 20, 90, 20), material: mat });
+    }
+  }
   return parts;
 }

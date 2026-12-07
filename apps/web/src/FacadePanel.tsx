@@ -94,6 +94,10 @@ export function FacadePanel({ model }: { model: DerivedModel }) {
                   onChange={(v) => set((zz) => { const { color: _drop, ...rest } = zz.finish.props; zz.finish.props = v ? { ...rest, color: v } : rest; })} />
               </span>
             </Row>
+            <Row title="Būklė">
+              <Select value={String(z.finish.props.condition ?? 'new')} options={[['new', 'Nauja'], ['faded', 'Išblukusi'], ['stained', 'Dėmėta'], ['weathered', 'Nusidėvėjusi'], ['damaged', 'Pažeista']].map(([id, lbl]) => ({ id: id!, label: lbl! }))}
+                onChange={(v) => set((zz) => { zz.finish.props = { ...zz.finish.props, condition: v }; })} />
+            </Row>
             <Row title="Raštas">
               <Select value={z.finish.pattern ? z.finish.pattern.patternId.replace(/@\d+$/, '') : ''} options={patterns}
                 onChange={(v) => set((zz) => {

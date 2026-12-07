@@ -3,7 +3,7 @@ import type { Element, RoofSpec } from '@hc/schema';
 import { building, findElement, findVolume, useStore } from './store.ts';
 import { addZone, deleteElement, setKneeWall, setStoreyHeight } from './editing.ts';
 import { assembliesFor, catalog, label, materialLabel, refId, resolver } from './catalog.ts';
-import { ClassProps, NumberField, Row, Select } from './Fields.tsx';
+import { ClassProps, ComponentToggle, NumberField, Row, Select } from './Fields.tsx';
 import { FacadePanel } from './FacadePanel.tsx';
 
 const ROOF_SHAPES: { id: RoofSpec['shape']; label: string }[] = [
@@ -102,6 +102,13 @@ function OpeningPanel({ el }: { el: Element }) {
           <ClassProps classRef={el.components.glazing.classRef} values={el.components.glazing.props} onChange={comp('glazing')} />
         </>
       )}
+      <H>Fasade</H>
+      <ComponentToggle title="Apvadai" classRef="facade.trim@1" value={el.components.trim as never}
+        onChange={(v) => set((e) => { if (v) e.components.trim = { ...v, props: { type: 'window-surround.wood-flat', ...v.props } } as never; else delete e.components.trim; })} />
+      {!isDoor && (
+        <ComponentToggle title="Langinės" classRef="facade.shutter@1" value={el.components.shutters as never}
+          onChange={(v) => set((e) => { if (v) e.components.shutters = v as never; else delete e.components.shutters; })} />
+      )}
       <DeleteButton id={el.id} what={isDoor ? 'duris' : 'langą'} />
     </div>
   );
@@ -127,6 +134,11 @@ function RoofPanel({ volumeId }: { volumeId: string }) {
           <ClassProps classRef={r.covering.classRef} values={r.covering.props} onChange={(k, val) => set((x) => { if (x.covering) x.covering.props = { ...x.covering.props, [k]: val as never }; })} />
         </>
       )}
+      <H>Karnizas ir lietaus nuvedimas</H>
+      {([['gutter', 'roof.gutter@1', 'Latakai ir lietvamzdžiai'], ['eave', 'roof.eave@1', 'Vėjalentė (karnizo lenta)'], ['detail', 'roof.eave.detail@1', 'Pakalimas po iškyša']] as const).map(([key, cref, title]) => (
+        <ComponentToggle key={key} title={title} classRef={cref} value={r.components[key] as never}
+          onChange={(v) => set((x) => { if (v) x.components[key] = v as never; else delete x.components[key]; })} />
+      ))}
     </div>
   );
 }
@@ -152,6 +164,29 @@ function Storeys() {
           )}
         </div>
       ))}
+    </div>
+  );
+}
+
+const KIND_TITLE: Record<string, string> = { chimney: 'Kaminas', terrace: 'Terasa', balcony: 'Balkonas', porch: 'Prieangis', canopy: 'Stogelis', slab: 'Perdanga' };
+
+/** Small elements (chimney, terrace, balcony…): their catalog components, a railing switch for platforms. */
+function ElementPanel({ el }: { el: Element }) {
+  const edit = useStore((s) => s.edit);
+  const set = (fn: (e: Element) => void) => edit((b) => { const e = b.elements.find((x) => x.id === el.id); if (e) fn(e); });
+  const platform = el.kind === 'terrace' || el.kind === 'balcony' || el.kind === 'porch';
+  return (
+    <div>
+      <H>{`${KIND_TITLE[el.kind] ?? el.kind} ${el.id}`}</H>
+      {Object.entries(el.components).filter(([k]) => k !== 'railing').map(([k, c]) => (
+        <div key={k}><ClassProps classRef={c.classRef} values={c.props} onChange={(p, v) => set((e) => { const cc = e.components[k]; if (cc) cc.props = { ...cc.props, [p]: v as never }; })} /></div>
+      ))}
+      {platform && (
+        <ComponentToggle title="Turėklai" classRef="outdoor-space.railing@1" value={el.components.railing as never}
+          onChange={(v) => set((e) => { if (v) e.components.railing = v as never; else delete e.components.railing; })} />
+      )}
+      {!platform && Object.keys(el.components).length === 0 && <p className="text-sm text-stone-500">Klasė {refId(el.classRef)}.</p>}
+      <DeleteButton id={el.id} what="elementą" />
     </div>
   );
 }
@@ -194,7 +229,7 @@ export function Panel({ model }: { model: DerivedModel }) {
     const el = findElement(project, selection.id);
     if (el?.kind === 'wall') body = <WallPanel el={el} />;
     else if (el && el.geometry.type === 'opening') body = <OpeningPanel el={el} />;
-    else if (el) body = <div><H>{`${el.kind} ${el.id}`}</H><p className="text-sm text-stone-500">Klasė {refId(el.classRef)}. Šio elemento parametrų redagavimas – vėlesniame etape.</p></div>;
+    else if (el) body = <ElementPanel el={el} />;
   }
   return (
     <div className="h-full overflow-y-auto p-3" data-testid="panel">

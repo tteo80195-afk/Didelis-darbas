@@ -4,7 +4,7 @@
  * small timber entrance porch with its own gable roof abutting the front wall.
  */
 import type { ProjectInput } from '@hc/schema';
-import { ElementList, grow, project, pt, rect } from './helpers.ts';
+import { ElementList, eaveComponents, grow, project, pt, rect } from './helpers.ts';
 
 export interface LT07Params {
   width: number;
@@ -59,7 +59,11 @@ export function buildLT07(input: Partial<LT07Params> = {}): ProjectInput {
     .window('OA-1', 'WA2', Math.round(D * 0.5), 600, 800, 700, wood, 'single')
     .window('OA-2', 'WA4', Math.round(D * 0.5), 600, 800, 700, wood, 'single')
     .slab('SL-0', 'S0', axis, 'assembly.slab.ground-on-earth-soviet@1')
-    .slab('SL-A', 'SA', axis, 'assembly.slab.timber-joists@1');
+    .slab('SL-A', 'SA', axis, 'assembly.slab.timber-joists@1')
+    // rural look: white board surrounds everywhere, green ledged shutters on the street windows
+    .dress(['O0-1', 'O0-2', 'O0-3', 'O0-4', 'O0-5', 'O0-6'], { trim: { type: 'window-surround.wood-flat', color: 'RAL9010', width: 110 } })
+    .dress(['O0-1', 'O0-2'], { shutters: { type: 'board-ledged', color: 'RAL6005' } })
+    .chimney('CH-1', Math.round(W * 0.6), Math.round(D * 0.5));
 
   const volumes: object[] = [{
     id: 'main', role: 'main', footprint: grow(axis, half), storeyIds: ['S0', 'SA'],
@@ -67,7 +71,7 @@ export function buildLT07(input: Partial<LT07Params> = {}): ProjectInput {
       shape: 'gable', pitchDeg: p.pitchDeg, ridgeEdge: 0, eaveOverhang: 400, vergeOverhang: 250, thickness: 200,
       assembly: { assemblyId: 'assembly.roof.asbestos-cold-soviet@1' },
       covering: { classRef: 'roof.covering@1', props: { type: p.covering } },
-      components: {},
+      components: eaveComponents({ gutter: { type: 'steel-galvanized', color: 'RAL9006' }, fascia: { color: 'RAL9010' } }),
     },
   }];
 

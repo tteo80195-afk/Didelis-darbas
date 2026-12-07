@@ -218,6 +218,41 @@
       "volumeM3": 3.938
     }
   ],
+  "extras": [
+    {
+      "kind": "roof-accessories",
+      "owner": {
+        "kind": "roof",
+        "volumeId": "main"
+      },
+      "parts": [
+        [
+          "downpipe",
+          4
+        ],
+        [
+          "fascia",
+          2
+        ],
+        [
+          "gutter",
+          2
+        ],
+        [
+          "outlet",
+          4
+        ],
+        [
+          "soffit",
+          1
+        ],
+        [
+          "swan-neck",
+          4
+        ]
+      ]
+    }
+  ],
   "facade": [
     {
       "zone": "entrance",
@@ -233,6 +268,24 @@
     }
   ],
   "quantities": [
+    {
+      "materialId": "accessory.downpipe",
+      "unit": "m",
+      "net": 11.67,
+      "source": "roof"
+    },
+    {
+      "materialId": "accessory.fascia",
+      "unit": "m",
+      "net": 32.84,
+      "source": "roof"
+    },
+    {
+      "materialId": "accessory.gutter",
+      "unit": "m",
+      "net": 32.84,
+      "source": "roof"
+    },
     {
       "materialId": "material.block.aac",
       "unit": "m3",

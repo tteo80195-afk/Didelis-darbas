@@ -24,7 +24,8 @@ describe('scene batches', () => {
         + b.openings.reduce((s, o) => s + o.parts.reduce((t, p) => t + tris(p.mesh), 0), 0)
         + b.slabs.reduce((s, x) => s + tris(x.mesh), 0) + b.boxes.reduce((s, x) => s + tris(x.mesh), 0)
         + b.roofs.reduce((s, r) => s + r.meshes.reduce((t, m) => t + tris(m.mesh), 0), 0)
-        + b.facade.filter((f) => f.finish).reduce((s, f) => s + tris(f.mesh), 0);
+        + b.facade.filter((f) => f.finish).reduce((s, f) => s + tris(f.mesh), 0)
+        + b.extras.reduce((s, x) => s + x.parts.reduce((t, p) => t + tris(p.mesh), 0), 0);
       expect(batches.reduce((s, x) => s + x.indices.length / 3, 0)).toBe(expected);
       expect(batches.length).toBeLessThan(30);
       for (const x of batches) {
@@ -35,6 +36,16 @@ describe('scene batches', () => {
       expect(buildBatches(b, { showRoof: false }).some((x) => x.category === 'roof')).toBe(false);
     });
   }
+
+  it('condition layer: weathered finishes darken and get patchier, new ones are untouched', async () => {
+    const { withCondition } = await import('../src/scene.ts');
+    const l = { color: '#e0d8c8', roughness: 0.6, metalness: 0, opacity: 1, pattern: { patternId: 'p', unitW: 250, unitH: 65, joint: 10, jointColor: '#ccc', variation: 0.05 } };
+    expect(withCondition(l, 'new')).toBe(l);
+    const w = withCondition(l, 'weathered');
+    const lum = (h: string) => parseInt(h.slice(1, 3), 16) + parseInt(h.slice(3, 5), 16) + parseInt(h.slice(5, 7), 16);
+    expect(lum(w.color)).toBeLessThan(lum(l.color));
+    expect(w.pattern!.variation).toBeGreaterThan(l.pattern.variation);
+  });
 
   it('picking a triangle finds the element it came from', () => {
     const b = derive('LT-08');

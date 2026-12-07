@@ -91,6 +91,8 @@ for (const [id, a] of Object.entries(ARCHETYPES)) {
       for (const rf of b.roofs) for (const m of rf.meshes) expect(meshStats(m.mesh).closed, `roof ${rf.volumeId}/${m.faceIndex}`).toBe(true);
       for (const s of b.slabs) expect(meshStats(s.mesh).closed).toBe(true);
       for (const o of b.openings) for (const p of o.parts) expect(meshStats(p.mesh).closed, `${o.elementId}/${p.name}`).toBe(true);
+      // every accessory part is a closed solid except the soffit, which is a single board surface
+      for (const x of b.extras) for (const p of x.parts) if (p.name !== 'soffit') expect(meshStats(p.mesh).closed, `${x.kind}/${p.name}`).toBe(true);
       expect(b.roofs.every((x) => x.coveringMaterial !== 'material.roof.default')).toBe(true);
       snapshotFile(`${id.toLowerCase()}-model`, {
         meta: id,
@@ -102,6 +104,7 @@ for (const [id, a] of Object.entries(ARCHETYPES)) {
           areaM2: r(x.roof.areaM2), faces: x.roof.faces.length, lines: x.roof.lines.map((l) => l.kind).sort(), covering: x.coveringMaterial,
         })),
         boxes: b.boxes.map((x) => ({ id: x.elementId, kind: x.kind, volumeM3: r(x.volumeM3) })),
+        extras: b.extras.map((x) => ({ kind: x.kind, owner: x.owner, parts: Object.entries(x.parts.reduce<Record<string, number>>((acc, p) => { const k = p.name.replace(/-\d+$/, ''); acc[k] = (acc[k] ?? 0) + 1; return acc; }, {})).sort() })),
         facade: Object.entries(b.facade.reduce<Record<string, number>>((acc, f) => { const k = f.zoneId ?? '(wall finish)'; acc[k] = (acc[k] ?? 0) + f.areaM2; return acc; }, {})).map(([zone, a]) => ({ zone, areaM2: r(a) })).sort((x, y) => x.zone.localeCompare(y.zone)),
         quantities: model.quantities,
       });

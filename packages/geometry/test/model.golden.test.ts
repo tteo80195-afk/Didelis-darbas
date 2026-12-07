@@ -315,3 +315,92 @@ describe('facade zones (plan 9.1)', () => {
     expect(m.quantities.find((q) => q.source === 'facade')).toMatchObject({ materialId: 'material.roof.steel', unit: 'm2' });
   });
 });
+
+describe('stage 2: accessories, chimneys, railings, trims, shutters', () => {
+  const base = (roof: object, extra: El[] = []) => house({
+    storeys: [{ id: 'S0', kind: 'ground', elevation: 0, height: 3000 }],
+    volumes: [{ id: 'V', role: 'main', footprint: rect(-250, -250, 10250, 8250), storeyIds: ['S0'], roof }],
+    elements: [...ring('W', 'S0', 10000, 8000, 'assembly.wall.brick-500', [3000, 3000, 3000, 3000]), ...extra],
+  });
+  const roofComps = {
+    gutter: { classRef: 'roof.gutter@1', props: { size: 125, color: 'RAL8017', downpipeDiameter: 90 } },
+    eave: { classRef: 'roof.eave@1', props: { fascia: 'board', fasciaHeight: 200, fasciaColor: 'RAL8017' } },
+    detail: { classRef: 'roof.eave.detail@1', props: { type: 'soffit.boards', soffitColor: 'RAL9010' } },
+  };
+
+  it('gable roof: fascia and gutters along both eaves, four downpipes to the ground, a soffit', () => {
+    const b = deriveModel(base({ shape: 'gable', pitchDeg: 40, ridgeEdge: 0, eaveOverhang: 500, vergeOverhang: 300, components: roofComps }), resolver).buildings[0]!;
+    const acc = b.extras.find((x) => x.kind === 'roof-accessories')!;
+    const eaveLen = b.roofs[0]!.roof.lines.filter((l) => l.kind === 'eave').reduce((s, l) => s + l.lengthMm, 0);
+    const len = (prefix: string) => acc.parts.filter((p) => p.name.startsWith(prefix)).reduce((s, p) => s + (p.lengthMm ?? 0), 0);
+    expect(len('gutter')).toBeCloseTo(eaveLen, 3);
+    expect(len('fascia')).toBeCloseTo(eaveLen, 3);
+    const pipes = acc.parts.filter((p) => p.name.startsWith('downpipe'));
+    expect(pipes).toHaveLength(4);
+    for (const p of [...pipes, ...acc.parts.filter((x) => x.name !== 'soffit')]) expect(meshStats(p.mesh).closed, p.name).toBe(true);
+    for (const p of pipes) expect(meshStats(p.mesh).bbox.min.z).toBeCloseTo(0, 6);
+    const soffit = acc.parts.find((p) => p.name === 'soffit')!;
+    // the two eave overhangs only: trapezoids 500 mm deep from the 10.5 m wall line to the 11.1 m eave (verges 300)
+    expect(meshStats(soffit.mesh).areaM2).toBeCloseTo(2 * 0.5 * (10.5 + 11.1) / 2, 3);
+  });
+
+  it('hip roof: one downpipe per corner, gutters all round', () => {
+    const b = deriveModel(base({ shape: 'hip', pitchDeg: 30, eaveOverhang: 500, components: { gutter: roofComps.gutter } }), resolver).buildings[0]!;
+    const acc = b.extras.find((x) => x.kind === 'roof-accessories')!;
+    expect(acc.parts.filter((p) => p.name.startsWith('downpipe'))).toHaveLength(4);
+    expect(acc.parts.filter((p) => p.name.startsWith('gutter'))).toHaveLength(4);
+    expect(acc.parts.some((p) => p.name === 'soffit' || p.name.startsWith('fascia'))).toBe(false);
+  });
+
+  it('no components, hidden gutters: nothing is added', () => {
+    const b = deriveModel(base({ shape: 'gable', pitchDeg: 40, components: { gutter: { classRef: 'roof.gutter@1', props: { type: 'hidden' } } } }), resolver).buildings[0]!;
+    expect(b.extras).toEqual([]);
+  });
+
+  it('chimney rises through the roof to 600 mm above it, with a cap', () => {
+    const chimney = { id: 'CH', kind: 'chimney', classRef: 'roof.chimney@1', geometry: { type: 'generic', params: { x: 5000, y: 4000 } }, components: { chimney: { classRef: 'roof.chimney@1', props: { width: 520, depth: 520, heightAboveRidge: 600 } } } } as El;
+    const m = deriveModel(base({ shape: 'gable', pitchDeg: 45, ridgeEdge: 0, eaveOverhang: 0, vergeOverhang: 0 }, [chimney]), resolver);
+    const b = m.buildings[0]!;
+    const ch = b.extras.find((x) => x.kind === 'chimney')!;
+    const stack = meshStats(ch.parts.find((p) => p.name === 'stack')!.mesh);
+    // the highest roof point over the 520 mm stack at the ridge is the ridge itself
+    expect(stack.bbox.max.z).toBeCloseTo(b.roofs[0]!.roof.ridgeZ + 300 + 600, 3);
+    expect(stack.bbox.min.z).toBe(0);
+    expect(ch.parts.some((p) => p.name === 'cap')).toBe(true);
+    expect(m.quantities.find((q) => q.source === 'chimney')!.net).toBeCloseTo(0.52 * 0.52 * (stack.bbox.max.z / 1000), 3);
+  });
+
+  it('terrace railing skips the edge against the house; glass infill is glass', () => {
+    const deck = (type: string) => ({ id: 'T', kind: 'terrace', classRef: 'outdoor-space.decking@1', geometry: { type: 'generic', params: { x0: 0, y0: 8250, x1: 4000, y1: 11250, zTop: 600, thickness: 150, material: 'material.wood' } }, components: { railing: { classRef: 'outdoor-space.railing@1', props: { height: 1000, type, balusterGap: 100 } } } } as El);
+    const b = deriveModel(base({ shape: 'flat', pitchDeg: 0 }, [deck('vertical-bars')]), resolver).buildings[0]!;
+    const r = b.extras.find((x) => x.kind === 'railing')!;
+    const rails = r.parts.filter((p) => p.name === 'handrail');
+    expect(rails).toHaveLength(3); // the edge at y = 8250 lies on the house footprint
+    expect(rails.reduce((s, p) => s + p.lengthMm!, 0)).toBeCloseTo(4000 + 3000 + 3000, 6);
+    for (const p of r.parts) expect(meshStats(p.mesh).closed).toBe(true);
+    const bars = r.parts.filter((p) => p.name === 'baluster');
+    expect(bars.length).toBeGreaterThan(50);
+    const g = deriveModel(base({ shape: 'flat', pitchDeg: 0 }, [deck('glass.channel')]), resolver).buildings[0]!;
+    expect(g.extras[0]!.parts.filter((p) => p.material.kind === 'glass')).toHaveLength(3);
+  });
+
+  it('window surround and shutters stand in front of the facade, beside the opening', () => {
+    const w = { id: 'O', kind: 'window', classRef: 'window@1', host: 'W1', geometry: { type: 'opening', offset: 5000, width: 1200, height: 1400, sillHeight: 900 }, components: {
+      trim: { classRef: 'facade.trim@1', props: { type: 'window-surround.wood-flat', width: 120, color: 'RAL9010' } },
+      shutters: { classRef: 'facade.shutter@1', props: { type: 'board-ledged', color: 'RAL6005' } },
+    } } as El;
+    const b = deriveModel(base({ shape: 'flat', pitchDeg: 0 }, [w]), resolver).buildings[0]!;
+    const o = b.openings[0]!;
+    const names = o.parts.map((p) => p.name);
+    expect(names).toEqual(expect.arrayContaining(['trim-left', 'trim-right', 'trim-head', 'trim-apron', 'shutter-left', 'shutter-right']));
+    // W1 runs along y = 0 with its exterior at y < -250: trims and shutters are outside the wall face
+    for (const p of o.parts.filter((x) => x.name.startsWith('trim') || x.name.startsWith('shutter'))) {
+      const s = meshStats(p.mesh);
+      expect(s.closed).toBe(true);
+      expect(s.bbox.max.y).toBeLessThanOrEqual(-250 + 1e-6);
+    }
+    const left = meshStats(o.parts.find((p) => p.name === 'shutter-left')!.mesh).bbox;
+    expect(left.max.x).toBeCloseTo(5000 - 600 - 20, 6);
+    expect(left.max.x - left.min.x).toBeCloseTo(600, 6);
+  });
+});

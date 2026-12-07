@@ -27,7 +27,11 @@ export function propLabel(l: { lt?: string; en?: string } | undefined, key: stri
 export function enumLabel(p: PropDef, id: string): string {
   if (p.type !== 'enum') return id;
   const v = p.values.find((x) => enumValueId(x) === id);
-  return typeof v === 'object' ? label(v.label, id) : id;
+  if (typeof v !== 'object') return id;
+  if (v.label && (v.label.lt ?? v.label.en)) return label(v.label, id);
+  // values that only point at a material (facade finishes, roof coverings) are named after it
+  const m = v.material ? catalog.materials[v.material] : undefined;
+  return m ? label(m.label, id) : id;
 }
 
 export function materialColor(materialId: string, role?: string): { color: string; roughness: number; metalness: number; opacity?: number } {

@@ -96,7 +96,25 @@
                     "type": "asbestos-corrugated"
                   }
                 },
-                "components": {}
+                "components": {
+                  "gutter": {
+                    "classRef": "roof.gutter@1",
+                    "props": {
+                      "type": "steel-galvanized",
+                      "color": "RAL9006",
+                      "size": 125,
+                      "downpipeDiameter": 90
+                    }
+                  },
+                  "eave": {
+                    "classRef": "roof.eave@1",
+                    "props": {
+                      "fascia": "board",
+                      "fasciaColor": "RAL9010",
+                      "fasciaHeight": 200
+                    }
+                  }
+                }
               }
             },
             {
@@ -381,6 +399,21 @@
                   "props": {
                     "type": "double-separate-sash"
                   }
+                },
+                "trim": {
+                  "classRef": "facade.trim@1",
+                  "props": {
+                    "type": "window-surround.wood-flat",
+                    "color": "RAL9010",
+                    "width": 110
+                  }
+                },
+                "shutters": {
+                  "classRef": "facade.shutter@1",
+                  "props": {
+                    "type": "board-ledged",
+                    "color": "RAL6005"
+                  }
                 }
               }
             },
@@ -436,6 +469,21 @@
                   "props": {
                     "type": "double-separate-sash"
                   }
+                },
+                "trim": {
+                  "classRef": "facade.trim@1",
+                  "props": {
+                    "type": "window-surround.wood-flat",
+                    "color": "RAL9010",
+                    "width": 110
+                  }
+                },
+                "shutters": {
+                  "classRef": "facade.shutter@1",
+                  "props": {
+                    "type": "board-ledged",
+                    "color": "RAL6005"
+                  }
                 }
               }
             },
@@ -466,6 +514,14 @@
                   "classRef": "window.glazing@1",
                   "props": {
                     "type": "double-separate-sash"
+                  }
+                },
+                "trim": {
+                  "classRef": "facade.trim@1",
+                  "props": {
+                    "type": "window-surround.wood-flat",
+                    "color": "RAL9010",
+                    "width": 110
                   }
                 }
               }
@@ -498,6 +554,14 @@
                   "props": {
                     "type": "double-separate-sash"
                   }
+                },
+                "trim": {
+                  "classRef": "facade.trim@1",
+                  "props": {
+                    "type": "window-surround.wood-flat",
+                    "color": "RAL9010",
+                    "width": 110
+                  }
                 }
               }
             },
@@ -527,6 +591,14 @@
                   "classRef": "window.glazing@1",
                   "props": {
                     "type": "double-separate-sash"
+                  }
+                },
+                "trim": {
+                  "classRef": "facade.trim@1",
+                  "props": {
+                    "type": "window-surround.wood-flat",
+                    "color": "RAL9010",
+                    "width": 110
                   }
                 }
               }
@@ -558,6 +630,14 @@
                   "classRef": "window.glazing@1",
                   "props": {
                     "type": "double-separate-sash"
+                  }
+                },
+                "trim": {
+                  "classRef": "facade.trim@1",
+                  "props": {
+                    "type": "window-surround.wood-flat",
+                    "color": "RAL9010",
+                    "width": 110
                   }
                 }
               }
@@ -687,6 +767,30 @@
                 "assemblyId": "assembly.slab.timber-joists@1"
               },
               "components": {}
+            },
+            {
+              "id": "CH-1",
+              "kind": "chimney",
+              "classRef": "roof.chimney@1",
+              "geometry": {
+                "type": "generic",
+                "params": {
+                  "x": 6000,
+                  "y": 4000
+                }
+              },
+              "components": {
+                "chimney": {
+                  "classRef": "roof.chimney@1",
+                  "props": {
+                    "type": "brick.red",
+                    "width": 520,
+                    "depth": 520,
+                    "heightAboveRidge": 600,
+                    "cap": "metal-cap"
+                  }
+                }
+              }
             },
             {
               "id": "WP1",

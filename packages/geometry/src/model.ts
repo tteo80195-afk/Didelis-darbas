@@ -8,9 +8,11 @@ import { ensureCCW, pointInPolygon, pointSegment, signedArea, type P2 } from './
 import { roofBreakpoints, type RoofResult } from './roof/roof.ts';
 import { generateVolumeRoofs } from './roof/composite.ts';
 import { roofMeshes } from './roof/mesh.ts';
+import { roofAccessories } from './roof/accessories.ts';
+import { railingParts } from './railing.ts';
 import { layoutWalls, type LayerIn, type LayerPiece, type WallFrame, type WallIn } from './wall/layout.ts';
 import { wallPieceMesh, type TopProfile, type WallOpeningCut } from './wall/mesh.ts';
-import { openingParts, type Part, type PartMaterial } from './openings.ts';
+import { openingParts, shutterParts, trimParts, type Part, type PartMaterial } from './openings.ts';
 import { deriveFacade, type FacadePiece, type FacadeWallIn } from './facade.ts';
 
 /** What the geometry kernel needs from the catalog (kept minimal so geometry stays catalog-agnostic). */
@@ -55,7 +57,22 @@ export interface DerivedBuilding {
   boxes: DerivedBox[];
   /** Facade zone pieces on the exterior walls (plan 9.1). */
   facade: DerivedFacadePiece[];
+  /** Accessories and small elements made of parts: roof eaves and gutters, chimneys, railings. */
+  extras: DerivedExtra[];
 }
+
+export interface DerivedExtra {
+  owner: { kind: 'element'; id: string } | { kind: 'roof'; volumeId: string };
+  kind: 'roof-accessories' | 'chimney' | 'railing';
+  parts: Part[];
+  materialId?: string;
+  volumeM3?: number;
+}
+
+const CHIMNEY_MATERIAL: Record<string, string> = {
+  'brick.red': 'material.brick.face-red', 'brick.clinker': 'material.brick.clinker-red', rendered: 'material.render.mineral-white',
+  'metal-clad': 'material.metal.steel-galvanized', 'stainless-pipe': 'material.metal.aluminium-anodised', 'ceramic-system': 'material.render.cement-grey',
+};
 
 /** A facade zone piece with its resolved material (catalog enum value) and optional colour override. */
 export interface DerivedFacadePiece extends FacadePiece { materialId: string; color?: string }
@@ -218,6 +235,65 @@ export function deriveBuilding(b: Building, catalog: CatalogResolver, warnings: 
     const mesh = extrudePolygon([{ x: x0, y: y0 }, { x: x1, y: y0 }, { x: x1, y: y1 }, { x: x0, y: y1 }], [], zTop - t, zTop);
     boxes.push({ elementId: e.id, kind: e.kind, mesh, materialId: typeof g.material === 'string' ? g.material : 'material.concrete.reinforced-c25', volumeM3: meshStats(mesh).volumeM3 });
   }
+  // ---- accessories and small elements (plan 8.8, 9.3–9.7): roof eaves, gutters, chimneys, railings ----
+  const extras: DerivedExtra[] = [];
+  const comp = (cv: Record<string, { classRef: string; props: Record<string, unknown>; enabled?: boolean }> | undefined, classId: string) =>
+    Object.values(cv ?? {}).find((c) => c.classRef.replace(/@\d+$/, '') === classId && c.enabled !== false);
+  const str = (v: unknown, d: string) => (typeof v === 'string' ? v : d);
+  const numv = (v: unknown, d: number) => (typeof v === 'number' && Number.isFinite(v) ? v : d);
+  for (const r of roofs) {
+    const v = b.volumes.find((x) => x.id === r.volumeId)!;
+    const cs = v.roof.components as Record<string, { classRef: string; props: Record<string, unknown>; enabled?: boolean }>;
+    const gutter = comp(cs, 'roof.gutter');
+    const eave = comp(cs, 'roof.eave');
+    const detail = comp(cs, 'roof.eave.detail');
+    const gType = str(gutter?.props.type, 'steel-coated');
+    const parts = roofAccessories(r.roof, {
+      terrainZ: b.placement.baseElevation,
+      ...(eave && str(eave.props.fascia, 'board') !== 'none' ? { fascia: { height: numv(eave.props.fasciaHeight, 200), color: str(eave.props.fasciaColor, 'RAL8017') } } : {}),
+      ...(detail && str(detail.props.type, 'soffit.boards') !== 'none' && !str(detail.props.type, '').startsWith('rafter-tails') ? { soffit: { color: str(detail.props.soffitColor, 'RAL9010') } } : {}),
+      ...(gutter && gType !== 'none' && gType !== 'hidden' ? { gutter: { size: numv(gutter.props.size, 125), color: str(gutter.props.color, 'RAL8017'), downpipe: numv(gutter.props.downpipeDiameter, 90) } } : {}),
+    });
+    if (parts.length) extras.push({ owner: { kind: 'roof', volumeId: r.volumeId }, kind: 'roof-accessories', parts });
+  }
+  for (const e of b.elements) {
+    if (e.kind === 'chimney') {
+      const g = e.geometry.type === 'generic' ? e.geometry.params : {};
+      const c = comp(e.components as never, 'roof.chimney');
+      const w = numv(c?.props.width, 520), d = numv(c?.props.depth, 520), above = numv(c?.props.heightAboveRidge, 600);
+      const x = numv(g.x, NaN), y = numv(g.y, NaN);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) { warnings.push(`chimney ${e.id}: needs numeric params x, y`); continue; }
+      const roof = roofFor({ x, y });
+      const corners = [[x - w / 2, y - d / 2], [x + w / 2, y - d / 2], [x + w / 2, y + d / 2], [x - w / 2, y + d / 2]] as const;
+      // highest roof point over the stack: sample a grid (a ridge or hip can cross between the corners)
+      let roofTop = -Infinity;
+      for (let i = 0; i <= 8; i++) for (let j = 0; j <= 8; j++) roofTop = Math.max(roofTop, roof?.heightAt(x - w / 2 + (w * i) / 8, y - d / 2 + (d * j) / 8) ?? -Infinity);
+      if (!Number.isFinite(roofTop)) { warnings.push(`chimney ${e.id} is not under a roof`); continue; }
+      const top = roofTop + (roof?.faces[0] ? 300 : 0) + above;
+      const bottom = Math.min(...b.storeys.map((s) => s.elevation));
+      const type = str(c?.props.type, 'brick.red');
+      const mat = CHIMNEY_MATERIAL[type] ?? 'material.brick.face-red';
+      const parts: Part[] = [{ name: 'stack', mesh: extrudePolygon(corners.map(([cx, cy]) => ({ x: cx, y: cy })), [], bottom, top), material: { kind: 'catalog', id: mat } }];
+      if (str(c?.props.cap, 'metal-cap') !== 'none') {
+        const k = 60;
+        parts.push({ name: 'cap', mesh: extrudePolygon([{ x: x - w / 2 - k, y: y - d / 2 - k }, { x: x + w / 2 + k, y: y - d / 2 - k }, { x: x + w / 2 + k, y: y + d / 2 + k }, { x: x - w / 2 - k, y: y + d / 2 + k }], [], top, top + 60), material: { kind: 'color', code: str(c?.props.capColor, 'RAL8017') } });
+      }
+      extras.push({ owner: { kind: 'element', id: e.id }, kind: 'chimney', parts, materialId: mat, volumeM3: meshStats(parts[0]!.mesh).volumeM3 });
+    }
+  }
+  for (const x of boxes) {
+    const e = b.elements.find((el) => el.id === x.elementId)!;
+    const rc = comp(e.components as never, 'outdoor-space.railing');
+    if (!rc || e.geometry.type !== 'generic') continue;
+    const g = e.geometry.params as Record<string, number>;
+    const parts = railingParts(
+      [{ x: g.x0!, y: g.y0! }, { x: g.x1!, y: g.y0! }, { x: g.x1!, y: g.y1! }, { x: g.x0!, y: g.y1! }],
+      g.zTop!, b.volumes.map((v) => v.footprint),
+      { height: numv(rc.props.height, 1000), type: str(rc.props.type, 'vertical-bars'), gap: numv(rc.props.balusterGap, 100), color: str(rc.props.color, 'RAL7016') },
+    );
+    if (parts.length) extras.push({ owner: { kind: 'element', id: e.id }, kind: 'railing', parts });
+  }
+
   // ---- facade zones ----
   const facadeIn: FacadeWallIn[] = walls.map((w) => ({
     wallId: w.elementId, storeyId: w.storeyId, frame: w.frame, zBase: w.zBase, top: w.top,
@@ -239,7 +315,7 @@ export function deriveBuilding(b: Building, catalog: CatalogResolver, warnings: 
     if (fin && materialId === 'material.facade.default') warnings.push(`facade zone ${piece.zoneId}: unknown finish ${fin.finishClass} type ${String(type)}`);
     return { ...piece, materialId, ...(color ? { color } : {}) };
   });
-  return { id: b.id, placement: b.placement, walls, openings, slabs, roofs, boxes, facade };
+  return { id: b.id, placement: b.placement, walls, openings, slabs, roofs, boxes, facade, extras };
 }
 
 function onBoundary(p: P2, poly: readonly P2[]): boolean {
@@ -282,7 +358,7 @@ function fillParts(op: Element, frame: WallFrame, cut: WallOpeningCut, warnings:
     sections = fallbackSections;
   }
   const kind = op.kind === 'door' ? 'door' : op.kind === 'garage-door' ? 'garage-door' : op.kind === 'skylight' ? 'skylight' : 'window';
-  return openingParts(frame, {
+  const parts = openingParts(frame, {
     kind, ...cut,
     depth: og.depthFromExterior ?? defaultDepth,
     frameDepth: Math.min(frameDepth, frame.intFace - frame.extFace),
@@ -293,7 +369,25 @@ function fillParts(op: Element, frame: WallFrame, cut: WallOpeningCut, warnings:
     sillOutside: op.components?.sillOutside?.enabled !== false,
     sillInside: op.components?.sillInside?.enabled !== false,
   });
+  // surround and shutters on the facade (plan 9.3)
+  const comps = Object.values(op.components ?? {});
+  const trim = comps.find((c) => c.classRef.replace(/@\d+$/, '').startsWith('facade.trim') && c.enabled !== false);
+  const ttype = trim && typeof trim.props.type === 'string' ? trim.props.type : 'none';
+  if (trim && ttype !== 'none') {
+    const w = typeof trim.props.width === 'number' ? trim.props.width : 120;
+    const crown = ttype === 'window-surround.carved-crown' ? (typeof trim.props.crownHeight === 'number' ? trim.props.crownHeight : 250) : w;
+    parts.push(...trimParts(frame, { ...cut, door: kind !== 'window' && kind !== 'skylight' }, {
+      type: ttype, width: w, projection: ttype.endsWith('render') ? 20 : 30, headHeight: crown,
+      color: typeof trim.props.color === 'string' ? trim.props.color : 'RAL9010',
+      ...(TRIM_MATERIAL[ttype] ? { materialId: TRIM_MATERIAL[ttype] } : {}),
+    }));
+  }
+  const sh = comps.find((c) => c.classRef.replace(/@\d+$/, '') === 'facade.shutter' && c.enabled !== false);
+  if (sh && kind === 'window') parts.push(...shutterParts(frame, cut, typeof sh.props.color === 'string' ? sh.props.color : 'RAL6005', typeof sh.props.type === 'string' ? sh.props.type : 'board-ledged'));
+  return parts;
 }
+
+const TRIM_MATERIAL: Record<string, string> = { 'window-surround.brick': 'material.brick.face-red', 'window-surround.stone': 'material.stone.limestone-dolomite' };
 
 /** Net quantities per material (plan H.6, first cut: wall layers by volume, slabs and roofs by area). */
 function quantities(buildings: DerivedBuilding[]): QuantityLine[] {
@@ -309,6 +403,11 @@ function quantities(buildings: DerivedBuilding[]): QuantityLine[] {
     for (const s of b.slabs) addQ(s.materialId, 'm2', s.areaM2, 'slab');
     for (const x of b.boxes) addQ(x.materialId, 'm3', x.volumeM3, x.kind);
     for (const f of b.facade) if (f.finish) addQ(f.materialId, 'm2', f.areaM2, 'facade');
+    for (const x of b.extras) {
+      if (x.kind === 'chimney' && x.materialId) addQ(x.materialId, 'm3', x.volumeM3 ?? 0, 'chimney');
+      if (x.kind === 'roof-accessories') for (const p of x.parts) if (p.lengthMm) addQ(`accessory.${p.name.replace(/-\d+$/, '')}`, 'm', p.lengthMm / 1000, 'roof');
+      if (x.kind === 'railing') addQ('accessory.railing', 'm', x.parts.filter((p) => p.name === 'handrail').reduce((s, p) => s + (p.lengthMm ?? 0), 0) / 1000, 'railing');
+    }
     for (const r of b.roofs) {
       addQ(r.coveringMaterial, 'm2', r.roof.areaM2, 'roof');
       for (const l of r.roof.lines) addQ(`roof-line.${l.kind}`, 'm', l.lengthMm / 1000, 'roof');
