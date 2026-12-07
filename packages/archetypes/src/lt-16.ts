@@ -4,7 +4,7 @@
  * large terrace glazing, underfloor heating slab, timber deck.
  */
 import type { ProjectInput } from '@hc/schema';
-import { ElementList, grow, project, pt, rect } from './helpers.ts';
+import { ElementList, finish, grow, project, pt, rect } from './helpers.ts';
 
 export interface LT16Params {
   width: number;
@@ -84,5 +84,16 @@ export function buildLT16(input: Partial<LT16Params> = {}): ProjectInput {
       },
     }],
     elements: e.items,
+    zones: [
+      { id: 'render', priority: 0, shape: { kind: 'whole' }, finish: finish('render.silicone') },
+      // dark plinth up to the floor level
+      { id: 'plinth', priority: 10, shape: { kind: 'height-band', from: -1000, to: p.plinth }, finish: finish('render.silicone-dark') },
+      // timber insert around the entrance (u along the front wall from its start, z absolute)
+      {
+        id: 'entrance', priority: 5, joint: 'shadow-gap',
+        shape: { kind: 'polygon', wallId: 'W01', points: [pt(Math.round(W * 0.5) - 1400, p.plinth), pt(Math.round(W * 0.5) + 1400, p.plinth), pt(Math.round(W * 0.5) + 1400, el0 + p.wallHeight), pt(Math.round(W * 0.5) - 1400, el0 + p.wallHeight)] },
+        finish: finish('wood.thermo', { pattern: { id: 'pattern.board.vertical', w: 120, h: 4000, joint: 10 } }),
+      },
+    ],
   });
 }

@@ -23,10 +23,12 @@ describe('scene batches', () => {
       const expected = b.walls.reduce((s, w) => s + w.pieces.reduce((t, p) => t + tris(p.mesh), 0), 0)
         + b.openings.reduce((s, o) => s + o.parts.reduce((t, p) => t + tris(p.mesh), 0), 0)
         + b.slabs.reduce((s, x) => s + tris(x.mesh), 0) + b.boxes.reduce((s, x) => s + tris(x.mesh), 0)
-        + b.roofs.reduce((s, r) => s + r.meshes.reduce((t, m) => t + tris(m.mesh), 0), 0);
+        + b.roofs.reduce((s, r) => s + r.meshes.reduce((t, m) => t + tris(m.mesh), 0), 0)
+        + b.facade.filter((f) => f.finish).reduce((s, f) => s + tris(f.mesh), 0);
       expect(batches.reduce((s, x) => s + x.indices.length / 3, 0)).toBe(expected);
       expect(batches.length).toBeLessThan(30);
       for (const x of batches) {
+        expect(x.uvs.length / 2).toBe(x.positions.length / 3);
         expect(x.owners[0]!.firstTri).toBe(0);
         expect(Math.max(...x.indices)).toBeLessThan(x.positions.length / 3);
       }

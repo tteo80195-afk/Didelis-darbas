@@ -298,6 +298,16 @@
       "volumeM3": 0.288
     }
   ],
+  "facade": [
+    {
+      "zone": "(wall finish)",
+      "areaM2": 176.263
+    },
+    {
+      "zone": "plinth",
+      "areaM2": 23.134
+    }
+  ],
   "quantities": [
     {
       "materialId": "material.block.fbs",
@@ -340,6 +350,12 @@
       "unit": "m3",
       "net": 0.083,
       "source": "wall"
+    },
+    {
+      "materialId": "material.render.cement-grey",
+      "unit": "m2",
+      "net": 23.134,
+      "source": "facade"
     },
     {
       "materialId": "material.render.lime-plaster",

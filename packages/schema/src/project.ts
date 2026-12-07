@@ -45,22 +45,39 @@ export const ZoneFinish = z.object({
 });
 export type ZoneFinish = z.infer<typeof ZoneFinish>;
 
+/**
+ * Facade zone shapes (plan 9.1). Elevation coordinates of a wall: u along the wall axis from its start (mm),
+ * z absolute height (mm). Height bands are measured from the building base elevation.
+ */
 export const ZoneShape = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('whole') }),
+  /** A facade side: the listed exterior walls. */
+  z.object({ kind: z.literal('walls'), wallIds: z.array(Id).min(1) }),
+  /** All exterior walls of one volume (annex, bay, garage...). */
+  z.object({ kind: z.literal('volume'), volumeId: Id }),
   z.object({ kind: z.literal('storey-band'), storeyId: Id }),
   z.object({ kind: z.literal('height-band'), from: Mm, to: Mm }),
+  /** Above the eave line (the gable triangles). */
   z.object({ kind: z.literal('gable') }),
-  z.object({ kind: z.literal('polygon'), points: z.array(Vec2).min(3) }),
-  z.object({ kind: z.literal('around-openings'), margin: Mm }),
+  /** Free polygon in the elevation coordinates of one wall (or of every wall when wallId is omitted). */
+  z.object({ kind: z.literal('polygon'), points: z.array(Vec2).min(3), wallId: Id.optional() }),
+  z.object({ kind: z.literal('around-openings'), margin: Mm.positive() }),
   z.object({ kind: z.literal('element-face'), elementId: Id, face: z.string() }),
 ]);
 export type ZoneShape = z.infer<typeof ZoneShape>;
+
+/** How a zone meets the zone below it (9.1 "sandūrų tipai"). */
+export const ZoneJoint = z.enum(['butt', 'metal-l', 'metal-z', 'board-strip', 'shadow-gap']);
 
 export const Zone = z.object({
   id: Id,
   shape: ZoneShape,
   finish: ZoneFinish,
+  /** Higher priority covers lower. */
   priority: z.number().int(),
+  joint: ZoneJoint.optional(),
+  /** Projection (+) or recess (−) of the zone surface relative to the wall face, mm (e.g. brick slips proud of render). */
+  relief: z.number().min(-200).max(200).optional(),
 });
 export type Zone = z.infer<typeof Zone>;
 

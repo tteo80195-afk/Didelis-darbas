@@ -11,6 +11,7 @@ import { roofMeshes } from './roof/mesh.ts';
 import { layoutWalls, type LayerIn, type LayerPiece, type WallFrame, type WallIn } from './wall/layout.ts';
 import { wallPieceMesh, type TopProfile, type WallOpeningCut } from './wall/mesh.ts';
 import { openingParts, type Part, type PartMaterial } from './openings.ts';
+import { deriveFacade, type FacadePiece, type FacadeWallIn } from './facade.ts';
 
 /** What the geometry kernel needs from the catalog (kept minimal so geometry stays catalog-agnostic). */
 export interface CatalogResolver {
@@ -24,6 +25,8 @@ export interface DerivedWall {
   storeyId: string;
   frame: WallFrame;
   zBase: number;
+  /** Top of the wall: fixed height or the roof underside. */
+  top: number | TopProfile;
   pieces: { piece: LayerPiece; mesh: Mesh; volumeM3: number }[];
 }
 
@@ -50,7 +53,12 @@ export interface DerivedBuilding {
   slabs: DerivedSlab[];
   roofs: DerivedRoof[];
   boxes: DerivedBox[];
+  /** Facade zone pieces on the exterior walls (plan 9.1). */
+  facade: DerivedFacadePiece[];
 }
+
+/** A facade zone piece with its resolved material (catalog enum value) and optional colour override. */
+export interface DerivedFacadePiece extends FacadePiece { materialId: string; color?: string }
 
 /** Net quantity: material volume / area, or for roof lines (`roof-line.<kind>`) a length in metres. */
 export interface QuantityLine { materialId: string; unit: 'm3' | 'm2' | 'm'; net: number; source: string }
@@ -176,7 +184,7 @@ export function deriveBuilding(b: Building, catalog: CatalogResolver, warnings: 
         if (piece.layer === 0) for (const id of clippedOpenings) warnings.push(`opening ${id} was clipped by a wall join`);
         return { piece, mesh, volumeM3: meshStats(mesh).volumeM3 };
       });
-      walls.push({ elementId: e.id, storeyId, frame, zBase, pieces });
+      walls.push({ elementId: e.id, storeyId, frame, zBase, top, pieces });
     }
   }
 
@@ -210,7 +218,28 @@ export function deriveBuilding(b: Building, catalog: CatalogResolver, warnings: 
     const mesh = extrudePolygon([{ x: x0, y: y0 }, { x: x1, y: y0 }, { x: x1, y: y1 }, { x: x0, y: y1 }], [], zTop - t, zTop);
     boxes.push({ elementId: e.id, kind: e.kind, mesh, materialId: typeof g.material === 'string' ? g.material : 'material.concrete.reinforced-c25', volumeM3: meshStats(mesh).volumeM3 });
   }
-  return { id: b.id, placement: b.placement, walls, openings, slabs, roofs, boxes };
+  // ---- facade zones ----
+  const facadeIn: FacadeWallIn[] = walls.map((w) => ({
+    wallId: w.elementId, storeyId: w.storeyId, frame: w.frame, zBase: w.zBase, top: w.top,
+    pieces: w.pieces.map((p) => p.piece),
+    openings: openings.filter((o) => o.hostId === w.elementId).map((o) => ({ id: o.elementId, u0: o.u0, u1: o.u1, z0: o.z0, z1: o.z1 })),
+    zones: b.elements.find((e) => e.id === w.elementId)?.zones,
+  }));
+  const facade: DerivedFacadePiece[] = deriveFacade(facadeIn, b.facade?.zones ?? [], {
+    baseElevation: b.placement.baseElevation,
+    terrainZ: b.placement.baseElevation,
+    storeys: b.storeys,
+    volumes: b.volumes,
+    plateAt: (p) => roofFor(p)?.wallPlateZ,
+  }).map((piece) => {
+    const fin = piece.finish;
+    const type = fin?.props?.type;
+    const materialId = (fin && typeof type === 'string' && catalog.enumMaterial?.(fin.finishClass, 'type', type)) || (fin ? 'material.facade.default' : '');
+    const color = typeof fin?.props?.color === 'string' ? fin.props.color : undefined;
+    if (fin && materialId === 'material.facade.default') warnings.push(`facade zone ${piece.zoneId}: unknown finish ${fin.finishClass} type ${String(type)}`);
+    return { ...piece, materialId, ...(color ? { color } : {}) };
+  });
+  return { id: b.id, placement: b.placement, walls, openings, slabs, roofs, boxes, facade };
 }
 
 function onBoundary(p: P2, poly: readonly P2[]): boolean {
@@ -279,6 +308,7 @@ function quantities(buildings: DerivedBuilding[]): QuantityLine[] {
     for (const w of b.walls) for (const p of w.pieces) addQ(p.piece.materialId, 'm3', p.volumeM3, 'wall');
     for (const s of b.slabs) addQ(s.materialId, 'm2', s.areaM2, 'slab');
     for (const x of b.boxes) addQ(x.materialId, 'm3', x.volumeM3, x.kind);
+    for (const f of b.facade) if (f.finish) addQ(f.materialId, 'm2', f.areaM2, 'facade');
     for (const r of b.roofs) {
       addQ(r.coveringMaterial, 'm2', r.roof.areaM2, 'roof');
       for (const l of r.roof.lines) addQ(`roof-line.${l.kind}`, 'm', l.lengthMm / 1000, 'roof');

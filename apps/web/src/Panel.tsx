@@ -1,9 +1,10 @@
 import type { DerivedModel } from '@hc/geometry';
 import type { Element, RoofSpec } from '@hc/schema';
 import { building, findElement, findVolume, useStore } from './store.ts';
-import { deleteElement, setKneeWall, setStoreyHeight } from './editing.ts';
+import { addZone, deleteElement, setKneeWall, setStoreyHeight } from './editing.ts';
 import { assembliesFor, catalog, label, materialLabel, refId, resolver } from './catalog.ts';
 import { ClassProps, NumberField, Row, Select } from './Fields.tsx';
+import { FacadePanel } from './FacadePanel.tsx';
 
 const ROOF_SHAPES: { id: RoofSpec['shape']; label: string }[] = [
   { id: 'flat', label: 'Plokščias' }, { id: 'mono-pitch', label: 'Vienšlaitis' }, { id: 'gable', label: 'Dvišlaitis' },
@@ -32,6 +33,7 @@ function DeleteButton({ id, what }: { id: string; what: string }) {
 
 function WallPanel({ el }: { el: Element }) {
   const edit = useStore((s) => s.edit);
+  const select = useStore((s) => s.select);
   const g = el.geometry as Extract<Element['geometry'], { type: 'wall' }>;
   const exterior = (resolver.assemblyLayers(el.assembly?.assemblyId ?? '') ?? []).length > 3 || /wall\.(silicate|red|ceramic|timber|aerated|log|basement)/.test(el.assembly?.assemblyId ?? '');
   const options = [...assembliesFor('wall-ext'), ...assembliesFor('wall-int')].map((a) => ({ id: `${a.id}@${a.version}`, label: label(a.label, a.id) }));
@@ -62,6 +64,10 @@ function WallPanel({ el }: { el: Element }) {
           <span>Iš viso</span><span className="tabular-nums">{layers.reduce((s, l) => s + l.thickness, 0)} mm</span>
         </div>
       </div>
+      <button className="mr-2 mt-3 rounded border border-stone-300 px-2 py-1 text-xs hover:bg-stone-100" data-testid="wall-zone"
+        onClick={() => { edit((b) => { addZone(b, { kind: 'walls', wallIds: [el.id] }, 'brick.clinker-red'); }); select(null); }}>
+        Atskira šios sienos fasado apdaila
+      </button>
       <DeleteButton id={el.id} what="sieną (ir jos angas)" />
     </div>
   );
@@ -162,6 +168,7 @@ function Summary({ model }: { model: DerivedModel }) {
       {roof && <p className="text-sm">Stogas: {roof.areaM2.toFixed(1)} m², kraigas {(roof.ridgeZ / 1000).toFixed(2)} m</p>}
       <p className="mt-2 text-xs text-stone-500">Spustelėkite sieną, langą ar stogą plane arba 3D vaizde.</p>
       <Storeys />
+      <FacadePanel model={model} />
       <H>Kiekiai (neto)</H>
       <table className="w-full text-xs">
         <tbody>

@@ -239,3 +239,38 @@ export function setKneeWall(b: Building, storeyId: string, kneeWall: number): vo
   for (const w of wallsOf(b, storeyId)) if (w.geometry.height === old) w.geometry.height = kneeWall;
   s.kneeWall = kneeWall;
 }
+
+// ---------------------------------------------------------------------------------------------
+// Facade zones (plan 9.1)
+
+type Zone = Building['facade']['zones'][number];
+
+export function addZone(b: Building, shape: Zone['shape'], type: string): string {
+  const used = new Set(b.facade.zones.map((z) => z.id));
+  let n = 1;
+  while (used.has(`zone-${n}`)) n++;
+  const id = `zone-${n}`;
+  const top = Math.max(0, ...b.facade.zones.map((z) => z.priority + 1));
+  b.facade.zones.push({ id, shape, priority: top, finish: { finishClass: 'facade.finish@1', props: { type } } } as Zone);
+  return id;
+}
+
+export function updateZone(b: Building, id: string, fn: (z: Zone) => void): void {
+  const z = b.facade.zones.find((x) => x.id === id);
+  if (z) fn(z);
+}
+
+export function deleteZone(b: Building, id: string): void {
+  b.facade.zones = b.facade.zones.filter((z) => z.id !== id);
+}
+
+/** Swap priorities with the neighbour above (+1) or below (−1) in the covering order. */
+export function moveZone(b: Building, id: string, dir: 1 | -1): void {
+  const sorted = [...b.facade.zones].sort((x, y) => y.priority - x.priority);
+  const i = sorted.findIndex((z) => z.id === id);
+  const j = i - dir; // list is highest first
+  const a = sorted[i], c = sorted[j];
+  if (!a || !c) return;
+  if (a.priority === c.priority) { a.priority += dir; return; }
+  [a.priority, c.priority] = [c.priority, a.priority];
+}

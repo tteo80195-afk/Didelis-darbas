@@ -2805,6 +2805,48 @@
                                             "properties": {
                                               "kind": {
                                                 "type": "string",
+                                                "const": "walls"
+                                              },
+                                              "wallIds": {
+                                                "minItems": 1,
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "string",
+                                                  "minLength": 1,
+                                                  "maxLength": 64,
+                                                  "pattern": "^[A-Za-z0-9_-]+$"
+                                                }
+                                              }
+                                            },
+                                            "required": [
+                                              "kind",
+                                              "wallIds"
+                                            ]
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "kind": {
+                                                "type": "string",
+                                                "const": "volume"
+                                              },
+                                              "volumeId": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 64,
+                                                "pattern": "^[A-Za-z0-9_-]+$"
+                                              }
+                                            },
+                                            "required": [
+                                              "kind",
+                                              "volumeId"
+                                            ]
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "kind": {
+                                                "type": "string",
                                                 "const": "storey-band"
                                               },
                                               "storeyId": {
@@ -2876,6 +2918,12 @@
                                                     "y"
                                                   ]
                                                 }
+                                              },
+                                              "wallId": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 64,
+                                                "pattern": "^[A-Za-z0-9_-]+$"
                                               }
                                             },
                                             "required": [
@@ -2891,7 +2939,8 @@
                                                 "const": "around-openings"
                                               },
                                               "margin": {
-                                                "type": "number"
+                                                "type": "number",
+                                                "exclusiveMinimum": 0
                                               }
                                             },
                                             "required": [
@@ -3255,6 +3304,21 @@
                                         "type": "integer",
                                         "minimum": -9007199254740991,
                                         "maximum": 9007199254740991
+                                      },
+                                      "joint": {
+                                        "type": "string",
+                                        "enum": [
+                                          "butt",
+                                          "metal-l",
+                                          "metal-z",
+                                          "board-strip",
+                                          "shadow-gap"
+                                        ]
+                                      },
+                                      "relief": {
+                                        "type": "number",
+                                        "minimum": -200,
+                                        "maximum": 200
                                       }
                                     },
                                     "required": [
@@ -3782,6 +3846,48 @@
                                   "properties": {
                                     "kind": {
                                       "type": "string",
+                                      "const": "walls"
+                                    },
+                                    "wallIds": {
+                                      "minItems": 1,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 64,
+                                        "pattern": "^[A-Za-z0-9_-]+$"
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "kind",
+                                    "wallIds"
+                                  ]
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "kind": {
+                                      "type": "string",
+                                      "const": "volume"
+                                    },
+                                    "volumeId": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 64,
+                                      "pattern": "^[A-Za-z0-9_-]+$"
+                                    }
+                                  },
+                                  "required": [
+                                    "kind",
+                                    "volumeId"
+                                  ]
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "kind": {
+                                      "type": "string",
                                       "const": "storey-band"
                                     },
                                     "storeyId": {
@@ -3853,6 +3959,12 @@
                                           "y"
                                         ]
                                       }
+                                    },
+                                    "wallId": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 64,
+                                      "pattern": "^[A-Za-z0-9_-]+$"
                                     }
                                   },
                                   "required": [
@@ -3868,7 +3980,8 @@
                                       "const": "around-openings"
                                     },
                                     "margin": {
-                                      "type": "number"
+                                      "type": "number",
+                                      "exclusiveMinimum": 0
                                     }
                                   },
                                   "required": [
@@ -4232,6 +4345,21 @@
                               "type": "integer",
                               "minimum": -9007199254740991,
                               "maximum": 9007199254740991
+                            },
+                            "joint": {
+                              "type": "string",
+                              "enum": [
+                                "butt",
+                                "metal-l",
+                                "metal-z",
+                                "board-strip",
+                                "shadow-gap"
+                              ]
+                            },
+                            "relief": {
+                              "type": "number",
+                              "minimum": -200,
+                              "maximum": 200
                             }
                           },
                           "required": [
@@ -4372,6 +4500,48 @@
                                 "properties": {
                                   "kind": {
                                     "type": "string",
+                                    "const": "walls"
+                                  },
+                                  "wallIds": {
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 64,
+                                      "pattern": "^[A-Za-z0-9_-]+$"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "wallIds"
+                                ]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "const": "volume"
+                                  },
+                                  "volumeId": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 64,
+                                    "pattern": "^[A-Za-z0-9_-]+$"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "volumeId"
+                                ]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
                                     "const": "storey-band"
                                   },
                                   "storeyId": {
@@ -4443,6 +4613,12 @@
                                         "y"
                                       ]
                                     }
+                                  },
+                                  "wallId": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 64,
+                                    "pattern": "^[A-Za-z0-9_-]+$"
                                   }
                                 },
                                 "required": [
@@ -4458,7 +4634,8 @@
                                     "const": "around-openings"
                                   },
                                   "margin": {
-                                    "type": "number"
+                                    "type": "number",
+                                    "exclusiveMinimum": 0
                                   }
                                 },
                                 "required": [
@@ -4822,6 +4999,21 @@
                             "type": "integer",
                             "minimum": -9007199254740991,
                             "maximum": 9007199254740991
+                          },
+                          "joint": {
+                            "type": "string",
+                            "enum": [
+                              "butt",
+                              "metal-l",
+                              "metal-z",
+                              "board-strip",
+                              "shadow-gap"
+                            ]
+                          },
+                          "relief": {
+                            "type": "number",
+                            "minimum": -200,
+                            "maximum": 200
                           }
                         },
                         "required": [

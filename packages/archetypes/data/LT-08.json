@@ -965,7 +965,23 @@
             }
           ],
           "facade": {
-            "zones": []
+            "zones": [
+              {
+                "id": "plinth",
+                "shape": {
+                  "kind": "height-band",
+                  "from": -1000,
+                  "to": 600
+                },
+                "finish": {
+                  "finishClass": "facade.finish@1",
+                  "props": {
+                    "type": "render.cement"
+                  }
+                },
+                "priority": 10
+              }
+            ]
           }
         }
       ],

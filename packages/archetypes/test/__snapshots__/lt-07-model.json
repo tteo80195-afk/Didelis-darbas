@@ -265,6 +265,12 @@
     }
   ],
   "boxes": [],
+  "facade": [
+    {
+      "zone": "(wall finish)",
+      "areaM2": 136.403
+    }
+  ],
   "quantities": [
     {
       "materialId": "material.air.ventilated-cavity",

@@ -40,3 +40,14 @@ Reikia Node 22+ ir pnpm 10.
 | Priėmimas: LT-07, LT-08, LT-16, LT-17 iš galerijos | ✔ |
 | Priėmimas: 200 geometrijos golden testų | ✔ (204) |
 | Priėmimas: 60 FPS | ~30 piešimo kvietimų, < 8 tūkst. trikampių; tikrinti su GPU |
+
+## 2 etapas – „Fasadas ir išorė“ (pradėta)
+
+| Punktas | Būsena |
+| --- | --- |
+| Fasado zonavimas (9.1): visas, siena, tūris, aukšto ir aukščio juostos, frontonas, aplink angas, daugiakampis; prioritetai; cokolis iki žemės | ✔ geometrija, kiekiai, redaktorius |
+| Procedūrinės medžiagos su raštais (plytų rišimai, lentos, siūlės, spalvų sklaida) | ✔ 3D vaizde |
+| Apvadai, langinės, ornamentai, karnizai | — |
+| Langai pilnai (9 komponentai), lauko durys, garažo vartai | — |
+| Balkonai, terasos, verandos, prieangiai, turėklai; stoglangiai, kaminai, lietvamzdžiai | — |
+| Būklės sluoksnis išorėje (14.2) | — |

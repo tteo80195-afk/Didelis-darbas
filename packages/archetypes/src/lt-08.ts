@@ -173,7 +173,12 @@ export function buildLT08(input: Partial<LT08Params> = {}): ProjectInput {
           },
         }],
         elements,
-        facade: { zones: [] },
+        facade: {
+          zones: [
+            // rendered grey plinth below the ground floor, exposed silicate brick above
+            { id: 'plinth', priority: 10, shape: { kind: 'height-band', from: -1000, to: p.plinth }, finish: { finishClass: 'facade.finish@1', props: { type: 'render.cement' } } },
+          ],
+        },
       }],
     }],
     activeVariantId: 'existing',

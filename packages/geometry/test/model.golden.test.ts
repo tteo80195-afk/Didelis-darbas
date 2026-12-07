@@ -215,3 +215,103 @@ describe('review regressions: deriveModel never throws', () => {
     expect(m.buildings[0]!.openings[0]!.parts.filter((p) => p.material.kind === 'glass')).toHaveLength(2);
   });
 });
+
+describe('facade zones (plan 9.1)', () => {
+  const fin = (type: string) => ({ finishClass: 'facade.finish@1', props: { type } });
+  const two = (zones: object[], extra: El[] = []) => house({
+    storeys: [{ id: 'S0', kind: 'ground', elevation: 0, height: 3000 }, { id: 'S1', kind: 'attic-habitable', elevation: 3000, height: 3000, kneeWall: 0 }],
+    volumes: [{ id: 'V', role: 'main', footprint: rect(-250, -250, 10250, 8250), storeyIds: ['S0', 'S1'], roof: { shape: 'gable', pitchDeg: 45, ridgeEdge: 0, eaveOverhang: 0, vergeOverhang: 0 } }],
+    elements: [
+      ...ring('W', 'S0', 10000, 8000, 'assembly.wall.brick-500', [3000, 3000, 3000, 3000]),
+      ...ring('G', 'S1', 10000, 8000, 'assembly.wall.brick-500', [null, 'roof', null, 'roof']),
+      { id: 'SL', kind: 'slab', classRef: 'slab@1', geometry: { type: 'slab', storeyId: 'S0', outline: rect(0, 0, 10000, 8000) }, assembly: { assemblyId: 'assembly.slab.rc@1' } } as El,
+      ...extra,
+    ],
+  });
+  const withZones = (zones: object[], extra: El[] = []) => {
+    const p = two(zones, extra);
+    p.variants[0]!.buildings[0]!.facade = { zones: zones as never };
+    return deriveModel(p, resolver).buildings[0]!;
+  };
+  const area = (b: ReturnType<typeof withZones>, zoneId: string | null) => b.facade.filter((f) => f.zoneId === zoneId).reduce((s, f) => s + f.areaM2, 0);
+  const win = { id: 'O', kind: 'window', classRef: 'window@1', host: 'W1', geometry: { type: 'opening', offset: 5000, width: 1500, height: 1400, sillHeight: 900 } } as El;
+  // two 45° gable triangles over the 8.5 m outer width; the attic gable walls end free at the axis (no eave walls
+  // to join), so each triangle misses its two 250 mm corner tips (2 x 250²/2)
+  const GABLES = 2 * ((8500 * 4250) / 2 - 250 * 250) / 1e6;
+  const GROUND = (2 * 10500 + 2 * 8500) * 3000 / 1e6;
+
+  it('no zones: the whole facade is unclaimed, partitions and inner faces are not facade', () => {
+    const b = withZones([]);
+    expect(area(b, null)).toBeCloseTo(GROUND + GABLES, 3);
+    expect(b.facade.every((f) => f.wallId.startsWith('W') || f.wallId.startsWith('G'))).toBe(true);
+  });
+
+  it('whole facade minus a window', () => {
+    const b = withZones([{ id: 'all', priority: 0, shape: { kind: 'whole' }, finish: fin('render.silicone') }], [win]);
+    expect(area(b, 'all')).toBeCloseTo(GROUND + GABLES - 1.5 * 1.4, 3);
+    expect(area(b, null)).toBeCloseTo(0, 6);
+    for (const f of b.facade.filter((x) => x.zoneId)) {
+      expect(f.mesh.indices.length).toBeGreaterThan(0);
+      expect(f.mesh.uvs.length / 2).toBe(f.mesh.positions.length / 3);
+    }
+  });
+
+  it('plinth band covers the render below 600 mm; gable zone takes the triangles', () => {
+    const b = withZones([
+      { id: 'render', priority: 0, shape: { kind: 'whole' }, finish: fin('render.silicone') },
+      { id: 'plinth', priority: 10, shape: { kind: 'height-band', from: 0, to: 600 }, finish: fin('stone.granite') },
+      { id: 'gable', priority: 5, shape: { kind: 'gable' }, finish: fin('wood.painted-red') },
+    ]);
+    expect(area(b, 'plinth')).toBeCloseTo((2 * 10500 + 2 * 8500) * 600 / 1e6, 3);
+    expect(area(b, 'gable')).toBeCloseTo(GABLES, 3);
+    expect(area(b, 'render')).toBeCloseTo(GROUND - (2 * 10500 + 2 * 8500) * 600 / 1e6, 3);
+  });
+
+  it('priority decides who covers whom', () => {
+    const z = (p1: number, p2: number) => withZones([
+      { id: 'a', priority: p1, shape: { kind: 'storey-band', storeyId: 'S0' }, finish: fin('render.silicone') },
+      { id: 'b', priority: p2, shape: { kind: 'height-band', from: 2000, to: 4000 }, finish: fin('wood.painted-red') },
+    ]);
+    const lowB = z(10, 0), highB = z(0, 10);
+    expect(area(lowB, 'a')).toBeCloseTo(GROUND, 3);
+    expect(area(highB, 'a')).toBeCloseTo(GROUND * 2 / 3, 3);
+  });
+
+  it('a band around openings, a single side and a free polygon', () => {
+    const b = withZones([
+      { id: 'all', priority: 0, shape: { kind: 'whole' }, finish: fin('render.silicone') },
+      { id: 'side', priority: 1, shape: { kind: 'walls', wallIds: ['W3'] }, finish: fin('brick.clinker-red') },
+      { id: 'frame', priority: 5, shape: { kind: 'around-openings', margin: 150 }, finish: fin('wood.painted-red') },
+      { id: 'box', priority: 3, shape: { kind: 'polygon', wallId: 'W1', points: [{ x: 1000, y: 0 }, { x: 2000, y: 0 }, { x: 2000, y: 3000 }, { x: 1000, y: 3000 }] }, finish: fin('wood.painted-red') },
+    ], [win]);
+    expect(area(b, 'frame')).toBeCloseTo((1.8 * 1.7) - 1.5 * 1.4, 6);
+    expect(area(b, 'side')).toBeCloseTo(10.5 * 3, 3);
+    expect(area(b, 'box')).toBeCloseTo(3, 6);
+  });
+
+  it('the facade is cut at the ground and a raised ground floor gets its plinth band down to it', () => {
+    const p = house({
+      storeys: [{ id: 'B', kind: 'basement', elevation: -1800, height: 2400 }, { id: 'S0', kind: 'ground', elevation: 600, height: 3000 }],
+      volumes: [{ id: 'V', role: 'main', footprint: rect(-250, -250, 10250, 8250), storeyIds: ['B', 'S0'], roof: { shape: 'flat', pitchDeg: 0 } }],
+      elements: [...ring('B', 'B', 10000, 8000, 'assembly.wall.brick-500', [2400, 2400, 2400, 2400]), ...ring('W', 'S0', 10000, 8000, 'assembly.wall.brick-500', [3000, 3000, 3000, 3000])],
+    });
+    p.variants[0]!.buildings[0]!.facade = { zones: [{ id: 'plinth', priority: 1, shape: { kind: 'height-band', from: -5000, to: 600 }, finish: fin('render.cement') }] as never };
+    const b = deriveModel(p, resolver).buildings[0]!;
+    // only the 600 mm of basement wall above the ground is facade
+    expect(area(b as never, 'plinth')).toBeCloseTo(38 * 0.6, 3);
+    const q = house({
+      storeys: [{ id: 'S0', kind: 'ground', elevation: 450, height: 3000 }],
+      elements: ring('W', 'S0', 10000, 8000, 'assembly.wall.brick-500', [3000, 3000, 3000, 3000]),
+    });
+    q.variants[0]!.buildings[0]!.facade = { zones: [{ id: 'plinth', priority: 1, shape: { kind: 'height-band', from: 0, to: 450 }, finish: fin('render.cement') }] as never };
+    // no basement: the foundation band between the ground and the raised floor is the plinth
+    expect(area(deriveModel(q, resolver).buildings[0]! as never, 'plinth')).toBeCloseTo(38 * 0.45, 3);
+  });
+
+  it('quantities list facade finishes by material', () => {
+    const p = two([]);
+    p.variants[0]!.buildings[0]!.facade = { zones: [{ id: 'all', priority: 0, shape: { kind: 'whole' }, finish: fin('steel') }] as never };
+    const m = deriveModel(p, resolver);
+    expect(m.quantities.find((q) => q.source === 'facade')).toMatchObject({ materialId: 'material.roof.steel', unit: 'm2' });
+  });
+});

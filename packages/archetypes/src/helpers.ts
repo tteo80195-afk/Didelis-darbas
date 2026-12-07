@@ -10,6 +10,20 @@ export const rect = (x0: number, y0: number, x1: number, y1: number): Pt[] => [p
 /** Outer face of a CCW axis rectangle whose walls have the axis in the middle of a core of `core` mm. */
 export const grow = (r: Pt[], d: number): Pt[] => [pt(r[0]!.x - d, r[0]!.y - d), pt(r[1]!.x + d, r[1]!.y - d), pt(r[2]!.x + d, r[2]!.y + d), pt(r[3]!.x - d, r[3]!.y + d)];
 
+/** A facade zone finish from the facade.finish class, optionally with its own pattern and colour. */
+export function finish(type: string, opts: { color?: string; pattern?: { id: string; w: number; h: number; joint?: number; jointColor?: string } } = {}) {
+  return {
+    finishClass: 'facade.finish@1',
+    props: { type, ...(opts.color ? { color: opts.color } : {}) },
+    ...(opts.pattern ? {
+      pattern: {
+        patternId: `${opts.pattern.id}@1`, unitSize: { w: opts.pattern.w, h: opts.pattern.h },
+        ...(opts.pattern.joint !== undefined ? { joint: { width: opts.pattern.joint, colorRef: { system: 'RGB', code: opts.pattern.jointColor ?? '#2b2622' }, profile: 'facade.joint@1' } } : {}),
+      },
+    } : {}),
+  };
+}
+
 export class ElementList {
   readonly items: Element[] = [];
 
@@ -84,6 +98,8 @@ export interface ProjectShell {
   /** Volume inputs (defaults are filled in by validation). */
   volumes: object[];
   elements: Element[];
+  /** Facade zones of the building (plan 9.1). */
+  zones?: object[];
   condition?: { age: string; maintenance: string; completion: string };
 }
 
@@ -109,7 +125,7 @@ export function project(s: ProjectShell): ProjectInput {
         storeys: s.storeys,
         volumes: s.volumes,
         elements: s.elements,
-        facade: { zones: [] },
+        facade: { zones: s.zones ?? [] },
       }],
     }],
     activeVariantId: 'existing',

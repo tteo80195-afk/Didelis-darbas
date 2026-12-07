@@ -735,7 +735,36 @@
             }
           ],
           "facade": {
-            "zones": []
+            "zones": [
+              {
+                "id": "cladding",
+                "shape": {
+                  "kind": "whole"
+                },
+                "finish": {
+                  "finishClass": "facade.finish@1",
+                  "props": {
+                    "type": "wood.thermo"
+                  },
+                  "pattern": {
+                    "patternId": "pattern.board.vertical@1",
+                    "unitSize": {
+                      "w": 145,
+                      "h": 4000
+                    },
+                    "joint": {
+                      "width": 8,
+                      "colorRef": {
+                        "system": "RGB",
+                        "code": "#2b2622"
+                      },
+                      "profile": "facade.joint@1"
+                    }
+                  }
+                },
+                "priority": 0
+              }
+            ]
           }
         }
       ],

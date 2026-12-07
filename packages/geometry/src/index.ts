@@ -8,3 +8,4 @@ export * from './wall/layout.ts';
 export * from './wall/mesh.ts';
 export * from './openings.ts';
 export * from './model.ts';
+export * from './facade.ts';

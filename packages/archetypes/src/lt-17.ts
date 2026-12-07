@@ -4,7 +4,7 @@
  * with vertical boards, full-height glazing in the gable end.
  */
 import type { ProjectInput } from '@hc/schema';
-import { ElementList, grow, project, pt, rect } from './helpers.ts';
+import { ElementList, finish, grow, project, pt, rect } from './helpers.ts';
 
 export interface LT17Params {
   width: number;
@@ -86,5 +86,9 @@ export function buildLT17(input: Partial<LT17Params> = {}): ProjectInput {
       },
     }],
     elements: e.items,
+    zones: [
+      // vertical boards all round (plan 9.2 "vertikalios lentos"), 145 mm wide with 8 mm dark gaps
+      { id: 'cladding', priority: 0, shape: { kind: 'whole' }, finish: finish('wood.thermo', { pattern: { id: 'pattern.board.vertical', w: 145, h: 4000, joint: 8 } }) },
+    ],
   });
 }

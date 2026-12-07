@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import type { DerivedBuilding, Mesh } from '@hc/geometry';
 import { useStore } from './store.ts';
 import { buildBatches, ownerOf, selectedMeshes, type Batch } from './scene.ts';
+import { patternTexture } from './patterns.ts';
 
 /** Geometry that is disposed when it is replaced or unmounted (no GPU memory growth while editing). */
 function useDisposable<T extends { dispose(): void }>(make: () => T, deps: unknown[]): T {
@@ -37,16 +38,28 @@ function BatchMesh({ batch }: { batch: Batch }) {
   const geometry = useDisposable(() => {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(batch.positions, 3));
+    g.setAttribute('uv', new THREE.BufferAttribute(batch.uvs, 2));
     g.setIndex(new THREE.BufferAttribute(batch.indices, 1));
     g.computeVertexNormals();
     return g;
   }, [batch]);
   const l = batch.look;
   const transparent = l.opacity < 1;
+  // the pattern texture carries the colour (with per-unit variation); textures are shared, so a clone carries the repeat
+  const map = useMemo(() => {
+    if (!l.pattern) return undefined;
+    const t = patternTexture(l.pattern, l.color);
+    if (!t) return undefined;
+    const m = t.texture.clone();
+    m.needsUpdate = true;
+    m.repeat.set(1 / t.repeatMm.w, 1 / t.repeatMm.h);
+    return m;
+  }, [l.pattern, l.color]);
+  useEffect(() => () => map?.dispose(), [map]);
   return (
     <mesh geometry={geometry} castShadow={!transparent} receiveShadow
       onClick={(e: ThreeEvent<MouseEvent>) => { e.stopPropagation(); const s = e.faceIndex != null ? ownerOf(batch, e.faceIndex) : undefined; if (s) select(s); }}>
-      <meshStandardMaterial color={l.color} roughness={l.roughness} metalness={l.metalness} transparent={transparent} opacity={l.opacity}
+      <meshStandardMaterial color={map ? '#ffffff' : l.color} map={map ?? null} roughness={l.roughness} metalness={l.metalness} transparent={transparent} opacity={l.opacity}
         depthWrite={!transparent} side={THREE.DoubleSide} polygonOffset polygonOffsetFactor={1} polygonOffsetUnits={1} />
     </mesh>
   );

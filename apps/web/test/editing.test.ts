@@ -180,3 +180,24 @@ describe('review regressions: store view state', async () => {
     expect(fixView(p, { storeyId: 'S1', selection: { kind: 'roof', volumeId: 'main' } })).toEqual({ storeyId: 'S1', selection: { kind: 'roof', volumeId: 'main' } });
   });
 });
+
+describe('facade zones editing', async () => {
+  const { addZone, moveZone, deleteZone, updateZone } = await import('../src/editing.ts');
+  it('new zones go on top; moving swaps priorities; delete removes', () => {
+    const b = fresh('LT-16');
+    const before = b.facade.zones.length;
+    const id = addZone(b, { kind: 'gable' }, 'wood.larch');
+    const z = () => b.facade.zones.find((x) => x.id === id)!;
+    expect(z().priority).toBe(Math.max(...b.facade.zones.map((x) => x.priority)));
+    const order = () => [...b.facade.zones].sort((x, y) => y.priority - x.priority).map((x) => x.id);
+    expect(order()[0]).toBe(id);
+    moveZone(b, id, -1);
+    expect(order()[1]).toBe(id);
+    moveZone(b, id, 1);
+    expect(order()[0]).toBe(id);
+    updateZone(b, id, (zz) => { zz.finish.props = { ...zz.finish.props, color: 'RAL7016' }; });
+    expect(z().finish.props.color).toBe('RAL7016');
+    deleteZone(b, id);
+    expect(b.facade.zones).toHaveLength(before);
+  });
+});

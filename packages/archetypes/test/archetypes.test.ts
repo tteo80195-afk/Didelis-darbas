@@ -64,6 +64,11 @@ for (const [id, a] of Object.entries(ARCHETYPES)) {
             missing.push(...badEnumValues(vol.roof.covering.classRef, vol.roof.covering.props));
           }
         }
+        for (const z of b.facade.zones) {
+          if (!has(z.finish.finishClass)) missing.push(z.finish.finishClass);
+          missing.push(...badEnumValues(z.finish.finishClass, z.finish.props));
+          if (z.finish.pattern && !catalog.patterns[refId(z.finish.pattern.patternId)]) missing.push(z.finish.pattern.patternId);
+        }
         for (const e of b.elements) {
           if (!has(e.classRef)) missing.push(e.classRef);
           if (e.assembly && !has(e.assembly.assemblyId)) missing.push(e.assembly.assemblyId);
@@ -97,6 +102,7 @@ for (const [id, a] of Object.entries(ARCHETYPES)) {
           areaM2: r(x.roof.areaM2), faces: x.roof.faces.length, lines: x.roof.lines.map((l) => l.kind).sort(), covering: x.coveringMaterial,
         })),
         boxes: b.boxes.map((x) => ({ id: x.elementId, kind: x.kind, volumeM3: r(x.volumeM3) })),
+        facade: Object.entries(b.facade.reduce<Record<string, number>>((acc, f) => { const k = f.zoneId ?? '(wall finish)'; acc[k] = (acc[k] ?? 0) + f.areaM2; return acc; }, {})).map(([zone, a]) => ({ zone, areaM2: r(a) })).sort((x, y) => x.zone.localeCompare(y.zone)),
         quantities: model.quantities,
       });
     });

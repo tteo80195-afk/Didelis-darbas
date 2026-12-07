@@ -218,6 +218,12 @@
     }
   ],
   "boxes": [],
+  "facade": [
+    {
+      "zone": "cladding",
+      "areaM2": 164.819
+    }
+  ],
   "quantities": [
     {
       "materialId": "material.air.ventilated-cavity",
@@ -284,6 +290,12 @@
       "unit": "m2",
       "net": 112,
       "source": "slab"
+    },
+    {
+      "materialId": "material.wood.thermo-pine",
+      "unit": "m2",
+      "net": 164.819,
+      "source": "facade"
     },
     {
       "materialId": "material.wood.thermo-pine",

@@ -218,6 +218,20 @@
       "volumeM3": 3.938
     }
   ],
+  "facade": [
+    {
+      "zone": "entrance",
+      "areaM2": 5.87
+    },
+    {
+      "zone": "plinth",
+      "areaM2": 15.444
+    },
+    {
+      "zone": "render",
+      "areaM2": 153.264
+    }
+  ],
   "quantities": [
     {
       "materialId": "material.block.aac",
@@ -250,6 +264,18 @@
       "source": "wall"
     },
     {
+      "materialId": "material.render.silicone-dark-grey",
+      "unit": "m2",
+      "net": 15.444,
+      "source": "facade"
+    },
+    {
+      "materialId": "material.render.silicone-white",
+      "unit": "m2",
+      "net": 153.264,
+      "source": "facade"
+    },
+    {
       "materialId": "material.roof.standing-seam-anthracite",
       "unit": "m2",
       "net": 210.837,
@@ -266,6 +292,12 @@
       "unit": "m2",
       "net": 142.5,
       "source": "slab"
+    },
+    {
+      "materialId": "material.wood.thermo-pine",
+      "unit": "m2",
+      "net": 5.87,
+      "source": "facade"
     },
     {
       "materialId": "material.wood.thermo-pine",

@@ -1,17 +1,22 @@
 /**
  * Turns the derived building into a few merged batches (one per material look) for fast rendering,
  * keeping a triangle → selection map for picking. Pure data, no Three.js, so it can be unit-tested.
+ * Every vertex gets texture coordinates in millimetres so procedural patterns keep their real size.
  */
-import type { DerivedBuilding, Mesh, PartMaterial } from '@hc/geometry';
+import type { DerivedBuilding, DerivedFacadePiece, Mesh, PartMaterial } from '@hc/geometry';
 import type { Selection } from './store.ts';
-import { materialColor } from './catalog.ts';
+import { catalog, materialColor, refId } from './catalog.ts';
 import { colorHex } from './colors.ts';
 
-export interface Look { color: string; roughness: number; metalness: number; opacity: number }
+/** A procedural pattern drawn into a texture (plan 16, H.3). Sizes in mm. */
+export interface PatternLook { patternId: string; unitW: number; unitH: number; joint: number; jointColor: string; variation: number }
+export interface Look { color: string; roughness: number; metalness: number; opacity: number; pattern?: PatternLook }
 export interface Owner { firstTri: number; sel: Exclude<Selection, null> }
-export interface Batch { key: string; look: Look; category: 'wall' | 'opening' | 'slab' | 'roof' | 'box'; positions: Float32Array; indices: Uint32Array; owners: Owner[] }
+export type Category = 'wall' | 'opening' | 'slab' | 'roof' | 'box' | 'facade';
+export interface Batch { key: string; look: Look; category: Category; positions: Float32Array; uvs: Float32Array; indices: Uint32Array; owners: Owner[] }
 
-const lookKey = (l: Look) => `${l.color}|${l.roughness}|${l.metalness}|${l.opacity}`;
+const patternKey = (p?: PatternLook) => (p ? `${p.patternId}|${p.unitW}x${p.unitH}|${p.joint}|${p.jointColor}|${p.variation}` : '');
+const lookKey = (l: Look) => `${l.color}|${l.roughness}|${l.metalness}|${l.opacity}|${patternKey(l.pattern)}`;
 
 export function partLook(m: PartMaterial): Look {
   if (m.kind === 'glass') return { color: '#9cc3d5', roughness: 0.05, metalness: 0.1, opacity: 0.35 };
@@ -19,35 +24,95 @@ export function partLook(m: PartMaterial): Look {
   return look(m.id);
 }
 
-function look(materialId: string, role?: string): Look {
+/** Look of a catalog material, with its procedural pattern when the catalog defines one. */
+export function look(materialId: string, role?: string): Look {
   const m = materialColor(materialId, role);
-  return { color: m.color, roughness: m.roughness, metalness: m.metalness, opacity: m.opacity ?? 1 };
+  const def = catalog.materials[refId(materialId)];
+  const pp = def?.proceduralParams;
+  const pattern: PatternLook | undefined = pp?.pattern && pp.unit && catalog.patterns[pp.pattern]
+    ? { patternId: pp.pattern, unitW: pp.unit.w, unitH: pp.unit.h, joint: pp.jointMm ?? 0, jointColor: pp.jointColor ?? '#d0ccc4', variation: pp.colorVariation ?? 0 }
+    : undefined;
+  return { color: m.color, roughness: m.roughness, metalness: m.metalness, opacity: m.opacity ?? 1, ...(pattern ? { pattern } : {}) };
 }
 
-interface Acc { look: Look; category: Batch['category']; pos: number[]; idx: number[]; owners: Owner[] }
+/** Hex colour of a schema ColorValue ({ system, code }) or a plain "RAL9016" / "#rrggbb" string. */
+export function colorOf(c: unknown, fallback: string): string {
+  if (typeof c === 'string') return colorHex(c, fallback);
+  if (c && typeof c === 'object' && 'code' in c) {
+    const { system, code } = c as { system?: string; code: string };
+    return colorHex(system === 'RAL' ? `RAL${code}` : code, fallback);
+  }
+  return fallback;
+}
+
+/** Facade zone look: the finish material, its colour override and the zone's own pattern spec. */
+export function facadeLook(f: DerivedFacadePiece): Look {
+  const base = look(f.materialId);
+  const color = f.color ? colorOf(f.color, base.color) : base.color;
+  const ps = f.finish?.pattern;
+  if (ps && catalog.patterns[refId(ps.patternId)]) {
+    const joint = ps.joint;
+    const jointColor = joint ? colorOf(joint.colorRef, base.pattern?.jointColor ?? '#d0ccc4') : base.pattern?.jointColor ?? '#d0ccc4';
+    return { ...base, color, pattern: { patternId: refId(ps.patternId), unitW: ps.unitSize.w, unitH: ps.unitSize.h, joint: joint?.width ?? base.pattern?.joint ?? 10, jointColor, variation: base.pattern?.variation ?? 0.08 } };
+  }
+  return { ...base, color };
+}
+
+/**
+ * Per-vertex (u, v) in mm by planar projection of each triangle: horizontal faces use plan x/y; all others
+ * use the horizontal direction along the face and the height / slope distance.
+ */
+export function projectUVs(positions: ArrayLike<number>, indices: ArrayLike<number>): Float32Array {
+  const uv = new Float32Array((positions.length / 3) * 2);
+  for (let t = 0; t < indices.length; t += 3) {
+    const ia = indices[t]!, ib = indices[t + 1]!, ic = indices[t + 2]!;
+    const P = (i: number) => [positions[i * 3]!, positions[i * 3 + 1]!, positions[i * 3 + 2]!] as const;
+    const a = P(ia), b = P(ib), c = P(ic);
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+    let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
+    for (const i of [ia, ib, ic]) {
+      const p = P(i);
+      if (Math.abs(nz) > 0.95) { uv[i * 2] = p[0]; uv[i * 2 + 1] = p[1]; continue; }
+      const h = Math.hypot(nx, ny) || 1;
+      const tx = -ny / h, ty = nx / h; // horizontal tangent
+      // bitangent b = n x t: up the face for walls, up the slope for roofs
+      const bx = ny * 0 - nz * ty, by = nz * tx - nx * 0, bz = nx * ty - ny * tx;
+      const s = bz < 0 ? -1 : 1;
+      uv[i * 2] = p[0] * tx + p[1] * ty;
+      uv[i * 2 + 1] = s * (p[0] * bx + p[1] * by + p[2] * bz);
+    }
+  }
+  return uv;
+}
+
+interface Acc { look: Look; category: Category; pos: number[]; uv: number[]; idx: number[]; owners: Owner[] }
 
 export function buildBatches(b: DerivedBuilding, opts: { showRoof: boolean }): Batch[] {
   const acc = new Map<string, Acc>();
-  const add = (category: Batch['category'], l: Look, mesh: Mesh, sel: Exclude<Selection, null>) => {
+  const add = (category: Category, l: Look, mesh: Mesh & { uvs?: number[] }, sel: Exclude<Selection, null>) => {
     if (!mesh.indices.length) return;
     const key = `${category}|${lookKey(l)}`;
     let a = acc.get(key);
-    if (!a) { a = { look: l, category, pos: [], idx: [], owners: [] }; acc.set(key, a); }
+    if (!a) { a = { look: l, category, pos: [], uv: [], idx: [], owners: [] }; acc.set(key, a); }
     const base = a.pos.length / 3;
     const last = a.owners[a.owners.length - 1];
     const firstTri = a.idx.length / 3;
     if (!last || JSON.stringify(last.sel) !== JSON.stringify(sel)) a.owners.push({ firstTri, sel });
     for (const v of mesh.positions) a.pos.push(v);
+    const uvs = mesh.uvs ?? projectUVs(mesh.positions, mesh.indices);
+    for (const v of uvs) a.uv.push(v);
     for (const i of mesh.indices) a.idx.push(i + base);
   };
   for (const w of b.walls) for (const p of w.pieces) add('wall', look(p.piece.materialId, p.piece.role), p.mesh, { kind: 'element', id: w.elementId });
+  for (const f of b.facade) if (f.finish) add('facade', facadeLook(f), f.mesh, { kind: 'element', id: f.wallId });
   for (const o of b.openings) for (const p of o.parts) add('opening', partLook(p.material), p.mesh, { kind: 'element', id: o.elementId });
   for (const s of b.slabs) add('slab', look(s.materialId), s.mesh, { kind: 'element', id: s.elementId });
   for (const x of b.boxes) add('box', look(x.materialId), x.mesh, { kind: 'element', id: x.elementId });
   if (opts.showRoof) for (const r of b.roofs) for (const m of r.meshes) add('roof', look(r.coveringMaterial, 'covering'), m.mesh, { kind: 'roof', volumeId: r.volumeId });
   return [...acc.entries()].map(([key, a]) => ({
     key, look: a.look, category: a.category,
-    positions: new Float32Array(a.pos), indices: new Uint32Array(a.idx), owners: a.owners,
+    positions: new Float32Array(a.pos), uvs: new Float32Array(a.uv), indices: new Uint32Array(a.idx), owners: a.owners,
   }));
 }
 
