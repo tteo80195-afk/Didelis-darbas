@@ -13,15 +13,14 @@ export function Plan2D({ derived }: { derived: DerivedBuilding }) {
   const select = useStore((s) => s.select);
   const b = building(project);
   const storeys = [...b.storeys].sort((x, y) => y.elevation - x.elevation);
-  const roof = derived.roofs[0]?.roof;
 
   const box = useMemo(() => {
-    const all = [...b.volumes.flatMap((v) => v.footprint), ...(roof?.eaveOutline ?? [])];
+    const all = [...b.volumes.flatMap((v) => v.footprint), ...derived.roofs.flatMap((r) => r.roof.eaveOutline)];
     const xs = all.map((p) => p.x), ys = all.map((p) => p.y);
     const pad = 1500;
     const minX = Math.min(...xs) - pad, maxX = Math.max(...xs) + pad, minY = Math.min(...ys) - pad, maxY = Math.max(...ys) + pad;
     return { minX, minY, w: maxX - minX, h: maxY - minY };
-  }, [b.volumes, roof]);
+  }, [b.volumes, derived.roofs]);
 
   const walls = derived.walls.filter((w) => w.storeyId === storeyId);
   const openings = derived.openings.filter((o) => walls.some((w) => w.elementId === o.hostId));
@@ -40,14 +39,14 @@ export function Plan2D({ derived }: { derived: DerivedBuilding }) {
       <svg className="min-h-0 flex-1 bg-white" viewBox={`${box.minX} ${-box.minY - box.h} ${box.w} ${box.h}`}
         onClick={() => select(null)} data-testid="plan">
         <g transform="scale(1,-1)">
-          {roof && (
-            <g onClick={(e) => { e.stopPropagation(); select({ kind: 'roof', volumeId: derived.roofs[0]!.volumeId }); }} className="cursor-pointer">
-              <polygon points={pts(roof.eaveOutline)} fill={selection?.kind === 'roof' ? '#fde68a55' : 'transparent'} stroke="#9a8f7d" strokeWidth={25} strokeDasharray="120 80" />
+          {derived.roofs.map(({ roof, volumeId }) => (
+            <g key={volumeId} onClick={(e) => { e.stopPropagation(); select({ kind: 'roof', volumeId }); }} className="cursor-pointer">
+              <polygon points={pts(roof.eaveOutline)} fill={selection?.kind === 'roof' && selection.volumeId === volumeId ? '#fde68a55' : 'transparent'} stroke="#9a8f7d" strokeWidth={25} strokeDasharray="120 80" />
               {roof.lines.filter((l) => l.kind === 'ridge' || l.kind === 'hip' || l.kind === 'valley').map((l, i) => (
                 <line key={i} x1={l.a.x} y1={l.a.y} x2={l.b.x} y2={l.b.y} stroke="#9a8f7d" strokeWidth={20} strokeDasharray="60 60" />
               ))}
             </g>
-          )}
+          ))}
           {walls.map((w) => (
             <g key={w.elementId} onClick={(e) => { e.stopPropagation(); select({ kind: 'element', id: w.elementId }); }} className="cursor-pointer">
               {w.pieces.map((p, i) => (

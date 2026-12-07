@@ -1,0 +1,325 @@
+{
+  "meta": "LT-07",
+  "walls": [
+    {
+      "id": "W01",
+      "storey": "S0",
+      "pieces": 3,
+      "volumeM3": 12.109
+    },
+    {
+      "id": "W02",
+      "storey": "S0",
+      "pieces": 3,
+      "volumeM3": 10.977
+    },
+    {
+      "id": "W03",
+      "storey": "S0",
+      "pieces": 2,
+      "volumeM3": 13.697
+    },
+    {
+      "id": "W04",
+      "storey": "S0",
+      "pieces": 3,
+      "volumeM3": 10.977
+    },
+    {
+      "id": "W0-spine",
+      "storey": "S0",
+      "pieces": 4,
+      "volumeM3": 3.977
+    },
+    {
+      "id": "W0-cross",
+      "storey": "S0",
+      "pieces": 3,
+      "volumeM3": 1.545
+    },
+    {
+      "id": "WP1",
+      "storey": "S0",
+      "pieces": 4,
+      "volumeM3": 1.277
+    },
+    {
+      "id": "WP2",
+      "storey": "S0",
+      "pieces": 4,
+      "volumeM3": 1.026
+    },
+    {
+      "id": "WP3",
+      "storey": "S0",
+      "pieces": 4,
+      "volumeM3": 1.026
+    },
+    {
+      "id": "WA2",
+      "storey": "SA",
+      "pieces": 2,
+      "volumeM3": 9.307
+    },
+    {
+      "id": "WA4",
+      "storey": "SA",
+      "pieces": 2,
+      "volumeM3": 9.307
+    }
+  ],
+  "openings": [
+    {
+      "id": "O0-1",
+      "host": "W01",
+      "parts": 16,
+      "u": [
+        1200,
+        2400
+      ],
+      "z": [
+        1250,
+        2600
+      ]
+    },
+    {
+      "id": "D0-1",
+      "host": "W01",
+      "parts": 4,
+      "u": [
+        4050,
+        4950
+      ],
+      "z": [
+        450,
+        2500
+      ]
+    },
+    {
+      "id": "O0-2",
+      "host": "W01",
+      "parts": 16,
+      "u": [
+        7400,
+        8600
+      ],
+      "z": [
+        1250,
+        2600
+      ]
+    },
+    {
+      "id": "O0-3",
+      "host": "W02",
+      "parts": 16,
+      "u": [
+        1800,
+        3000
+      ],
+      "z": [
+        1250,
+        2600
+      ]
+    },
+    {
+      "id": "O0-4",
+      "host": "W03",
+      "parts": 16,
+      "u": [
+        2400,
+        3600
+      ],
+      "z": [
+        1250,
+        2600
+      ]
+    },
+    {
+      "id": "O0-5",
+      "host": "W03",
+      "parts": 10,
+      "u": [
+        7200,
+        7800
+      ],
+      "z": [
+        1750,
+        2550
+      ]
+    },
+    {
+      "id": "O0-6",
+      "host": "W04",
+      "parts": 16,
+      "u": [
+        4600,
+        5800
+      ],
+      "z": [
+        1250,
+        2600
+      ]
+    },
+    {
+      "id": "DP-1",
+      "host": "WP1",
+      "parts": 4,
+      "u": [
+        750,
+        1650
+      ],
+      "z": [
+        450,
+        2450
+      ]
+    },
+    {
+      "id": "OA-1",
+      "host": "WA2",
+      "parts": 10,
+      "u": [
+        3700,
+        4300
+      ],
+      "z": [
+        3950,
+        4750
+      ]
+    },
+    {
+      "id": "OA-2",
+      "host": "WA4",
+      "parts": 10,
+      "u": [
+        3700,
+        4300
+      ],
+      "z": [
+        3950,
+        4750
+      ]
+    }
+  ],
+  "slabs": [
+    {
+      "id": "SL-0",
+      "areaM2": 80,
+      "thickness": 293
+    },
+    {
+      "id": "SL-A",
+      "areaM2": 80,
+      "thickness": 302
+    },
+    {
+      "id": "SL-P",
+      "areaM2": 4.8,
+      "thickness": 293
+    }
+  ],
+  "roofs": [
+    {
+      "volume": "main",
+      "abutting": [],
+      "shape": "gable",
+      "eaveZ": 2850,
+      "wallPlateZ": 3250,
+      "ridgeZ": 7505,
+      "areaM2": 144.961,
+      "faces": 4,
+      "lines": [
+        "eave",
+        "eave",
+        "gable-base",
+        "gable-base",
+        "ridge",
+        "verge",
+        "verge",
+        "verge",
+        "verge"
+      ],
+      "covering": "material.roof.asbestos-slate-grey"
+    },
+    {
+      "volume": "porch",
+      "abutting": [
+        "main"
+      ],
+      "shape": "gable",
+      "eaveZ": 2498.3,
+      "wallPlateZ": 2750,
+      "ridgeZ": 3832.4,
+      "areaM2": 11.976,
+      "faces": 4,
+      "lines": [
+        "eave",
+        "eave",
+        "gable-base",
+        "gable-base",
+        "ridge",
+        "verge",
+        "verge",
+        "verge",
+        "verge"
+      ],
+      "covering": "material.roof.asbestos-slate-grey"
+    }
+  ],
+  "boxes": [],
+  "quantities": [
+    {
+      "materialId": "material.air.ventilated-cavity",
+      "unit": "m3",
+      "net": 0.351,
+      "source": "wall"
+    },
+    {
+      "materialId": "material.brick.ceramic-red-solid",
+      "unit": "m3",
+      "net": 4.427,
+      "source": "wall"
+    },
+    {
+      "materialId": "material.brick.silicate-white",
+      "unit": "m3",
+      "net": 64.002,
+      "source": "wall"
+    },
+    {
+      "materialId": "material.floor.linoleum-soviet",
+      "unit": "m2",
+      "net": 84.8,
+      "source": "slab"
+    },
+    {
+      "materialId": "material.render.lime-plaster",
+      "unit": "m3",
+      "net": 3.721,
+      "source": "wall"
+    },
+    {
+      "materialId": "material.roof.asbestos-slate-grey",
+      "unit": "m2",
+      "net": 156.937,
+      "source": "roof"
+    },
+    {
+      "materialId": "material.wood.log-weathered",
+      "unit": "m3",
+      "net": 2.411,
+      "source": "wall"
+    },
+    {
+      "materialId": "material.wood.pine-board-painted-red",
+      "unit": "m3",
+      "net": 0.312,
+      "source": "wall"
+    },
+    {
+      "materialId": "material.wood.pine-floorboard-painted",
+      "unit": "m2",
+      "net": 80,
+      "source": "slab"
+    }
+  ]
+}

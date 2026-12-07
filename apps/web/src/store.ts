@@ -1,14 +1,14 @@
 import { create } from 'zustand';
 import { validateProject, type Building, type Element, type Project, type Volume } from '@hc/schema';
-import { buildLT08 } from '@hc/archetypes';
+import { ARCHETYPES } from '@hc/archetypes';
 
 export type Selection = { kind: 'element'; id: string } | { kind: 'roof'; volumeId: string } | null;
 
 const STORAGE_KEY = 'hc.project.v1';
 const HISTORY = 100;
 
-function freshProject(): Project {
-  return validateProject(buildLT08()).project as Project;
+function fromArchetype(id: string, params?: Record<string, unknown>): Project {
+  return validateProject(ARCHETYPES[id]!.build(params)).project as Project;
 }
 
 function loadStored(): Project | undefined {
@@ -39,7 +39,7 @@ interface State {
   undo(): void;
   redo(): void;
   importJson(text: string): void;
-  reset(): void;
+  createFromArchetype(id: string, params?: Record<string, unknown>): void;
 }
 
 export function building(p: Project): Building {
@@ -55,7 +55,7 @@ export function findVolume(p: Project, id: string): Volume | undefined {
   return building(p).volumes.find((v) => v.id === id);
 }
 
-const initial = loadStored() ?? freshProject();
+const initial = loadStored() ?? fromArchetype('LT-08');
 
 export const useStore = create<State>((set, get) => ({
   project: initial,
@@ -106,8 +106,11 @@ export const useStore = create<State>((set, get) => ({
       set({ message: `Nepavyko perskaityti JSON: ${(e as Error).message}` });
     }
   },
-  reset() {
-    get().replace(freshProject(), 'Atkurtas archetipas LT-08');
+  createFromArchetype(id, params) {
+    const p = fromArchetype(id, params);
+    get().replace(p, `Sukurta iš archetipo ${id}`);
+    const b = building(p);
+    set({ storeyId: b.storeys.find((s) => s.kind === 'ground')?.id ?? b.storeys[0]!.id });
   },
 }));
 

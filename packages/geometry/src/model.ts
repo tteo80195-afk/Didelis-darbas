@@ -4,9 +4,10 @@
  */
 import type { Building, Element, Project, RoofSpec, Storey, Variant } from '@hc/schema';
 import { extrudePolygon, meshStats, type Mesh } from './mesh.ts';
-import { ensureCCW, pointInPolygon, signedArea, type P2 } from './math.ts';
-import { generateRoof, roofBreakpoints, type RoofResult } from './roof/roof.ts';
-import { roofFaceMesh } from './roof/mesh.ts';
+import { ensureCCW, pointInPolygon, pointSegment, signedArea, type P2 } from './math.ts';
+import { roofBreakpoints, type RoofResult } from './roof/roof.ts';
+import { generateVolumeRoofs } from './roof/composite.ts';
+import { roofMeshes } from './roof/mesh.ts';
 import { layoutWalls, type LayerIn, type LayerPiece, type WallFrame, type WallIn } from './wall/layout.ts';
 import { wallPieceMesh, type TopProfile, type WallOpeningCut } from './wall/mesh.ts';
 import { openingParts, type Part, type PartMaterial } from './openings.ts';
@@ -36,7 +37,7 @@ export interface DerivedOpening {
 
 export interface DerivedSlab { elementId: string; storeyId: string; mesh: Mesh; materialId: string; areaM2: number; thickness: number }
 
-export interface DerivedRoof { volumeId: string; roof: RoofResult; meshes: { faceIndex: number; mesh: Mesh }[]; coveringMaterial: string; thickness: number }
+export interface DerivedRoof { volumeId: string; roof: RoofResult; meshes: { faceIndex: number; mesh: Mesh }[]; coveringMaterial: string; thickness: number; /** Higher volumes this roof abuts or runs into. */ abutting: string[] }
 
 /** Simple box-shaped elements (canopies, balcony slabs, porches) described by generic params x0,y0,x1,y1,zTop,thickness. */
 export interface DerivedBox { elementId: string; kind: Element['kind']; mesh: Mesh; materialId: string; volumeM3: number }
@@ -86,24 +87,30 @@ export function roofWallPlateZ(b: Building, volume: Building['volumes'][number])
 export function deriveBuilding(b: Building, catalog: CatalogResolver, warnings: string[]): DerivedBuilding {
   const storeyById = new Map<string, Storey>(b.storeys.map((s) => [s.id, s]));
 
-  // ---- roofs ----
+  // ---- roofs (several volumes: lower roofs abut or run into higher ones) ----
   const roofs: DerivedRoof[] = [];
-  for (const v of b.volumes) {
-    try {
-      const roof = generateRoof(v.footprint, v.roof as RoofSpec, roofWallPlateZ(b, v));
-      const thickness = v.roof.thickness ?? 300;
-      const meshes = roof.faces.map((f, i) => ({ faceIndex: i, mesh: roofFaceMesh(f, thickness) })).filter((m) => m.mesh.indices.length);
-      const cov = v.roof.covering;
-      const covType = cov?.props?.type;
-      const coveringMaterial = (cov && typeof covType === 'string' && catalog.enumMaterial?.(cov.classRef, 'type', covType)) || 'material.roof.default';
-      roofs.push({ volumeId: v.id, roof, meshes, coveringMaterial, thickness });
-    } catch (e) {
-      warnings.push(`roof of volume ${v.id}: ${(e as Error).message}`);
-    }
+  const generated = generateVolumeRoofs(b.volumes.map((v) => ({ id: v.id, footprint: v.footprint, spec: v.roof as RoofSpec, wallPlateZ: roofWallPlateZ(b, v) })));
+  for (const g of generated) {
+    const v = b.volumes.find((x) => x.id === g.id)!;
+    if ('error' in g) { warnings.push(`roof of volume ${v.id}: ${g.error}`); continue; }
+    const roof = g.roof;
+    const thickness = v.roof.thickness ?? 300;
+    const meshes = roofMeshes(roof, thickness);
+    const cov = v.roof.covering;
+    const covType = cov?.props?.type;
+    const coveringMaterial = (cov && typeof covType === 'string' && catalog.enumMaterial?.(cov.classRef, 'type', covType)) || 'material.roof.default';
+    roofs.push({ volumeId: v.id, roof, meshes, coveringMaterial, thickness, abutting: g.abutting });
   }
+  /** The roof over a plan point: of all volumes containing it, the one whose roof is highest there. */
   const roofFor = (p: P2): RoofResult | undefined => {
-    const hit = b.volumes.findIndex((v) => pointInPolygon(p, v.footprint));
-    return (hit >= 0 ? roofs.find((r) => r.volumeId === b.volumes[hit]!.id) : roofs[0])?.roof;
+    let best: RoofResult | undefined, bestZ = -Infinity;
+    for (const r of roofs) {
+      const v = b.volumes.find((x) => x.id === r.volumeId)!;
+      if (!pointInPolygon(p, v.footprint) && !onBoundary(p, v.footprint)) continue;
+      const z = r.roof.heightAt(p.x, p.y) ?? -Infinity;
+      if (z > bestZ) { bestZ = z; best = r.roof; }
+    }
+    return best ?? roofs[0]?.roof;
   };
 
   // ---- walls by storey ----
@@ -199,6 +206,10 @@ export function deriveBuilding(b: Building, catalog: CatalogResolver, warnings: 
     boxes.push({ elementId: e.id, kind: e.kind, mesh, materialId: typeof g.material === 'string' ? g.material : 'material.concrete.reinforced-c25', volumeM3: meshStats(mesh).volumeM3 });
   }
   return { id: b.id, placement: b.placement, walls, openings, slabs, roofs, boxes };
+}
+
+function onBoundary(p: P2, poly: readonly P2[]): boolean {
+  return poly.some((a, i) => pointSegment(p, a, poly[(i + 1) % poly.length]!).d < 1);
 }
 
 function applyOverrides(layers: LayerIn[], overrides?: { index: number; materialId?: string; thickness?: number }[]): LayerIn[] {

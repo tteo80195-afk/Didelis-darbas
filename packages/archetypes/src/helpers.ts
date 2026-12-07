@@ -1,0 +1,118 @@
+/**
+ * Small builders shared by the archetype generators. They only produce plain project JSON
+ * (decisions); nothing here computes geometry.
+ */
+import type { Element, ProjectInput, Storey } from '@hc/schema';
+
+export type Pt = { x: number; y: number };
+export const pt = (x: number, y: number): Pt => ({ x, y });
+export const rect = (x0: number, y0: number, x1: number, y1: number): Pt[] => [pt(x0, y0), pt(x1, y0), pt(x1, y1), pt(x0, y1)];
+/** Outer face of a CCW axis rectangle whose walls have the axis in the middle of a core of `core` mm. */
+export const grow = (r: Pt[], d: number): Pt[] => [pt(r[0]!.x - d, r[0]!.y - d), pt(r[1]!.x + d, r[1]!.y - d), pt(r[2]!.x + d, r[2]!.y + d), pt(r[3]!.x - d, r[3]!.y + d)];
+
+export class ElementList {
+  readonly items: Element[] = [];
+
+  wall(id: string, storeyId: string, a: Pt, b: Pt, assembly: string, height: number | 'roof', axisRef: 'core-center' | 'exterior-face' | 'interior-face' | 'center' = 'core-center'): this {
+    this.items.push({
+      id, kind: 'wall', classRef: 'wall.system@1',
+      geometry: { type: 'wall', start: a, end: b, storeyId, height, axisRef, baseOffset: 0 },
+      assembly: { assemblyId: assembly },
+      components: {},
+    } as Element);
+    return this;
+  }
+
+  /** Four walls along a CCW axis rectangle: 1 = front (first edge), then counter-clockwise. */
+  ring(prefix: string, storeyId: string, axis: Pt[], assembly: string, heights: (number | 'roof' | null)[]): this {
+    axis.forEach((a, i) => {
+      const h = heights[i];
+      if (h !== null && h !== undefined) this.wall(`${prefix}${i + 1}`, storeyId, a, axis[(i + 1) % axis.length]!, assembly, h);
+    });
+    return this;
+  }
+
+  window(id: string, host: string, offset: number, width: number, height: number, sill: number, frame: Record<string, string | number> = {}, glazing = 'ig-2'): this {
+    this.items.push({
+      id, kind: 'window', classRef: 'window@1', host,
+      geometry: { type: 'opening', offset, width, height, sillHeight: sill, shape: 'rectangle' },
+      components: {
+        frame: { classRef: 'window.frame@4', props: { material: 'pvc', colorOutside: 'RAL9016', colorInside: 'RAL9016', ...frame } },
+        glazing: { classRef: 'window.glazing@1', props: { type: glazing } },
+      },
+    } as Element);
+    return this;
+  }
+
+  door(id: string, host: string, offset: number, width: number, height: number, props: Record<string, string | number> = {}, kind: 'door' | 'garage-door' = 'door'): this {
+    this.items.push({
+      id, kind, classRef: 'exterior-door@1', host,
+      geometry: { type: 'opening', offset, width, height, sillHeight: 0, shape: 'rectangle' },
+      components: { leaf: { classRef: 'exterior-door@1', props: { type: 'entrance', ...props } } },
+    } as Element);
+    return this;
+  }
+
+  slab(id: string, storeyId: string, outline: Pt[], assembly: string, topOffset = 0): this {
+    this.items.push({
+      id, kind: 'slab', classRef: 'slab@1',
+      geometry: { type: 'slab', storeyId, outline, holes: [], topOffset },
+      assembly: { assemblyId: assembly },
+      components: {},
+    } as Element);
+    return this;
+  }
+
+  box(id: string, kind: 'canopy' | 'terrace' | 'porch' | 'balcony', classRef: string, x0: number, y0: number, x1: number, y1: number, zTop: number, thickness: number, material: string): this {
+    this.items.push({
+      id, kind, classRef,
+      geometry: { type: 'generic', params: { x0, y0, x1, y1, zTop, thickness, material } },
+      components: {},
+    } as Element);
+    return this;
+  }
+}
+
+export interface ProjectShell {
+  id: string;
+  title: string;
+  archetype: string;
+  year: number;
+  use?: string;
+  site: Pt[];
+  storeys: Storey[];
+  /** Volume inputs (defaults are filled in by validation). */
+  volumes: object[];
+  elements: Element[];
+  condition?: { age: string; maintenance: string; completion: string };
+}
+
+export function project(s: ProjectShell): ProjectInput {
+  return {
+    id: s.id,
+    schemaVersion: 1,
+    catalogVersion: '2026.12.0',
+    region: 'LT',
+    units: 'metric',
+    codeSet: ['LT-STR'],
+    variants: [{
+      id: 'existing',
+      name: 'Esama būklė',
+      site: { boundary: s.site, northAngle: 0, terrain: { kind: 'flat', groundCover: [] }, context: { neighbors: [] } },
+      condition: s.condition ?? { age: 'new', maintenance: 'maintained', completion: 'finished' },
+      buildings: [{
+        id: 'house',
+        name: 'Gyvenamasis namas',
+        use: s.use ?? 'building.use@1',
+        yearBuilt: s.year,
+        placement: { origin: pt(0, 0), rotationDeg: 0, baseElevation: 0 },
+        storeys: s.storeys,
+        volumes: s.volumes,
+        elements: s.elements,
+        facade: { zones: [] },
+      }],
+    }],
+    activeVariantId: 'existing',
+    meta: { title: s.title, createdAt: '2026-12-07T00:00:00Z', archetype: s.archetype },
+  } as unknown as ProjectInput;
+}

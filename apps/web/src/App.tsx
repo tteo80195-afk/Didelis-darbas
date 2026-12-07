@@ -1,15 +1,17 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useStore } from './store.ts';
 import { useDerived } from './derived.ts';
 import { Plan2D } from './Plan2D.tsx';
 import { View3D } from './View3D.tsx';
 import { Panel } from './Panel.tsx';
+import { Gallery } from './Gallery.tsx';
 
 const btn = 'rounded border border-stone-300 bg-white px-2 py-1 text-sm hover:bg-stone-100 disabled:opacity-40';
 
 export function App() {
   const model = useDerived();
-  const { undo, redo, past, future, project, importJson, reset, message, showRoof, toggleRoof } = useStore();
+  const { undo, redo, past, future, project, importJson, message, showRoof, toggleRoof } = useStore();
+  const [gallery, setGallery] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const b = model.buildings[0];
 
@@ -40,7 +42,7 @@ export function App() {
         <button className={btn} onClick={redo} disabled={!future.length} title="Ctrl+Shift+Z">↷ Grąžinti</button>
         <button className={btn} onClick={toggleRoof}>{showRoof ? 'Slėpti stogą' : 'Rodyti stogą'}</button>
         <span className="flex-1" />
-        <button className={btn} onClick={reset}>Archetipas LT-08</button>
+        <button className={btn} onClick={() => setGallery(true)}>Naujas iš archetipo…</button>
         <button className={btn} onClick={() => fileRef.current?.click()}>Importuoti JSON</button>
         <button className={btn} onClick={exportJson}>Eksportuoti JSON</button>
         <input ref={fileRef} type="file" accept="application/json,.json" className="hidden"
@@ -52,6 +54,7 @@ export function App() {
         <section className="min-h-0">{b && <View3D derived={b} />}</section>
         <aside className="min-h-0 border-l border-stone-300 bg-stone-50">{<Panel model={model} />}</aside>
       </main>
+      {gallery && <Gallery onClose={() => setGallery(false)} />}
     </div>
   );
 }

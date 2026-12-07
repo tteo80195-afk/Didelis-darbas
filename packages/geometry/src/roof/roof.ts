@@ -116,11 +116,18 @@ export function roofEdgeProfiles(footprintIn: readonly P2[], spec: RoofSpec): Ro
  * Generate the roof for a volume footprint.
  * @param wallPlateZ absolute z of the roof underside above the footprint line (top of the wall plate)
  */
-export function generateRoof(footprintIn: readonly P2[], spec: RoofSpec, wallPlateZ: number): RoofResult {
+export function generateRoof(
+  footprintIn: readonly P2[],
+  spec: RoofSpec,
+  wallPlateZ: number,
+  /** Replace the profile of individual edges (given in the CCW, simplified footprint), e.g. where a volume abuts a higher one. */
+  edgeOverride?: (a: P2, b: P2) => RoofEdgeProfile | undefined,
+): RoofResult {
   const ccw = signedArea(footprintIn) > 0;
   const footprint = simplifyPolygon(ensureCCW(footprintIn));
   let edges = roofEdgeProfiles(footprint, spec);
   if (!ccw && spec.edges) edges = reverseEdgeSpecs(edges);
+  if (edgeOverride) edges = edges.map((e, i) => edgeOverride(footprint[i]!, footprint[(i + 1) % footprint.length]!) ?? e);
   const eaveOutline = offsetPolygonPerEdge(footprint, edges.map((e) => e.overhang));
   // The roof plane over the footprint line of a sloped eave sits at the wall plate height:
   // the eave line is lower by overhang * tan(slope) of the main (steepest-first) eave.

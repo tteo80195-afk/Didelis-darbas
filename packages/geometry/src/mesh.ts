@@ -36,7 +36,22 @@ export class MeshBuilder {
     let k = outer.length;
     for (const h of holes) { holeIdx.push(k); k += h.length; }
     const tris = earcut(flat, holeIdx, 2);
-    for (let i = 0; i < tris.length; i += 3) this.tri(all[tris[i]!]!.p, all[tris[i + 1]!]!.p, all[tris[i + 2]!]!.p, outward);
+    for (let i = 0; i < tris.length; i += 3) {
+      const t = [all[tris[i]!]!, all[tris[i + 1]!]!, all[tris[i + 2]!]!];
+      // Earcut may bridge holes through vertices lying exactly on a triangle edge (aligned window heads):
+      // such T-junctions leave the mesh open, so split those triangles from their centroid.
+      const loop: { p: P3; uv: P2 }[] = [];
+      for (let e = 0; e < 3; e++) {
+        const a = t[e]!, b = t[(e + 1) % 3]!;
+        loop.push(a);
+        const onEdge = all.filter((v) => v !== a && v !== b && between(v.uv, a.uv, b.uv));
+        onEdge.sort((x, y) => dist2(x.uv, a.uv) - dist2(y.uv, a.uv));
+        loop.push(...onEdge);
+      }
+      if (loop.length === 3) { this.tri(t[0]!.p, t[1]!.p, t[2]!.p, outward); continue; }
+      const c = { x: (t[0]!.p.x + t[1]!.p.x + t[2]!.p.x) / 3, y: (t[0]!.p.y + t[1]!.p.y + t[2]!.p.y) / 3, z: (t[0]!.p.z + t[1]!.p.z + t[2]!.p.z) / 3 };
+      for (let k = 0; k < loop.length; k++) this.tri(c, loop[k]!.p, loop[(k + 1) % loop.length]!.p, outward);
+    }
   }
 
   /** Planar quad / polygon without holes, fan-triangulated (must be convex). */
@@ -53,6 +68,18 @@ export class MeshBuilder {
   build(): Mesh {
     return { positions: [...this.positions], indices: [...this.indices] };
   }
+}
+
+const dist2 = (a: P2, b: P2) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
+/** Is p strictly inside segment a-b (collinear within a tolerance)? */
+function between(p: P2, a: P2, b: P2): boolean {
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const l2 = dx * dx + dy * dy;
+  if (l2 === 0) return false;
+  const t = ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2;
+  if (t <= 1e-9 || t >= 1 - 1e-9) return false;
+  const cross = (p.x - a.x) * dy - (p.y - a.y) * dx;
+  return Math.abs(cross) / Math.sqrt(l2) < 1e-6;
 }
 
 export function triNormal(a: P3, b: P3, c: P3): P3 {

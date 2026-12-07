@@ -183,6 +183,9 @@ describe('openings', () => {
   it('two windows and a door', () => { run('open-multi', host(), { openings: { W0: [win('a', 2000), { id: 'd', u0: 4500, u1: 5500, z0: 0, z1: 2100 }, win('b', 8000)] } }); });
   it('window clipped at a corner', () => { run('open-clipped', host(), { openings: { W0: [win('c', 300, 1200)] } }); });
   it('French door (full height)', () => { run('open-french', host(), { openings: { W1: [{ id: 'f', u0: 2000, u1: 3800, z0: 0, z1: 2400 }] } }); });
+  it('two windows with aligned heads and sills (no T-junctions)', () => {
+    run('open-aligned', host(), { openings: { W1: [win('a', 2375, 1200), win('b', 7125, 1200)], W0: [win('c', 2000), win('d', 5000), win('e', 8000)] } });
+  });
   it('basement window strip', () => { run('open-basement', host(), { openings: { W2: [win('b', 3000, 900, 2100, 500)] } }); });
 });
 

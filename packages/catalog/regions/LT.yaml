@@ -39,7 +39,7 @@ regionOnly:
   - site-element.water.well-sweep
   - site-element.outbuilding.farm
   - site-element.outbuilding.cellar-earth
-archetypes: [LT-08]
+archetypes: [LT-07, LT-08, LT-16, LT-17]
 terms:
   partial-finish: Dalinė apdaila
   semi-detached: Sublokuotas namas
