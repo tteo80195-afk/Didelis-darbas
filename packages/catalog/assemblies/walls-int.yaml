@@ -1,0 +1,107 @@
+assemblies:
+  - id: assembly.wall.partition-brick-120
+    version: 1
+    label:
+      lt: "Plytų pertvara 120 mm, tinkuota"
+      en: "Brick partition 120 mm, plastered"
+      de: "Ziegelinnenwand 115 mm, verputzt"
+    appliesTo: [wall-int]
+    system: interior.partition
+    periods: [pre1940, 1940-1959, 1960-1992, 1993-2009]
+    regions: [LT, DE]
+    layers:
+      - { role: finish-int, material: material.render.lime-plaster, thickness: 15 }
+      - { role: structure, material: material.brick.ceramic-red-solid, thickness: 120, isCore: true }
+      - { role: finish-int, material: material.render.lime-plaster, thickness: 15 }
+    sources: [aruodas, din276:342, din276:345, masterformat:04 21 00, uniclass:Ss_25_13_50]
+  - id: assembly.wall.partition-plasterboard-100
+    version: 1
+    label:
+      lt: Gipskartonio pertvara 100 mm (metalinis karkasas)
+      en: Plasterboard partition 100 mm (steel studs)
+      de: Gipskarton-Ständerwand 100 mm
+    appliesTo: [wall-int]
+    system: interior.partition
+    periods: [1993-2009, 2010+]
+    layers:
+      - { role: finish-int, material: material.board.plasterboard, thickness: 12.5 }
+      - { role: structure, material: material.frame.steel-mineral-wool, thickness: 75, isCore: true }
+      - { role: finish-int, material: material.board.plasterboard, thickness: 12.5 }
+    sources:
+      - aruodas
+      - din276:342
+      - din276:346
+      - masterformat:09 20 00
+      - masterformat:05 40 00
+      - uniclass:Ss_25_10_30
+      - uniclass:Ss_25_12_65
+  - id: assembly.wall.partition-aac-100
+    version: 1
+    label: { lt: Akytbetonio pertvara 100 mm, en: AAC partition 100 mm, de: Porenbeton-Innenwand 100 mm }
+    appliesTo: [wall-int]
+    system: interior.partition
+    periods: [1993-2009, 2010+]
+    regions: [LT, DE]
+    layers:
+      - { role: finish-int, material: material.render.gypsum-plaster, thickness: 10 }
+      - { role: structure, material: material.block.aac, thickness: 100, isCore: true }
+      - { role: finish-int, material: material.render.gypsum-plaster, thickness: 10 }
+    sources: [aruodas, din276:342, masterformat:04 22 00, uniclass:Ss_25_13_50]
+  - id: assembly.wall.partition-silicate-80
+    version: 1
+    label: { lt: Silikatinių plokščių pertvara 80 mm, en: Sand-lime partition panel 80 mm, de: KS-Bauplatte 80 mm }
+    appliesTo: [wall-int]
+    system: interior.partition
+    periods: [1960-1992]
+    regions: [LT]
+    layers:
+      - { role: finish-int, material: material.paint.emulsion-white, thickness: 1 }
+      - { role: structure, material: material.board.silicate-partition, thickness: 80, isCore: true }
+      - { role: finish-int, material: material.paint.emulsion-white, thickness: 1 }
+    sources: [aruodas, din276:342, uniclass:Ss_25_12_65]
+  - id: assembly.wall.partition-us-stud-2x4
+    version: 1
+    label: { lt: JAV karkasinė pertvara 2x4, en: US 2x4 stud partition, de: US-Ständerinnenwand 2x4 }
+    appliesTo: [wall-int]
+    system: interior.partition
+    periods: [pre1940, 1940-1959, 1960-1992, 1993-2009, 2010+]
+    regions: [US]
+    layers:
+      - { role: finish-int, material: material.board.plasterboard, thickness: 12.7 }
+      - { role: structure, material: material.frame.timber-glass-wool-us, thickness: 89, isCore: true }
+      - { role: finish-int, material: material.board.plasterboard, thickness: 12.7 }
+    sources: [nahb, irc, masterformat:06 11 00, masterformat:09 20 00, uniclass:Ss_25_10_30]
+  - id: assembly.wall.internal-loadbearing-silicate-250
+    version: 1
+    label:
+      lt: "Laikanti vidinė siena, silikatas 250"
+      en: "Load-bearing internal wall, sand-lime 250"
+      de: Tragende Innenwand KS 240
+    appliesTo: [wall-int]
+    system: wall.system
+    periods: [1993-2009, 2010+]
+    regions: [LT, DE]
+    layers:
+      - { role: finish-int, material: material.render.gypsum-plaster, thickness: 15 }
+      - { role: structure, material: material.block.silicate, thickness: 250, isCore: true }
+      - { role: finish-int, material: material.render.gypsum-plaster, thickness: 15 }
+    sources: [aruodas, din276:341, din276:345, masterformat:04 20 00, uniclass:Ss_25_13_50]
+  - id: assembly.wall.partition-timber-log-interior
+    version: 1
+    label: { lt: Rąstinė vidinė siena, en: Interior log wall, de: Innenblockwand }
+    appliesTo: [wall-int]
+    system: wall.system
+    periods: [pre1940, 1940-1959]
+    regions: [LT]
+    layers:
+      - { role: structure, material: material.wood.log-pine, thickness: 180, isCore: true }
+    sources: [aruodas, din276:341, masterformat:06 10 00, uniclass:Ss_25_11_90]
+  - id: assembly.wall.partition-glass
+    version: 1
+    label: { lt: Stiklinė pertvara, en: Glass partition, de: Glastrennwand }
+    appliesTo: [wall-int]
+    system: interior.partition
+    periods: [2010+]
+    layers:
+      - { role: structure, material: material.glass.float-clear, thickness: 10, isCore: true }
+    sources: [plan:10.1, din276:346, masterformat:08 80 00, uniclass:Ss_25_13_33, uniclass:Ss_25_12_80]

@@ -1,0 +1,55 @@
+id: space.use
+version: 1
+level: component
+parentClass: space
+label: { lt: Patalpos paskirtis, en: Space use, de: Raumnutzung }
+priority: P0
+periods: [all]
+props:
+  use:
+    type: enum
+    values:
+      - living
+      - kitchen
+      - kitchen-living
+      - dining
+      - bedroom
+      - kids-room
+      - bath
+      - wc
+      - shower-room
+      - hall
+      - corridor
+      - vestibule
+      - stair
+      - sauna
+      - boiler
+      - technical
+      - storage
+      - pantry
+      - garage
+      - utility
+      - laundry
+      - office
+      - dressing
+      - library
+      - gym
+      - playroom
+      - guest
+      - attic-storage
+      - cellar
+      - terrace
+      - balcony
+      - veranda
+      - winter-garden
+      - workshop
+      - { id: mudroom, regions: [US] }
+      - { id: family-room, regions: [US] }
+      - { id: den, regions: [US] }
+      - { id: sun-room, regions: [US] }
+      - { id: summer-kitchen, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT] }
+    default: living
+  heated: { type: bool, default: true }
+  wetRoom: { type: bool, default: false }
+sources: [aruodas, din276:340, masterformat:12 35 00, uniclass:Ss_40_45_70]
+planSection: "6.3"

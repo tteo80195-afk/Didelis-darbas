@@ -1,0 +1,9 @@
+id: kitchen
+version: 1
+level: system
+label: { lt: Virtuvė, en: Kitchen, de: Küche }
+priority: P0
+periods: [all]
+props: {}
+sources: [aruodas, din276:471, masterformat:12 35 00, uniclass:Ss_40_15_25]
+planSection: "10.7"

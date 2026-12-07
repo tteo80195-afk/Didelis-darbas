@@ -1,0 +1,16 @@
+id: facade.finish.vinyl
+version: 1
+level: variant
+parentClass: facade.finish
+ifc: IfcCovering/CLADDING
+label: { lt: Vinilinis (PVC) apmušimas, en: Vinyl siding, de: Vinylverkleidung }
+priority: P0
+periods: [1993-2009, 2010+]
+regions: [US, LT]
+props:
+  type: { type: enum, values: [d4, d5, dutch-lap, board-and-batten], default: d4 }
+  color: { type: color, default: RAL9001, systems: [MANUFACTURER, RAL] }
+  soffit: { type: bool, default: true }
+  trimColor: { type: color, default: RAL9010, systems: [MANUFACTURER, RAL] }
+sources: [din276:335, masterformat:07 46 00, uniclass:Pr_25_71_63, nahb]
+planSection: "9.2"

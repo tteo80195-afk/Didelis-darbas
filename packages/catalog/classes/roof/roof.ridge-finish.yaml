@@ -1,0 +1,12 @@
+id: roof.ridge-finish
+version: 1
+level: component
+parentClass: roof
+label: { lt: Kraigo apdaila, en: Ridge finish, de: Firstausbildung }
+priority: P0
+periods: [all]
+props:
+  type: { type: enum, values: [half-round, angular, vented, ceramic-with-ends], default: half-round }
+  color: { type: color, default: RAL8017, systems: [RAL] }
+sources: [din276:363, masterformat:07 72 00, uniclass:Pr_35_90_93]
+planSection: "8.9"

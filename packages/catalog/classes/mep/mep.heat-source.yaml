@@ -1,0 +1,58 @@
+id: mep.heat-source
+version: 1
+level: component
+parentClass: mep
+label: { lt: Šilumos šaltinis, en: Heat source, de: Wärmeerzeugung }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - heat-pump.air-water
+      - heat-pump.ground
+      - heat-pump.air-air
+      - gas-boiler.condensing
+      - { id: gas-boiler.old, periods: [pre1940, 1940-1959, 1960-1992] }
+      - solid-fuel-boiler
+      - pellet-boiler
+      - district-heating
+      - electric
+      - oil-boiler
+      - { id: stove-heating, periods: [pre1940, 1940-1959, 1960-1992] }
+      - { id: forced-air-furnace.gas, regions: [US] }
+      - { id: forced-air-furnace.electric, regions: [US] }
+      - hybrid
+    default: heat-pump.air-water
+    regionDefaults: { LT: heat-pump.air-water, DE: gas-boiler.condensing, US: forced-air-furnace.gas }
+    periodDefaults:
+      pre1940: stove-heating
+      1940-1959: stove-heating
+      1960-1992: solid-fuel-boiler
+      1993-2009: gas-boiler.condensing
+      2010+: heat-pump.air-water
+  outdoorUnit:
+    type: enum
+    values: [wall-bracket, ground-pad, roof, none]
+    default: ground-pad
+    visibleIf: "startsWith(type, 'heat-pump')"
+  power: { type: number, min: 2, max: 60, default: 8, unit: kW }
+sources:
+  - aruodas
+  - din276:421
+  - din276:413
+  - din276:554
+  - masterformat:23 52 00
+  - masterformat:23 81 00
+  - uniclass:Ss_60_40_36
+  - uniclass:Ss_60_40_37
+  - uniclass:Ss_60_40_15
+  - uniclass:Ss_55_20_34
+  - uniclass:Ss_55_20_33
+  - uniclass:Ss_60_40_84
+  - uniclass:Pr_60_60_08
+  - uniclass:Pr_60_60_10
+  - uniclass:Pr_70_60_37
+  - uniclass:Pr_60_60_83
+  - uniclass:Pr_60_60_38
+planSection: "11.1"

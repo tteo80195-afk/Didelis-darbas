@@ -1,0 +1,16 @@
+id: site-element.hedge
+version: 1
+level: component
+parentClass: site-element
+label: { lt: Gyvatvorė, en: Hedge, de: Hecke }
+priority: P2
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [thuja, spruce, hornbeam, privet, box, informal, beech, { id: lilac, periods: [pre1940, 1940-1959, 1960-1992] }]
+    default: thuja
+  height: { type: mm, min: 300, max: 4000, default: 1500 }
+  trimmed: { type: bool, default: true }
+sources: [din276:573, masterformat:32 93 00, uniclass:Ss_45_35_30, uniclass:Pr_45_30_80]
+planSection: "12.1"

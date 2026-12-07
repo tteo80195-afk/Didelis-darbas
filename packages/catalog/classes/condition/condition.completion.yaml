@@ -1,0 +1,11 @@
+id: condition.completion
+version: 1
+level: component
+parentClass: condition
+label: { lt: Baigtumas, en: Completion stage, de: Ausbaustufe }
+priority: P1
+periods: [all]
+props:
+  type: { type: enum, values: [foundation, shell, closed, partial-finish, finished], default: finished }
+sources: [aruodas]
+planSection: "13.1"

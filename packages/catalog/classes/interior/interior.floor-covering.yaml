@@ -1,0 +1,55 @@
+id: interior.floor-covering
+version: 1
+level: component
+parentClass: interior
+ifc: IfcCovering/FLOORING
+label: { lt: Grindų danga, en: Floor covering, de: Bodenbelag }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: parquet, material: material.wood.oak-parquet }
+      - { id: floorboards, material: material.wood.pine-floorboard-painted }
+      - { id: laminate, material: material.floor.laminate-oak }
+      - { id: vinyl, material: material.floor.vinyl-lvt-oak }
+      - { id: linoleum, material: material.floor.linoleum-soviet }
+      - { id: tile, material: material.tile.porcelain-grey-600 }
+      - { id: stone, material: material.stone.granite-grey }
+      - { id: terrazzo, material: material.floor.terrazzo-grey }
+      - { id: concrete, material: material.concrete.fair-faced }
+      - { id: microcement, material: material.render.microcement-grey }
+      - resin
+      - { id: carpet, material: material.floor.carpet-grey }
+      - { id: cork, material: material.floor.cork }
+      - { id: rubber, material: material.floor.rubber-black }
+      - { id: osb, material: material.board.osb3 }
+      - { id: engineered-board, material: material.wood.oak-plank-engineered }
+      - { id: mosaic-parquet, periods: [1960-1992], material: material.wood.mosaic-parquet-soviet }
+      - { id: marble, material: material.stone.marble-white }
+      - { id: clay-earth, periods: [pre1940], material: material.site.soil }
+    default: laminate
+    regionDefaults: { LT: laminate, DE: parquet, US: engineered-board }
+    periodDefaults: { pre1940: floorboards, 1940-1959: floorboards, 1960-1992: linoleum, 1993-2009: laminate, 2010+: vinyl }
+  color: { type: color, systems: [RAL, NCS, WOOD_STAIN, MANUFACTURER] }
+  condition: { type: enum, values: [new, worn, scratched, { id: squeaky, periods: [pre1940, 1940-1959, 1960-1992] }], default: new }
+sources:
+  - aruodas
+  - din276:353
+  - masterformat:09 60 00
+  - masterformat:09 64 00
+  - masterformat:09 65 00
+  - masterformat:09 66 00
+  - masterformat:09 68 00
+  - masterformat:09 62 00
+  - uniclass:Ss_30_42_72
+  - uniclass:Ss_30_42_32
+  - uniclass:Ss_30_42_56
+  - uniclass:Ss_30_42_90
+  - uniclass:Ss_30_42_54
+  - uniclass:Ss_30_42_30
+  - uniclass:Ss_30_20_90
+  - uniclass:Pr_35_57_71
+  - uniclass:Pr_35_57_11
+planSection: "10.2"

@@ -1,0 +1,25 @@
+id: mep.electrical.wiring-devices
+version: 1
+level: component
+parentClass: mep.electrical
+label: { lt: Jungikliai ir lizdai, en: Switches and sockets, de: Schalter und Steckdosen }
+priority: P2
+periods: [all]
+props:
+  series:
+    type: enum
+    values:
+      - white-standard
+      - flat-design
+      - black
+      - metal
+      - { id: retro-rotary, periods: [pre1940, 1940-1959, 1960-1992] }
+      - { id: us-decora, regions: [US] }
+    default: white-standard
+  socketType:
+    type: enum
+    values: [schuko-f, type-e, { id: nema-5-15, regions: [US] }]
+    default: schuko-f
+    regionDefaults: { LT: schuko-f, DE: schuko-f, US: nema-5-15 }
+sources: [din276:444, masterformat:26 27 00, uniclass:Ss_70_30_80]
+planSection: "11.4"

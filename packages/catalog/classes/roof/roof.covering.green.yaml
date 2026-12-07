@@ -1,0 +1,19 @@
+id: roof.covering.green
+version: 1
+level: variant
+parentClass: roof.covering
+ifc: IfcCovering/ROOFING
+label: { lt: Žalias stogas, en: Green roof, de: Gründach }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: sedum, material: material.roof.sedum }
+      - { id: grass, material: material.site.lawn }
+      - { id: turf-traditional, periods: [pre1940, 1940-1959, 1960-1992], material: material.roof.turf }
+    default: sedum
+  substrate: { type: mm, min: 50, max: 500, default: 80 }
+sources: [din276:363, masterformat:07 55 00, uniclass:Ss_45_40_47]
+planSection: "8.8"

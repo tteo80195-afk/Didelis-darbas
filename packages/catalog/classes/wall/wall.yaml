@@ -1,0 +1,20 @@
+id: wall
+version: 1
+level: element
+ifc: IfcWall
+elementKind: wall
+label: { lt: Siena, en: Wall, de: Wand }
+priority: P1
+periods: [all]
+props:
+  height: { type: mm, min: 2000, max: 6000, default: 2800 }
+  thickness:
+    type: mm
+    min: 80
+    max: 900
+    default: 450
+    label: { lt: Storis (iš sluoksnių), en: Thickness (from layers), de: Dicke (aus Schichten) }
+  loadBearing: { type: bool, default: true }
+  external: { type: bool, default: true }
+sources: [aruodas, din276:331, din276:341, masterformat:04 20 00, uniclass:Ss_25_13_50, ifc:IfcWall]
+planSection: "8.3"

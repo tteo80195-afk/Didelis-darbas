@@ -1,0 +1,25 @@
+id: roof.covering.steel-tile
+version: 1
+level: variant
+parentClass: roof.covering
+ifc: IfcCovering/ROOFING
+label: { lt: Metalo čerpių imitacija, en: Steel tile sheet, de: Stahlpfanne }
+priority: P0
+periods: [1993-2009, 2010+]
+regions: [LT]
+props:
+  profile: { type: enum, values: [classic, { id: modular, periods: [2010+] }], default: classic }
+  waveStep: { type: mm, min: 300, max: 400, default: 350 }
+  waveHeight: { type: mm, min: 15, max: 45, default: 25 }
+  sheetThickness: { type: mm, min: 0.4, max: 0.6, default: 0.5, step: 0.05 }
+  color: { type: color, default: RAL8017, systems: [RAL], regionDefaults: { LT: RAL8017 } }
+  coating:
+    type: enum
+    values: [polyester, matt-polyester, pural, pural-matt, granulated]
+    default: polyester
+    visibleIf: "profile != 'modular'"
+  condition: { type: enum, values: [new, weathered, mossy, faded, dented], default: new }
+rules:
+  - { when: "profile == 'modular'", set: { coating: [matt-polyester, pural, pural-matt] } }
+sources: [aruodas, din276:363, masterformat:07 41 00, uniclass:Pr_25_71_51]
+planSection: "8.8"

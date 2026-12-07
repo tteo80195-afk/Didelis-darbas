@@ -1,0 +1,42 @@
+id: roof.eave.detail
+version: 1
+level: component
+parentClass: roof.eave
+label: { lt: Karnizo detalė, en: Eave detail, de: Traufdetail }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - rafter-tails
+      - { id: rafter-tails.carved, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT] }
+      - boxed
+      - soffit.boards
+      - soffit.vented
+      - { id: concrete, periods: [pre1940, 1940-1959, 1960-1992] }
+      - parapet
+      - none
+    default: soffit.boards
+    regionDefaults: { US: soffit.vented }
+  rafterTailProfile:
+    type: enum
+    values: [square, angled, ogee, carved]
+    default: square
+    visibleIf: "startsWith(type, 'rafter-tails')"
+  rafterTailColor: { type: color, default: RAL9010, systems: [RAL, NCS, WOOD_STAIN], visibleIf: "startsWith(type, 'rafter-tails')" }
+  soffitMaterial:
+    type: enum
+    values:
+      - wood-boards
+      - { id: pvc-perforated, regions: [US] }
+      - { id: aluminium-perforated, regions: [US] }
+      - fibre-cement
+      - render
+      - metal
+    default: wood-boards
+    visibleIf: "startsWith(type, 'soffit') or type == 'boxed'"
+    regionDefaults: { US: aluminium-perforated }
+  soffitColor: { type: color, default: RAL9010, systems: [RAL, NCS, WOOD_STAIN] }
+sources: [aruodas, din276:363, masterformat:06 20 00, nahb]
+planSection: "8.6"

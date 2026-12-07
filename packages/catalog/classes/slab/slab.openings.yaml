@@ -1,0 +1,14 @@
+id: slab.openings
+version: 1
+level: component
+parentClass: slab
+label: { lt: Angos perdangose, en: Floor openings, de: Deckenöffnungen }
+priority: P1
+periods: [all]
+props:
+  type: { type: enum, values: [stairwell, double-height, chimney, attic-hatch], default: stairwell }
+  width: { type: mm, min: 300, max: 8000, default: 1000 }
+  length: { type: mm, min: 300, max: 12000, default: 3000 }
+  hatch: { type: enum, values: [folding-stair, cold-attic-hatch], default: folding-stair, visibleIf: "type == 'attic-hatch'" }
+sources: [din276:352, uniclass:Ss_30_30_30]
+planSection: "8.5"

@@ -1,0 +1,16 @@
+id: roof.covering.natural-slate
+version: 1
+level: variant
+parentClass: roof.covering
+ifc: IfcCovering/ROOFING
+label: { lt: Natūralus šiferis (skalūnas), en: Natural slate, de: Naturschiefer }
+priority: P0
+periods: [all]
+regions: [DE]
+props:
+  laying: { type: enum, values: [altdeutsch, rectangular, scale, wild], default: altdeutsch }
+  slateSize: { type: mm, min: 200, max: 600, default: 400 }
+  tone: { type: enum, values: [blue-black, grey, green, rust], default: blue-black }
+  condition: { type: enum, values: [new, weathered, mossy], default: new }
+sources: [din276:363, masterformat:07 31 00, uniclass:Ss_30_40_95]
+planSection: "8.8"

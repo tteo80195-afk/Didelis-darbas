@@ -1,0 +1,88 @@
+id: roof.shape
+version: 1
+level: component
+parentClass: roof
+ifc: IfcRoof
+label: { lt: Stogo forma, en: Roof shape, de: Dachform }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - flat.parapet
+      - flat.no-parapet
+      - mono-pitch
+      - gable
+      - hip
+      - pyramid
+      - { id: half-hip, regions: [DE, LT] }
+      - mansard.gambrel
+      - { id: gable.kick-eave, regions: [DE] }
+      - saltbox
+      - sawtooth
+      - barrel
+      - { id: dome, periods: [pre1940, 1940-1959, 1960-1992] }
+      - butterfly
+      - green
+      - combined
+    default: gable
+    regionDefaults: { LT: gable, DE: gable, US: gable }
+    periodDefaults: { pre1940: gable, 1940-1959: gable, 1960-1992: gable, 1993-2009: hip, 2010+: gable }
+  ridgeDirection:
+    type: enum
+    values: [along, across]
+    default: along
+    label: { lt: Kraigo kryptis, en: Ridge direction, de: Firstrichtung }
+  parapetHeight:
+    type: mm
+    min: 0
+    max: 1500
+    default: 300
+    label: { lt: Parapeto aukštis, en: Parapet height, de: Attikahöhe }
+    visibleIf: "startsWith(type, 'flat')"
+  mansardLowerPitch:
+    type: deg
+    min: 45
+    max: 80
+    default: 70
+    label: { lt: Apatinio šlaito nuolydis, en: Lower slope pitch, de: Neigung Unterdach }
+    visibleIf: "type == 'mansard.gambrel'"
+  mansardBreakHeight:
+    type: mm
+    min: 500
+    max: 4000
+    default: 1800
+    label: { lt: Lūžio aukštis, en: Break height, de: Knickhöhe }
+    visibleIf: "type == 'mansard.gambrel'"
+  kickPitchDelta:
+    type: deg
+    min: 3
+    max: 20
+    default: 8
+    label: { lt: Aufschiebling nuolydžio sumažėjimas, en: Kick-eave pitch reduction, de: Aufschiebling-Neigungsdifferenz }
+    visibleIf: "type == 'gable.kick-eave'"
+  halfHipHeight:
+    type: mm
+    min: 300
+    max: 3000
+    default: 1200
+    label: { lt: Nuskelto galo aukštis, en: Clipped-gable height, de: Walmhöhe }
+    visibleIf: "type == 'half-hip'"
+  asymmetry:
+    type: number
+    min: 0.2
+    max: 0.8
+    default: 0.35
+    label: { lt: Kraigo padėtis (dalis pločio), en: Ridge position (fraction of span), de: Firstlage }
+    visibleIf: "type == 'saltbox'"
+  barrelRise:
+    type: mm
+    min: 300
+    max: 4000
+    default: 1200
+    label: { lt: Skliauto pakilimas, en: Vault rise, de: Stichhöhe }
+    visibleIf: "type in [barrel, dome]"
+  sawtoothCount: { type: int, min: 2, max: 12, default: 3, visibleIf: "type == 'sawtooth'" }
+sources: [aruodas, din276:361, masterformat:06 17 00, uniclass:Ss_30_10_30, uniclass:Ss_30_10_50, ifc:IfcRoof]
+planSection: "8.6"

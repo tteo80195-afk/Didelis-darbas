@@ -1,0 +1,20 @@
+id: mep.rainwater
+version: 1
+level: component
+parentClass: mep
+label: { lt: Lietaus vanduo, en: Rainwater, de: Regenwasser }
+priority: P1
+periods: [all]
+props:
+  type: { type: enum, values: [to-ground, soakaway, storm-sewer, harvesting-tank, rain-barrel, swale], default: soakaway }
+  tankVolume: { type: int, min: 0, max: 20000, default: 3000, unit: l, visibleIf: "type == 'harvesting-tank'" }
+sources:
+  - din276:526
+  - masterformat:33 40 00
+  - uniclass:Ss_50_35_80
+  - uniclass:Ss_50_70_83
+  - uniclass:Ss_50_70_85
+  - uniclass:Ss_55_70_97
+  - uniclass:Ss_30_75_40
+  - uniclass:Ss_50_70_24
+planSection: "11.3"

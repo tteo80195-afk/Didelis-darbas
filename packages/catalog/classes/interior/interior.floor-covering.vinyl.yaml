@@ -1,0 +1,12 @@
+id: interior.floor-covering.vinyl
+version: 1
+level: variant
+parentClass: interior.floor-covering
+label: { lt: Vinilinė (LVT) danga, en: Vinyl (LVT), de: Vinylboden }
+priority: P1
+periods: [2010+]
+props:
+  format: { type: enum, values: [plank, tile, sheet], default: plank }
+  decor: { type: enum, values: [oak, concrete, stone, herringbone-oak], default: oak }
+sources: [masterformat:09 65 00, uniclass:Pr_35_57_71]
+planSection: "10.2"

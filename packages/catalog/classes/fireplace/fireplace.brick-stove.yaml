@@ -1,0 +1,13 @@
+id: fireplace.brick-stove
+version: 1
+level: variant
+parentClass: fireplace
+label: { lt: Mūrinė krosnis, en: Brick stove, de: Gemauerter Ofen }
+priority: P1
+periods: [pre1940, 1940-1959, 1960-1992]
+regions: [LT]
+props:
+  type: { type: enum, values: [plastered-whitewashed, exposed-brick, with-bench, bread-oven], default: plastered-whitewashed }
+  height: { type: mm, min: 1000, max: 3000, default: 2000 }
+sources: [aruodas, masterformat:04 57 00]
+planSection: "10.11"

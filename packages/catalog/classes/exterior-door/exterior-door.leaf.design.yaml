@@ -1,0 +1,28 @@
+id: exterior-door.leaf.design
+version: 1
+level: component
+parentClass: exterior-door
+label: { lt: Varčios dizainas, en: Door leaf design, de: Türblattgestaltung }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - flush
+      - grooved
+      - panel-2
+      - panel-4
+      - { id: panel-6, regions: [US] }
+      - boards.vertical
+      - boards.diagonal
+      - boards.herringbone
+      - glass-strip
+      - glass-round
+      - glass-full
+      - { id: stained-glass, periods: [pre1940, 1940-1959, 1960-1992] }
+      - { id: carved-historic, periods: [pre1940, 1940-1959, 1960-1992] }
+    default: flush
+  glass: { type: enum, values: [clear, frosted, patterned], default: frosted, visibleIf: "startsWith(type, 'glass')" }
+sources: [din276:334, uniclass:Pr_30_59_23, uniclass:Pr_25_71_42]
+planSection: "9.5"

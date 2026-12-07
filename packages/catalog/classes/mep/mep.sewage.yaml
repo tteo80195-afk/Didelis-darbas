@@ -1,0 +1,26 @@
+id: mep.sewage
+version: 1
+level: component
+parentClass: mep
+label: { lt: Nuotekos, en: Sewage, de: Abwasser }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [mains, septic-tank, biological-treatment, { id: cesspool, periods: [pre1940, 1940-1959, 1960-1992] }, infiltration]
+    default: mains
+  pump: { type: bool, default: false }
+sources:
+  - din276:411
+  - din276:551
+  - masterformat:22 13 00
+  - masterformat:33 36 00
+  - uniclass:Ss_50_30_04
+  - uniclass:Ss_50_35_08
+  - uniclass:Ss_50_35_10
+  - uniclass:Ss_50_35_06
+  - uniclass:Ss_50_70_60
+  - uniclass:Ss_50_70_05
+  - uniclass:Ss_50_75_98
+planSection: "11.3"

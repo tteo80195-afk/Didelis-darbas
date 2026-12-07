@@ -1,0 +1,27 @@
+id: window.glass
+version: 1
+level: component
+parentClass: window
+label: { lt: Stiklo tipas, en: Glass type, de: Glasart }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: clear, material: material.glass.float-clear }
+      - { id: frosted, material: material.glass.frosted }
+      - { id: patterned.rain, periods: [pre1940, 1940-1959, 1960-1992], material: material.glass.patterned-rain }
+      - { id: patterned.wave, periods: [pre1940, 1940-1959, 1960-1992], material: material.glass.patterned-rain }
+      - tinted
+      - mirrored
+      - solar-control
+      - laminated
+      - tempered
+      - heated
+      - integral-blinds
+      - { id: stained-glass, periods: [pre1940, 1940-1959, 1960-1992], material: material.glass.stained }
+    default: clear
+  extras: { type: enum, values: [laminated, tempered, solar-control, heated], multi: true }
+sources: [masterformat:08 80 00, uniclass:Pr_25_71_33]
+planSection: "9.4"

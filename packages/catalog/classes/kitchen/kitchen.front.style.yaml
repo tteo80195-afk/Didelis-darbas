@@ -1,0 +1,25 @@
+id: kitchen.front.style
+version: 1
+level: component
+parentClass: kitchen
+label: { lt: Fasadų stilius, en: Cabinet front style, de: Frontstil }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - handleless-gola
+      - flat-handles
+      - shaker
+      - classic-panel
+      - fluted
+      - slatted
+      - glass
+      - groove-grip
+      - { id: soviet-flat, periods: [1960-1992] }
+      - { id: nineties-wood-edge, periods: [1993-2009] }
+    default: flat-handles
+  handle: { type: enum, values: [bar, knob, profile-gola, push-open, cup], default: bar }
+sources: [masterformat:12 35 00]
+planSection: "10.7"

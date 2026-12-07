@@ -1,0 +1,16 @@
+id: outdoor-space.balcony
+version: 1
+level: component
+parentClass: outdoor-space
+label: { lt: Balkonas, en: Balcony, de: Balkon }
+priority: P0
+periods: [all]
+props:
+  type: { type: enum, values: [rc-cantilever, timber-brackets, timber-posts, steel-hung], default: rc-cantilever }
+  shape: { type: enum, values: [rectangular, semicircular, corner, full-facade], default: rectangular }
+  depth: { type: mm, min: 600, max: 3000, default: 1200 }
+  width: { type: mm, min: 1000, max: 15000, default: 3000 }
+  underside: { type: enum, values: [rendered, clad, exposed-concrete], default: rendered }
+  railing: { type: ref, classPrefix: outdoor-space.railing, default: outdoor-space.railing }
+sources: [aruodas, din276:351, masterformat:05 50 00, uniclass:Ss_30_12_64]
+planSection: "9.7"

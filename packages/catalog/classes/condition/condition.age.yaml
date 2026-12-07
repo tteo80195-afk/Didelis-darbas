@@ -1,0 +1,12 @@
+id: condition.age
+version: 1
+level: component
+parentClass: condition
+label: { lt: Amžius / dėvėjimasis, en: Age and wear, de: Alter und Abnutzung }
+priority: P1
+periods: [all]
+props:
+  type: { type: enum, values: [new, recent, used, old, very-old], default: new }
+  years: { type: int, min: 0, max: 200, default: 0 }
+sources: [aruodas, din276:395]
+planSection: "13.1"

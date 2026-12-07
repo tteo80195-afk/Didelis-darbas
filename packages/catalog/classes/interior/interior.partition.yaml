@@ -1,0 +1,57 @@
+id: interior.partition
+version: 1
+level: element
+parentClass: interior
+ifc: IfcWall/PARTITIONING
+elementKind: wall
+label: { lt: Pertvara, en: Partition, de: Innenwand }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: plasterboard.metal, material: material.board.plasterboard }
+      - { id: plasterboard.timber, material: material.board.plasterboard }
+      - { id: masonry, material: material.block.aac }
+      - { id: silicate-panel, periods: [1960-1992], regions: [LT], material: material.board.silicate-partition }
+      - { id: timber-boards, periods: [pre1940, 1940-1959, 1960-1992], material: material.wood.pine-natural }
+      - { id: log, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT], material: material.wood.log-pine }
+      - { id: glass.frameless, material: material.glass.float-clear }
+      - { id: glass.loft, material: material.glass.float-clear }
+      - shelving
+      - sliding-wall
+      - { id: stud-wall-us, regions: [US] }
+      - gypsum-block
+      - { id: clay-wattle, periods: [pre1940] }
+      - { id: glass-block, periods: [pre1940, 1940-1959, 1960-1992] }
+    default: plasterboard.metal
+    regionDefaults: { LT: masonry, DE: plasterboard.metal, US: stud-wall-us }
+  thickness: { type: mm, min: 50, max: 300, default: 100 }
+  acousticInsulation: { type: bool, default: true }
+  assembly: { type: string, default: assembly.wall.partition-plasterboard-100 }
+  masonryUnit:
+    type: enum
+    values:
+      - { id: brick-120, periods: [pre1940, 1940-1959, 1960-1992] }
+      - aac-100
+      - silicate-block-100
+      - ceramic-block-100
+      - { id: cinder-block, periods: [pre1940, 1940-1959, 1960-1992] }
+    default: aac-100
+    label: { lt: Mūro gaminiai, en: Masonry unit, de: Mauerstein }
+    visibleIf: "type == 'masonry'"
+sources:
+  - aruodas
+  - din276:342
+  - din276:346
+  - masterformat:09 21 00
+  - masterformat:09 22 00
+  - uniclass:Ss_25_10_30
+  - uniclass:Ss_25_12_65
+  - uniclass:Ss_25_13_35
+  - uniclass:Ss_25_13_33
+  - uniclass:Ss_25_12_70
+  - uniclass:Pr_20_93_33
+  - uniclass:Pr_25_71_35
+planSection: "10.1"

@@ -1,0 +1,325 @@
+materials:
+  - id: material.roof.clay-tile-natural-red
+    version: 1
+    label: { lt: "Keraminė čerpė, natūrali raudona", en: "Clay roof tile, natural red", de: "Tondachziegel, naturrot" }
+    category: roofing/clay-tile
+    periods: [all]
+    pbr: { baseColor: "#a24b2f", roughness: 0.75 }
+    proceduralParams:
+      pattern: pattern.roof-tile.aligned
+      unit: { w: 300, h: 340, d: 15 }
+      colorVariation: 0.18
+      mixPalette: ["#a24b2f", "#93422a", "#b45a37"]
+    physical: { densityKgM3: 1950, lambdaWmK: 1, fireClass: A1, unit: m2, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.roof.clay-tile-engobe-black
+    version: 1
+    label: { lt: "Keraminė čerpė, juoda angoba", en: "Clay roof tile, black engobe", de: "Tondachziegel, schwarz engobiert" }
+    category: roofing/clay-tile
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#26272a", roughness: 0.5 }
+    proceduralParams: { pattern: pattern.roof-tile.aligned, unit: { w: 300, h: 340, d: 15 }, colorVariation: 0.05 }
+    physical: { densityKgM3: 1950, lambdaWmK: 1, fireClass: A1, unit: m2, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.roof.clay-tile-engobe-brown
+    version: 1
+    label: { lt: "Keraminė čerpė, ruda angoba", en: "Clay roof tile, brown engobe", de: "Tondachziegel, braun engobiert" }
+    category: roofing/clay-tile
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#4e3226", roughness: 0.55 }
+    proceduralParams: { pattern: pattern.roof-tile.aligned, unit: { w: 300, h: 340, d: 15 }, colorVariation: 0.08 }
+    physical: { densityKgM3: 1950, lambdaWmK: 1, fireClass: A1, unit: m2, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.roof.clay-beaver-tail-red
+    version: 1
+    label: { lt: "Bebrauodegė keraminė čerpė, raudona", en: "Beaver-tail clay tile, red", de: "Biberschwanzziegel, rot" }
+    category: roofing/clay-tile
+    periods: [all]
+    regions: [DE, LT, GENERIC]
+    pbr: { baseColor: "#a8502f", roughness: 0.8 }
+    proceduralParams:
+      pattern: pattern.roof-tile.beaver-double
+      unit: { w: 180, h: 380, d: 14 }
+      colorVariation: 0.22
+      edgeWear: 0.2
+    physical: { densityKgM3: 1950, lambdaWmK: 1, fireClass: A1, unit: m2, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.roof.concrete-tile-graphite
+    version: 1
+    label: { lt: "Betoninė čerpė, grafitinė", en: "Concrete roof tile, graphite", de: "Betondachstein, graphit" }
+    category: roofing/concrete-tile
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#3e4144", roughness: 0.8 }
+    proceduralParams: { pattern: pattern.roof-tile.half-bond, unit: { w: 300, h: 345, d: 25 }, colorVariation: 0.05 }
+    physical: { densityKgM3: 2100, lambdaWmK: 1.5, fireClass: A1, unit: m2, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.roof.concrete-tile-red
+    version: 1
+    label: { lt: "Betoninė čerpė, raudona", en: "Concrete roof tile, red", de: "Betondachstein, rot" }
+    category: roofing/concrete-tile
+    periods: [1960-1992, 1993-2009, 2010+]
+    pbr: { baseColor: "#8c3a2b", roughness: 0.8 }
+    proceduralParams: { pattern: pattern.roof-tile.half-bond, unit: { w: 300, h: 345, d: 25 }, colorVariation: 0.06 }
+    physical: { densityKgM3: 2100, lambdaWmK: 1.5, fireClass: A1, unit: m2, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.roof.steel-tile-ral8017
+    version: 1
+    label: { lt: "Metalo čerpių imitacija, RAL 8017", en: "Steel tile sheet, RAL 8017", de: "Stahlpfannenblech, RAL 8017" }
+    category: roofing/steel-tile
+    periods: [1993-2009, 2010+]
+    regions: [LT, GENERIC]
+    pbr: { baseColor: "#45322e", roughness: 0.45 }
+    proceduralParams: { pattern: pattern.roof-tile.aligned, unit: { w: 183, h: 350, d: 25 } }
+    physical: { densityKgM3: 7850, lambdaWmK: 50, fireClass: A1, unit: m2, wastePct: 12 }
+    sources: [aruodas]
+  - id: material.roof.steel-tile-ral3009
+    version: 1
+    label: { lt: "Metalo čerpių imitacija, RAL 3009", en: "Steel tile sheet, RAL 3009", de: "Stahlpfannenblech, RAL 3009" }
+    category: roofing/steel-tile
+    periods: [1993-2009, 2010+]
+    regions: [LT, GENERIC]
+    pbr: { baseColor: "#642424", roughness: 0.45 }
+    proceduralParams: { pattern: pattern.roof-tile.aligned, unit: { w: 183, h: 350, d: 25 } }
+    physical: { densityKgM3: 7850, lambdaWmK: 50, fireClass: A1, unit: m2, wastePct: 12 }
+    sources: [aruodas]
+  - id: material.roof.steel-tile-ral3011
+    version: 1
+    label: { lt: "Metalo čerpių imitacija, RAL 3011", en: "Steel tile sheet, RAL 3011", de: "Stahlpfannenblech, RAL 3011" }
+    category: roofing/steel-tile
+    periods: [1993-2009, 2010+]
+    regions: [LT, GENERIC]
+    pbr: { baseColor: "#781f19", roughness: 0.45 }
+    proceduralParams: { pattern: pattern.roof-tile.aligned, unit: { w: 183, h: 350, d: 25 } }
+    physical: { densityKgM3: 7850, lambdaWmK: 50, fireClass: A1, unit: m2, wastePct: 12 }
+    sources: [aruodas]
+  - id: material.roof.steel-tile-ral7024
+    version: 1
+    label: { lt: "Metalo čerpių imitacija, RAL 7024", en: "Steel tile sheet, RAL 7024", de: "Stahlpfannenblech, RAL 7024" }
+    category: roofing/steel-tile
+    periods: [1993-2009, 2010+]
+    regions: [LT, GENERIC]
+    pbr: { baseColor: "#474a51", roughness: 0.7 }
+    proceduralParams: { pattern: pattern.roof-tile.aligned, unit: { w: 183, h: 350, d: 25 } }
+    physical: { densityKgM3: 7850, lambdaWmK: 50, fireClass: A1, unit: m2, wastePct: 12 }
+    sources: [aruodas]
+  - id: material.roof.steel-tile-ral9005
+    version: 1
+    label: { lt: "Metalo čerpių imitacija, RAL 9005", en: "Steel tile sheet, RAL 9005", de: "Stahlpfannenblech, RAL 9005" }
+    category: roofing/steel-tile
+    periods: [1993-2009, 2010+]
+    regions: [LT, GENERIC]
+    pbr: { baseColor: "#0e0e10", roughness: 0.45 }
+    proceduralParams: { pattern: pattern.roof-tile.aligned, unit: { w: 183, h: 350, d: 25 } }
+    physical: { densityKgM3: 7850, lambdaWmK: 50, fireClass: A1, unit: m2, wastePct: 12 }
+    sources: [aruodas]
+  - id: material.roof.standing-seam-anthracite
+    version: 1
+    label:
+      lt: "Stačiųjų siūlių skarda, antracitas RAL 7016"
+      en: "Standing seam steel, anthracite RAL 7016"
+      de: "Stehfalzblech, anthrazit RAL 7016"
+    category: roofing/standing-seam
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#383e42", roughness: 0.5 }
+    proceduralParams: { pattern: pattern.board.vertical, unit: { w: 500, h: 6000, d: 25 } }
+    physical: { densityKgM3: 7850, lambdaWmK: 50, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.roof.asbestos-slate-grey
+    version: 1
+    label:
+      lt: "Asbestcementinis banguotas šiferis, pilkas"
+      en: "Asbestos-cement corrugated sheet, grey"
+      de: "Asbestzement-Wellplatte, grau"
+    category: roofing/fibre-cement
+    periods: [pre1940, 1940-1959, 1960-1992]
+    regions: [LT]
+    pbr: { baseColor: "#9c9b95", roughness: 0.9 }
+    proceduralParams:
+      pattern: pattern.roof-tile.aligned
+      unit: { w: 1130, h: 1750, d: 6 }
+      jointMm: 0
+      colorVariation: 0.15
+      edgeWear: 0.2
+    physical: { densityKgM3: 1750, lambdaWmK: 0.35, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.roof.asbestos-slate-mossy
+    version: 1
+    label:
+      lt: Asbestcementinis šiferis su samanomis ir kerpėmis
+      en: Asbestos-cement sheet with moss and lichen
+      de: "Asbestzement-Wellplatte, vermoost"
+    category: roofing/fibre-cement
+    periods: [pre1940, 1940-1959, 1960-1992]
+    regions: [LT]
+    pbr: { baseColor: "#7c7d6c", roughness: 0.95 }
+    proceduralParams:
+      pattern: pattern.roof-tile.aligned
+      unit: { w: 1130, h: 1750, d: 6 }
+      jointMm: 0
+      colorVariation: 0.45
+      edgeWear: 0.5
+      mixPalette: ["#9c9b95", "#5f6a3c", "#b5b08a", "#6d6b60"]
+    physical: { densityKgM3: 1750, lambdaWmK: 0.35, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.roof.fibre-cement-slate
+    version: 1
+    label: { lt: "Fibrocemento skalos, rombinės", en: "Fibre-cement slates, rhombic", de: Faserzement-Rhombusschindeln }
+    category: roofing/fibre-cement
+    periods: [all]
+    pbr: { baseColor: "#4a4d50", roughness: 0.75 }
+    proceduralParams: { pattern: pattern.tile.diagonal, unit: { w: 400, h: 400, d: 4 }, colorVariation: 0.05 }
+    physical: { densityKgM3: 1850, lambdaWmK: 0.4, fireClass: "A2-s1,d0", unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.roof.bitumen-shingle-brown
+    version: 1
+    label: { lt: "Bituminės čerpės (gontai), rudos", en: "Bitumen shingles, brown", de: "Bitumenschindeln, braun" }
+    category: roofing/bitumen-shingle
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#5b3d2e", roughness: 0.95 }
+    proceduralParams: { pattern: pattern.roof-tile.half-bond, unit: { w: 1000, h: 335 }, colorVariation: 0.12 }
+    physical: { densityKgM3: 1200, lambdaWmK: 0.17, fireClass: E, unit: m2, wastePct: 12 }
+    sources: [aruodas]
+  - id: material.roof.bitumen-shingle-red
+    version: 1
+    label: { lt: "Bituminės čerpės (gontai), raudonos", en: "Bitumen shingles, red", de: "Bitumenschindeln, rot" }
+    category: roofing/bitumen-shingle
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#7d3428", roughness: 0.95 }
+    proceduralParams: { pattern: pattern.roof-tile.half-bond, unit: { w: 1000, h: 335 }, colorVariation: 0.12 }
+    physical: { densityKgM3: 1200, lambdaWmK: 0.17, fireClass: E, unit: m2, wastePct: 12 }
+    sources: [aruodas]
+  - id: material.roof.asphalt-shingle-weathered-wood
+    version: 1
+    label:
+      lt: Architektūrinės asfalto čerpės „Weathered Wood“
+      en: "Architectural asphalt shingles, weathered wood"
+      de: "Architektur-Bitumenschindeln, Weathered Wood"
+    category: roofing/bitumen-shingle
+    periods: [all]
+    regions: [US]
+    pbr: { baseColor: "#6e6559", roughness: 0.95 }
+    proceduralParams:
+      pattern: pattern.roof-tile.half-bond
+      unit: { w: 1000, h: 333 }
+      colorVariation: 0.3
+      mixPalette: ["#5b5248", "#7f7567", "#4a443d", "#8a7f70"]
+    physical: { densityKgM3: 1200, lambdaWmK: 0.17, fireClass: E, unit: m2, wastePct: 12 }
+    sources: [nahb]
+  - id: material.roof.asphalt-shingle-charcoal
+    version: 1
+    label:
+      lt: "Trijų liežuvių asfalto čerpės, antracitinės"
+      en: "3-tab asphalt shingles, charcoal"
+      de: "3-Tab-Bitumenschindeln, anthrazit"
+    category: roofing/bitumen-shingle
+    periods: [all]
+    regions: [US]
+    pbr: { baseColor: "#3b3b3c", roughness: 0.95 }
+    proceduralParams: { pattern: pattern.roof-tile.half-bond, unit: { w: 1000, h: 333 }, colorVariation: 0.12 }
+    physical: { densityKgM3: 1200, lambdaWmK: 0.17, fireClass: E, unit: m2, wastePct: 12 }
+    sources: [nahb]
+  - id: material.roof.bitumen-corrugated-red
+    version: 1
+    label:
+      lt: "Bitumo banguoti lakštai (Ondulino tipo), raudoni"
+      en: "Corrugated bitumen sheet, red"
+      de: "Bitumenwellplatte, rot"
+    category: roofing/bitumen-corrugated
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#7a2e24", roughness: 0.85 }
+    proceduralParams: { pattern: pattern.roof-tile.aligned, unit: { w: 950, h: 2000, d: 3 } }
+    physical: { densityKgM3: 1000, lambdaWmK: 0.2, fireClass: E, unit: m2, wastePct: 12 }
+    sources: [aruodas]
+  - id: material.roof.natural-slate
+    version: 1
+    label: { lt: Natūralus skalūno šiferis, en: Natural slate, de: Naturschiefer }
+    category: roofing/slate
+    periods: [all]
+    regions: [DE, GENERIC]
+    pbr: { baseColor: "#3b3f46", roughness: 0.7 }
+    proceduralParams: { pattern: pattern.roof-tile.half-bond, unit: { w: 300, h: 400, d: 6 }, colorVariation: 0.1 }
+    physical: { densityKgM3: 2800, lambdaWmK: 2.2, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [plan:16.1]
+  - id: material.roof.wood-shingle-aspen
+    version: 1
+    label: { lt: Medinės skalos (drebulės malksnos), en: Aspen wood shingles, de: Espenschindeln }
+    category: roofing/wood-shingle
+    periods: [pre1940, 1940-1959, 1960-1992, 2010+]
+    regions: [LT, GENERIC]
+    pbr: { baseColor: "#b7a58a", roughness: 0.9 }
+    proceduralParams: { pattern: pattern.roof-tile.half-bond, unit: { w: 120, h: 450, d: 6 }, colorVariation: 0.25, edgeWear: 0.3 }
+    physical: { densityKgM3: 420, lambdaWmK: 0.12, fireClass: E, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.roof.reed-thatch
+    version: 1
+    label: { lt: Nendrių stogas, en: Reed thatch, de: Reetdach }
+    category: roofing/thatch
+    periods: [all]
+    regions: [LT, DE]
+    pbr: { baseColor: "#a08a5c", roughness: 1 }
+    proceduralParams: { colorVariation: 0.2 }
+    physical: { densityKgM3: 120, lambdaWmK: 0.09, fireClass: E, unit: m2, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.roof.straw-thatch
+    version: 1
+    label: { lt: Šiaudų stogas, en: Straw thatch, de: Strohdach }
+    category: roofing/thatch
+    periods: [pre1940, 1940-1959, 1960-1992]
+    regions: [LT, DE]
+    pbr: { baseColor: "#b49b62", roughness: 1 }
+    proceduralParams: { colorVariation: 0.25, edgeWear: 0.4 }
+    physical: { densityKgM3: 100, lambdaWmK: 0.08, fireClass: F, unit: m2, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.roof.roofing-felt
+    version: 1
+    label: { lt: Ruberoidas, en: Roofing felt, de: Bitumendachbahn (Dachpappe) }
+    category: roofing/felt
+    periods: [pre1940, 1940-1959, 1960-1992]
+    pbr: { baseColor: "#2f2f30", roughness: 0.8 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 1000, h: 10000 } }
+    physical: { densityKgM3: 1100, lambdaWmK: 0.23, fireClass: E, unit: m2, wastePct: 12 }
+    sources: [aruodas]
+  - id: material.roof.polycarbonate-clear
+    version: 1
+    label: { lt: "Polikarbonatas, skaidrus", en: "Polycarbonate sheet, clear", de: "Polycarbonatplatte, klar" }
+    category: roofing/polycarbonate
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#dfe8ec", roughness: 0.1, opacity: 0.35 }
+    physical: { densityKgM3: 1200, lambdaWmK: 0.2, fireClass: "B-s1,d0", unit: m2, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.roof.polycarbonate-opal
+    version: 1
+    label: { lt: "Polikarbonatas, opalinis", en: "Polycarbonate sheet, opal", de: "Polycarbonatplatte, opal" }
+    category: roofing/polycarbonate
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#eef0ef", roughness: 0.2, opacity: 0.7 }
+    physical: { densityKgM3: 1200, lambdaWmK: 0.2, fireClass: "B-s1,d0", unit: m2, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.roof.sedum
+    version: 1
+    label: { lt: Ekstensyvus žaliasis stogas (sedum), en: Extensive green roof (sedum), de: Extensivbegrünung (Sedum) }
+    category: roofing/green
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#5f7a3a", roughness: 1 }
+    proceduralParams: { colorVariation: 0.35, mixPalette: ["#5f7a3a", "#8a7a3c", "#9a4f4a", "#4f6b33"] }
+    physical: { densityKgM3: 1000, lambdaWmK: 0.5, unit: m2, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.roof.turf
+    version: 1
+    label: { lt: Velėnos stogas, en: Turf roof, de: Grassodendach }
+    category: roofing/green
+    periods: [pre1940, 1940-1959, 1960-1992]
+    regions: [LT, GENERIC]
+    pbr: { baseColor: "#556b2f", roughness: 1 }
+    proceduralParams: { colorVariation: 0.3 }
+    physical: { densityKgM3: 1600, lambdaWmK: 1.2, unit: m2, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.roof.solar-tile-black
+    version: 1
+    label: { lt: "Saulės čerpė, juoda", en: "Solar roof tile, black", de: "Solardachziegel, schwarz" }
+    category: roofing/solar
+    periods: [2010+]
+    pbr: { baseColor: "#15181d", roughness: 0.15 }
+    proceduralParams: { pattern: pattern.roof-tile.aligned, unit: { w: 430, h: 360, d: 30 } }
+    physical: { densityKgM3: 2400, lambdaWmK: 1, fireClass: "A2-s1,d0", unit: m2, wastePct: 5 }
+    sources: [aruodas]

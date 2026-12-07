@@ -1,0 +1,11 @@
+id: bathroom.accessories
+version: 1
+level: component
+parentClass: bathroom
+label: { lt: Vonios aksesuarai, en: Bathroom accessories, de: Badaccessoires }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [toilet-roll-holder, towel-hooks, shelf, grab-bars, soap-dispenser, laundry-basket], multi: true }
+sources: [masterformat:10 28 00, uniclass:Pr_40_20_76, uniclass:Pr_40_70_22]
+planSection: "10.8"

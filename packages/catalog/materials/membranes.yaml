@@ -1,0 +1,73 @@
+materials:
+  - id: material.membrane.bitumen-sbs
+    version: 1
+    label: { lt: SBS modifikuoto bitumo prilydoma danga, en: SBS-modified bitumen membrane, de: Bitumen-Schweißbahn (SBS) }
+    category: membrane/bitumen
+    periods: [all]
+    pbr: { baseColor: "#2b2b2c", roughness: 0.85 }
+    physical: { densityKgM3: 1100, lambdaWmK: 0.23, fireClass: E, unit: m2, wastePct: 15 }
+    sources: [aruodas]
+  - id: material.membrane.pvc-roofing
+    version: 1
+    label: { lt: "PVC stogo membrana, šviesiai pilka", en: "PVC roofing membrane, light grey", de: "PVC-Dachbahn, lichtgrau" }
+    category: membrane/pvc
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#b9bcbd", roughness: 0.6 }
+    physical: { densityKgM3: 1350, lambdaWmK: 0.16, fireClass: E, unit: m2, wastePct: 15 }
+    sources: [aruodas]
+  - id: material.membrane.tpo
+    version: 1
+    label: { lt: "TPO stogo membrana, balta", en: "TPO roofing membrane, white", de: "TPO-Dachbahn, weiß" }
+    category: membrane/tpo
+    periods: [2010+]
+    pbr: { baseColor: "#e6e7e3", roughness: 0.6 }
+    physical: { densityKgM3: 950, lambdaWmK: 0.22, fireClass: E, unit: m2, wastePct: 15 }
+    sources: [aruodas]
+  - id: material.membrane.epdm
+    version: 1
+    label: { lt: EPDM membrana, en: EPDM membrane, de: EPDM-Dachbahn }
+    category: membrane/epdm
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#232323", roughness: 0.8 }
+    physical: { densityKgM3: 1150, lambdaWmK: 0.25, fireClass: E, unit: m2, wastePct: 15 }
+    sources: [aruodas]
+  - id: material.membrane.vapour-barrier-pe
+    version: 1
+    label: { lt: Garo izoliacinė plėvelė (PE), en: Polyethylene vapour barrier, de: PE-Dampfsperre }
+    category: membrane/vapour-barrier
+    periods: [1960-1992, 1993-2009, 2010+]
+    pbr: { baseColor: "#d8dde0", roughness: 0.4, opacity: 0.6 }
+    physical: { densityKgM3: 920, lambdaWmK: 0.33, fireClass: E, unit: m2, wastePct: 15 }
+    sources: [aruodas]
+  - id: material.membrane.diffusion-roof
+    version: 1
+    label: { lt: Difuzinė stogo plėvelė, en: Vapour-permeable roof underlay, de: Diffusionsoffene Unterdeckbahn }
+    category: membrane/underlay
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#8a9096", roughness: 0.7 }
+    physical: { densityKgM3: 600, lambdaWmK: 0.22, fireClass: E, unit: m2, wastePct: 15 }
+    sources: [aruodas]
+  - id: material.membrane.housewrap
+    version: 1
+    label: { lt: Vėjo izoliacinė plėvelė (housewrap), en: Housewrap (weather-resistive barrier), de: Winddichtungsbahn (Housewrap) }
+    category: membrane/wind-barrier
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#f2f2ef", roughness: 0.6 }
+    physical: { densityKgM3: 400, lambdaWmK: 0.3, fireClass: E, unit: m2, wastePct: 15 }
+    sources: [aruodas]
+  - id: material.membrane.bitumen-dpc
+    version: 1
+    label: { lt: Bituminė hidroizoliacija, en: Bituminous damp-proofing, de: Bitumenabdichtung }
+    category: membrane/bitumen
+    periods: [all]
+    pbr: { baseColor: "#1f1f1f", roughness: 0.8 }
+    physical: { densityKgM3: 1100, lambdaWmK: 0.23, fireClass: E, unit: m2, wastePct: 15 }
+    sources: [aruodas]
+  - id: material.membrane.dimpled-hdpe
+    version: 1
+    label: { lt: Iškilioji drenažo membrana (HDPE), en: Dimpled HDPE drainage membrane, de: Noppenbahn (HDPE) }
+    category: membrane/drainage
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#2a2a2a", roughness: 0.6 }
+    physical: { densityKgM3: 950, lambdaWmK: 0.4, fireClass: E, unit: m2, wastePct: 15 }
+    sources: [aruodas]

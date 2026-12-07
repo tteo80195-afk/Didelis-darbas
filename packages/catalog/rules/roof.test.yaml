@@ -1,0 +1,62 @@
+tests:
+  - name: reed at 45 degrees is fine
+    rule: roof.thatch.min-pitch
+    input: { covering: "roof.covering.thatch.reed@1", slopeDeg: 45 }
+    expect: { pass: true }
+  - name: straw at 30 degrees warns
+    rule: roof.thatch.min-pitch
+    input: { covering: "roof.covering.thatch.straw@1", slopeDeg: 30 }
+    expect: { pass: false }
+  - name: steel tiles at 15 degrees are not affected
+    rule: roof.thatch.min-pitch
+    input: { covering: "roof.covering.steel-tile.classic@1", slopeDeg: 15 }
+    expect: { pass: true }
+  - name: steel tile at 30 degrees
+    rule: roof.steel-tile.min-pitch
+    input: { covering: roof.covering.steel-tile, slopeDeg: 30 }
+    expect: { pass: true }
+  - name: steel tile at 10 degrees warns
+    rule: roof.steel-tile.min-pitch
+    input: { covering: roof.covering.steel-tile, slopeDeg: 10 }
+    expect: { pass: false }
+  - name: clay tile at 40 degrees
+    rule: roof.clay-tile.min-pitch
+    input: { covering: roof.covering.tile.clay, slopeDeg: 40 }
+    expect: { pass: true }
+  - name: clay tile at 15 degrees warns
+    rule: roof.clay-tile.min-pitch
+    input: { covering: roof.covering.tile.clay, slopeDeg: 15 }
+    expect: { pass: false }
+  - name: shingles at 25 degrees
+    rule: roof.bitumen-shingle.min-pitch
+    input: { covering: roof.covering.bitumen-shingle, slopeDeg: 25 }
+    expect: { pass: true }
+  - name: shingles at 8 degrees warn
+    rule: roof.bitumen-shingle.min-pitch
+    input: { covering: roof.covering.bitumen-shingle, slopeDeg: 8 }
+    expect: { pass: false }
+  - name: asphalt at 6:12
+    rule: roof.asphalt-shingle.irc-min-slope
+    input: { covering: roof.covering.asphalt-shingle, slopeDeg: 26.57 }
+    expect: { pass: true }
+  - name: asphalt at 1:12 warns
+    rule: roof.asphalt-shingle.irc-min-slope
+    input: { covering: roof.covering.asphalt-shingle, slopeDeg: 4.76 }
+    expect: { pass: false }
+  - name: "flat roof with 2.5 % fall"
+    rule: roof.flat.min-fall
+    input: { shape: flat.parapet, fallPct: 2.5 }
+    expect: { pass: true }
+  - name: "flat roof with 1 % fall warns"
+    rule: roof.flat.min-fall
+    input: { shape: flat.no-parapet, fallPct: 1 }
+    expect: { pass: false }
+  - { name: gable roof is not checked, rule: roof.flat.min-fall, input: { shape: gable, fallPct: 0 }, expect: { pass: true } }
+  - name: gable 8 m span at 45 degrees
+    rule: roof.gable.ridge-height
+    input: { shape: gable, eaveHeight: 3000, span: 8000, slopeDeg: 45 }
+    expect: { derived: { ridgeHeight: 7000 } }
+  - name: gable 10 m span at 30 degrees
+    rule: roof.gable.ridge-height
+    input: { shape: gable, eaveHeight: 2800, span: 10000, slopeDeg: 30 }
+    expect: { derived: { ridgeHeight: 5686.751345948129 } }

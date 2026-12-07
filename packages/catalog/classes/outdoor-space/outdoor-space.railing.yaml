@@ -1,0 +1,35 @@
+id: outdoor-space.railing
+version: 1
+level: component
+parentClass: outdoor-space
+label: { lt: Turėklai, en: Railing, de: Geländer }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - glass.handrail
+      - glass.channel
+      - vertical-bars
+      - cable-rail
+      - { id: wrought, material: material.metal.wrought-iron-black }
+      - wood-balusters
+      - panels.perforated
+      - panels.hpl
+      - masonry-parapet
+      - { id: carved-boards, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT] }
+    default: vertical-bars
+  height: { type: mm, min: 600, max: 1200, default: 1000 }
+  balusterGap: { type: mm, min: 50, max: 200, default: 100 }
+  handrail: { type: enum, values: [wood, metal, none], default: metal }
+  color: { type: color, default: RAL7016, systems: [RAL, WOOD_STAIN] }
+sources:
+  - din276:359
+  - masterformat:05 52 00
+  - uniclass:Ss_25_60_05
+  - uniclass:Pr_20_76_06
+  - uniclass:Pr_25_30_36
+  - uniclass:Pr_20_29_34
+  - uniclass:Pr_20_76_52
+planSection: "9.7"

@@ -1,0 +1,15 @@
+id: garage-door.surface
+version: 1
+level: component
+parentClass: garage-door
+label: { lt: Vartų paviršius, en: Garage door surface, de: Torblattoberfläche }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [smooth, ribbed.m, ribbed.l, { id: cassette, regions: [US] }, woodgrain, windows, glass, clad-flush]
+    default: ribbed.m
+    regionDefaults: { US: cassette }
+sources: [masterformat:08 36 00]
+planSection: "9.6"

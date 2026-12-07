@@ -1,0 +1,20 @@
+id: window.frame.profile
+version: 1
+level: component
+parentClass: window.frame
+label: { lt: Rėmo profilis, en: Frame profile, de: Rahmenprofil }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - square
+      - chamfered
+      - rounded
+      - { id: historic-ogee, periods: [pre1940, 1940-1959, 1960-1992] }
+      - minimal-hidden-sash
+      - slim-alu
+    default: square
+sources: [din276:334, masterformat:08 50 00]
+planSection: "9.4"

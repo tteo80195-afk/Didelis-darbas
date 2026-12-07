@@ -1,0 +1,25 @@
+id: outdoor-space.cover
+version: 1
+level: component
+parentClass: outdoor-space
+label: { lt: Terasos stogas / pavėsis, en: Terrace cover, de: Terrassenüberdachung }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - none
+      - extended-roof
+      - canopy.glass
+      - canopy.polycarbonate
+      - canopy.timber
+      - pergola.timber
+      - pergola.louvered-alu
+      - awning
+      - side-walls
+      - glass-room
+      - shade-sail
+    default: none
+sources: [din276:545, masterformat:10 73 00, uniclass:Ss_25_50_05, uniclass:Pr_20_65_78, uniclass:Ss_30_40_90, uniclass:Pr_25_57_90]
+planSection: "9.7"

@@ -1,0 +1,12 @@
+id: site.season
+version: 1
+level: component
+parentClass: site
+label: { lt: Metų laikas, en: Season, de: Jahreszeit }
+priority: P1
+periods: [all]
+props:
+  type: { type: enum, values: [spring-bloom, summer, autumn, winter-snow], default: summer }
+  snowDepth: { type: mm, min: 0, max: 1000, default: 200, visibleIf: "type == 'winter-snow'" }
+sources: [aruodas]
+planSection: "8.1"

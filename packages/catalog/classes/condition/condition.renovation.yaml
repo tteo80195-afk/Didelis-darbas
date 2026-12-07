@@ -1,0 +1,12 @@
+id: condition.renovation
+version: 1
+level: component
+parentClass: condition
+label: { lt: Renovacija, en: Renovation, de: Sanierung }
+priority: P1
+periods: [all]
+props:
+  type: { type: enum, values: [none, windows-replaced, roof-replaced, facade-insulated, heating-replaced, full], multi: true }
+  year: { type: int, min: 1950, max: 2035, default: 2015 }
+sources: [aruodas, din276:395, uniclass:Ss_20_70_65, uniclass:Ss_20_05_90]
+planSection: "13.3"

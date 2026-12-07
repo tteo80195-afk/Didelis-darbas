@@ -1,0 +1,20 @@
+id: bathroom.bathtub
+version: 1
+level: component
+parentClass: bathroom
+label: { lt: Vonia, en: Bathtub, de: Badewanne }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [built-in, freestanding.modern, freestanding.clawfoot, corner, asymmetric, whirlpool, cast-iron, none]
+    default: built-in
+  length: { type: mm, min: 1200, max: 2000, default: 1700 }
+  panel:
+    type: enum
+    values: [tiled, acrylic, none]
+    default: tiled
+    visibleIf: "type in [built-in, corner, asymmetric, whirlpool]"
+sources: [din276:412, masterformat:22 41 00, uniclass:Pr_40_20_06]
+planSection: "10.8"

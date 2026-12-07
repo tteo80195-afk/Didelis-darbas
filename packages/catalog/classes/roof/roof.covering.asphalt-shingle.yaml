@@ -1,0 +1,22 @@
+id: roof.covering.asphalt-shingle
+version: 1
+level: variant
+parentClass: roof.covering
+ifc: IfcCovering/ROOFING
+label: { lt: Asfalto čerpės (JAV), en: Asphalt shingles, de: Asphaltschindeln (US) }
+priority: P0
+periods: [all]
+regions: [US]
+props:
+  type:
+    type: enum
+    values:
+      - { id: 3tab, material: material.roof.asphalt-shingle-charcoal }
+      - { id: architectural, material: material.roof.asphalt-shingle-weathered-wood }
+      - designer
+    default: architectural
+  tone: { type: enum, values: [weathered-wood, charcoal, driftwood, onyx-black, estate-grey, barkwood], default: weathered-wood }
+  exposure: { type: mm, min: 125, max: 145, default: 143 }
+  condition: { type: enum, values: [new, weathered, mossy, curled, missing-tabs], default: new }
+sources: [masterformat:07 31 00, uniclass:Ss_30_40_95, nahb, irc]
+planSection: "8.8"

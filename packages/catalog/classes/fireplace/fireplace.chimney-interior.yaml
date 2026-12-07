@@ -1,0 +1,11 @@
+id: fireplace.chimney-interior
+version: 1
+level: component
+parentClass: fireplace
+label: { lt: Dūmtraukis viduje, en: Interior chimney, de: Schornstein innen }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [masonry-rendered, steel-visible, boxed], default: masonry-rendered }
+sources: [din276:429, masterformat:04 57 00, masterformat:23 51 00, uniclass:Ss_65_40_33]
+planSection: "10.11"

@@ -1,0 +1,93 @@
+id: facade.finish
+version: 1
+level: component
+parentClass: facade
+ifc: IfcCovering/CLADDING
+label: { lt: Fasado apdaila, en: Facade finish, de: Fassadenbekleidung }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: brick.face-red, material: material.brick.face-red }
+      - { id: brick.clinker-red, material: material.brick.clinker-red }
+      - { id: brick.clinker-brown, material: material.brick.clinker-brown }
+      - { id: brick.clinker-anthracite, material: material.brick.clinker-anthracite }
+      - { id: brick.clinker-sand, material: material.brick.clinker-sand }
+      - { id: brick.handform, material: material.brick.handform-red-brown }
+      - { id: brick.reclaimed, periods: [pre1940, 1940-1959, 1960-1992], material: material.brick.handmade-reclaimed-red }
+      - { id: brick.silicate, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT], material: material.brick.silicate-white }
+      - id: brick.soviet-red-common
+        periods: [pre1940, 1940-1959, 1960-1992]
+        regions: [LT]
+        material: material.brick.soviet-red-common
+      - { id: brick.long-format, material: material.brick.long-format-grey }
+      - { id: brick.slips, material: material.brick.slip-red }
+      - { id: brick.thin-brick-us, regions: [US], material: material.brick.us-modular-red }
+      - { id: render.mineral, material: material.render.mineral-white }
+      - { id: render.silicone, material: material.render.silicone-white }
+      - { id: render.silicone-dark, material: material.render.silicone-dark-grey }
+      - { id: render.scraped, material: material.render.scraped-white }
+      - id: render.pebbledash
+        periods: [pre1940, 1940-1959, 1960-1992]
+        regions: [LT]
+        material: material.render.pebbledash-grey
+      - { id: render.lime, periods: [pre1940, 1940-1959, 1960-1992], material: material.render.lime-ochre }
+      - { id: render.cement, periods: [pre1940, 1940-1959, 1960-1992], material: material.render.cement-grey }
+      - { id: render.stucco-us, regions: [US], material: material.render.stucco-us }
+      - { id: wood.painted-red, regions: [LT], material: material.wood.pine-board-painted-red }
+      - { id: wood.painted-yellow, regions: [LT], material: material.wood.pine-board-painted-yellow }
+      - { id: wood.painted-green, regions: [LT], material: material.wood.pine-board-painted-green }
+      - { id: wood.painted-white, material: material.wood.pine-board-painted-white }
+      - { id: wood.painted-blue, regions: [LT], material: material.wood.pine-board-painted-blue }
+      - { id: wood.natural-grey, material: material.wood.pine-weathered-grey }
+      - { id: wood.larch, material: material.wood.larch-natural }
+      - { id: wood.thermo, material: material.wood.thermo-pine }
+      - { id: wood.charred, periods: [2010+], material: material.wood.charred }
+      - { id: wood.cedar, regions: [US], material: material.wood.cedar-red }
+      - { id: wood.log, material: material.wood.log-pine }
+      - { id: fibre-cement.panel, material: material.fibre-cement.panel-grey }
+      - { id: fibre-cement.lap, material: material.fibre-cement.lap-white }
+      - { id: vinyl.white, regions: [US, LT], material: material.vinyl.siding-white }
+      - { id: vinyl.beige, regions: [US, LT], material: material.vinyl.siding-beige }
+      - { id: vinyl.grey, regions: [US, LT], material: material.vinyl.siding-grey }
+      - { id: metal.standing-seam, material: material.roof.standing-seam-anthracite }
+      - { id: metal.corten, material: material.metal.corten }
+      - { id: metal.trapezoid, material: material.metal.steel-galvanized }
+      - { id: metal.aluminium, material: material.metal.aluminium-anodised }
+      - { id: hpl.wood-decor, material: material.hpl.wood-decor }
+      - { id: stone.granite, material: material.stone.granite-grey }
+      - { id: stone.fieldstone, periods: [pre1940, 1940-1959, 1960-1992], material: material.stone.fieldstone }
+      - { id: stone.limestone, material: material.stone.limestone-dolomite }
+      - { id: stone.sandstone, material: material.stone.sandstone }
+      - { id: stone.manufactured, material: material.stone.manufactured }
+      - { id: unfinished.eps, material: material.insulation.eps-white }
+      - { id: unfinished.wool, material: material.insulation.stone-wool-facade }
+      - { id: unfinished.housewrap, material: material.membrane.housewrap }
+      - { id: unfinished.osb, material: material.board.osb3 }
+      - { id: unfinished.bare-blocks, material: material.block.ceramic }
+      - { id: concrete.fair-faced, material: material.concrete.fair-faced }
+      - { id: concrete.grc-panel, periods: [2010+], material: material.concrete.fair-faced }
+    default: render.silicone
+    regionDefaults: { LT: render.silicone, DE: render.mineral, US: vinyl.white }
+    periodDefaults:
+      pre1940: wood.painted-red
+      1940-1959: wood.painted-yellow
+      1960-1992: brick.silicate
+      1993-2009: brick.clinker-red
+      2010+: render.silicone
+  color: { type: color, systems: [RAL, NCS, MANUFACTURER, WOOD_STAIN] }
+  condition: { type: enum, values: [new, faded, stained, weathered, damaged], default: new }
+sources:
+  - aruodas
+  - din276:335
+  - masterformat:07 46 00
+  - masterformat:04 20 00
+  - masterformat:09 24 00
+  - masterformat:07 24 00
+  - uniclass:Ss_25_20_60
+  - uniclass:Ss_25_45_90
+  - uniclass:Ss_25_20_15
+  - uniclass:Ss_25_20_33
+planSection: "9.2"

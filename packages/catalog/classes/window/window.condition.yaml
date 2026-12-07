@@ -1,0 +1,11 @@
+id: window.condition
+version: 1
+level: component
+parentClass: window
+label: { lt: Lango būklė, en: Window condition, de: Fensterzustand }
+priority: P0
+periods: [pre1940, 1940-1959, 1960-1992]
+props:
+  type: { type: enum, values: [good, peeling-paint, rotten-seals, boarded-plywood, broken-glass], default: good }
+sources: [aruodas]
+planSection: "9.4"

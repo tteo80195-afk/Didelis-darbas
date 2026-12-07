@@ -1,0 +1,15 @@
+id: kitchen.front.material
+version: 1
+level: component
+parentClass: kitchen
+label: { lt: Fasadų medžiaga, en: Cabinet front material, de: Frontmaterial }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [lmdp, mdf-painted, mdf-foil, acrylic, veneer, solid, hpl, fenix, ceramic, steel, concrete, glass]
+    default: mdf-painted
+  color: { type: color, default: RAL9016, systems: [RAL, NCS, WOOD_STAIN, MANUFACTURER] }
+sources: [masterformat:12 35 00, uniclass:Pr_25_71_97]
+planSection: "10.7"

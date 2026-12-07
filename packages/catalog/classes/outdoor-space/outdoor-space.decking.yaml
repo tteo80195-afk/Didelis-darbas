@@ -1,0 +1,34 @@
+id: outdoor-space.decking
+version: 1
+level: component
+parentClass: outdoor-space
+label: { lt: Terasos danga, en: Decking, de: Terrassenbelag }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: pine, material: material.wood.pine-natural }
+      - { id: thermo, material: material.wood.thermo-pine }
+      - { id: larch, material: material.wood.larch-natural }
+      - bangkirai
+      - ipe
+      - { id: composite, material: material.composite.wpc-grey }
+      - { id: pavers, material: material.paver.concrete-grey }
+      - { id: stone, material: material.stone.granite-grey }
+      - { id: porcelain-20mm, material: material.tile.porcelain-grey-600 }
+      - { id: concrete, material: material.concrete.fair-faced }
+      - { id: gravel, material: material.aggregate.gravel }
+    default: thermo
+    regionDefaults: { US: composite }
+  boardWidth: { type: mm, min: 90, max: 200, default: 140 }
+  color: { type: color, systems: [RAL, WOOD_STAIN, MANUFACTURER] }
+sources:
+  - din276:533
+  - masterformat:06 15 00
+  - masterformat:32 14 00
+  - uniclass:Ss_30_20_30
+  - uniclass:Ss_30_42_20
+  - uniclass:Pr_20_29_76
+planSection: "9.7"

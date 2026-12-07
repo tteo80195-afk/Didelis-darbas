@@ -1,0 +1,17 @@
+id: mep.renewables
+version: 1
+level: component
+parentClass: mep
+label: { lt: Atsinaujinantys šaltiniai, en: Renewables, de: Erneuerbare Energien }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [pv.roof, pv.integrated, pv.ground, pv.carport, solar-thermal, battery, wind-small, inverter]
+    multi: true
+  pvPower: { type: number, min: 0, max: 50, default: 10, unit: kWp }
+  panelColor: { type: enum, values: [black, blue-silver, full-black], default: full-black }
+  lightningProtection: { type: bool, default: false }
+sources: [din276:442, din276:446, masterformat:48 14 00, uniclass:Ss_70_10_70, uniclass:Pr_60_60_81]
+planSection: "11.5"

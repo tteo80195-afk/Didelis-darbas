@@ -1,0 +1,7515 @@
+{
+  "systems": {
+    "din276": {
+      "total": 88,
+      "covered": 88,
+      "pct": 100
+    },
+    "masterformat": {
+      "total": 105,
+      "covered": 105,
+      "pct": 100
+    },
+    "uniclass-Ss": {
+      "total": 328,
+      "covered": 236,
+      "pct": 72
+    },
+    "uniclass-Pr": {
+      "total": 267,
+      "covered": 189,
+      "pct": 70.8
+    }
+  },
+  "entries": [
+    {
+      "system": "din276",
+      "code": "311",
+      "title": "Herstellung / Excavation",
+      "covered": true,
+      "by": [
+        "foundation.earthworks"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "322",
+      "title": "Flachgründungen und Bodenplatten / Shallow foundations and ground slabs",
+      "covered": true,
+      "by": [
+        "assembly.slab.ground-concrete",
+        "assembly.wall.fbs-basement-soviet",
+        "foundation",
+        "foundation.material-visible",
+        "foundation.type",
+        "slab.ground-floor"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "323",
+      "title": "Tiefgründungen / Deep foundations (piles)",
+      "covered": true,
+      "by": [
+        "foundation.type"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "324",
+      "title": "Gründungsbeläge / Floor coverings on ground slab",
+      "covered": true,
+      "by": [
+        "assembly.slab.ground-concrete",
+        "assembly.slab.ground-on-earth-soviet",
+        "assembly.slab.ground-underfloor-heating",
+        "slab.ground-floor"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "325",
+      "title": "Abdichtungen und Bekleidungen / Waterproofing and claddings of substructure",
+      "covered": true,
+      "by": [
+        "assembly.slab.ground-concrete",
+        "assembly.slab.ground-underfloor-heating",
+        "foundation.insulation",
+        "foundation.waterproofing",
+        "slab.ground-floor"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "326",
+      "title": "Dränagen / Drainage",
+      "covered": true,
+      "by": [
+        "assembly.wall.basement-rc-xps",
+        "foundation.drainage"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "331",
+      "title": "Tragende Außenwände / Load-bearing external walls",
+      "covered": true,
+      "by": [
+        "assembly.wall.aac-375-monolithic",
+        "assembly.wall.aac-wool-etics-150",
+        "assembly.wall.basement-rc-xps",
+        "assembly.wall.ceramic-block-eps-200",
+        "assembly.wall.ceramic-hollow-cavity-face",
+        "assembly.wall.cinder-block-390",
+        "assembly.wall.clt-wood-fibre-larch",
+        "assembly.wall.expanded-clay-block-eps",
+        "assembly.wall.fachwerk-brick-infill",
+        "assembly.wall.fbs-basement-soviet",
+        "assembly.wall.fieldstone-500",
+        "assembly.wall.icf-150",
+        "assembly.wall.log-180-board-clad",
+        "assembly.wall.log-200",
+        "assembly.wall.rc-wool-fibre-cement",
+        "assembly.wall.red-brick-380",
+        "assembly.wall.red-brick-510-exposed",
+        "assembly.wall.silicate-brick-380-pebbledash",
+        "assembly.wall.silicate-brick-510",
+        "assembly.wall.silicate-wool-clinker",
+        "assembly.wall.steel-frame-200",
+        "assembly.wall.straw-bale-450",
+        "assembly.wall.timber-frame-200",
+        "assembly.wall.timber-frame-cellulose-wood-fibre",
+        "structure.lintel",
+        "wall",
+        "wall.fachwerk",
+        "wall.layer-roles",
+        "wall.log",
+        "wall.system"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "332",
+      "title": "Nichttragende Außenwände / Non-load-bearing external walls",
+      "covered": true,
+      "by": [
+        "wall.system"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "333",
+      "title": "Außenstützen / External columns",
+      "covered": true,
+      "by": [
+        "structure",
+        "structure.column"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "334",
+      "title": "Außenwandöffnungen / External wall openings (windows/doors)",
+      "covered": true,
+      "by": [
+        "exterior-door",
+        "exterior-door.leaf.design",
+        "foundation.basement-window",
+        "foundation.light-well",
+        "garage-door",
+        "window",
+        "window.frame",
+        "window.frame.profile",
+        "window.glazing",
+        "window.grilles",
+        "window.insect-screen",
+        "window.layout",
+        "window.opening"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "335",
+      "title": "Außenwandbekleidungen außen / External wall finishes outside",
+      "covered": true,
+      "by": [
+        "assembly.wall.aac-wool-etics-150",
+        "assembly.wall.ceramic-block-eps-200",
+        "assembly.wall.log-180-board-clad",
+        "assembly.wall.rc-wool-fibre-cement",
+        "assembly.wall.silicate-brick-380-pebbledash",
+        "assembly.wall.silicate-wool-clinker",
+        "assembly.wall.timber-frame-200",
+        "facade",
+        "facade.brick.bond",
+        "facade.brick.details",
+        "facade.brick.joint-profile",
+        "facade.finish",
+        "facade.finish.brick",
+        "facade.finish.fibre-cement",
+        "facade.finish.glass",
+        "facade.finish.green-wall",
+        "facade.finish.hpl",
+        "facade.finish.metal",
+        "facade.finish.render",
+        "facade.finish.stone",
+        "facade.finish.tile",
+        "facade.finish.unfinished",
+        "facade.finish.vinyl",
+        "facade.finish.wood",
+        "facade.joint",
+        "facade.ornament",
+        "facade.plinth",
+        "facade.render.decor",
+        "facade.render.texture",
+        "facade.trim",
+        "facade.wood.species",
+        "facade.zone",
+        "foundation.plinth",
+        "wall.insulation-material",
+        "window.sill-outside"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "336",
+      "title": "Außenwandbekleidungen innen / External wall finishes inside",
+      "covered": true,
+      "by": [
+        "foundation.basement-finish",
+        "wall.layer-roles",
+        "window.reveal",
+        "window.sill-inside"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "337",
+      "title": "Elementierte Außenwandkonstruktionen / Prefabricated external wall elements",
+      "covered": true,
+      "by": [
+        "wall.system"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "338",
+      "title": "Lichtschutz zur KG 330 / Sun protection to external walls",
+      "covered": true,
+      "by": [
+        "facade.shutter",
+        "window.shading"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "341",
+      "title": "Tragende Innenwände / Load-bearing internal walls",
+      "covered": true,
+      "by": [
+        "assembly.wall.internal-loadbearing-silicate-250",
+        "assembly.wall.partition-timber-log-interior",
+        "wall"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "342",
+      "title": "Nichttragende Innenwände / Non-load-bearing internal walls",
+      "covered": true,
+      "by": [
+        "assembly.wall.partition-aac-100",
+        "assembly.wall.partition-brick-120",
+        "assembly.wall.partition-plasterboard-100",
+        "assembly.wall.partition-silicate-80",
+        "interior.partition"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "343",
+      "title": "Innenstützen / Internal columns",
+      "covered": true,
+      "by": [
+        "structure.column"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "344",
+      "title": "Innenwandöffnungen / Internal wall openings (doors)",
+      "covered": true,
+      "by": [
+        "interior.door.type"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "345",
+      "title": "Innenwandbekleidungen / Internal wall finishes",
+      "covered": true,
+      "by": [
+        "assembly.wall.internal-loadbearing-silicate-250",
+        "assembly.wall.partition-brick-120",
+        "interior.wall-finish",
+        "interior.wall-finish.tile"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "346",
+      "title": "Elementierte Innenwandkonstruktionen / Prefabricated internal walls",
+      "covered": true,
+      "by": [
+        "assembly.wall.partition-glass",
+        "assembly.wall.partition-plasterboard-100",
+        "interior.partition"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "351",
+      "title": "Deckenkonstruktionen / Floor structures",
+      "covered": true,
+      "by": [
+        "assembly.roof.cold-attic",
+        "assembly.slab.clt-160",
+        "assembly.slab.hollowcore-220",
+        "assembly.slab.hollowcore-soviet-linoleum",
+        "assembly.slab.rc-200-parquet",
+        "assembly.slab.timber-joists",
+        "assembly.slab.timber-joists-modern",
+        "interior.stair",
+        "interior.stair.shape",
+        "interior.stair.structure",
+        "outdoor-space.balcony",
+        "slab",
+        "slab.floor-structure",
+        "structure.beam"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "352",
+      "title": "Deckenöffnungen / Floor openings",
+      "covered": true,
+      "by": [
+        "interior.floor-layer",
+        "slab.openings"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "353",
+      "title": "Deckenbeläge / Floor finishes",
+      "covered": true,
+      "by": [
+        "assembly.slab.hollowcore-220",
+        "assembly.slab.hollowcore-soviet-linoleum",
+        "assembly.slab.rc-200-parquet",
+        "assembly.slab.timber-joists",
+        "interior.floor-covering",
+        "interior.floor-covering.parquet",
+        "interior.floor-covering.tile",
+        "interior.skirting",
+        "slab.acoustic",
+        "slab.timber-floor-on-joists"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "354",
+      "title": "Deckenbekleidungen / Ceiling finishes",
+      "covered": true,
+      "by": [
+        "assembly.ceiling.suspended-plasterboard",
+        "assembly.slab.hollowcore-220",
+        "assembly.slab.timber-joists",
+        "interior.ceiling.finish",
+        "interior.ceiling.shape"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "355",
+      "title": "Elementierte Deckenkonstruktionen / Prefabricated floor elements",
+      "covered": true,
+      "by": [
+        "assembly.slab.hollowcore-220",
+        "slab.floor-structure"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "359",
+      "title": "Decken, sonstiges / Floors, other",
+      "covered": true,
+      "by": [
+        "interior.stair.railing",
+        "outdoor-space.railing"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "361",
+      "title": "Dachkonstruktionen / Roof structures",
+      "covered": true,
+      "by": [
+        "assembly.roof.asbestos-cold-soviet",
+        "assembly.roof.clay-tile-sarking-wood-fibre",
+        "assembly.roof.cold-attic",
+        "assembly.roof.concrete-tile-rafters",
+        "assembly.roof.flat-bitumen",
+        "assembly.roof.flat-pvc-timber",
+        "assembly.roof.flat-soviet-ruberoid",
+        "assembly.roof.rafters-insulated-200",
+        "roof",
+        "roof.eave.overhang",
+        "roof.insulation",
+        "roof.pitch",
+        "roof.ridge",
+        "roof.shape",
+        "roof.structure"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "362",
+      "title": "Dachöffnungen / Roof openings",
+      "covered": true,
+      "by": [
+        "roof.dormer",
+        "roof.penetrations",
+        "roof.roof-window"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "363",
+      "title": "Dachbeläge / Roof coverings",
+      "covered": true,
+      "by": [
+        "assembly.roof.asbestos-cold-soviet",
+        "assembly.roof.bitumen-shingle-osb",
+        "assembly.roof.clay-tile-sarking-wood-fibre",
+        "assembly.roof.cold-attic",
+        "assembly.roof.concrete-tile-rafters",
+        "assembly.roof.flat-bitumen",
+        "assembly.roof.flat-pvc-timber",
+        "assembly.roof.flat-soviet-ruberoid",
+        "assembly.roof.green-extensive",
+        "assembly.roof.green-intensive-turf",
+        "assembly.roof.natural-slate-boarded",
+        "assembly.roof.rafters-insulated-200",
+        "assembly.roof.standing-seam-deck",
+        "assembly.roof.thatch-reed",
+        "roof",
+        "roof.covering",
+        "roof.covering.asbestos-corrugated",
+        "roof.covering.bitumen-corrugated",
+        "roof.covering.bitumen-shingle",
+        "roof.covering.fibre-cement-slate",
+        "roof.covering.glass",
+        "roof.covering.green",
+        "roof.covering.natural-slate",
+        "roof.covering.polycarbonate",
+        "roof.covering.solar-tile",
+        "roof.covering.standing-seam",
+        "roof.covering.steel-tile",
+        "roof.covering.thatch",
+        "roof.covering.tile.clay",
+        "roof.covering.tile.concrete",
+        "roof.covering.trapezoid",
+        "roof.covering.wood-shingle",
+        "roof.eave",
+        "roof.eave.detail",
+        "roof.flashing",
+        "roof.flat-build-up",
+        "roof.gutter",
+        "roof.ridge-finish",
+        "roof.underlay",
+        "roof.verge"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "364",
+      "title": "Dachbekleidungen / Roof linings (inside)",
+      "covered": true,
+      "by": [
+        "assembly.roof.rafters-insulated-200",
+        "roof.insulation"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "365",
+      "title": "Elementierte Dachkonstruktionen / Prefabricated roof elements",
+      "covered": true,
+      "by": [
+        "roof.structure"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "366",
+      "title": "Lichtschutz zur KG 360 / Sun protection to roofs",
+      "covered": true,
+      "by": [
+        "roof.roof-window"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "369",
+      "title": "Dächer, sonstiges / Roofs, other",
+      "covered": true,
+      "by": [
+        "outdoor-space.entrance-canopy",
+        "roof.ornament",
+        "roof.roof-walkway",
+        "roof.snow-guard"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "381",
+      "title": "Allgemeine Einbauten / General built-in fittings",
+      "covered": true,
+      "by": [
+        "builtins"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "382",
+      "title": "Besondere Einbauten / Special built-in fittings",
+      "covered": true,
+      "by": [
+        "builtins"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "386",
+      "title": "Orientierungs- und Informationssysteme / Signage and information systems",
+      "covered": true,
+      "by": [
+        "facade.fixtures"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "395",
+      "title": "Instandsetzungen / Repairs",
+      "covered": true,
+      "by": [
+        "condition",
+        "condition.age",
+        "condition.damage",
+        "condition.maintenance",
+        "condition.renovation"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "411",
+      "title": "Abwasseranlagen / Wastewater installations",
+      "covered": true,
+      "by": [
+        "mep.sewage",
+        "roof.downpipe-end"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "412",
+      "title": "Wasseranlagen / Water installations",
+      "covered": true,
+      "by": [
+        "bathroom",
+        "bathroom.basin",
+        "bathroom.bathtub",
+        "bathroom.shower",
+        "bathroom.wc",
+        "kitchen.sink",
+        "mep.hot-water",
+        "mep.water"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "413",
+      "title": "Gasanlagen / Gas installations",
+      "covered": true,
+      "by": [
+        "mep.heat-source"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "421",
+      "title": "Wärmeerzeugungsanlagen / Heat generation",
+      "covered": true,
+      "by": [
+        "fireplace",
+        "fireplace.tiled-stove",
+        "mep.boiler-room",
+        "mep.heat-source"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "422",
+      "title": "Wärmeverteilnetze / Heat distribution",
+      "covered": true,
+      "by": [
+        "mep.emitter"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "423",
+      "title": "Raumheizflächen / Space heating surfaces",
+      "covered": true,
+      "by": [
+        "bathroom.towel-rail",
+        "mep.emitter",
+        "mep.radiator"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "429",
+      "title": "Wärmeversorgungsanlagen, sonstiges / Other",
+      "covered": true,
+      "by": [
+        "fireplace.chimney-interior",
+        "roof.chimney"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "431",
+      "title": "Lüftungsanlagen / Ventilation systems",
+      "covered": true,
+      "by": [
+        "kitchen.hood",
+        "mep.ventilation"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "432",
+      "title": "Teilklimaanlagen / Partial air conditioning",
+      "covered": true,
+      "by": [
+        "mep.cooling"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "433",
+      "title": "Klimaanlagen / Air conditioning",
+      "covered": true,
+      "by": [
+        "mep.cooling"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "442",
+      "title": "Eigenstromversorgungsanlagen / Own power supply (PV/battery)",
+      "covered": true,
+      "by": [
+        "mep.renewables",
+        "roof.covering.solar-tile"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "443",
+      "title": "Niederspannungsschaltanlagen / Low voltage switchgear",
+      "covered": true,
+      "by": [
+        "mep.electrical.supply"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "444",
+      "title": "Niederspannungsinstallationsanlagen / Low voltage installations",
+      "covered": true,
+      "by": [
+        "garage-door.operator",
+        "mep.electrical",
+        "mep.electrical.supply",
+        "mep.electrical.wiring-devices",
+        "mep.ev-charger"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "445",
+      "title": "Beleuchtungsanlagen / Lighting",
+      "covered": true,
+      "by": [
+        "mep.exterior-light",
+        "mep.lighting"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "446",
+      "title": "Blitzschutz- und Erdungsanlagen / Lightning protection and earthing",
+      "covered": true,
+      "by": [
+        "mep.renewables",
+        "roof.lightning-rod"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "451",
+      "title": "Telekommunikationsanlagen / Telecommunications",
+      "covered": true,
+      "by": [
+        "mep.low-current"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "452",
+      "title": "Such- und Signalanlagen / Paging and signalling (doorbell)",
+      "covered": true,
+      "by": [
+        "exterior-door.accessories",
+        "mep.low-current"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "455",
+      "title": "Audiovisuelle Medien- und Antennenanlagen / Audio-visual and antenna systems",
+      "covered": true,
+      "by": [
+        "mep.low-current"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "456",
+      "title": "Gefahrenmelde- und Alarmanlagen / Hazard detection and alarms",
+      "covered": true,
+      "by": [
+        "mep.security"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "457",
+      "title": "Datenübertragungsnetze / Data networks",
+      "covered": true,
+      "by": [
+        "mep.low-current"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "471",
+      "title": "Küchentechnische Anlagen / Kitchen equipment",
+      "covered": true,
+      "by": [
+        "kitchen",
+        "kitchen.appliances",
+        "kitchen.hob",
+        "kitchen.layout",
+        "sauna"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "481",
+      "title": "Automationseinrichtungen / Automation devices (smart home)",
+      "covered": true,
+      "by": [
+        "mep.smart-home"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "511",
+      "title": "Herstellung / Excavation (external)",
+      "covered": true,
+      "by": [
+        "site",
+        "site.terrain"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "522",
+      "title": "Gründungen und Bodenplatten / Foundations and base slabs (external)",
+      "covered": true,
+      "by": [
+        "site-element.outbuilding.garage"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "526",
+      "title": "Dränagen / Drainage (external)",
+      "covered": true,
+      "by": [
+        "mep.rainwater"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "531",
+      "title": "Wege / Paths",
+      "covered": true,
+      "by": [
+        "site-element.path",
+        "site-element.paving"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "532",
+      "title": "Straßen / Roads and driveways",
+      "covered": true,
+      "by": [
+        "site-element.paving"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "533",
+      "title": "Plätze/Höfe/Terrassen / Squares, yards, terraces",
+      "covered": true,
+      "by": [
+        "outdoor-space",
+        "outdoor-space.decking",
+        "outdoor-space.terrace.base"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "534",
+      "title": "Stellplätze / Parking spaces",
+      "covered": true,
+      "by": [
+        "site-element.paving"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "535",
+      "title": "Sportplatzflächen / Sports surfaces",
+      "covered": true,
+      "by": [
+        "site-element.outbuilding.sports-court"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "536",
+      "title": "Spielplatzflächen / Playground surfaces",
+      "covered": true,
+      "by": [
+        "site-element.outbuilding.playground"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "541",
+      "title": "Einfriedungen / Fences and enclosures",
+      "covered": true,
+      "by": [
+        "site-element.fence",
+        "site-element.fence.picket",
+        "site-element.gate"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "542",
+      "title": "Schutzkonstruktionen / Protective constructions",
+      "covered": true,
+      "by": [
+        "site-element.steps"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "543",
+      "title": "Wandkonstruktionen / Walls (retaining)",
+      "covered": true,
+      "by": [
+        "structure.retaining-wall"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "544",
+      "title": "Rampen/Treppen/Tribünen / Ramps, steps",
+      "covered": true,
+      "by": [
+        "foundation.basement-entry",
+        "outdoor-space.porch"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "545",
+      "title": "Überdachungen / Canopies/carports",
+      "covered": true,
+      "by": [
+        "outdoor-space.cover",
+        "site-element.outbuilding",
+        "site-element.outbuilding.carport",
+        "site-element.outbuilding.garage",
+        "site-element.outbuilding.gazebo"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "546",
+      "title": "Stege / Footbridges/boardwalks",
+      "covered": true,
+      "by": [
+        "site-element.path"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "548",
+      "title": "Wasserbecken / Water basins/pools",
+      "covered": true,
+      "by": [
+        "site-element.water",
+        "site-element.water.pool"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "551",
+      "title": "Abwasseranlagen / Wastewater (external)",
+      "covered": true,
+      "by": [
+        "mep.sewage"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "552",
+      "title": "Wasseranlagen / Water (wells)",
+      "covered": true,
+      "by": [
+        "mep.water",
+        "site-element.water.well",
+        "site-element.water.well-sweep"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "554",
+      "title": "Wärmeversorgungsanlagen / Heat supply (external)",
+      "covered": true,
+      "by": [
+        "mep.heat-source"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "556",
+      "title": "Elektrische Anlagen / Electrical (external lighting)",
+      "covered": true,
+      "by": [
+        "mep.exterior-light"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "557",
+      "title": "Kommunikations-/sicherheitstechnische Anlagen / Communication and security (external)",
+      "covered": true,
+      "by": [
+        "mep.security"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "561",
+      "title": "Allgemeine Einbauten / General external fittings",
+      "covered": true,
+      "by": [
+        "site-element.furniture",
+        "site-element.outbuilding.woodshed"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "562",
+      "title": "Besondere Einbauten / Special external fittings",
+      "covered": true,
+      "by": [
+        "mep.irrigation",
+        "site-element.furniture",
+        "site-element.outbuilding.outdoor-kitchen",
+        "site-element.water.hot-tub"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "571",
+      "title": "Vegetationstechnische Bodenbearbeitung / Soil preparation",
+      "covered": true,
+      "by": [
+        "site-element.lawn",
+        "site.ground-cover"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "573",
+      "title": "Pflanzflächen / Planting areas",
+      "covered": true,
+      "by": [
+        "site-element.bed",
+        "site-element.climber",
+        "site-element.hedge",
+        "site-element.shrub",
+        "site-element.tree",
+        "site-element.vegetable-garden"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "574",
+      "title": "Rasen- und Saatflächen / Lawn and seeded areas",
+      "covered": true,
+      "by": [
+        "site-element.lawn"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "581",
+      "title": "Befestigungen / Water feature edges",
+      "covered": true,
+      "by": [
+        "site-element.water.pond"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "582",
+      "title": "Abdichtungen / Water feature linings",
+      "covered": true,
+      "by": [
+        "site-element.water.pond"
+      ]
+    },
+    {
+      "system": "din276",
+      "code": "583",
+      "title": "Bepflanzungen / Water feature planting",
+      "covered": true,
+      "by": [
+        "site-element.water.pond"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "03 30 00",
+      "title": "Cast-in-Place Concrete",
+      "covered": true,
+      "by": [
+        "assembly.slab.ground-concrete",
+        "assembly.slab.ground-on-earth-soviet",
+        "assembly.slab.ground-underfloor-heating",
+        "assembly.slab.rc-200-parquet",
+        "assembly.slab.us-slab-on-grade",
+        "assembly.wall.rc-wool-fibre-cement",
+        "foundation",
+        "foundation.type",
+        "interior.stair",
+        "interior.stair.shape",
+        "interior.stair.structure",
+        "slab",
+        "slab.floor-structure",
+        "slab.ground-floor",
+        "storey",
+        "wall.system"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "03 40 00",
+      "title": "Precast Concrete",
+      "covered": true,
+      "by": [
+        "assembly.slab.hollowcore-220",
+        "assembly.slab.hollowcore-soviet-linoleum",
+        "slab.floor-structure"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "03 11 13",
+      "title": "Structural Cast-in-Place Concrete Forming (ICF)",
+      "covered": true,
+      "by": [
+        "assembly.wall.icf-150",
+        "foundation.material-visible",
+        "wall.system"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "04 20 00",
+      "title": "Unit Masonry",
+      "covered": true,
+      "by": [
+        "assembly.wall.ceramic-block-eps-200",
+        "assembly.wall.internal-loadbearing-silicate-250",
+        "facade.brick.joint-profile",
+        "facade.finish",
+        "facade.finish.brick",
+        "wall",
+        "wall.system"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "04 21 00",
+      "title": "Clay Unit Masonry",
+      "covered": true,
+      "by": [
+        "assembly.wall.ceramic-hollow-cavity-face",
+        "assembly.wall.partition-brick-120",
+        "assembly.wall.red-brick-380",
+        "assembly.wall.red-brick-510-exposed",
+        "assembly.wall.silicate-brick-380-pebbledash",
+        "assembly.wall.silicate-wool-clinker",
+        "assembly.wall.us-brick-veneer-frame",
+        "facade.brick.bond",
+        "facade.finish.brick",
+        "structure.lintel"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "04 22 00",
+      "title": "Concrete Unit Masonry",
+      "covered": true,
+      "by": [
+        "assembly.wall.aac-375-monolithic",
+        "assembly.wall.aac-wool-etics-150",
+        "assembly.wall.cinder-block-390",
+        "assembly.wall.expanded-clay-block-eps",
+        "assembly.wall.fbs-basement-soviet",
+        "assembly.wall.partition-aac-100",
+        "assembly.wall.us-cmu-stucco",
+        "foundation.material-visible",
+        "wall.system"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "04 40 00",
+      "title": "Stone Assemblies",
+      "covered": true,
+      "by": [
+        "assembly.wall.fieldstone-500",
+        "facade.finish.stone"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "04 70 00",
+      "title": "Manufactured Masonry",
+      "covered": true,
+      "by": [
+        "facade.finish.stone"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "05 12 00",
+      "title": "Structural Steel Framing",
+      "covered": true,
+      "by": [
+        "structure.beam",
+        "structure.column"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "05 40 00",
+      "title": "Cold-Formed Metal Framing",
+      "covered": true,
+      "by": [
+        "assembly.wall.partition-plasterboard-100",
+        "assembly.wall.steel-frame-200",
+        "wall.system"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "05 50 00",
+      "title": "Metal Fabrications",
+      "covered": true,
+      "by": [
+        "outdoor-space.balcony",
+        "structure.lintel",
+        "window.security-grille"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "05 52 00",
+      "title": "Metal Railings",
+      "covered": true,
+      "by": [
+        "interior.stair.railing",
+        "outdoor-space.french-balcony",
+        "outdoor-space.railing"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "06 10 00",
+      "title": "Rough Carpentry",
+      "covered": true,
+      "by": [
+        "assembly.roof.rafters-insulated-200",
+        "assembly.slab.timber-joists",
+        "assembly.wall.fachwerk-brick-infill",
+        "assembly.wall.log-180-board-clad",
+        "assembly.wall.log-200",
+        "assembly.wall.partition-timber-log-interior",
+        "interior.ceiling.beams",
+        "roof.structure",
+        "slab.timber-floor-on-joists"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "06 11 00",
+      "title": "Wood Framing",
+      "covered": true,
+      "by": [
+        "assembly.roof.flat-pvc-timber",
+        "assembly.slab.timber-joists-modern",
+        "assembly.slab.us-i-joist",
+        "assembly.wall.partition-us-stud-2x4",
+        "assembly.wall.timber-frame-200",
+        "assembly.wall.timber-frame-cellulose-wood-fibre",
+        "assembly.wall.us-brick-veneer-frame",
+        "assembly.wall.us-stud-2x4-fibre-cement",
+        "assembly.wall.us-stud-2x6-vinyl",
+        "roof.structure",
+        "slab.floor-structure",
+        "wall.system"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "06 15 00",
+      "title": "Wood Decking",
+      "covered": true,
+      "by": [
+        "outdoor-space",
+        "outdoor-space.decking",
+        "outdoor-space.terrace.base"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "06 16 00",
+      "title": "Sheathing",
+      "covered": true,
+      "by": [
+        "assembly.wall.us-stud-2x6-vinyl",
+        "roof.underlay"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "06 17 00",
+      "title": "Shop-Fabricated Structural Wood (trusses)",
+      "covered": true,
+      "by": [
+        "assembly.roof.cold-attic",
+        "assembly.roof.us-asphalt-truss-attic",
+        "roof.shape",
+        "roof.structure"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "06 18 00",
+      "title": "Glued-Laminated Construction",
+      "covered": true,
+      "by": [
+        "assembly.slab.clt-160",
+        "assembly.wall.clt-wood-fibre-larch",
+        "roof.structure",
+        "structure.beam",
+        "structure.column"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "06 20 00",
+      "title": "Finish Carpentry",
+      "covered": true,
+      "by": [
+        "facade.finish.wood",
+        "facade.trim",
+        "facade.wood.species",
+        "interior.skirting",
+        "roof.eave",
+        "roof.eave.detail",
+        "roof.verge",
+        "window.sill-inside"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "06 40 00",
+      "title": "Architectural Woodwork",
+      "covered": true,
+      "by": [
+        "builtins",
+        "facade.trim.carved-crown",
+        "interior.cornice",
+        "interior.wall-finish.panelling"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "06 70 00",
+      "title": "Structural Composites",
+      "covered": true,
+      "by": [
+        "assembly.slab.us-i-joist",
+        "structure.beam"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "07 10 00",
+      "title": "Dampproofing and Waterproofing",
+      "covered": true,
+      "by": [
+        "assembly.wall.basement-rc-xps",
+        "foundation.waterproofing"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "07 21 00",
+      "title": "Thermal Insulation",
+      "covered": true,
+      "by": [
+        "assembly.roof.rafters-insulated-200",
+        "assembly.wall.silicate-wool-clinker",
+        "foundation.insulation",
+        "roof.insulation",
+        "slab.acoustic",
+        "wall.insulation-material"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "07 24 00",
+      "title": "Exterior Insulation and Finish Systems",
+      "covered": true,
+      "by": [
+        "assembly.wall.aac-wool-etics-150",
+        "assembly.wall.ceramic-block-eps-200",
+        "facade.finish",
+        "facade.finish.render"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "07 25 00",
+      "title": "Weather Barriers",
+      "covered": true,
+      "by": [
+        "assembly.wall.timber-frame-200",
+        "facade.finish.unfinished",
+        "roof.underlay",
+        "wall.layer-roles"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "07 26 00",
+      "title": "Vapor Retarders",
+      "covered": true,
+      "by": [
+        "assembly.wall.timber-frame-200",
+        "wall.layer-roles"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "07 31 00",
+      "title": "Shingles and Shakes",
+      "covered": true,
+      "by": [
+        "assembly.roof.bitumen-shingle-osb",
+        "assembly.roof.natural-slate-boarded",
+        "assembly.roof.us-asphalt-truss-attic",
+        "roof.covering",
+        "roof.covering.asphalt-shingle",
+        "roof.covering.bitumen-shingle",
+        "roof.covering.fibre-cement-slate",
+        "roof.covering.natural-slate",
+        "roof.covering.wood-shingle"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "07 32 00",
+      "title": "Roof Tiles",
+      "covered": true,
+      "by": [
+        "assembly.roof.clay-tile-sarking-wood-fibre",
+        "assembly.roof.concrete-tile-rafters",
+        "roof.covering",
+        "roof.covering.tile.clay",
+        "roof.covering.tile.concrete"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "07 41 00",
+      "title": "Roof Panels",
+      "covered": true,
+      "by": [
+        "assembly.roof.asbestos-cold-soviet",
+        "assembly.roof.rafters-insulated-200",
+        "roof.covering",
+        "roof.covering.asbestos-corrugated",
+        "roof.covering.steel-tile",
+        "roof.covering.trapezoid"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "07 42 00",
+      "title": "Wall Panels",
+      "covered": true,
+      "by": [
+        "assembly.wall.rc-wool-fibre-cement",
+        "facade.finish.hpl",
+        "facade.finish.metal"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "07 46 00",
+      "title": "Siding",
+      "covered": true,
+      "by": [
+        "assembly.wall.log-180-board-clad",
+        "assembly.wall.timber-frame-200",
+        "assembly.wall.us-stud-2x4-fibre-cement",
+        "assembly.wall.us-stud-2x6-vinyl",
+        "facade",
+        "facade.finish",
+        "facade.finish.fibre-cement",
+        "facade.finish.vinyl",
+        "facade.finish.wood"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "07 50 00",
+      "title": "Membrane Roofing",
+      "covered": true,
+      "by": [
+        "assembly.roof.flat-bitumen",
+        "assembly.roof.flat-pvc-timber",
+        "assembly.roof.flat-soviet-ruberoid",
+        "assembly.roof.flat-tpo-us",
+        "roof.covering.roofing-felt",
+        "roof.flat-build-up"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "07 55 00",
+      "title": "Protected Membrane Roofing (green roof)",
+      "covered": true,
+      "by": [
+        "assembly.roof.green-extensive",
+        "assembly.roof.green-intensive-turf",
+        "roof.covering.green",
+        "roof.flat-build-up"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "07 60 00",
+      "title": "Flashing and Sheet Metal",
+      "covered": true,
+      "by": [
+        "roof.flashing",
+        "window.sill-outside"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "07 61 00",
+      "title": "Sheet Metal Roofing",
+      "covered": true,
+      "by": [
+        "assembly.roof.standing-seam-deck",
+        "roof.covering",
+        "roof.covering.standing-seam"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "07 71 00",
+      "title": "Roof Specialties (gutters)",
+      "covered": true,
+      "by": [
+        "roof.downpipe-end",
+        "roof.gutter"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "07 72 00",
+      "title": "Roof Accessories",
+      "covered": true,
+      "by": [
+        "roof.penetrations",
+        "roof.ridge-finish",
+        "roof.roof-walkway",
+        "roof.snow-guard"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "07 92 00",
+      "title": "Joint Sealants",
+      "covered": true,
+      "by": [
+        "facade.joint"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "08 10 00",
+      "title": "Doors and Frames",
+      "covered": true,
+      "by": [
+        "exterior-door",
+        "exterior-door.leaf.material"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "08 14 00",
+      "title": "Wood Doors",
+      "covered": true,
+      "by": [
+        "exterior-door.leaf.material",
+        "interior.door.leaf",
+        "interior.door.type",
+        "sauna.door"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "08 16 00",
+      "title": "Composite Doors",
+      "covered": true,
+      "by": [
+        "exterior-door.leaf.material"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "08 32 00",
+      "title": "Sliding Glass Doors",
+      "covered": true,
+      "by": [
+        "exterior-door"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "08 36 00",
+      "title": "Panel Doors (garage)",
+      "covered": true,
+      "by": [
+        "garage-door",
+        "garage-door.operator",
+        "garage-door.surface",
+        "garage-door.type",
+        "garage-door.wicket-door"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "08 50 00",
+      "title": "Windows",
+      "covered": true,
+      "by": [
+        "foundation.basement-window",
+        "window",
+        "window.frame",
+        "window.frame.profile",
+        "window.grille-pattern",
+        "window.grilles",
+        "window.insect-screen",
+        "window.layout",
+        "window.opening"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "08 53 00",
+      "title": "Plastic Windows",
+      "covered": true,
+      "by": [
+        "window.frame"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "08 54 00",
+      "title": "Composite Windows",
+      "covered": true,
+      "by": [
+        "window.frame"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "08 52 00",
+      "title": "Wood Windows",
+      "covered": true,
+      "by": [
+        "window.frame"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "08 51 00",
+      "title": "Metal Windows",
+      "covered": true,
+      "by": [
+        "window.frame"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "08 60 00",
+      "title": "Roof Windows and Skylights",
+      "covered": true,
+      "by": [
+        "roof.roof-window"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "08 71 00",
+      "title": "Door Hardware",
+      "covered": true,
+      "by": [
+        "exterior-door.accessories",
+        "exterior-door.handle",
+        "exterior-door.lock",
+        "exterior-door.threshold",
+        "interior.door.hardware",
+        "window.hardware"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "08 80 00",
+      "title": "Glazing",
+      "covered": true,
+      "by": [
+        "assembly.wall.partition-glass",
+        "facade.finish.glass",
+        "roof.covering.glass",
+        "window.glass",
+        "window.glazing"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "09 20 00",
+      "title": "Plaster and Gypsum Board",
+      "covered": true,
+      "by": [
+        "assembly.ceiling.suspended-plasterboard",
+        "assembly.wall.partition-plasterboard-100",
+        "assembly.wall.partition-us-stud-2x4",
+        "window.reveal"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "09 24 00",
+      "title": "Cement Plastering (stucco)",
+      "covered": true,
+      "by": [
+        "assembly.wall.us-cmu-stucco",
+        "facade.finish",
+        "facade.finish.render"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "09 30 00",
+      "title": "Tiling",
+      "covered": true,
+      "by": [
+        "bathroom.tiling",
+        "facade.finish.tile",
+        "interior.floor-covering.tile",
+        "interior.tile.pattern",
+        "interior.wall-finish",
+        "interior.wall-finish.tile",
+        "kitchen.backsplash"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "09 51 00",
+      "title": "Acoustical Ceilings",
+      "covered": true,
+      "by": [
+        "interior.ceiling.finish"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "09 54 00",
+      "title": "Specialty Ceilings",
+      "covered": true,
+      "by": [
+        "interior.ceiling.finish",
+        "interior.ceiling.shape"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "09 62 00",
+      "title": "Specialty Flooring",
+      "covered": true,
+      "by": [
+        "interior.floor-covering",
+        "interior.floor-covering.cork",
+        "interior.floor-covering.laminate"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "09 64 00",
+      "title": "Wood Flooring",
+      "covered": true,
+      "by": [
+        "assembly.slab.rc-200-parquet",
+        "interior.floor-covering",
+        "interior.floor-covering.floorboards",
+        "interior.floor-covering.parquet",
+        "interior.parquet.pattern"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "09 65 00",
+      "title": "Resilient Flooring",
+      "covered": true,
+      "by": [
+        "interior.floor-covering",
+        "interior.floor-covering.linoleum",
+        "interior.floor-covering.vinyl"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "09 66 00",
+      "title": "Terrazzo Flooring",
+      "covered": true,
+      "by": [
+        "interior.floor-covering",
+        "interior.floor-covering.terrazzo"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "09 68 00",
+      "title": "Carpeting",
+      "covered": true,
+      "by": [
+        "assembly.slab.us-slab-on-grade",
+        "interior.floor-covering",
+        "interior.floor-covering.carpet"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "09 72 00",
+      "title": "Wall Coverings",
+      "covered": true,
+      "by": [
+        "interior.wall-finish",
+        "interior.wall-finish.wallpaper"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "09 91 00",
+      "title": "Painting",
+      "covered": true,
+      "by": [
+        "facade.wood.finish",
+        "interior.wall-finish"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "09 93 00",
+      "title": "Staining and Transparent Finishing",
+      "covered": true,
+      "by": [
+        "facade.wood.finish"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "10 28 00",
+      "title": "Toilet and Bath Accessories",
+      "covered": true,
+      "by": [
+        "bathroom.accessories",
+        "bathroom.mirror",
+        "bathroom.shower",
+        "bathroom.towel-rail"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "10 31 00",
+      "title": "Manufactured Fireplaces",
+      "covered": true,
+      "by": [
+        "fireplace",
+        "fireplace.form",
+        "fireplace.surround",
+        "fireplace.tiled-stove"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "10 73 00",
+      "title": "Protective Covers (canopies)",
+      "covered": true,
+      "by": [
+        "exterior-door.canopy",
+        "outdoor-space.cover",
+        "outdoor-space.entrance-canopy",
+        "site-element.outbuilding.carport"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "10 74 00",
+      "title": "Manufactured Exterior Specialties",
+      "covered": true,
+      "by": [
+        "roof.ornament",
+        "site-element.furniture"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "11 31 00",
+      "title": "Residential Appliances",
+      "covered": true,
+      "by": [
+        "kitchen.appliances",
+        "kitchen.hob",
+        "kitchen.hood",
+        "kitchen.oven",
+        "mep.central-vacuum"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "12 21 00",
+      "title": "Window Blinds",
+      "covered": true,
+      "by": [
+        "window.shading"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "12 24 00",
+      "title": "Window Shades",
+      "covered": true,
+      "by": [
+        "interior.textile"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "12 35 30",
+      "title": "Residential Casework",
+      "covered": true,
+      "by": [
+        "bathroom.vanity",
+        "builtins",
+        "interior.stair.under",
+        "kitchen",
+        "kitchen.front.material",
+        "kitchen.front.style",
+        "kitchen.layout",
+        "space.use"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "12 36 00",
+      "title": "Countertops",
+      "covered": true,
+      "by": [
+        "kitchen.worktop"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "12 50 00",
+      "title": "Furniture",
+      "covered": true,
+      "by": [
+        "interior.furniture"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "13 12 00",
+      "title": "Fountains",
+      "covered": true,
+      "by": [
+        "site-element.water"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "13 11 00",
+      "title": "Swimming Pools",
+      "covered": true,
+      "by": [
+        "site-element.water.hot-tub",
+        "site-element.water.pool"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "13 34 00",
+      "title": "Fabricated Engineered Structures (sheds)",
+      "covered": true,
+      "by": [
+        "site-element.outbuilding",
+        "site-element.outbuilding.garage",
+        "site-element.outbuilding.gazebo",
+        "site-element.outbuilding.greenhouse"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "22 11 00",
+      "title": "Facility Water Distribution",
+      "covered": true,
+      "by": [
+        "mep.water"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "22 13 00",
+      "title": "Facility Sanitary Sewerage",
+      "covered": true,
+      "by": [
+        "mep.sewage"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "22 33 00",
+      "title": "Electric Domestic Water Heaters",
+      "covered": true,
+      "by": [
+        "mep.hot-water"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "22 41 00",
+      "title": "Residential Plumbing Fixtures",
+      "covered": true,
+      "by": [
+        "bathroom",
+        "bathroom.basin",
+        "bathroom.bathtub",
+        "bathroom.fixtures-finish",
+        "bathroom.shower",
+        "bathroom.wc",
+        "kitchen.sink",
+        "kitchen.tap"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "23 00 00",
+      "title": "HVAC",
+      "covered": true,
+      "by": [
+        "mep",
+        "mep.ventilation"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "23 52 00",
+      "title": "Heating Boilers",
+      "covered": true,
+      "by": [
+        "mep.boiler-room",
+        "mep.heat-source"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "23 81 00",
+      "title": "Decentralized Unitary HVAC Equipment",
+      "covered": true,
+      "by": [
+        "mep.cooling",
+        "mep.heat-source"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "23 82 00",
+      "title": "Convection Heating and Cooling Units",
+      "covered": true,
+      "by": [
+        "mep.emitter",
+        "mep.radiator"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "23 83 00",
+      "title": "Radiant Heating Units",
+      "covered": true,
+      "by": [
+        "assembly.slab.ground-underfloor-heating",
+        "mep.emitter"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "26 05 00",
+      "title": "Common Work Results for Electrical",
+      "covered": true,
+      "by": [
+        "mep.electrical",
+        "mep.electrical.supply",
+        "mep.ev-charger"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "26 27 26",
+      "title": "Wiring Devices",
+      "covered": true,
+      "by": [
+        "mep.electrical.wiring-devices"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "26 51 00",
+      "title": "Interior Lighting",
+      "covered": true,
+      "by": [
+        "mep.lighting"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "26 56 00",
+      "title": "Exterior Lighting",
+      "covered": true,
+      "by": [
+        "mep.exterior-light"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "27 00 00",
+      "title": "Communications",
+      "covered": true,
+      "by": [
+        "mep.low-current"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "28 31 00",
+      "title": "Fire Detection and Alarm",
+      "covered": true,
+      "by": [
+        "mep.security"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "31 20 00",
+      "title": "Earth Moving",
+      "covered": true,
+      "by": [
+        "foundation.earthworks",
+        "site.terrain"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "31 60 00",
+      "title": "Special Foundations and Load-Bearing Elements",
+      "covered": true,
+      "by": [
+        "foundation.type"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "32 12 00",
+      "title": "Flexible Paving",
+      "covered": true,
+      "by": [
+        "site-element.paving"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "32 13 00",
+      "title": "Rigid Paving",
+      "covered": true,
+      "by": [
+        "foundation.apron",
+        "site-element.paving"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "32 14 00",
+      "title": "Unit Paving",
+      "covered": true,
+      "by": [
+        "outdoor-space.decking",
+        "site-element.path",
+        "site-element.paving",
+        "site-element.paving.pattern"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "32 31 00",
+      "title": "Fences and Gates",
+      "covered": true,
+      "by": [
+        "site-element.fence",
+        "site-element.fence.picket",
+        "site-element.gate"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "32 32 00",
+      "title": "Retaining Walls",
+      "covered": true,
+      "by": [
+        "structure.retaining-wall"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "32 84 00",
+      "title": "Planting Irrigation",
+      "covered": true,
+      "by": [
+        "mep.irrigation"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "32 92 00",
+      "title": "Turf and Grasses",
+      "covered": true,
+      "by": [
+        "site-element.lawn"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "32 93 00",
+      "title": "Plants",
+      "covered": true,
+      "by": [
+        "site-element.bed",
+        "site-element.hedge",
+        "site-element.shrub",
+        "site-element.tree"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "33 11 00",
+      "title": "Groundwater Sources (wells)",
+      "covered": true,
+      "by": [
+        "mep.water",
+        "site-element.water.well"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "33 36 00",
+      "title": "Utility Septic Tanks",
+      "covered": true,
+      "by": [
+        "mep.sewage"
+      ]
+    },
+    {
+      "system": "masterformat",
+      "code": "48 14 00",
+      "title": "Solar Energy Electrical Power Generation Equipment",
+      "covered": true,
+      "by": [
+        "mep.renewables",
+        "roof.covering.solar-tile"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_15_10_30",
+      "title": "Excavating, filling and erosion control systems",
+      "covered": true,
+      "by": [
+        "foundation.earthworks",
+        "site.terrain"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_15_10_33",
+      "title": "Ground gas disposal systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_15_10_35",
+      "title": "Ground remediation systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_15_10_45",
+      "title": "Landfill systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_15_10_76",
+      "title": "Site waste disposal systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_15_10_78",
+      "title": "Slurry wall systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_15_10_80",
+      "title": "Stabilization systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_20_05_15",
+      "title": "Concrete foundation systems",
+      "covered": true,
+      "by": [
+        "foundation",
+        "foundation.type"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_20_05_50",
+      "title": "Minor concrete substructure systems",
+      "covered": true,
+      "by": [
+        "site-element.outbuilding.garage"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_20_05_65",
+      "title": "Piling systems",
+      "covered": true,
+      "by": [
+        "assembly.slab.ground-concrete",
+        "assembly.slab.us-slab-on-grade",
+        "assembly.wall.basement-rc-xps",
+        "foundation.type"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_20_05_80",
+      "title": "Structural grouting systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_20_05_90",
+      "title": "Underpinning systems",
+      "covered": true,
+      "by": [
+        "condition.renovation"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_20_10_30",
+      "title": "Complete bridge structure systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_20_10_60",
+      "title": "Prefabricated framed and panelled structures",
+      "covered": true,
+      "by": [
+        "wall.system"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_20_10_65",
+      "title": "Prefabricated room systems",
+      "covered": true,
+      "by": [
+        "site-element.outbuilding"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_20_10_70",
+      "title": "Shelter systems",
+      "covered": true,
+      "by": [
+        "site-element.outbuilding",
+        "site-element.outbuilding.carport"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_20_10_75",
+      "title": "Structural framing systems",
+      "covered": true,
+      "by": [
+        "structure"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_20_20_75",
+      "title": "Structural beam systems",
+      "covered": true,
+      "by": [
+        "structure.beam"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_20_30_75",
+      "title": "Structural column systems",
+      "covered": true,
+      "by": [
+        "structure.column"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_20_60_30",
+      "title": "Embedded retaining wall systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_20_60_35",
+      "title": "Gravity retaining wall systems",
+      "covered": true,
+      "by": [
+        "structure.retaining-wall"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_20_70_15",
+      "title": "Concrete protection systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_20_70_65",
+      "title": "Protective painting systems",
+      "covered": true,
+      "by": [
+        "condition.renovation"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_20_70_80",
+      "title": "Steel encasement systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_10_20",
+      "title": "Curtain walling systems",
+      "covered": true,
+      "by": [
+        "facade.finish.glass"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_10_30",
+      "title": "Framed partition systems",
+      "covered": true,
+      "by": [
+        "assembly.wall.partition-plasterboard-100",
+        "assembly.wall.partition-us-stud-2x4",
+        "interior.partition",
+        "space"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_10_32",
+      "title": "Framed wall structure systems",
+      "covered": true,
+      "by": [
+        "assembly.wall.fachwerk-brick-infill",
+        "assembly.wall.steel-frame-200",
+        "assembly.wall.timber-frame-200",
+        "assembly.wall.timber-frame-cellulose-wood-fibre",
+        "assembly.wall.us-brick-veneer-frame",
+        "assembly.wall.us-stud-2x4-fibre-cement",
+        "assembly.wall.us-stud-2x6-vinyl",
+        "wall.fachwerk",
+        "wall.system"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_10_35",
+      "title": "Framed glazed wall systems",
+      "covered": true,
+      "by": [
+        "facade.finish.glass",
+        "outdoor-space.loggia"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_11_13",
+      "title": "Cob wall systems",
+      "covered": true,
+      "by": [
+        "wall.system"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_11_15",
+      "title": "Concrete form masonry unit wall systems",
+      "covered": true,
+      "by": [
+        "assembly.wall.icf-150",
+        "foundation.material-visible",
+        "wall.system"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_11_16",
+      "title": "Concrete wall systems",
+      "covered": true,
+      "by": [
+        "assembly.wall.basement-rc-xps",
+        "assembly.wall.rc-wool-fibre-cement",
+        "wall.system"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_11_70",
+      "title": "Rammed earth wall systems",
+      "covered": true,
+      "by": [
+        "wall.system"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_11_90",
+      "title": "Timber wall systems",
+      "covered": true,
+      "by": [
+        "assembly.wall.clt-wood-fibre-larch",
+        "assembly.wall.log-180-board-clad",
+        "assembly.wall.log-200",
+        "assembly.wall.partition-timber-log-interior",
+        "wall.log",
+        "wall.system"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_12_10",
+      "title": "Brick panel wall systems",
+      "covered": true,
+      "by": [
+        "wall.system"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_12_15",
+      "title": "Concrete panel wall systems",
+      "covered": true,
+      "by": [
+        "wall.system"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_12_60",
+      "title": "Panel enclosure systems",
+      "covered": true,
+      "by": [
+        "assembly.wall.clt-wood-fibre-larch"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_12_65",
+      "title": "Partitioning systems",
+      "covered": true,
+      "by": [
+        "assembly.wall.partition-plasterboard-100",
+        "assembly.wall.partition-silicate-80",
+        "interior.partition"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_12_70",
+      "title": "Retractable partition systems",
+      "covered": true,
+      "by": [
+        "interior.partition"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_12_80",
+      "title": "Structural glass wall systems",
+      "covered": true,
+      "by": [
+        "assembly.wall.partition-glass"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_12_85",
+      "title": "Structural steel panel wall systems",
+      "covered": true,
+      "by": [
+        "assembly.wall.steel-frame-200"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_13_05",
+      "title": "Adobe block wall systems",
+      "covered": true,
+      "by": [
+        "wall.system"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_13_24",
+      "title": "Dry stone wall systems",
+      "covered": true,
+      "by": [
+        "assembly.wall.fieldstone-500"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_13_33",
+      "title": "Glass wall systems",
+      "covered": true,
+      "by": [
+        "assembly.wall.partition-glass",
+        "interior.partition"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_13_35",
+      "title": "Gypsum block wall systems",
+      "covered": true,
+      "by": [
+        "interior.partition"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_13_45",
+      "title": "Lead brick wall systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_13_50",
+      "title": "Masonry wall systems",
+      "covered": true,
+      "by": [
+        "assembly.wall.aac-375-monolithic",
+        "assembly.wall.aac-wool-etics-150",
+        "assembly.wall.ceramic-block-eps-200",
+        "assembly.wall.ceramic-hollow-cavity-face",
+        "assembly.wall.cinder-block-390",
+        "assembly.wall.expanded-clay-block-eps",
+        "assembly.wall.fbs-basement-soviet",
+        "assembly.wall.fieldstone-500",
+        "assembly.wall.internal-loadbearing-silicate-250",
+        "assembly.wall.partition-aac-100",
+        "assembly.wall.partition-brick-120",
+        "assembly.wall.red-brick-380",
+        "assembly.wall.red-brick-510-exposed",
+        "assembly.wall.silicate-brick-380-pebbledash",
+        "assembly.wall.silicate-wool-clinker",
+        "assembly.wall.us-cmu-stucco",
+        "facade.brick.bond",
+        "wall",
+        "wall.system"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_13_70",
+      "title": "Reinforced masonry wall systems",
+      "covered": true,
+      "by": [
+        "assembly.wall.us-cmu-stucco",
+        "wall.system"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_13_85",
+      "title": "Straw bale wall systems",
+      "covered": true,
+      "by": [
+        "assembly.wall.straw-bale-450",
+        "wall.system"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_14_30",
+      "title": "Framed fence systems",
+      "covered": true,
+      "by": [
+        "site-element.fence"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_14_55",
+      "title": "Monolithic fence systems",
+      "covered": true,
+      "by": [
+        "site-element.fence"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_14_63",
+      "title": "Post, rail and board fence systems",
+      "covered": true,
+      "by": [
+        "site-element.fence",
+        "site-element.fence.picket"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_14_67",
+      "title": "Post, wire and mesh fence systems",
+      "covered": true,
+      "by": [
+        "site-element.fence"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_15_60",
+      "title": "Pedestrian safety barrier and guarding systems",
+      "covered": true,
+      "by": [
+        "interior.stair.railing"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_15_85",
+      "title": "Sports barrier systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_20_08",
+      "title": "Board cladding systems",
+      "covered": true,
+      "by": [
+        "assembly.wall.log-180-board-clad",
+        "assembly.wall.timber-frame-200",
+        "assembly.wall.us-brick-veneer-frame",
+        "facade.finish.wood",
+        "facade.wood.species"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_20_14",
+      "title": "Composite panel cladding systems",
+      "covered": true,
+      "by": [
+        "facade.finish.metal"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_20_15",
+      "title": "Concrete cladding systems",
+      "covered": true,
+      "by": [
+        "facade.finish"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_20_33",
+      "title": "Glass fibre-reinforced concrete (GRC) cladding systems",
+      "covered": true,
+      "by": [
+        "facade.finish"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_20_34",
+      "title": "Glass fibre-reinforced gypsum (GRG) cladding systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_20_35",
+      "title": "Glass fibre-reinforced plastics (GRP) cladding systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_20_50",
+      "title": "Metal sheet fully supported wall-covering systems",
+      "covered": true,
+      "by": [
+        "facade.finish.metal"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_20_60",
+      "title": "Panel and sheet cladding systems",
+      "covered": true,
+      "by": [
+        "facade",
+        "facade.finish",
+        "facade.finish.hpl"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_20_68",
+      "title": "Profiled sheet self-supporting cladding systems",
+      "covered": true,
+      "by": [
+        "facade.finish.metal"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_20_70",
+      "title": "Rainscreen cladding systems",
+      "covered": true,
+      "by": [
+        "assembly.wall.rc-wool-fibre-cement",
+        "assembly.wall.us-stud-2x4-fibre-cement",
+        "facade.finish.fibre-cement"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_20_72",
+      "title": "Sheet cladding systems",
+      "covered": true,
+      "by": [
+        "facade.finish.metal"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_20_85",
+      "title": "Stone cladding systems",
+      "covered": true,
+      "by": [
+        "facade.finish.stone"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_20_90",
+      "title": "Unit cladding systems",
+      "covered": true,
+      "by": [
+        "facade.finish.tile"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_25_05",
+      "title": "Acoustic panel systems",
+      "covered": true,
+      "by": [
+        "interior.wall-finish"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_25_45",
+      "title": "Lining and casing systems",
+      "covered": true,
+      "by": [
+        "interior.wall-finish.panelling"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_25_70",
+      "title": "Radiation shielding lining systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_25_75",
+      "title": "Rigid sheet fine lining and panelling systems",
+      "covered": true,
+      "by": [
+        "interior.wall-finish"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_25_85",
+      "title": "Stone lining systems",
+      "covered": true,
+      "by": [
+        "fireplace.surround",
+        "interior.wall-finish"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_25_95",
+      "title": "Wall sheathing systems",
+      "covered": true,
+      "by": [
+        "assembly.wall.timber-frame-200",
+        "facade.finish.unfinished",
+        "wall.layer-roles"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_30_15",
+      "title": "Concrete wall glazing systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_30_20",
+      "title": "Door, shutter and hatch systems",
+      "covered": true,
+      "by": [
+        "exterior-door",
+        "garage-door",
+        "interior.door.type"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_30_29",
+      "title": "Fire and smoke curtain systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_30_95",
+      "title": "Window and window walling systems",
+      "covered": true,
+      "by": [
+        "foundation.basement-window",
+        "window",
+        "window.opening"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_32_35",
+      "title": "Gate systems",
+      "covered": true,
+      "by": [
+        "site-element.gate"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_32_60",
+      "title": "Access control gate systems",
+      "covered": true,
+      "by": [
+        "site-element.gate"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_32_70",
+      "title": "Railway platform automated barrier systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_45_02",
+      "title": "Acoustic covering systems",
+      "covered": true,
+      "by": [
+        "interior.wall-finish"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_45_12",
+      "title": "Cavity wall insulation systems",
+      "covered": true,
+      "by": [
+        "assembly.wall.ceramic-hollow-cavity-face",
+        "assembly.wall.silicate-wool-clinker",
+        "wall.insulation-material"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_45_25",
+      "title": "Drapery systems",
+      "covered": true,
+      "by": [
+        "interior.textile"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_45_70",
+      "title": "Render and roughcast coating systems",
+      "covered": true,
+      "by": [
+        "assembly.wall.ceramic-block-eps-200",
+        "assembly.wall.silicate-brick-380-pebbledash",
+        "facade.finish.render",
+        "facade.plinth",
+        "facade.render.texture"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_45_72",
+      "title": "Wall insulation systems",
+      "covered": true,
+      "by": [
+        "assembly.wall.aac-wool-etics-150",
+        "assembly.wall.ceramic-block-eps-200",
+        "assembly.wall.expanded-clay-block-eps",
+        "assembly.wall.timber-frame-cellulose-wood-fibre",
+        "wall.insulation-material"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_45_74",
+      "title": "Rolled paper and fabric covering systems",
+      "covered": true,
+      "by": [
+        "interior.wall-finish",
+        "interior.wall-finish.wallpaper"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_45_85",
+      "title": "Sprayed coating systems",
+      "covered": true,
+      "by": [
+        "facade.finish.render"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_45_86",
+      "title": "Suspended render systems",
+      "covered": true,
+      "by": [
+        "interior.ceiling.finish"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_45_88",
+      "title": "Tiling systems",
+      "covered": true,
+      "by": [
+        "bathroom.tiling",
+        "facade.finish.tile",
+        "interior.wall-finish.tile",
+        "kitchen.backsplash"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_45_90",
+      "title": "Unit facing systems",
+      "covered": true,
+      "by": [
+        "facade.finish",
+        "facade.finish.brick"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_50_05",
+      "title": "Awning systems",
+      "covered": true,
+      "by": [
+        "outdoor-space.cover",
+        "window.shading"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_50_35",
+      "title": "Grille systems",
+      "covered": true,
+      "by": [
+        "window.security-grille"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_50_45",
+      "title": "Louvre and shading systems",
+      "covered": true,
+      "by": [
+        "outdoor-space.entrance-canopy",
+        "window.shading"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_50_75",
+      "title": "Screen systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_50_80",
+      "title": "Shutter systems",
+      "covered": true,
+      "by": [
+        "facade.shutter"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_60_05",
+      "title": "Balustrade and handrail systems",
+      "covered": true,
+      "by": [
+        "outdoor-space.french-balcony",
+        "outdoor-space.railing"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_60_10",
+      "title": "Cavity wall tie renewal and insertion systems",
+      "covered": true,
+      "by": [
+        "condition.damage"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_60_30",
+      "title": "Fire-stopping systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_25_60_35",
+      "title": "Glazing systems",
+      "covered": true,
+      "by": [
+        "window.glazing"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_10_30",
+      "title": "Framed roof structure systems",
+      "covered": true,
+      "by": [
+        "assembly.roof.clay-tile-sarking-wood-fibre",
+        "assembly.roof.cold-attic",
+        "assembly.roof.flat-pvc-timber",
+        "assembly.roof.green-intensive-turf",
+        "assembly.roof.rafters-insulated-200",
+        "assembly.roof.us-asphalt-truss-attic",
+        "roof",
+        "roof.dormer",
+        "roof.eave.overhang",
+        "roof.pitch",
+        "roof.ridge",
+        "roof.shape",
+        "roof.structure"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_10_50",
+      "title": "Monolithic roof structure systems",
+      "covered": true,
+      "by": [
+        "assembly.roof.flat-bitumen",
+        "roof.shape",
+        "roof.structure"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_10_60",
+      "title": "Air-pressurized panel roof structure systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_10_90",
+      "title": "Unit roof structure systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_12_05",
+      "title": "Beam and block floor systems",
+      "covered": true,
+      "by": [
+        "slab.floor-structure"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_12_15",
+      "title": "Concrete plank floor systems",
+      "covered": true,
+      "by": [
+        "assembly.roof.flat-soviet-ruberoid",
+        "assembly.slab.hollowcore-220",
+        "assembly.slab.hollowcore-soviet-linoleum",
+        "slab.floor-structure",
+        "storey"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_12_20",
+      "title": "Deck systems",
+      "covered": true,
+      "by": [
+        "outdoor-space.terrace.base"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_12_32",
+      "title": "Framed decking systems",
+      "covered": true,
+      "by": [
+        "site-element.path"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_12_33",
+      "title": "Framed floor systems",
+      "covered": true,
+      "by": [
+        "assembly.slab.timber-joists",
+        "assembly.slab.timber-joists-modern",
+        "assembly.slab.us-i-joist",
+        "slab",
+        "slab.floor-structure",
+        "slab.timber-floor-on-joists"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_12_35",
+      "title": "Glass unit masonry floor systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_12_45",
+      "title": "Lift-up concrete plank floor systems",
+      "covered": true,
+      "by": [
+        "assembly.slab.hollowcore-220"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_12_50",
+      "title": "Masonry (flat arch) floor systems",
+      "covered": true,
+      "by": [
+        "slab.floor-structure"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_12_60",
+      "title": "Pier and jetty structure systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_12_64",
+      "title": "Platform systems",
+      "covered": true,
+      "by": [
+        "outdoor-space.balcony"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_12_85",
+      "title": "Structural deck systems",
+      "covered": true,
+      "by": [
+        "assembly.slab.clt-160",
+        "assembly.slab.rc-200-parquet",
+        "slab.floor-structure"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_14_02",
+      "title": "Acrylic and resin bound aggregate paving systems",
+      "covered": true,
+      "by": [
+        "site-element.paving"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_14_05",
+      "title": "Asphalt road and paving systems",
+      "covered": true,
+      "by": [
+        "site-element.paving"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_14_15",
+      "title": "Concrete road and paving systems",
+      "covered": true,
+      "by": [
+        "site-element.paving"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_14_50",
+      "title": "Mat and sheet paving systems",
+      "covered": true,
+      "by": [
+        "site-element.paving"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_14_80",
+      "title": "Unbound aggregate paving systems",
+      "covered": true,
+      "by": [
+        "foundation.apron"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_14_90",
+      "title": "Unit paving systems",
+      "covered": true,
+      "by": [
+        "site-element",
+        "site-element.paving",
+        "site-element.paving.pattern"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_20_10",
+      "title": "Board and rigid sheet floor systems",
+      "covered": true,
+      "by": [
+        "assembly.slab.clt-160",
+        "interior.floor-layer"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_20_22",
+      "title": "Demountable athletics floor systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_20_30",
+      "title": "External deck and boardwalk systems",
+      "covered": true,
+      "by": [
+        "outdoor-space.decking",
+        "outdoor-space.decking.pattern"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_20_70",
+      "title": "Raised floor systems",
+      "covered": true,
+      "by": [
+        "interior.floor-layer"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_20_90",
+      "title": "Wood and composite unit flooring systems",
+      "covered": true,
+      "by": [
+        "interior.floor-covering",
+        "interior.floor-covering.floorboards",
+        "interior.floor-covering.laminate"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_20_95",
+      "title": "Wood strip and board fine flooring systems",
+      "covered": true,
+      "by": [
+        "assembly.slab.timber-joists-modern",
+        "slab.timber-floor-on-joists"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_25_10",
+      "title": "Board and sheet ceiling systems",
+      "covered": true,
+      "by": [
+        "assembly.ceiling.suspended-plasterboard",
+        "interior.ceiling.finish",
+        "interior.ceiling.shape"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_25_22",
+      "title": "Demountable suspended ceiling systems",
+      "covered": true,
+      "by": [
+        "assembly.ceiling.suspended-plasterboard",
+        "interior.ceiling.finish"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_30_15",
+      "title": "Concrete roof and floor glazing systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_30_30",
+      "title": "Floor hatch systems",
+      "covered": true,
+      "by": [
+        "slab.openings"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_30_34",
+      "title": "Glass unit masonry roof light systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_30_71",
+      "title": "Roof hatch systems",
+      "covered": true,
+      "by": [
+        "roof.roof-window"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_30_72",
+      "title": "Rooflight and roof window systems",
+      "covered": true,
+      "by": [
+        "roof.roof-window"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_30_73",
+      "title": "Roof ventilator systems",
+      "covered": true,
+      "by": [
+        "roof.penetrations"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_40_10",
+      "title": "Board roof covering systems",
+      "covered": true,
+      "by": [
+        "assembly.roof.bitumen-shingle-osb",
+        "assembly.roof.us-asphalt-truss-attic"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_40_30",
+      "title": "Flat roof covering systems",
+      "covered": true,
+      "by": [
+        "assembly.roof.flat-bitumen",
+        "assembly.roof.flat-pvc-timber",
+        "assembly.roof.flat-soviet-ruberoid",
+        "assembly.roof.flat-tpo-us",
+        "assembly.roof.green-extensive",
+        "roof.covering.roofing-felt",
+        "roof.flat-build-up"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_40_32",
+      "title": "Framed glazed roof systems",
+      "covered": true,
+      "by": [
+        "roof.covering.polycarbonate"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_40_34",
+      "title": "Glass roofing systems",
+      "covered": true,
+      "by": [
+        "roof.covering.glass"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_40_50",
+      "title": "Metal sheet, fully supported roof and dormer covering systems",
+      "covered": true,
+      "by": [
+        "assembly.roof.standing-seam-deck",
+        "roof.covering.standing-seam"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_40_55",
+      "title": "Metal composite panel roof covering systems",
+      "covered": true,
+      "by": [
+        "roof.covering"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_40_65",
+      "title": "Profiled sheet self-supporting roof covering systems",
+      "covered": true,
+      "by": [
+        "assembly.roof.asbestos-cold-soviet",
+        "assembly.roof.cold-attic",
+        "assembly.roof.rafters-insulated-200",
+        "roof.covering.asbestos-corrugated",
+        "roof.covering.bitumen-corrugated",
+        "roof.covering.trapezoid"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_40_90",
+      "title": "Tensile fabric roofing systems",
+      "covered": true,
+      "by": [
+        "outdoor-space.cover"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_40_92",
+      "title": "Thatch roof covering systems",
+      "covered": true,
+      "by": [
+        "assembly.roof.thatch-reed",
+        "roof.covering.thatch"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_40_95",
+      "title": "Unit roofing systems",
+      "covered": true,
+      "by": [
+        "assembly.roof.clay-tile-sarking-wood-fibre",
+        "assembly.roof.concrete-tile-rafters",
+        "assembly.roof.natural-slate-boarded",
+        "roof.covering",
+        "roof.covering.asphalt-shingle",
+        "roof.covering.bitumen-shingle",
+        "roof.covering.fibre-cement-slate",
+        "roof.covering.natural-slate",
+        "roof.covering.tile.clay",
+        "roof.covering.tile.concrete",
+        "roof.covering.wood-shingle"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_42_10",
+      "title": "Calcium sulfate-based screed systems",
+      "covered": true,
+      "by": [
+        "assembly.slab.rc-200-parquet",
+        "interior.floor-layer"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_42_15",
+      "title": "Cementitious screed systems",
+      "covered": true,
+      "by": [
+        "assembly.slab.ground-concrete",
+        "assembly.slab.ground-on-earth-soviet",
+        "assembly.slab.ground-underfloor-heating",
+        "interior.floor-layer"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_42_20",
+      "title": "Deck covering systems",
+      "covered": true,
+      "by": [
+        "outdoor-space.decking"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_42_30",
+      "title": "Floor paint systems",
+      "covered": true,
+      "by": [
+        "interior.floor-covering",
+        "interior.floor-covering.concrete"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_42_32",
+      "title": "Floor tiling systems",
+      "covered": true,
+      "by": [
+        "bathroom.tiling",
+        "interior.floor-covering",
+        "interior.floor-covering.tile",
+        "interior.tile.pattern"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_42_40",
+      "title": "Ice rink floor systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_42_52",
+      "title": "Mastic asphalt flooring and floor underlay systems",
+      "covered": true,
+      "by": [
+        "interior.floor-layer"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_42_54",
+      "title": "Monolithic flooring systems",
+      "covered": true,
+      "by": [
+        "interior.floor-covering",
+        "interior.floor-covering.concrete"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_42_56",
+      "title": "Natural stone flooring systems",
+      "covered": true,
+      "by": [
+        "interior.floor-covering",
+        "interior.floor-covering.stone"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_42_72",
+      "title": "Resilient and textile floor covering systems",
+      "covered": true,
+      "by": [
+        "interior.floor-covering"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_42_90",
+      "title": "Terrazzo floor tiling and screed systems",
+      "covered": true,
+      "by": [
+        "interior.floor-covering",
+        "interior.floor-covering.terrazzo"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_60_30",
+      "title": "Floor feature systems",
+      "covered": true,
+      "by": [
+        "exterior-door.accessories"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_60_45",
+      "title": "Kerb and traffic separation systems",
+      "covered": true,
+      "by": [
+        "site-element.curb"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_60_70",
+      "title": "Roof feature systems",
+      "covered": true,
+      "by": [
+        "roof.ornament",
+        "roof.snow-guard"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_75_40",
+      "title": "Surface drainage channel systems",
+      "covered": true,
+      "by": [
+        "mep.rainwater"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_30_75_50",
+      "title": "Metal sheet gutter lining systems",
+      "covered": true,
+      "by": [
+        "roof.gutter"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_32_20_20",
+      "title": "Damp-proof course renewal and insertion systems",
+      "covered": true,
+      "by": [
+        "condition.damage"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_32_20_30",
+      "title": "Floor damp-proofing systems",
+      "covered": true,
+      "by": [
+        "assembly.slab.ground-concrete",
+        "slab.ground-floor"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_32_20_95",
+      "title": "Wall damp-proofing systems",
+      "covered": true,
+      "by": [
+        "assembly.wall.fbs-basement-soviet",
+        "foundation.waterproofing"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_32_30_30",
+      "title": "Flashing systems",
+      "covered": true,
+      "by": [
+        "roof.flashing"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_32_30_90",
+      "title": "Weathering  systems",
+      "covered": true,
+      "by": [
+        "roof.flashing"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_32_46_50",
+      "title": "Metal lathing and anchored mesh reinforcement systems",
+      "covered": true,
+      "by": [
+        "assembly.slab.timber-joists",
+        "interior.ceiling.finish"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_32_46_65",
+      "title": "Plaster-coating systems",
+      "covered": true,
+      "by": [
+        "interior",
+        "interior.ceiling.finish",
+        "interior.wall-finish"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_32_80_03",
+      "title": "Applied waterproofing and tanking systems",
+      "covered": true,
+      "by": [
+        "assembly.wall.basement-rc-xps",
+        "foundation.waterproofing"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_32_80_79",
+      "title": "Sheeted waterproofing and tanking systems",
+      "covered": true,
+      "by": [
+        "assembly.roof.green-extensive",
+        "foundation.waterproofing"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_32_80_90",
+      "title": "Water feature and pond sheet lining systems",
+      "covered": true,
+      "by": [
+        "site-element.water.pond"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_35_10_25",
+      "title": "External stair and ramp systems",
+      "covered": true,
+      "by": [
+        "foundation.basement-entry",
+        "outdoor-space.porch",
+        "site-element.steps"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_35_10_30",
+      "title": "Fixed utilitarian access systems",
+      "covered": true,
+      "by": [
+        "site-element.steps"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_35_10_40",
+      "title": "Internal stair and ramp systems",
+      "covered": true,
+      "by": [
+        "interior.stair",
+        "interior.stair.shape",
+        "interior.stair.structure"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_35_10_50",
+      "title": "Marine and waterside ramp systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_35_10_85",
+      "title": "Structural stair and ramp systems",
+      "covered": true,
+      "by": [
+        "interior.stair",
+        "interior.stair.shape",
+        "interior.stair.structure"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_35_40_82",
+      "title": "Stair carpeting systems",
+      "covered": true,
+      "by": [
+        "interior.floor-covering.carpet",
+        "interior.stair.tread"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_37_17_13",
+      "title": "Chimney systems",
+      "covered": true,
+      "by": [
+        "roof.chimney"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_37_17_35",
+      "title": "Gantry systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_37_17_45",
+      "title": "Lattice tower and pylon systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_37_17_50",
+      "title": "Mast and pole systems",
+      "covered": true,
+      "by": [
+        "site.landmarks"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_37_17_90",
+      "title": "Tower systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_40_15_25",
+      "title": "Catering FF&E systems",
+      "covered": true,
+      "by": [
+        "kitchen"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_40_15_35",
+      "title": "General FF&E systems",
+      "covered": true,
+      "by": [
+        "builtins"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_40_15_44",
+      "title": "Joinery FF&E systems",
+      "covered": true,
+      "by": [
+        "builtins",
+        "kitchen.layout"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_40_15_46",
+      "title": "Laundry FF&E systems",
+      "covered": true,
+      "by": [
+        "kitchen.appliances"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_40_15_58",
+      "title": "Office equipment systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_40_15_75",
+      "title": "Sanitary appliance systems",
+      "covered": true,
+      "by": [
+        "bathroom"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_40_15_77",
+      "title": "Sauna FF&E systems",
+      "covered": true,
+      "by": [
+        "sauna",
+        "sauna.lining",
+        "sauna.stove",
+        "sauna.type"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_40_15_85",
+      "title": "Steam bath FF&E systems",
+      "covered": true,
+      "by": [
+        "sauna.type"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_40_45_37",
+      "title": "Hotel living space FF&E systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_40_45_70",
+      "title": "Residential living space FF&E systems",
+      "covered": true,
+      "by": [
+        "interior.furniture",
+        "space.use"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_40_70_20",
+      "title": "Casino FF&E systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_40_70_55",
+      "title": "Play FF&E systems",
+      "covered": true,
+      "by": [
+        "site-element.outbuilding.playground"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_40_70_60",
+      "title": "Pool FF&E systems",
+      "covered": true,
+      "by": [
+        "site-element.water.pool"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_40_70_65",
+      "title": "Public house FF&E systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_40_70_70",
+      "title": "Restaurant FF&E systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_40_70_75",
+      "title": "Sports FF&E systems",
+      "covered": true,
+      "by": [
+        "site-element.outbuilding.sports-court"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_40_70_80",
+      "title": "Stadium FF&E systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_40_70_95",
+      "title": "Wildlife, eco site and nature conservation FF&E systems",
+      "covered": true,
+      "by": [
+        "facade.fixtures",
+        "site-element.furniture"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_40_90_05",
+      "title": "Anodizing systems",
+      "covered": true,
+      "by": [
+        "facade.finish.metal"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_40_90_35",
+      "title": "Galvanizing systems",
+      "covered": true,
+      "by": [
+        "roof.gutter"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_40_90_40",
+      "title": "Intumescent systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_40_90_60",
+      "title": "Painting and clear finishing systems",
+      "covered": true,
+      "by": [
+        "facade.wood.finish"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_40_90_65",
+      "title": "Powder-coating systems",
+      "covered": true,
+      "by": [
+        "facade.finish.metal"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_40_90_95",
+      "title": "Wood preservative and fire retardant treatment systems",
+      "covered": true,
+      "by": [
+        "facade.wood.finish"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_45_35_05",
+      "title": "Amenity and ornamental planting systems",
+      "covered": true,
+      "by": [
+        "site-element.bed",
+        "site-element.tree"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_45_35_08",
+      "title": "Biodiversity and environmental conservation systems",
+      "covered": true,
+      "by": [
+        "site-element.vegetable-garden"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_45_35_30",
+      "title": "Forestry, biomass, hedging and roadside planting systems",
+      "covered": true,
+      "by": [
+        "site-element.hedge"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_45_35_45",
+      "title": "Lawn and meadow planting systems",
+      "covered": true,
+      "by": [
+        "site-element.lawn"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_45_40_28",
+      "title": "External container planting systems",
+      "covered": true,
+      "by": [
+        "site-element.bed"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_45_40_40",
+      "title": "Internal container planting systems",
+      "covered": true,
+      "by": [
+        "interior.decor"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_45_40_47",
+      "title": "Living roof systems",
+      "covered": true,
+      "by": [
+        "roof.covering.green",
+        "roof.flat-build-up"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_45_40_95",
+      "title": "Vertical planting systems",
+      "covered": true,
+      "by": [
+        "facade.finish.green-wall",
+        "site-element.climber"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_30_02",
+      "title": "Rainwater drainage systems",
+      "covered": true,
+      "by": [
+        "roof.downpipe-end",
+        "roof.gutter"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_30_04",
+      "title": "Above-ground wastewater drainage systems",
+      "covered": true,
+      "by": [
+        "mep.sewage"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_35_06",
+      "title": "Below-ground inspection systems",
+      "covered": true,
+      "by": [
+        "mep.sewage"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_35_08",
+      "title": "Below-ground gravity drainage systems",
+      "covered": true,
+      "by": [
+        "mep.sewage"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_35_10",
+      "title": "Below-ground pumped drainage systems",
+      "covered": true,
+      "by": [
+        "mep.sewage"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_35_45",
+      "title": "Land drainage systems",
+      "covered": true,
+      "by": [
+        "foundation.drainage"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_35_65",
+      "title": "Pressure relief drainage systems",
+      "covered": true,
+      "by": [
+        "foundation.drainage"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_35_80",
+      "title": "Storm water gravity drainage systems",
+      "covered": true,
+      "by": [
+        "mep.rainwater"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_35_82",
+      "title": "Surface and wastewater gravity drainage systems",
+      "covered": true,
+      "by": [
+        "foundation.drainage"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_70_05",
+      "title": "Below-ground drainage disposal systems",
+      "covered": true,
+      "by": [
+        "mep.sewage"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_70_24",
+      "title": "Drainage disposal systems",
+      "covered": true,
+      "by": [
+        "mep.rainwater"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_70_60",
+      "title": "Private drainage treatment systems",
+      "covered": true,
+      "by": [
+        "mep.sewage"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_70_83",
+      "title": "Surface water tank systems",
+      "covered": true,
+      "by": [
+        "mep.rainwater"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_70_85",
+      "title": "Sustainable drainage systems (SuDS)",
+      "covered": true,
+      "by": [
+        "mep.rainwater"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_75_01",
+      "title": "Aeration systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_75_03",
+      "title": "Aquaculture disposal systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_75_20",
+      "title": "Decanting systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_75_21",
+      "title": "Desludging and sludge handling systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_75_34",
+      "title": "Grit treatment and removal systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_75_41",
+      "title": "Inlet works systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_75_58",
+      "title": "Odour control systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_75_67",
+      "title": "Primary sewage treatment and final settlement systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_75_75",
+      "title": "Scum removal systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_75_77",
+      "title": "Secondary sewage treatment systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_75_92",
+      "title": "Wastewater chemical dosing systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_75_93",
+      "title": "Wastewater filtration systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_75_94",
+      "title": "Wastewater screenings handling systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_75_95",
+      "title": "Wastewater systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_50_75_98",
+      "title": "Wastewater tank systems",
+      "covered": true,
+      "by": [
+        "mep.sewage"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_15_50",
+      "title": "Pre-oxidation water treatment systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_15_55",
+      "title": "Clarification water treatment systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_15_60",
+      "title": "Polishing water treatment systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_15_65",
+      "title": "Potable water storage tank systems",
+      "covered": true,
+      "by": [
+        "mep.water"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_15_72",
+      "title": "Water extraction and monitoring systems",
+      "covered": true,
+      "by": [
+        "mep.water"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_15_80",
+      "title": "Disinfection water treatment systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_15_85",
+      "title": "Water treatment and purification systems",
+      "covered": true,
+      "by": [
+        "mep.water"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_15_95",
+      "title": "Wet well systems",
+      "covered": true,
+      "by": [
+        "site-element.water.well"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_20_14",
+      "title": "Central vacuum systems",
+      "covered": true,
+      "by": [
+        "mep.central-vacuum"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_20_33",
+      "title": "Gas distribution network systems",
+      "covered": true,
+      "by": [
+        "mep.heat-source"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_20_34",
+      "title": "Gas supply systems",
+      "covered": true,
+      "by": [
+        "mep.heat-source"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_20_40",
+      "title": "Inert gas supply systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_20_45",
+      "title": "Laboratory gas supply systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_20_51",
+      "title": "Medical gas and vacuum systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_20_60",
+      "title": "Process gas systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_20_85",
+      "title": "Specialist and high purity gas supply systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_70_03",
+      "title": "Aquaculture supply and recirculation systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_70_38",
+      "title": "Hot and cold water supply systems",
+      "covered": true,
+      "by": [
+        "mep.water"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_70_39",
+      "title": "Hydroelectric pressure water supply systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_70_42",
+      "title": "Irrigation systems",
+      "covered": true,
+      "by": [
+        "mep.irrigation"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_70_94",
+      "title": "Washing systems",
+      "covered": true,
+      "by": [
+        "builtins"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_70_95",
+      "title": "Water distribution network systems",
+      "covered": true,
+      "by": [
+        "site.utilities"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_70_96",
+      "title": "Water feature systems",
+      "covered": true,
+      "by": [
+        "site-element.water"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_70_97",
+      "title": "Water reclamation systems",
+      "covered": true,
+      "by": [
+        "mep.rainwater"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_70_98",
+      "title": "Water treatment systems",
+      "covered": true,
+      "by": [
+        "mep.water"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_55_70_99",
+      "title": "Water management systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_60_40_13",
+      "title": "Climatic ceiling and beam systems",
+      "covered": true,
+      "by": [
+        "mep.emitter"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_60_40_15",
+      "title": "Combined heating, cooling and power systems",
+      "covered": true,
+      "by": [
+        "mep.heat-source"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_60_40_17",
+      "title": "Cooling systems",
+      "covered": true,
+      "by": [
+        "mep.cooling"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_60_40_36",
+      "title": "Heat pump systems",
+      "covered": true,
+      "by": [
+        "mep.heat-source"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_60_40_37",
+      "title": "Heating systems",
+      "covered": true,
+      "by": [
+        "fireplace",
+        "mep",
+        "mep.heat-source"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_60_40_84",
+      "title": "Space heating and cooling distribution network systems",
+      "covered": true,
+      "by": [
+        "mep.heat-source"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_60_40_90",
+      "title": "Trace heating systems",
+      "covered": true,
+      "by": [
+        "roof.gutter"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_60_40_92",
+      "title": "Underfloor heating and cooling systems",
+      "covered": true,
+      "by": [
+        "assembly.slab.ground-underfloor-heating",
+        "mep.emitter"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_65_40_32",
+      "title": "Fume extract systems",
+      "covered": true,
+      "by": [
+        "kitchen.hood"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_65_40_33",
+      "title": "General space ventilation systems",
+      "covered": true,
+      "by": [
+        "fireplace.chimney-interior",
+        "mep.ventilation"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_65_40_42",
+      "title": "Industrial fume extract systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_65_40_80",
+      "title": "Smoke extract and control systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_65_40_94",
+      "title": "Vehicular space ventilation systems",
+      "covered": true,
+      "by": [
+        "site-element.outbuilding.garage"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_65_80_05",
+      "title": "Central air conditioning systems",
+      "covered": true,
+      "by": [
+        "mep.cooling"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_65_80_15",
+      "title": "Controlled environment systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_65_80_45",
+      "title": "Local air conditioning systems",
+      "covered": true,
+      "by": [
+        "mep.cooling"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_70_10_30",
+      "title": "Fossil fuel power generation systems",
+      "covered": true,
+      "by": [
+        "mep.electrical.supply"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_70_10_35",
+      "title": "High-voltage transmission systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_70_10_70",
+      "title": "Renewable power generation systems",
+      "covered": true,
+      "by": [
+        "mep.renewables",
+        "roof.covering.solar-tile"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_70_30_10",
+      "title": "Cable management systems",
+      "covered": true,
+      "by": [
+        "mep.electrical.supply"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_70_30_25",
+      "title": "Protection systems",
+      "covered": true,
+      "by": [
+        "mep.electrical.supply"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_70_30_35",
+      "title": "High-voltage systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_70_30_45",
+      "title": "Low-voltage systems",
+      "covered": true,
+      "by": [
+        "mep.electrical",
+        "mep.electrical.supply"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_70_30_60",
+      "title": "Overhead line traction power distribution systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_70_30_80",
+      "title": "Small power systems",
+      "covered": true,
+      "by": [
+        "mep.electrical.wiring-devices"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_70_30_90",
+      "title": "Conductor rail traction power distribution systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_70_30_94",
+      "title": "Vehicle charging systems",
+      "covered": true,
+      "by": [
+        "mep.ev-charger"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_70_80_01",
+      "title": "Aeronautical lighting systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_70_80_25",
+      "title": "External lighting systems",
+      "covered": true,
+      "by": [
+        "mep.exterior-light"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_70_80_33",
+      "title": "General lighting systems",
+      "covered": true,
+      "by": [
+        "mep.lighting"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_70_80_85",
+      "title": "Submersible lighting systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_10_21",
+      "title": "Data distribution and telecommunications systems",
+      "covered": true,
+      "by": [
+        "mep.low-current"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_10_46",
+      "title": "Listening systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_10_68",
+      "title": "Public communications systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_10_70",
+      "title": "Radio and television distribution systems",
+      "covered": true,
+      "by": [
+        "mep.low-current"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_10_72",
+      "title": "Emergency communication systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_10_88",
+      "title": "Timing and scoring systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_40_02",
+      "title": "Access control systems",
+      "covered": true,
+      "by": [
+        "exterior-door.lock",
+        "mep.security"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_40_53",
+      "title": "Monitoring systems",
+      "covered": true,
+      "by": [
+        "mep.security"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_40_73",
+      "title": "Security screening systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_40_75",
+      "title": "Security detection alarm systems",
+      "covered": true,
+      "by": [
+        "mep.security"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_50_11",
+      "title": "Emergency call systems",
+      "covered": true,
+      "by": [
+        "mep.low-current"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_50_15",
+      "title": "Cathodic protection systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_50_26",
+      "title": "Debris detection systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_50_28",
+      "title": "Fire and smoke detection and alarm systems",
+      "covered": true,
+      "by": [
+        "mep.security"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_50_33",
+      "title": "Gas detection and alarm systems",
+      "covered": true,
+      "by": [
+        "mep.security"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_50_35",
+      "title": "Healthcare imaging systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_50_45",
+      "title": "Electrical protection systems",
+      "covered": true,
+      "by": [
+        "roof.lightning-rod"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_50_50",
+      "title": "Liquid detection and alarm systems",
+      "covered": true,
+      "by": [
+        "mep.security"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_50_60",
+      "title": "Patient monitoring and telemetry systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_70_05",
+      "title": "Airport control systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_70_10",
+      "title": "Bridge control systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_70_20",
+      "title": "Dam control systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_70_50",
+      "title": "Marine control systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_70_52",
+      "title": "Mechanical engineering services control and management systems",
+      "covered": true,
+      "by": [
+        "mep.smart-home"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_70_54",
+      "title": "Metering, monitoring and management systems",
+      "covered": true,
+      "by": [
+        "mep.smart-home"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_70_85",
+      "title": "Structural monitoring systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_70_90",
+      "title": "Transport management systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_70_96",
+      "title": "Water supply and wastewater control systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Ss_75_70_97",
+      "title": "Waterway control systems",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_29_03",
+      "title": "Anchors and components",
+      "covered": true,
+      "by": [
+        "facade.finish.render"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_29_04",
+      "title": "Angle fasteners",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_29_08",
+      "title": "Bolts and accessories",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_29_10",
+      "title": "Bridge suspension cable accessories",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_29_14",
+      "title": "Clips, clamps and couplers",
+      "covered": true,
+      "by": [
+        "roof.covering.standing-seam"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_29_23",
+      "title": "Dowels and rods",
+      "covered": true,
+      "by": [
+        "wall.log"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_29_29",
+      "title": "Ferrules and sleeves",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_29_30",
+      "title": "Fixing lugs",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_29_31",
+      "title": "Flat and folded plate fasteners",
+      "covered": true,
+      "by": [
+        "roof.structure"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_29_34",
+      "title": "Glass fixing plates, brackets and anchors",
+      "covered": true,
+      "by": [
+        "outdoor-space.railing"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_29_56",
+      "title": "Nails",
+      "covered": true,
+      "by": [
+        "facade.finish.wood"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_29_57",
+      "title": "Nuts",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_29_60",
+      "title": "Packings, washers and spacers",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_29_63",
+      "title": "Plugs",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_29_70",
+      "title": "Rail fasteners",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_29_71",
+      "title": "Rivets",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_29_76",
+      "title": "Screws",
+      "covered": true,
+      "by": [
+        "facade.finish.wood",
+        "outdoor-space.decking"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_29_81",
+      "title": "Soil nails",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_29_85",
+      "title": "Straw bale fixings",
+      "covered": true,
+      "by": [
+        "wall.system"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_29_87",
+      "title": "Thatch roofing fasteners",
+      "covered": true,
+      "by": [
+        "roof.covering.thatch"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_29_88",
+      "title": "Tile and fabric fasteners",
+      "covered": true,
+      "by": [
+        "roof.covering.tile.clay"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_29_97",
+      "title": "Welding joint fillers",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_65_34",
+      "title": "Glazed structures",
+      "covered": true,
+      "by": [
+        "outdoor-space.veranda"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_65_50",
+      "title": "Modular products",
+      "covered": true,
+      "by": [
+        "site-element.outbuilding",
+        "site-element.outbuilding.greenhouse"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_65_60",
+      "title": "Panelled and framed structure products",
+      "covered": true,
+      "by": [
+        "site-element.outbuilding"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_65_78",
+      "title": "Shelter structures",
+      "covered": true,
+      "by": [
+        "outdoor-space.cover"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_65_95",
+      "title": "Volumetric modules",
+      "covered": true,
+      "by": [
+        "site-element.outbuilding"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_76_06",
+      "title": "Balusters and newel posts",
+      "covered": true,
+      "by": [
+        "outdoor-space.railing"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_76_08",
+      "title": "Bollards and impact protectors",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_76_51",
+      "title": "Metal sections",
+      "covered": true,
+      "by": [
+        "structure.beam"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_76_52",
+      "title": "Metal tubes and hollow sections",
+      "covered": true,
+      "by": [
+        "outdoor-space.railing"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_76_63",
+      "title": "Plastics sections",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_76_64",
+      "title": "Posts and post accessories",
+      "covered": true,
+      "by": [
+        "site-element.fence"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_76_70",
+      "title": "Rail track and ancillaries",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_76_71",
+      "title": "Railway junction works",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_76_78",
+      "title": "Shaft structure products",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_76_88",
+      "title": "Timber sections",
+      "covered": true,
+      "by": [
+        "interior.ceiling.beams",
+        "structure.beam"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_76_92",
+      "title": "Tunnel structure products",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_93_33",
+      "title": "Glass blocks and panels",
+      "covered": true,
+      "by": [
+        "interior.partition"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_93_37",
+      "title": "Headwall and swale inlet products",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_93_51",
+      "title": "Masonry flooring units",
+      "covered": true,
+      "by": [
+        "site-element.paving"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_93_52",
+      "title": "Masonry walling units",
+      "covered": true,
+      "by": [
+        "facade.finish.brick"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_93_71",
+      "title": "Retaining wall units",
+      "covered": true,
+      "by": [
+        "structure.retaining-wall"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_93_76",
+      "title": "Shaft-lining products",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_93_84",
+      "title": "Structural roofing units",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_93_85",
+      "title": "Structural units",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_93_90",
+      "title": "Tunnel-lining products",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_20_93_95",
+      "title": "Tunnel opening products",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_30_30",
+      "title": "Floor plates, gratings and edgings",
+      "covered": true,
+      "by": [
+        "foundation.light-well"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_30_36",
+      "title": "Handrails",
+      "covered": true,
+      "by": [
+        "interior.stair.railing",
+        "outdoor-space.railing"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_30_75",
+      "title": "Safety cages",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_30_85",
+      "title": "Stair and ladder units",
+      "covered": true,
+      "by": [
+        "roof.roof-walkway"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_30_86",
+      "title": "Surface-level traffic control products",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_30_90",
+      "title": "Treads and landing units",
+      "covered": true,
+      "by": [
+        "interior.stair",
+        "interior.stair.shape",
+        "interior.stair.structure",
+        "interior.stair.tread"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_57_06",
+      "title": "Batt and quilt products",
+      "covered": true,
+      "by": [
+        "roof.insulation",
+        "wall.insulation-material"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_57_08",
+      "title": "Bitumen-based membranes, sheets and fabrics",
+      "covered": true,
+      "by": [
+        "roof.covering.roofing-felt",
+        "roof.underlay"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_57_10",
+      "title": "Building papers and vapour-permeable sheets",
+      "covered": true,
+      "by": [
+        "roof.underlay"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_57_21",
+      "title": "Damp-proof courses and cavity trays",
+      "covered": true,
+      "by": [
+        "foundation.waterproofing"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_57_51",
+      "title": "Membranes, liners, flexible sheets and fabrics",
+      "covered": true,
+      "by": [
+        "roof.underlay"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_57_53",
+      "title": "Moisture retention sheets",
+      "covered": true,
+      "by": [
+        "roof.flat-build-up"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_57_56",
+      "title": "Netting and non-reinforcement mesh",
+      "covered": true,
+      "by": [
+        "facade.finish.unfinished"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_57_61",
+      "title": "Plant fibre-based membranes, liners, flexible sheet and fabrics",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_57_65",
+      "title": "Plastics membranes",
+      "covered": true,
+      "by": [
+        "roof.flat-build-up"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_57_85",
+      "title": "Synthetic filter fabrics",
+      "covered": true,
+      "by": [
+        "roof.flat-build-up"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_57_90",
+      "title": "Tensile, stretch and suspended fabrics",
+      "covered": true,
+      "by": [
+        "outdoor-space.cover"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_71_11",
+      "title": "Cement boards and sheets",
+      "covered": true,
+      "by": [
+        "facade.finish.fibre-cement"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_71_14",
+      "title": "Cladding and lining panels",
+      "covered": true,
+      "by": [
+        "facade.finish.hpl"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_71_18",
+      "title": "Composite sound insulating panels",
+      "covered": true,
+      "by": [
+        "interior.wall-finish"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_71_22",
+      "title": "Decorative sectional finishing products",
+      "covered": true,
+      "by": [
+        "facade.ornament",
+        "facade.render.decor"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_71_29",
+      "title": "Falsework and formwork",
+      "covered": true,
+      "by": [
+        "assembly.wall.icf-150"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_71_33",
+      "title": "Glass and glazing sheets and profiles",
+      "covered": true,
+      "by": [
+        "window.glass",
+        "window.glazing"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_71_35",
+      "title": "Gypsum boards and sheets",
+      "covered": true,
+      "by": [
+        "interior.partition"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_71_42",
+      "title": "Infill panels",
+      "covered": true,
+      "by": [
+        "exterior-door.leaf.design"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_71_43",
+      "title": "Interior linings",
+      "covered": true,
+      "by": [
+        "interior.wall-finish"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_71_44",
+      "title": "Joint fillers",
+      "covered": true,
+      "by": [
+        "facade.joint"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_71_50",
+      "title": "Metal panels",
+      "covered": true,
+      "by": [
+        "facade.finish.metal"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_71_51",
+      "title": "Metal sheets and strips",
+      "covered": true,
+      "by": [
+        "roof.covering.standing-seam",
+        "roof.covering.steel-tile"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_71_52",
+      "title": "Mineral-based boards and sheets",
+      "covered": true,
+      "by": [
+        "facade.finish.fibre-cement"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_71_53",
+      "title": "Mirrored sheets",
+      "covered": true,
+      "by": [
+        "bathroom.mirror"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_71_57",
+      "title": "Non-metal barrier panels",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_71_63",
+      "title": "Plastics-based boards and sheets",
+      "covered": true,
+      "by": [
+        "facade.finish.vinyl",
+        "roof.covering.polycarbonate"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_71_80",
+      "title": "Silicate boards and sheets",
+      "covered": true,
+      "by": [
+        "fireplace.surround"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_71_94",
+      "title": "Veneers and facings",
+      "covered": true,
+      "by": [
+        "interior.wall-finish.panelling"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_71_97",
+      "title": "Wood-based boards",
+      "covered": true,
+      "by": [
+        "kitchen.front.material"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_93_45",
+      "title": "Kerb units",
+      "covered": true,
+      "by": [
+        "site-element.curb"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_93_47",
+      "title": "Level crossing surfacing products",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_93_50",
+      "title": "Masonry capping and coping units",
+      "covered": true,
+      "by": [
+        "roof.flat-build-up"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_93_51",
+      "title": "Masonry dressing units",
+      "covered": true,
+      "by": [
+        "facade.brick.details"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_93_52",
+      "title": "Masonry openings units",
+      "covered": true,
+      "by": [
+        "structure.lintel"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_93_54",
+      "title": "Metal capping and coping units",
+      "covered": true,
+      "by": [
+        "roof.flat-build-up"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_93_55",
+      "title": "Metal sills",
+      "covered": true,
+      "by": [
+        "window.sill-outside"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_93_60",
+      "title": "Paving units",
+      "covered": true,
+      "by": [
+        "site-element.paving"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_93_70",
+      "title": "Rail track paving",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_25_93_72",
+      "title": "Roofing and cladding units",
+      "covered": true,
+      "by": [
+        "roof.covering",
+        "roof.covering.tile.clay",
+        "roof.covering.tile.concrete"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_36_08",
+      "title": "Bolting, latching and locking hardware",
+      "covered": true,
+      "by": [
+        "exterior-door.lock"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_36_33",
+      "title": "General hardware",
+      "covered": true,
+      "by": [
+        "exterior-door.accessories"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_36_36",
+      "title": "Hinges and hanging hardware",
+      "covered": true,
+      "by": [
+        "window.hardware"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_36_59",
+      "title": "Opening hardware",
+      "covered": true,
+      "by": [
+        "exterior-door.handle",
+        "interior.door.hardware",
+        "window.hardware"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_01",
+      "title": "Access ramps",
+      "covered": true,
+      "by": [
+        "outdoor-space.porch"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_07",
+      "title": "Blinds and shading devices",
+      "covered": true,
+      "by": [
+        "window.shading"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_09",
+      "title": "Brise-soleils and components",
+      "covered": true,
+      "by": [
+        "window.shading"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_12",
+      "title": "Canal lock gate components",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_15",
+      "title": "Controlled pedestrian access gates",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_23",
+      "title": "Door frames and leaves",
+      "covered": true,
+      "by": [
+        "exterior-door.leaf.design",
+        "exterior-door.leaf.material",
+        "interior.door.frame",
+        "interior.door.leaf",
+        "sauna.door"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_24",
+      "title": "Doorsets",
+      "covered": true,
+      "by": [
+        "exterior-door",
+        "garage-door.type",
+        "interior.door.type"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_28",
+      "title": "Escape products",
+      "covered": true,
+      "by": [
+        "foundation.light-well"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_29",
+      "title": "Fixed roof ventilators, terminals and accessories",
+      "covered": true,
+      "by": [
+        "roof.penetrations"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_33",
+      "title": "Gate surrounds and leaves",
+      "covered": true,
+      "by": [
+        "site-element.gate"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_34",
+      "title": "Gates and turnstiles",
+      "covered": true,
+      "by": [
+        "site-element.gate"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_36",
+      "title": "Hatches and access panels",
+      "covered": true,
+      "by": [
+        "interior.stair.shape",
+        "roof.roof-window"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_46",
+      "title": "Lift barriers",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_48",
+      "title": "Louvres and components",
+      "covered": true,
+      "by": [
+        "mep.ventilation"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_57",
+      "title": "Opening security and protection products",
+      "covered": true,
+      "by": [
+        "window.security-grille"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_58",
+      "title": "Operable roof ventilators",
+      "covered": true,
+      "by": [
+        "roof.penetrations"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_59",
+      "title": "Operable vehicular barriers",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_60",
+      "title": "Passenger boarding bridges",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_61",
+      "title": "Pavement and floorlight and venting products",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_72",
+      "title": "Rooflights",
+      "covered": true,
+      "by": [
+        "roof.roof-window"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_84",
+      "title": "Shutters and grilles",
+      "covered": true,
+      "by": [
+        "facade.shutter"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_94",
+      "title": "Ventilation grilles",
+      "covered": true,
+      "by": [
+        "mep.ventilation"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_95",
+      "title": "Water control gates",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_96",
+      "title": "Wall venting products",
+      "covered": true,
+      "by": [
+        "mep.ventilation"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_97",
+      "title": "Window panels",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_98",
+      "title": "Window units",
+      "covered": true,
+      "by": [
+        "window.frame",
+        "window.layout"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_30_59_99",
+      "title": "Window walls",
+      "covered": true,
+      "by": [
+        "window.layout"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_31_05",
+      "title": "Asphalt, bitumen and resin mixtures",
+      "covered": true,
+      "by": [
+        "site-element.paving"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_31_06",
+      "title": "Bedding and underlay compounds",
+      "covered": true,
+      "by": [
+        "interior.floor-layer"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_31_22",
+      "title": "Decorative coatings",
+      "covered": true,
+      "by": [
+        "interior.wall-finish"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_31_64",
+      "title": "Plasters and renders",
+      "covered": true,
+      "by": [
+        "facade.finish.render"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_31_65",
+      "title": "Preparation materials, fillers and stoppers",
+      "covered": true,
+      "by": [
+        "interior.wall-finish"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_31_66",
+      "title": "Preparatory coatings",
+      "covered": true,
+      "by": [
+        "interior.wall-finish"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_31_67",
+      "title": "Preservative, additives and fire-retardant treatments",
+      "covered": true,
+      "by": [
+        "facade.wood.finish"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_31_68",
+      "title": "Protective coatings",
+      "covered": true,
+      "by": [
+        "site-element.gate"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_31_77",
+      "title": "Surface sealers",
+      "covered": true,
+      "by": [
+        "interior.floor-covering.concrete"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_31_85",
+      "title": "Specialist coatings",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_31_95",
+      "title": "Wood stains, dyes and oils",
+      "covered": true,
+      "by": [
+        "facade.wood.finish"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_57_11",
+      "title": "Carpets, carpet tiles, coverings, underlays and mats",
+      "covered": true,
+      "by": [
+        "interior.floor-covering",
+        "interior.floor-covering.carpet"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_57_15",
+      "title": "Composite surfacing and underlay products",
+      "covered": true,
+      "by": [
+        "interior.floor-covering.cork"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_57_22",
+      "title": "Decorative papers and roll coverings",
+      "covered": true,
+      "by": [
+        "interior.wall-finish",
+        "interior.wall-finish.wallpaper"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_57_71",
+      "title": "Resilient floor coverings",
+      "covered": true,
+      "by": [
+        "interior.floor-covering",
+        "interior.floor-covering.linoleum",
+        "interior.floor-covering.vinyl"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_57_88",
+      "title": "Textiles",
+      "covered": true,
+      "by": [
+        "interior.textile"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_90_07",
+      "title": "Beads, stops and fillets",
+      "covered": true,
+      "by": [
+        "interior.cornice",
+        "interior.skirting"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_90_09",
+      "title": "Bridge expansion joints",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_90_15",
+      "title": "Concrete construction joint accessories",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_90_22",
+      "title": "Dividing and edge strips",
+      "covered": true,
+      "by": [
+        "facade.joint"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_90_27",
+      "title": "Expansion joints",
+      "covered": true,
+      "by": [
+        "interior.transition"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_90_28",
+      "title": "External trims and sills",
+      "covered": true,
+      "by": [
+        "facade.trim",
+        "roof.verge",
+        "window.sill-outside"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_90_30",
+      "title": "Flashings",
+      "covered": true,
+      "by": [
+        "roof.flashing"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_90_31",
+      "title": "Floor and stair trims",
+      "covered": true,
+      "by": [
+        "exterior-door.threshold"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_90_33",
+      "title": "Gaskets, weatherstrips and baffles",
+      "covered": true,
+      "by": [
+        "exterior-door.threshold"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_90_43",
+      "title": "Interior wall and ceiling trims",
+      "covered": true,
+      "by": [
+        "window.sill-inside"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_90_50",
+      "title": "Masonry walling ancillary products",
+      "covered": true,
+      "by": [
+        "facade.brick.joint-profile"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_90_53",
+      "title": "Movement joints",
+      "covered": true,
+      "by": [
+        "interior.transition"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_90_60",
+      "title": "Paving studs and inserts",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_90_87",
+      "title": "Tapes, strips and profile fillers",
+      "covered": true,
+      "by": [
+        "interior.transition"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_90_93",
+      "title": "Unit roofing fittings",
+      "covered": true,
+      "by": [
+        "roof.ridge-finish"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_93_13",
+      "title": "Ceiling infill units",
+      "covered": true,
+      "by": [
+        "interior.ceiling.finish"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_93_96",
+      "title": "Wall and floor tile units",
+      "covered": true,
+      "by": [
+        "interior.floor-covering.tile",
+        "interior.wall-finish.tile"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_35_93_97",
+      "title": "Wood block units",
+      "covered": true,
+      "by": [
+        "interior.floor-covering.parquet",
+        "interior.parquet.pattern"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_20_06",
+      "title": "Bathing fittings",
+      "covered": true,
+      "by": [
+        "bathroom.bathtub",
+        "bathroom.shower"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_20_27",
+      "title": "Emergency shower products",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_20_60",
+      "title": "Packaged sanitary fittings",
+      "covered": true,
+      "by": [
+        "bathroom.shower"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_20_76",
+      "title": "Sanitary accessories",
+      "covered": true,
+      "by": [
+        "bathroom.accessories"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_20_87",
+      "title": "Taps and water supply outlet fittings",
+      "covered": true,
+      "by": [
+        "bathroom.basin",
+        "bathroom.fixtures-finish",
+        "kitchen.tap"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_20_93",
+      "title": "Urinal and WC fittings",
+      "covered": true,
+      "by": [
+        "bathroom.wc"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_20_96",
+      "title": "Washbasins, sinks and troughs",
+      "covered": true,
+      "by": [
+        "bathroom.basin",
+        "kitchen.sink"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_04",
+      "title": "Animal housing",
+      "covered": true,
+      "by": [
+        "site-element.outbuilding.farm"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_20",
+      "title": "Curtains and screens",
+      "covered": true,
+      "by": [
+        "interior.textile"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_21",
+      "title": "Cycle stands and lockers",
+      "covered": true,
+      "by": [
+        "site-element.furniture"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_22",
+      "title": "Deterrents and traps",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_25",
+      "title": "Display and presentation fittings",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_26",
+      "title": "Drying lines",
+      "covered": true,
+      "by": [
+        "site-element.furniture"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_28",
+      "title": "External storage units",
+      "covered": true,
+      "by": [
+        "site-element.outbuilding.woodshed"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_29",
+      "title": "Fitted chairs, seats and benches",
+      "covered": true,
+      "by": [
+        "builtins",
+        "sauna.benches",
+        "site-element.furniture"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_30",
+      "title": "Fitted desks, tables and worktops",
+      "covered": true,
+      "by": [
+        "builtins",
+        "kitchen.worktop"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_31",
+      "title": "Flagpoles",
+      "covered": true,
+      "by": [
+        "site.landmarks"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_50",
+      "title": "Mail fittings",
+      "covered": true,
+      "by": [
+        "facade.fixtures"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_53",
+      "title": "Mirrors",
+      "covered": true,
+      "by": [
+        "bathroom.mirror",
+        "interior.decor"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_55",
+      "title": "Musical instruments",
+      "covered": true,
+      "by": [
+        "interior.furniture"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_61",
+      "title": "Play equipment",
+      "covered": true,
+      "by": [
+        "site-element.outbuilding.playground"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_65",
+      "title": "Point of sale fittings",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_66",
+      "title": "Poster display units",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_71",
+      "title": "Religious fittings",
+      "covered": true,
+      "by": [
+        "site.landmarks"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_75",
+      "title": "Safes and security cabinets",
+      "covered": true,
+      "by": [
+        "builtins"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_78",
+      "title": "Shelves, hangers and racks",
+      "covered": true,
+      "by": [
+        "builtins",
+        "interior.niche"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_80",
+      "title": "Skateboard installations",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_83",
+      "title": "Sports fittings",
+      "covered": true,
+      "by": [
+        "site-element.outbuilding.sports-court"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_84",
+      "title": "Sports goals",
+      "covered": true,
+      "by": [
+        "site-element.outbuilding.sports-court"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_85",
+      "title": "Sports netting",
+      "covered": true,
+      "by": [
+        "site-element.outbuilding.sports-court"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_86",
+      "title": "Swimming pool fittings",
+      "covered": true,
+      "by": [
+        "site-element.water.pool"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_30_87",
+      "title": "Storage units and cupboards",
+      "covered": true,
+      "by": [
+        "bathroom.vanity",
+        "builtins",
+        "fireplace.log-store",
+        "interior.furniture",
+        "interior.stair.under",
+        "kitchen.layout"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_50_05",
+      "title": "Artworks",
+      "covered": true,
+      "by": [
+        "interior.decor",
+        "interior.rosette"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_50_06",
+      "title": "Beds",
+      "covered": true,
+      "by": [
+        "interior.furniture"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_50_07",
+      "title": "Bins and buckets",
+      "covered": true,
+      "by": [
+        "site-element.furniture"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_50_12",
+      "title": "Chairs, seats and benches",
+      "covered": true,
+      "by": [
+        "interior.furniture"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_50_13",
+      "title": "Clocks",
+      "covered": true,
+      "by": [
+        "interior.decor"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_50_21",
+      "title": "Desks and tables",
+      "covered": true,
+      "by": [
+        "interior.furniture"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_50_28",
+      "title": "Extinguishers and fire blankets",
+      "covered": true,
+      "by": [
+        "mep.security"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_50_31",
+      "title": "Furniture booths",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_50_33",
+      "title": "Garden furnishings",
+      "covered": true,
+      "by": [
+        "site-element.furniture"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_50_51",
+      "title": "Medical chairs and couches",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_50_52",
+      "title": "Medical desks, tables and worktops",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_50_53",
+      "title": "Medical trolleys",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_50_81",
+      "title": "Soft furnishings",
+      "covered": true,
+      "by": [
+        "interior.textile"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_50_83",
+      "title": "Sports furnishings",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_50_84",
+      "title": "Stands and holders",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_50_86",
+      "title": "Swimming pool furnishings",
+      "covered": true,
+      "by": [
+        "site-element.water.pool"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_50_90",
+      "title": "Trolleys",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_50_96",
+      "title": "Wheels",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_13",
+      "title": "Cleaning equipment",
+      "covered": true,
+      "by": [
+        "mep.central-vacuum"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_15",
+      "title": "Cold water supply sources",
+      "covered": true,
+      "by": [
+        "mep.water"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_17",
+      "title": "Commercial cooking equipment",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_21",
+      "title": "Dishwashers",
+      "covered": true,
+      "by": [
+        "kitchen.appliances"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_22",
+      "title": "Dispensers and acceptance units",
+      "covered": true,
+      "by": [
+        "bathroom.accessories"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_23",
+      "title": "Commercial display and service catering products",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_24",
+      "title": "Domestic cooking equipment",
+      "covered": true,
+      "by": [
+        "kitchen.hob",
+        "kitchen.oven",
+        "site-element.outbuilding.outdoor-kitchen"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_25",
+      "title": "Domestic laundry equipment",
+      "covered": true,
+      "by": [
+        "kitchen.appliances"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_26",
+      "title": "Domestic refrigerators and freezers",
+      "covered": true,
+      "by": [
+        "kitchen.appliances"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_27",
+      "title": "Environmental protection equipment",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_29",
+      "title": "Fire simulation equipment",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_31",
+      "title": "Commercial food refrigerators and freezers",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_35",
+      "title": "General workshop equipment",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_46",
+      "title": "Laundry fittings and equipment",
+      "covered": true,
+      "by": [
+        "builtins"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_47",
+      "title": "Laundry washers and dryers",
+      "covered": true,
+      "by": [
+        "kitchen.appliances"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_50",
+      "title": "Mail equipment",
+      "covered": true,
+      "by": [
+        "facade.fixtures"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_51",
+      "title": "Medical and laboratory equipment",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_53",
+      "title": "Medical, laboratory and pharmacy refrigerators and freezers",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_55",
+      "title": "Mooring, docking and flotation equipment",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_58",
+      "title": "Office equipment",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_62",
+      "title": "Personal dryers",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_63",
+      "title": "Photographic equipment",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_65",
+      "title": "Preparation catering equipment",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_66",
+      "title": "Process equipment",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_67",
+      "title": "Projectors",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_71",
+      "title": "Recreation equipment",
+      "covered": true,
+      "by": [
+        "site-element.outbuilding.playground"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_73",
+      "title": "Rolling stock depot equipment",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_75",
+      "title": "Safety equipment",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_84",
+      "title": "Sports equipment",
+      "covered": true,
+      "by": [
+        "site-element.outbuilding.sports-court"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_85",
+      "title": "Stage equipment",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_86",
+      "title": "Swimming pool equipment",
+      "covered": true,
+      "by": [
+        "site-element.water.pool"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_96",
+      "title": "Water control equipment",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_40_70_99",
+      "title": "Weighing equipment",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_45_30_04",
+      "title": "Artificial plants",
+      "covered": true,
+      "by": [
+        "interior.decor"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_45_30_10",
+      "title": "Bulbs, corms, tubers and dormant roots",
+      "covered": true,
+      "by": [
+        "site-element.bed"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_45_30_36",
+      "title": "Herbaceous and aquatic plants",
+      "covered": true,
+      "by": [
+        "site-element.bed"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_45_30_76",
+      "title": "Seeds",
+      "covered": true,
+      "by": [
+        "site-element.lawn"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_45_30_80",
+      "title": "Shrubs and woody climbers",
+      "covered": true,
+      "by": [
+        "site-element.climber",
+        "site-element.hedge",
+        "site-element.shrub"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_45_30_90",
+      "title": "Trees",
+      "covered": true,
+      "by": [
+        "site-element.tree"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_60_60_08",
+      "title": "Boilers",
+      "covered": true,
+      "by": [
+        "mep.heat-source"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_60_60_10",
+      "title": "Burners",
+      "covered": true,
+      "by": [
+        "mep.heat-source"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_60_60_13",
+      "title": "Chillers and cooling towers",
+      "covered": true,
+      "by": [
+        "mep.cooling"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_60_60_36",
+      "title": "Heat recovery distribution equipment",
+      "covered": true,
+      "by": [
+        "mep.ventilation"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_60_60_38",
+      "title": "Calorifiers and plate heat exchangers",
+      "covered": true,
+      "by": [
+        "mep.heat-source"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_60_60_81",
+      "title": "Solar heat collectors",
+      "covered": true,
+      "by": [
+        "mep.hot-water",
+        "mep.renewables"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_60_60_83",
+      "title": "Solid fuel and waste handling equipment",
+      "covered": true,
+      "by": [
+        "mep.heat-source"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_60_60_84",
+      "title": "Steam generators",
+      "covered": false,
+      "by": []
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_60_60_96",
+      "title": "Water heaters",
+      "covered": true,
+      "by": [
+        "mep.hot-water"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_65_50_35",
+      "title": "Gutters and accessories",
+      "covered": true,
+      "by": [
+        "roof.gutter"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_70_60_14",
+      "title": "Climatic beams and ceilings",
+      "covered": true,
+      "by": [
+        "mep.emitter"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_70_60_36",
+      "title": "Heat emitters",
+      "covered": true,
+      "by": [
+        "bathroom.towel-rail",
+        "mep.emitter",
+        "mep.radiator"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_70_60_37",
+      "title": "Heat pumps",
+      "covered": true,
+      "by": [
+        "mep.heat-source"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_70_60_60",
+      "title": "Pavement heating products",
+      "covered": true,
+      "by": [
+        "site-element.paving"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_70_60_82",
+      "title": "Space heating fittings and equipment",
+      "covered": true,
+      "by": [
+        "mep.emitter"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_70_70_46",
+      "title": "Lamps",
+      "covered": true,
+      "by": [
+        "mep.lighting"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_70_70_47",
+      "title": "Lighting controls and lighting distribution products",
+      "covered": true,
+      "by": [
+        "mep.lighting"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_70_70_48",
+      "title": "Luminaires, lighting track and lighting accessories",
+      "covered": true,
+      "by": [
+        "mep.exterior-light",
+        "mep.lighting"
+      ]
+    },
+    {
+      "system": "uniclass",
+      "code": "Pr_70_70_70",
+      "title": "Rail power products",
+      "covered": false,
+      "by": []
+    }
+  ],
+  "unknownCodes": []
+}

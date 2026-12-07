@@ -1,0 +1,25 @@
+id: site-element.outbuilding.garage
+version: 1
+level: component
+parentClass: site-element.outbuilding
+label: { lt: Atskiras garažas, en: Detached garage, de: Garage }
+priority: P1
+periods: [all]
+props:
+  cars: { type: int, min: 1, max: 4, default: 1 }
+  type:
+    type: enum
+    values:
+      - masonry
+      - timber
+      - { id: metal-prefab, periods: [pre1940, 1940-1959, 1960-1992] }
+      - { id: concrete-prefab, periods: [pre1940, 1940-1959, 1960-1992] }
+    default: masonry
+  foundation: { type: enum, values: [strip, slab, piers, none], default: slab }
+  ventilation:
+    type: enum
+    values: [grilles, mechanical, none]
+    default: grilles
+    label: { lt: Vėdinimas, en: Ventilation, de: Lüftung }
+sources: [din276:545, din276:522, masterformat:13 34 00, uniclass:Ss_20_05_50, uniclass:Ss_65_40_94]
+planSection: "12.5"

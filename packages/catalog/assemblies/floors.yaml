@@ -1,0 +1,213 @@
+assemblies:
+  - id: assembly.slab.ground-concrete
+    version: 1
+    label:
+      lt: "Grindys ant grunto: betonas, EPS, betoninis pasluoksnis"
+      en: "Ground-bearing concrete slab, insulated"
+      de: Bodenplatte gedämmt
+    appliesTo: [slab-ground]
+    system: slab.ground-floor
+    periods: [1993-2009, 2010+]
+    layers:
+      - { role: covering, material: material.floor.laminate-oak, thickness: 8 }
+      - { role: screed, material: material.concrete.screed-cement, thickness: 60 }
+      - { role: membrane, material: material.membrane.vapour-barrier-pe, thickness: 0.2 }
+      - { role: insulation, material: material.insulation.eps-white, thickness: 150 }
+      - { role: damp-proof, material: material.membrane.bitumen-dpc, thickness: 4 }
+      - { role: structure, material: material.concrete.reinforced-c25, thickness: 100, isCore: true }
+      - { role: base, material: material.aggregate.sand, thickness: 150 }
+      - { role: base, material: material.aggregate.crushed-stone, thickness: 150 }
+    sources:
+      - aruodas
+      - din276:322
+      - din276:324
+      - din276:325
+      - masterformat:03 30 00
+      - uniclass:Ss_20_05_65
+      - uniclass:Ss_32_20_30
+      - uniclass:Ss_30_42_15
+  - id: assembly.slab.ground-underfloor-heating
+    version: 1
+    label:
+      lt: Grindys ant grunto su grindiniu šildymu
+      en: Ground slab with underfloor heating
+      de: Bodenplatte mit Fußbodenheizung
+    appliesTo: [slab-ground]
+    system: slab.ground-floor
+    periods: [2010+]
+    layers:
+      - { role: covering, material: material.tile.porcelain-grey-600, thickness: 10 }
+      - { role: screed, material: material.concrete.screed-cement, thickness: 65 }
+      - { role: membrane, material: material.membrane.vapour-barrier-pe, thickness: 0.2 }
+      - { role: insulation, material: material.insulation.eps-graphite, thickness: 200 }
+      - { role: damp-proof, material: material.membrane.bitumen-dpc, thickness: 4 }
+      - { role: structure, material: material.concrete.reinforced-c25, thickness: 100, isCore: true }
+      - { role: base, material: material.aggregate.sand, thickness: 200 }
+    sources:
+      - aruodas
+      - din276:324
+      - din276:325
+      - masterformat:03 30 00
+      - masterformat:23 83 00
+      - uniclass:Ss_60_40_92
+      - uniclass:Ss_30_42_15
+  - id: assembly.slab.ground-on-earth-soviet
+    version: 1
+    label: { lt: Betonas ant grunto be šiltinimo, en: Uninsulated concrete on grade, de: Betonplatte ungedämmt }
+    appliesTo: [slab-ground]
+    system: slab.ground-floor
+    periods: [1960-1992]
+    regions: [LT]
+    layers:
+      - { role: covering, material: material.floor.linoleum-soviet, thickness: 3 }
+      - { role: screed, material: material.concrete.screed-cement, thickness: 40 }
+      - { role: structure, material: material.concrete.plain-c20, thickness: 100, isCore: true }
+      - { role: base, material: material.aggregate.sand, thickness: 150 }
+    sources: [aruodas, din276:324, masterformat:03 30 00, uniclass:Ss_30_42_15]
+  - id: assembly.slab.us-slab-on-grade
+    version: 1
+    label: { lt: JAV plokštė ant grunto, en: US slab-on-grade, de: US-Bodenplatte }
+    appliesTo: [slab-ground]
+    system: slab.ground-floor
+    periods: [1960-1992, 1993-2009, 2010+]
+    regions: [US]
+    layers:
+      - { role: covering, material: material.floor.carpet-grey, thickness: 10 }
+      - { role: structure, material: material.concrete.reinforced-c25, thickness: 100, isCore: true }
+      - { role: membrane, material: material.membrane.vapour-barrier-pe, thickness: 0.15 }
+      - { role: insulation, material: material.insulation.xps, thickness: 50 }
+      - { role: base, material: material.aggregate.gravel, thickness: 100 }
+    sources: [nahb, irc, masterformat:03 30 00, masterformat:09 68 00, uniclass:Ss_20_05_65]
+  - id: assembly.slab.hollowcore-220
+    version: 1
+    label:
+      lt: Kiaurymėtos plokštės 220 + plūdriosios grindys
+      en: Hollow-core plank 220 + floating screed
+      de: Spannbeton-Hohldiele 220 + schwimmender Estrich
+    appliesTo: [slab-floor]
+    system: slab.floor-structure
+    periods: [1960-1992, 1993-2009, 2010+]
+    regions: [LT, DE]
+    layers:
+      - { role: covering, material: material.wood.oak-plank-engineered, thickness: 14 }
+      - { role: screed, material: material.concrete.screed-cement, thickness: 55 }
+      - { role: membrane, material: material.membrane.vapour-barrier-pe, thickness: 0.2 }
+      - { role: insulation, material: material.insulation.eps-white, thickness: 30 }
+      - { role: structure, material: material.concrete.precast-hollowcore, thickness: 220, isCore: true }
+      - { role: finish-int, material: material.render.gypsum-plaster, thickness: 10 }
+    sources:
+      - aruodas
+      - din276:351
+      - din276:353
+      - din276:354
+      - din276:355
+      - masterformat:03 40 00
+      - uniclass:Ss_30_12_15
+      - uniclass:Ss_30_12_45
+  - id: assembly.slab.hollowcore-soviet-linoleum
+    version: 1
+    label:
+      lt: Kiaurymėtos plokštės su linoleumu (sovietinė)
+      en: Soviet hollow-core slab with linoleum
+      de: Hohldiele mit Linoleum (sowjetisch)
+    appliesTo: [slab-floor]
+    system: slab.floor-structure
+    periods: [1960-1992]
+    regions: [LT]
+    layers:
+      - { role: covering, material: material.floor.linoleum-soviet, thickness: 3 }
+      - { role: board, material: material.board.fibreboard-soft, thickness: 12 }
+      - { role: screed, material: material.concrete.screed-cement, thickness: 40 }
+      - { role: structure, material: material.concrete.precast-hollowcore, thickness: 220, isCore: true }
+      - { role: finish-int, material: material.paint.limewash, thickness: 1 }
+    sources: [aruodas, din276:351, din276:353, masterformat:03 40 00, uniclass:Ss_30_12_15]
+  - id: assembly.slab.rc-200-parquet
+    version: 1
+    label: { lt: Monolitinė gelžbetoninė perdanga 200 + parketas, en: Cast RC slab 200 + parquet, de: Ortbetondecke 200 + Parkett }
+    appliesTo: [slab-floor]
+    system: slab.floor-structure
+    periods: [1993-2009, 2010+]
+    layers:
+      - { role: covering, material: material.wood.oak-parquet, thickness: 15 }
+      - { role: screed, material: material.concrete.screed-anhydrite, thickness: 50 }
+      - { role: membrane, material: material.membrane.vapour-barrier-pe, thickness: 0.2 }
+      - { role: insulation, material: material.insulation.stone-wool, thickness: 30 }
+      - { role: structure, material: material.concrete.reinforced-c25, thickness: 200, isCore: true }
+      - { role: finish-int, material: material.render.gypsum-plaster, thickness: 10 }
+    sources:
+      - aruodas
+      - din276:351
+      - din276:353
+      - masterformat:03 30 00
+      - masterformat:09 64 00
+      - uniclass:Ss_30_12_85
+      - uniclass:Ss_30_42_10
+  - id: assembly.slab.timber-joists
+    version: 1
+    label:
+      lt: "Medinės sijos su pjuvenų užpildu, lentų grindys"
+      en: "Timber joists with sawdust pugging, floorboards"
+      de: "Holzbalkendecke mit Schüttung, Dielen"
+    appliesTo: [slab-floor]
+    system: slab.floor-structure
+    periods: [pre1940, 1940-1959, 1960-1992]
+    regions: [LT, DE]
+    layers:
+      - { role: covering, material: material.wood.pine-floorboard-painted, thickness: 35 }
+      - { role: structure, material: material.frame.timber-joists-sawdust, thickness: 220, isCore: true }
+      - { role: board, material: material.wood.pine-natural, thickness: 22 }
+      - { role: finish-int, material: material.render.lime-plaster, thickness: 25 }
+    sources: [aruodas, din276:351, din276:353, din276:354, masterformat:06 10 00, uniclass:Ss_30_12_33, uniclass:Ss_32_46_50]
+  - id: assembly.slab.timber-joists-modern
+    version: 1
+    label:
+      lt: "Medinės sijos su vata, inžinerinė lenta"
+      en: "Timber joists with wool, engineered board"
+      de: "Holzbalkendecke mit Dämmung, Landhausdiele"
+    appliesTo: [slab-floor]
+    system: slab.floor-structure
+    periods: [2010+]
+    layers:
+      - { role: covering, material: material.wood.oak-plank-engineered, thickness: 14 }
+      - { role: board, material: material.board.osb3, thickness: 22 }
+      - { role: structure, material: material.frame.timber-mineral-wool, thickness: 220, isCore: true }
+      - { role: service-cavity, material: material.air.ventilated-cavity, thickness: 27 }
+      - { role: finish-int, material: material.board.plasterboard, thickness: 12.5 }
+    sources: [plan:8.5, din276:351, masterformat:06 11 00, uniclass:Ss_30_12_33, uniclass:Ss_30_20_95]
+  - id: assembly.slab.us-i-joist
+    version: 1
+    label: { lt: JAV I-sijos perdanga, en: US I-joist floor, de: US-Stegträgerdecke }
+    appliesTo: [slab-floor]
+    system: slab.floor-structure
+    periods: [1993-2009, 2010+]
+    regions: [US]
+    layers:
+      - { role: covering, material: material.floor.carpet-grey, thickness: 10 }
+      - { role: board, material: material.board.osb3, thickness: 19 }
+      - { role: structure, material: material.frame.timber-glass-wool-us, thickness: 241, isCore: true }
+      - { role: finish-int, material: material.board.plasterboard, thickness: 12.7 }
+    sources: [nahb, irc, masterformat:06 11 00, masterformat:06 70 00, uniclass:Ss_30_12_33]
+  - id: assembly.slab.clt-160
+    version: 1
+    label: { lt: CLT perdanga 160 su sausomis grindimis, en: CLT slab 160 with dry screed, de: BSP-Decke 160 mit Trockenestrich }
+    appliesTo: [slab-floor]
+    system: slab.floor-structure
+    periods: [2010+]
+    regions: [DE, LT]
+    layers:
+      - { role: covering, material: material.wood.oak-parquet, thickness: 15 }
+      - { role: screed, material: material.board.gypsum-fibre, thickness: 25 }
+      - { role: insulation, material: material.insulation.wood-fibre, thickness: 40 }
+      - { role: base, material: material.aggregate.gravel, thickness: 60 }
+      - { role: structure, material: material.wood.clt, thickness: 160, isCore: true }
+    sources: [plan:8.5, din276:351, masterformat:06 18 00, uniclass:Ss_30_12_85, uniclass:Ss_30_20_10]
+  - id: assembly.ceiling.suspended-plasterboard
+    version: 1
+    label: { lt: Pakabinamos gipskartonio lubos, en: Suspended plasterboard ceiling, de: Abgehängte Gipskartondecke }
+    appliesTo: [ceiling]
+    system: interior.ceiling.finish
+    periods: [1993-2009, 2010+]
+    layers:
+      - { role: service-cavity, material: material.air.ventilated-cavity, thickness: 100 }
+      - { role: finish-int, material: material.board.plasterboard, thickness: 12.5 }
+    sources: [aruodas, din276:354, masterformat:09 20 00, uniclass:Ss_30_25_10, uniclass:Ss_30_25_22]

@@ -1,0 +1,173 @@
+materials:
+  - id: material.concrete.reinforced-c25
+    version: 1
+    label: { lt: Gelžbetonis C25/30, en: Reinforced concrete C25/30, de: Stahlbeton C25/30 }
+    category: concrete/in-situ
+    periods: [all]
+    pbr: { baseColor: "#a5a39e", roughness: 0.85 }
+    proceduralParams: { colorVariation: 0.06 }
+    physical: { densityKgM3: 2500, lambdaWmK: 2.5, fireClass: A1, unit: m3, wastePct: 3 }
+    sources: [aruodas]
+  - id: material.concrete.plain-c20
+    version: 1
+    label: { lt: Betonas C20/25, en: Plain concrete C20/25, de: Beton C20/25 }
+    category: concrete/in-situ
+    periods: [all]
+    pbr: { baseColor: "#a9a7a1", roughness: 0.9 }
+    proceduralParams: { colorVariation: 0.08 }
+    physical: { densityKgM3: 2300, lambdaWmK: 2, fireClass: A1, unit: m3, wastePct: 3 }
+    sources: [aruodas]
+  - id: material.concrete.precast-hollowcore
+    version: 1
+    label: { lt: Surenkama kiaurymėtoji gelžbetonio plokštė, en: Precast hollowcore slab, de: Spannbeton-Hohldiele }
+    category: concrete/precast
+    periods: [1960-1992, 1993-2009, 2010+]
+    pbr: { baseColor: "#b0aea8", roughness: 0.85 }
+    proceduralParams: { unit: { w: 6000, h: 1200, d: 220 } }
+    physical: { densityKgM3: 1400, lambdaWmK: 1.3, fireClass: A1, unit: m2, wastePct: 1 }
+    sources: [aruodas]
+  - id: material.concrete.screed-cement
+    version: 1
+    label: { lt: Cementinis išlyginamasis sluoksnis, en: Cement screed, de: Zementestrich }
+    category: concrete/screed
+    periods: [all]
+    pbr: { baseColor: "#b2afa8", roughness: 0.85 }
+    physical: { densityKgM3: 2000, lambdaWmK: 1.4, fireClass: A1, unit: m3, wastePct: 3 }
+    sources: [aruodas]
+  - id: material.concrete.screed-anhydrite
+    version: 1
+    label: { lt: Anhidritinis išlyginamasis sluoksnis, en: Anhydrite (calcium sulfate) screed, de: Calciumsulfat-Fließestrich }
+    category: concrete/screed
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#cfcbc2", roughness: 0.8 }
+    physical: { densityKgM3: 2100, lambdaWmK: 1.2, fireClass: A1, unit: m3, wastePct: 3 }
+    sources: [aruodas]
+  - id: material.concrete.fair-faced
+    version: 1
+    label: { lt: Lygus matomas betonas, en: Fair-faced concrete, de: Sichtbeton }
+    category: concrete/exposed
+    periods: [all]
+    pbr: { baseColor: "#9f9d98", roughness: 0.7 }
+    proceduralParams: { colorVariation: 0.1 }
+    physical: { densityKgM3: 2400, lambdaWmK: 2, fireClass: A1, unit: m3, wastePct: 3 }
+    sources: [aruodas]
+  - id: material.concrete.icf-block
+    version: 1
+    label: { lt: Polistireno klojinių blokas (ICF), en: Insulated concrete form block (ICF), de: Schalungsstein aus EPS (ICF) }
+    category: concrete/icf
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#f1f1ee", roughness: 0.9 }
+    proceduralParams: { unit: { w: 1200, h: 300, d: 250 } }
+    physical: { densityKgM3: 25, lambdaWmK: 0.035, fireClass: E, unit: m2, wastePct: 3 }
+    sources: [aruodas]
+  - id: material.aggregate.sand
+    version: 1
+    label: { lt: Smėlis, en: Sand, de: Sand }
+    category: aggregate/sand
+    periods: [all]
+    pbr: { baseColor: "#c8b48a", roughness: 1 }
+    physical: { densityKgM3: 1700, lambdaWmK: 2, fireClass: A1, unit: m3, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.aggregate.crushed-stone
+    version: 1
+    label: { lt: Skalda, en: Crushed stone, de: Schotter }
+    category: aggregate/crushed
+    periods: [all]
+    pbr: { baseColor: "#8d8a84", roughness: 1 }
+    proceduralParams: { colorVariation: 0.2 }
+    physical: { densityKgM3: 1600, lambdaWmK: 2, fireClass: A1, unit: m3, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.aggregate.gravel
+    version: 1
+    label: { lt: Žvyras, en: Gravel, de: Kies }
+    category: aggregate/gravel
+    periods: [all]
+    pbr: { baseColor: "#a69a86", roughness: 1 }
+    proceduralParams: { colorVariation: 0.3, mixPalette: ["#a69a86", "#8f8476", "#c2b7a3", "#7a7268"] }
+    physical: { densityKgM3: 1700, lambdaWmK: 2, fireClass: A1, unit: m3, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.stone.granite-grey
+    version: 1
+    label: { lt: "Granitas, pilkas", en: "Granite, grey", de: "Granit, grau" }
+    category: stone/granite
+    periods: [all]
+    pbr: { baseColor: "#8c8a86", roughness: 0.5 }
+    proceduralParams: { colorVariation: 0.2 }
+    physical: { densityKgM3: 2700, lambdaWmK: 2.8, fireClass: A1, unit: m3, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.stone.fieldstone
+    version: 1
+    label: { lt: Laukakmeniai, en: Fieldstone, de: Feldsteine }
+    category: stone/fieldstone
+    periods: [pre1940, 1940-1959, 1960-1992]
+    regions: [LT, DE, GENERIC]
+    pbr: { baseColor: "#8b857a", roughness: 0.85 }
+    proceduralParams: { colorVariation: 0.5, edgeWear: 0.4, mixPalette: ["#6f6a62", "#a39b8d", "#7c6a5a", "#5d5a55", "#9a7d6a"] }
+    physical: { densityKgM3: 2600, lambdaWmK: 2.3, fireClass: A1, unit: m3, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.stone.fieldstone-split
+    version: 1
+    label: { lt: Skaldyti laukakmeniai, en: Split fieldstone, de: Gespaltene Feldsteine }
+    category: stone/fieldstone
+    periods: [pre1940, 1940-1959, 1960-1992]
+    regions: [LT, GENERIC]
+    pbr: { baseColor: "#94857a", roughness: 0.8 }
+    proceduralParams: { colorVariation: 0.45, mixPalette: ["#8d7b72", "#b0a294", "#6e6460", "#a48d7e"] }
+    physical: { densityKgM3: 2600, lambdaWmK: 2.3, fireClass: A1, unit: m3, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.stone.limestone-dolomite
+    version: 1
+    label: { lt: Dolomitas (kalkakmenis), en: Dolomite limestone, de: Dolomitkalkstein }
+    category: stone/limestone
+    periods: [all]
+    regions: [LT, GENERIC]
+    pbr: { baseColor: "#d8cdb5", roughness: 0.8 }
+    proceduralParams: { colorVariation: 0.12 }
+    physical: { densityKgM3: 2500, lambdaWmK: 2.3, fireClass: A1, unit: m3, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.stone.sandstone
+    version: 1
+    label: { lt: Smiltainis, en: Sandstone, de: Sandstein }
+    category: stone/sandstone
+    periods: [all]
+    regions: [DE, GENERIC]
+    pbr: { baseColor: "#c6a97f", roughness: 0.85 }
+    proceduralParams: { colorVariation: 0.15 }
+    physical: { densityKgM3: 2300, lambdaWmK: 2.3, fireClass: A1, unit: m3, wastePct: 10 }
+    sources: [plan:16.1]
+  - id: material.stone.marble-white
+    version: 1
+    label: { lt: "Marmuras, baltas", en: "Marble, white", de: "Marmor, weiß" }
+    category: stone/marble
+    periods: [all]
+    pbr: { baseColor: "#e9e7e3", roughness: 0.2 }
+    proceduralParams: { colorVariation: 0.1 }
+    physical: { densityKgM3: 2700, lambdaWmK: 2.8, fireClass: A1, unit: m3, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.stone.slate-black
+    version: 1
+    label: { lt: "Skalūnas, juodas", en: "Slate, black", de: "Schiefer, schwarz" }
+    category: stone/slate
+    periods: [all]
+    pbr: { baseColor: "#2f3236", roughness: 0.6 }
+    proceduralParams: { colorVariation: 0.08 }
+    physical: { densityKgM3: 2800, lambdaWmK: 2.2, fireClass: A1, unit: m3, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.stone.manufactured
+    version: 1
+    label: { lt: Dirbtinio akmens apdaila, en: Manufactured stone veneer, de: Kunststein-Verblender }
+    category: stone/manufactured
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#9a8f80", roughness: 0.85 }
+    proceduralParams: { colorVariation: 0.3, mixPalette: ["#9a8f80", "#7d7266", "#b4a897"] }
+    physical: { densityKgM3: 1900, lambdaWmK: 1.1, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.stone.gabion
+    version: 1
+    label: { lt: Gabionas (akmenys tinkle), en: Gabion (stone-filled mesh basket), de: Gabione }
+    category: stone/gabion
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#8a8782", roughness: 0.9 }
+    proceduralParams: { colorVariation: 0.35 }
+    physical: { densityKgM3: 1700, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]

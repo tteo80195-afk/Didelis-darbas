@@ -1,0 +1,37 @@
+id: roof.covering.wood-shingle
+version: 1
+level: variant
+parentClass: roof.covering
+ifc: IfcCovering/ROOFING
+label: { lt: Medinės skalos / gontai, en: Wood shingles and shakes, de: Holzschindeln }
+priority: P0
+periods: [all]
+regions: [LT, US, DE]
+props:
+  type:
+    type: enum
+    values:
+      - { id: splint-malksnos, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT] }
+      - split-shingle
+      - sawn-shingle
+      - { id: cedar-shake, regions: [US] }
+    default: split-shingle
+  species:
+    type: enum
+    values:
+      - { id: aspen, material: material.roof.wood-shingle-aspen }
+      - spruce
+      - pine
+      - larch
+      - { id: cedar, regions: [US], material: material.wood.cedar-shake }
+      - oak
+    default: aspen
+  layers:
+    type: int
+    min: 2
+    max: 3
+    default: 3
+  exposure: { type: mm, min: 80, max: 250, default: 150 }
+  weathering: { type: enum, values: [new, silver-grey, mossy], default: silver-grey }
+sources: [aruodas, din276:363, masterformat:07 31 00, uniclass:Ss_30_40_95]
+planSection: "8.8"

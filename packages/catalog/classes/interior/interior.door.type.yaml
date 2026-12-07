@@ -1,0 +1,19 @@
+id: interior.door.type
+version: 1
+level: element
+parentClass: interior
+ifc: IfcDoor
+elementKind: door
+label: { lt: Vidaus durys, en: Interior door, de: Innentür }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [swing.single, swing.double, pocket, barn-slider, folding, swing-both, flush-hidden, opening-only, pivot]
+    default: swing.single
+  width: { type: mm, min: 500, max: 2000, default: 800 }
+  height: { type: mm, min: 1900, max: 3000, default: 2000, regionDefaults: { US: 2032 } }
+  hand: { type: enum, values: [left, right], default: left }
+sources: [din276:344, masterformat:08 14 00, masterformat:08 11 00, uniclass:Ss_25_30_20, uniclass:Pr_30_59_24]
+planSection: "10.4"

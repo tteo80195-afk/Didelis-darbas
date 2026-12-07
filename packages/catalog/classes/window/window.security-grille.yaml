@@ -1,0 +1,19 @@
+id: window.security-grille
+version: 1
+level: component
+parentClass: window
+label: { lt: Apsaugos grotelės, en: Security grille, de: Fenstergitter }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - none
+      - { id: wrought, material: material.metal.wrought-iron-black }
+      - { id: bars, periods: [pre1940, 1940-1959, 1960-1992] }
+      - folding
+    default: none
+  color: { type: color, default: RAL9005, systems: [RAL] }
+sources: [masterformat:05 50 00, uniclass:Ss_25_50_35, uniclass:Pr_30_59_57]
+planSection: "9.4"

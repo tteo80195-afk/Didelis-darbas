@@ -1,0 +1,14 @@
+id: building.use
+version: 1
+level: system
+ifc: IfcBuilding
+label: { lt: Pastato paskirtis, en: Building use, de: Gebäudenutzung }
+priority: P0
+periods: [all]
+props:
+  use:
+    type: enum
+    values: [residential, semi-detached, garden-house, farmstead, house-part, garage, sauna, barn, granary, shed, greenhouse]
+    default: residential
+sources: [aruodas, din276:300]
+planSection: "2.2"

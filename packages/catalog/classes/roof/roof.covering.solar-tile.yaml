@@ -1,0 +1,14 @@
+id: roof.covering.solar-tile
+version: 1
+level: variant
+parentClass: roof.covering
+ifc: IfcCovering/ROOFING
+label: { lt: Saulės čerpės / integruoti PV, en: Solar tiles / building-integrated PV, de: Solardachziegel / Indach-PV }
+priority: P0
+periods: [2010+]
+props:
+  type: { type: enum, values: [tile, integrated-panel], default: integrated-panel }
+  tone: { type: enum, values: [black, terracotta-look, slate-look], default: black }
+  powerWpM2: { type: number, min: 100, max: 230, default: 180 }
+sources: [din276:363, din276:442, masterformat:48 14 00, uniclass:Ss_70_10_70]
+planSection: "8.8"

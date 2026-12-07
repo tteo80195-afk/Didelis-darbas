@@ -1,0 +1,27 @@
+id: roof.roof-window
+version: 1
+level: component
+parentClass: roof
+ifc: IfcWindow/SKYLIGHT
+label: { lt: Stogo langas, en: Roof window, de: Dachfenster }
+priority: P0
+periods: [all]
+props:
+  type: { type: enum, values: [pivot, top-hung, balcony, flat-roof-dome, sun-tunnel, roof-hatch], default: pivot }
+  width: { type: mm, min: 470, max: 1340, default: 780, label: { lt: Plotis, en: Width, de: Breite } }
+  height: { type: mm, min: 550, max: 1400, default: 980, label: { lt: Aukštis, en: Height, de: Höhe } }
+  frameColor: { type: color, default: RAL7043, systems: [RAL] }
+  interiorFinish: { type: enum, values: [pine-lacquered, white-polyurethane, white-painted-pine], default: white-polyurethane }
+  glazing: { type: enum, values: [ig-1, ig-2], default: ig-1 }
+  shading: { type: enum, values: [none, blind-interior, awning-exterior, roller-shutter], default: none }
+  operation: { type: enum, values: [manual, electric, solar], default: manual }
+sources:
+  - aruodas
+  - din276:362
+  - din276:366
+  - masterformat:08 60 00
+  - uniclass:Ss_30_30_72
+  - uniclass:Pr_30_59_72
+  - uniclass:Ss_30_30_71
+  - uniclass:Pr_30_59_36
+planSection: "8.6"

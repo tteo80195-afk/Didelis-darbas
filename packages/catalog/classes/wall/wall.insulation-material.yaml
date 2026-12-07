@@ -1,0 +1,37 @@
+id: wall.insulation-material
+version: 1
+level: component
+parentClass: wall
+label: { lt: Sienų šiltinimo medžiaga, en: Wall insulation material, de: Wanddämmstoff }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: eps.white, material: material.insulation.eps-white }
+      - { id: eps.graphite, material: material.insulation.eps-graphite }
+      - { id: xps, material: material.insulation.xps }
+      - { id: stone-wool, material: material.insulation.stone-wool-facade }
+      - { id: glass-wool, material: material.insulation.glass-wool }
+      - { id: cellulose, material: material.insulation.cellulose }
+      - { id: wood-fibre, material: material.insulation.wood-fibre }
+      - { id: pir, material: material.insulation.pir }
+      - { id: pur, material: material.insulation.pir }
+      - { id: spray-foam, material: material.insulation.spray-foam }
+      - { id: hemp, material: material.insulation.hemp }
+      - flax
+      - { id: expanded-clay, periods: [pre1940, 1940-1959, 1960-1992], material: material.insulation.expanded-clay }
+      - { id: sawdust, periods: [pre1940, 1940-1959, 1960-1992], material: material.insulation.sawdust }
+      - none
+    default: eps.graphite
+    periodDefaults: { pre1940: none, 1940-1959: none, 1960-1992: none, 1993-2009: eps.white, 2010+: eps.graphite }
+  thickness:
+    type: mm
+    min: 0
+    max: 400
+    default: 200
+    step: 10
+    periodDefaults: { pre1940: 0, 1940-1959: 0, 1960-1992: 50, 1993-2009: 100, 2010+: 200 }
+sources: [din276:335, masterformat:07 21 00, uniclass:Ss_25_45_72, uniclass:Ss_25_45_12, uniclass:Pr_25_57_06]
+planSection: "8.3"

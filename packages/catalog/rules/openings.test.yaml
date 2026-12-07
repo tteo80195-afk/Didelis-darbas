@@ -1,0 +1,39 @@
+tests:
+  - name: "510 brick wall, window 150 from outside"
+    rule: window.sill-inside.depth
+    input:
+      host: { wall: { thickness: 510 } }
+      position: { offsetFromExterior: 150 }
+      frame: { profileDepth: 82 }
+      sillInside: { overhang: 30 }
+    expect: { derived: { sillInside.depth: 308 } }
+  - name: "ETICS wall, window in insulation plane"
+    rule: window.sill-inside.depth
+    input:
+      host: { wall: { thickness: 475 } }
+      position: { offsetFromExterior: 180 }
+      frame: { profileDepth: 82 }
+      sillInside: { overhang: 20 }
+    expect: { derived: { sillInside.depth: 233 } }
+  - name: outside sill 150 + 40
+    rule: window.sill-outside.depth
+    input: { position: { offsetFromExterior: 150 }, sillOutside: { overhang: 40 } }
+    expect: { derived: { sillOutside.depth: 190 } }
+  - name: egress casement ok
+    rule: window.us-irc.egress
+    input: { region: US, room: { use: bedroom }, clearOpeningArea: 0.6, clearWidth: 560, clearHeight: 1070, sillHeight: 1000 }
+    expect: { pass: true }
+  - name: small double-hung fails egress
+    rule: window.us-irc.egress
+    input: { region: US, room: { use: bedroom }, clearOpeningArea: 0.4, clearWidth: 700, clearHeight: 570, sillHeight: 900 }
+    expect: { pass: false }
+  - name: kitchen window not checked
+    rule: window.us-irc.egress
+    input: { region: US, room: { use: kitchen }, clearOpeningArea: 0.2 }
+    expect: { pass: true }
+  - name: 6 m door with steel lintel
+    rule: garage-door.wide-span-lintel
+    input: { width: 6000, lintel: structure.lintel }
+    expect: { pass: true }
+  - { name: 6 m door without lintel warns, rule: garage-door.wide-span-lintel, input: { width: 6000 }, expect: { pass: false } }
+  - { name: 2.5 m door needs nothing, rule: garage-door.wide-span-lintel, input: { width: 2500 }, expect: { pass: true } }

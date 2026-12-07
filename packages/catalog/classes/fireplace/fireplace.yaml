@@ -1,0 +1,24 @@
+id: fireplace
+version: 1
+level: element
+label: { lt: Židinys ir krosnys, en: Fireplace and stoves, de: Kamin und Öfen }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - wood-insert
+      - open
+      - gas
+      - bioethanol
+      - electric
+      - stove.freestanding
+      - pellet-stove
+      - { id: tiled-stove, periods: [pre1940, 1940-1959, 1960-1992] }
+      - { id: brick-stove, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT] }
+      - { id: kitchen-range-stove, periods: [pre1940, 1940-1959, 1960-1992] }
+      - masonry-heater
+    default: wood-insert
+sources: [aruodas, din276:421, masterformat:10 31 00, uniclass:Ss_60_40_37]
+planSection: "10.11"

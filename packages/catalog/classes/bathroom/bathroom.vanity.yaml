@@ -1,0 +1,12 @@
+id: bathroom.vanity
+version: 1
+level: component
+parentClass: bathroom
+label: { lt: Vonios baldai, en: Vanity unit, de: Waschtischunterschrank }
+priority: P1
+periods: [all]
+props:
+  type: { type: enum, values: [wall-hung, floor-standing, none], default: wall-hung }
+  color: { type: color, systems: [RAL, WOOD_STAIN] }
+sources: [masterformat:12 35 00, uniclass:Pr_40_30_87]
+planSection: "10.8"

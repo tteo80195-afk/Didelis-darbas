@@ -1,0 +1,29 @@
+id: kitchen.appliances
+version: 1
+level: component
+parentClass: kitchen
+label: { lt: Virtuvės prietaisai, en: Kitchen appliances, de: Küchengeräte }
+priority: P2
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - fridge-integrated
+      - fridge-freestanding
+      - { id: fridge-american, regions: [US] }
+      - dishwasher
+      - microwave
+      - wine-cooler
+      - washing-machine
+      - dryer
+    multi: true
+sources:
+  - din276:471
+  - masterformat:11 31 00
+  - uniclass:Pr_40_70_26
+  - uniclass:Pr_40_70_21
+  - uniclass:Pr_40_70_25
+  - uniclass:Pr_40_70_47
+  - uniclass:Ss_40_15_46
+planSection: "10.7"

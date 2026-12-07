@@ -1,0 +1,21 @@
+id: foundation.plinth
+version: 1
+level: component
+parentClass: foundation
+label: { lt: Cokolis (matoma pamatų dalis), en: Plinth (visible base), de: Sockel }
+priority: P1
+periods: [all]
+props:
+  height:
+    type: mm
+    min: 0
+    max: 2000
+    default: 450
+    regionDefaults: { LT: 450, DE: 400, US: 300 }
+    periodDefaults: { pre1940: 600, 1940-1959: 700, 1960-1992: 800 }
+  projection: { type: enum, values: [recessed, flush, projecting], default: flush }
+  projectionMm: { type: mm, min: -150, max: 150, default: 0 }
+  finish: { type: ref, classPrefix: facade.plinth, default: facade.plinth }
+  top: { type: enum, values: [metal-sill, brick-course, none], default: metal-sill }
+sources: [aruodas, din276:335]
+planSection: "8.2"

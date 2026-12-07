@@ -1,0 +1,12 @@
+id: kitchen.backsplash
+version: 1
+level: component
+parentClass: kitchen
+label: { lt: Prieglaudos sienelė, en: Backsplash, de: Küchenrückwand }
+priority: P1
+periods: [all]
+props:
+  type: { type: enum, values: [tile-subway, tile-large, glass, worktop-material, paint, mosaic], default: tile-subway }
+  height: { type: mm, min: 0, max: 900, default: 600 }
+sources: [masterformat:09 30 00, uniclass:Ss_25_45_88]
+planSection: "10.7"

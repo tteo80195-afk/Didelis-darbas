@@ -1,0 +1,187 @@
+# Standards coverage (level A)
+
+| System | Covered | Total | % |
+| --- | --- | --- | --- |
+| din276 | 88 | 88 | 100 |
+| masterformat | 105 | 105 | 100 |
+| uniclass-Ss | 236 | 328 | 72 |
+| uniclass-Pr | 189 | 267 | 70.8 |
+
+## Missing: din276 (0)
+
+
+## Missing: masterformat (0)
+
+
+## Missing: uniclass (170)
+
+- `Ss_15_10_33` Ground gas disposal systems
+- `Ss_15_10_35` Ground remediation systems
+- `Ss_15_10_45` Landfill systems
+- `Ss_15_10_76` Site waste disposal systems
+- `Ss_15_10_78` Slurry wall systems
+- `Ss_15_10_80` Stabilization systems
+- `Ss_20_05_80` Structural grouting systems
+- `Ss_20_10_30` Complete bridge structure systems
+- `Ss_20_60_30` Embedded retaining wall systems
+- `Ss_20_70_15` Concrete protection systems
+- `Ss_20_70_80` Steel encasement systems
+- `Ss_25_13_45` Lead brick wall systems
+- `Ss_25_15_85` Sports barrier systems
+- `Ss_25_20_34` Glass fibre-reinforced gypsum (GRG) cladding systems
+- `Ss_25_20_35` Glass fibre-reinforced plastics (GRP) cladding systems
+- `Ss_25_25_70` Radiation shielding lining systems
+- `Ss_25_30_15` Concrete wall glazing systems
+- `Ss_25_30_29` Fire and smoke curtain systems
+- `Ss_25_32_70` Railway platform automated barrier systems
+- `Ss_25_50_75` Screen systems
+- `Ss_25_60_30` Fire-stopping systems
+- `Ss_30_10_60` Air-pressurized panel roof structure systems
+- `Ss_30_10_90` Unit roof structure systems
+- `Ss_30_12_35` Glass unit masonry floor systems
+- `Ss_30_12_60` Pier and jetty structure systems
+- `Ss_30_20_22` Demountable athletics floor systems
+- `Ss_30_30_15` Concrete roof and floor glazing systems
+- `Ss_30_30_34` Glass unit masonry roof light systems
+- `Ss_30_42_40` Ice rink floor systems
+- `Ss_35_10_50` Marine and waterside ramp systems
+- `Ss_37_17_35` Gantry systems
+- `Ss_37_17_45` Lattice tower and pylon systems
+- `Ss_37_17_90` Tower systems
+- `Ss_40_15_58` Office equipment systems
+- `Ss_40_45_37` Hotel living space FF&E systems
+- `Ss_40_70_20` Casino FF&E systems
+- `Ss_40_70_65` Public house FF&E systems
+- `Ss_40_70_70` Restaurant FF&E systems
+- `Ss_40_70_80` Stadium FF&E systems
+- `Ss_40_90_40` Intumescent systems
+- `Ss_50_75_01` Aeration systems
+- `Ss_50_75_03` Aquaculture disposal systems
+- `Ss_50_75_20` Decanting systems
+- `Ss_50_75_21` Desludging and sludge handling systems
+- `Ss_50_75_34` Grit treatment and removal systems
+- `Ss_50_75_41` Inlet works systems
+- `Ss_50_75_58` Odour control systems
+- `Ss_50_75_67` Primary sewage treatment and final settlement systems
+- `Ss_50_75_75` Scum removal systems
+- `Ss_50_75_77` Secondary sewage treatment systems
+- `Ss_50_75_92` Wastewater chemical dosing systems
+- `Ss_50_75_93` Wastewater filtration systems
+- `Ss_50_75_94` Wastewater screenings handling systems
+- `Ss_50_75_95` Wastewater systems
+- `Ss_55_15_50` Pre-oxidation water treatment systems
+- `Ss_55_15_55` Clarification water treatment systems
+- `Ss_55_15_60` Polishing water treatment systems
+- `Ss_55_15_80` Disinfection water treatment systems
+- `Ss_55_20_40` Inert gas supply systems
+- `Ss_55_20_45` Laboratory gas supply systems
+- `Ss_55_20_51` Medical gas and vacuum systems
+- `Ss_55_20_60` Process gas systems
+- `Ss_55_20_85` Specialist and high purity gas supply systems
+- `Ss_55_70_03` Aquaculture supply and recirculation systems
+- `Ss_55_70_39` Hydroelectric pressure water supply systems
+- `Ss_55_70_99` Water management systems
+- `Ss_65_40_42` Industrial fume extract systems
+- `Ss_65_40_80` Smoke extract and control systems
+- `Ss_65_80_15` Controlled environment systems
+- `Ss_70_10_35` High-voltage transmission systems
+- `Ss_70_30_35` High-voltage systems
+- `Ss_70_30_60` Overhead line traction power distribution systems
+- `Ss_70_30_90` Conductor rail traction power distribution systems
+- `Ss_70_80_01` Aeronautical lighting systems
+- `Ss_70_80_85` Submersible lighting systems
+- `Ss_75_10_46` Listening systems
+- `Ss_75_10_68` Public communications systems
+- `Ss_75_10_72` Emergency communication systems
+- `Ss_75_10_88` Timing and scoring systems
+- `Ss_75_40_73` Security screening systems
+- `Ss_75_50_15` Cathodic protection systems
+- `Ss_75_50_26` Debris detection systems
+- `Ss_75_50_35` Healthcare imaging systems
+- `Ss_75_50_60` Patient monitoring and telemetry systems
+- `Ss_75_70_05` Airport control systems
+- `Ss_75_70_10` Bridge control systems
+- `Ss_75_70_20` Dam control systems
+- `Ss_75_70_50` Marine control systems
+- `Ss_75_70_85` Structural monitoring systems
+- `Ss_75_70_90` Transport management systems
+- `Ss_75_70_96` Water supply and wastewater control systems
+- `Ss_75_70_97` Waterway control systems
+- `Pr_20_29_04` Angle fasteners
+- `Pr_20_29_08` Bolts and accessories
+- `Pr_20_29_10` Bridge suspension cable accessories
+- `Pr_20_29_29` Ferrules and sleeves
+- `Pr_20_29_30` Fixing lugs
+- `Pr_20_29_57` Nuts
+- `Pr_20_29_60` Packings, washers and spacers
+- `Pr_20_29_63` Plugs
+- `Pr_20_29_70` Rail fasteners
+- `Pr_20_29_71` Rivets
+- `Pr_20_29_81` Soil nails
+- `Pr_20_29_97` Welding joint fillers
+- `Pr_20_76_08` Bollards and impact protectors
+- `Pr_20_76_63` Plastics sections
+- `Pr_20_76_70` Rail track and ancillaries
+- `Pr_20_76_71` Railway junction works
+- `Pr_20_76_78` Shaft structure products
+- `Pr_20_76_92` Tunnel structure products
+- `Pr_20_93_37` Headwall and swale inlet products
+- `Pr_20_93_76` Shaft-lining products
+- `Pr_20_93_84` Structural roofing units
+- `Pr_20_93_85` Structural units
+- `Pr_20_93_90` Tunnel-lining products
+- `Pr_20_93_95` Tunnel opening products
+- `Pr_25_30_75` Safety cages
+- `Pr_25_30_86` Surface-level traffic control products
+- `Pr_25_57_61` Plant fibre-based membranes, liners, flexible sheet and fabrics
+- `Pr_25_71_57` Non-metal barrier panels
+- `Pr_25_93_47` Level crossing surfacing products
+- `Pr_25_93_70` Rail track paving
+- `Pr_30_59_12` Canal lock gate components
+- `Pr_30_59_15` Controlled pedestrian access gates
+- `Pr_30_59_46` Lift barriers
+- `Pr_30_59_59` Operable vehicular barriers
+- `Pr_30_59_60` Passenger boarding bridges
+- `Pr_30_59_61` Pavement and floorlight and venting products
+- `Pr_30_59_95` Water control gates
+- `Pr_30_59_97` Window panels
+- `Pr_35_31_85` Specialist coatings
+- `Pr_35_90_09` Bridge expansion joints
+- `Pr_35_90_15` Concrete construction joint accessories
+- `Pr_35_90_60` Paving studs and inserts
+- `Pr_40_20_27` Emergency shower products
+- `Pr_40_30_22` Deterrents and traps
+- `Pr_40_30_25` Display and presentation fittings
+- `Pr_40_30_65` Point of sale fittings
+- `Pr_40_30_66` Poster display units
+- `Pr_40_30_80` Skateboard installations
+- `Pr_40_50_31` Furniture booths
+- `Pr_40_50_51` Medical chairs and couches
+- `Pr_40_50_52` Medical desks, tables and worktops
+- `Pr_40_50_53` Medical trolleys
+- `Pr_40_50_83` Sports furnishings
+- `Pr_40_50_84` Stands and holders
+- `Pr_40_50_90` Trolleys
+- `Pr_40_50_96` Wheels
+- `Pr_40_70_17` Commercial cooking equipment
+- `Pr_40_70_23` Commercial display and service catering products
+- `Pr_40_70_27` Environmental protection equipment
+- `Pr_40_70_29` Fire simulation equipment
+- `Pr_40_70_31` Commercial food refrigerators and freezers
+- `Pr_40_70_35` General workshop equipment
+- `Pr_40_70_51` Medical and laboratory equipment
+- `Pr_40_70_53` Medical, laboratory and pharmacy refrigerators and freezers
+- `Pr_40_70_55` Mooring, docking and flotation equipment
+- `Pr_40_70_58` Office equipment
+- `Pr_40_70_62` Personal dryers
+- `Pr_40_70_63` Photographic equipment
+- `Pr_40_70_65` Preparation catering equipment
+- `Pr_40_70_66` Process equipment
+- `Pr_40_70_67` Projectors
+- `Pr_40_70_73` Rolling stock depot equipment
+- `Pr_40_70_75` Safety equipment
+- `Pr_40_70_85` Stage equipment
+- `Pr_40_70_96` Water control equipment
+- `Pr_40_70_99` Weighing equipment
+- `Pr_60_60_84` Steam generators
+- `Pr_70_70_70` Rail power products

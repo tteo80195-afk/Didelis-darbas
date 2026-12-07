@@ -1,0 +1,22 @@
+tests:
+  - { name: timber joists 5 m, rule: slab.timber.max-span, input: { type: timber-joists, spanMm: 5000 }, expect: { pass: true } }
+  - name: timber joists 8 m warn
+    rule: slab.timber.max-span
+    input: { type: timber-joists, spanMm: 8000 }
+    expect: { pass: false }
+  - name: hollow-core 8 m not checked
+    rule: slab.timber.max-span
+    input: { type: precast-hollowcore, spanMm: 8000 }
+    expect: { pass: true }
+  - name: UFH with 65 mm screed
+    rule: floor.underfloor-heating.min-screed
+    input: { underfloorHeating: true, screedThickness: 65 }
+    expect: { pass: true }
+  - name: UFH with 35 mm screed warns
+    rule: floor.underfloor-heating.min-screed
+    input: { underfloorHeating: true, screedThickness: 35 }
+    expect: { pass: false }
+  - name: "no UFH, thin screed ok"
+    rule: floor.underfloor-heating.min-screed
+    input: { underfloorHeating: false, screedThickness: 30 }
+    expect: { pass: true }

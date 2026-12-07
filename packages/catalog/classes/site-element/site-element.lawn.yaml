@@ -1,0 +1,11 @@
+id: site-element.lawn
+version: 1
+level: component
+parentClass: site-element
+label: { lt: Veja, en: Lawn, de: Rasen }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [mown, meadow, rolled, artificial, patchy], default: mown }
+sources: [din276:574, din276:571, masterformat:32 92 00, uniclass:Ss_45_35_45, uniclass:Pr_45_30_76]
+planSection: "12.3"

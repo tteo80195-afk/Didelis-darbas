@@ -1,0 +1,13 @@
+id: foundation.basement-window
+version: 1
+level: component
+parentClass: foundation
+label: { lt: Rūsio langeliai, en: Basement windows, de: Kellerfenster }
+priority: P1
+periods: [all]
+props:
+  type: { type: enum, values: [hopper-small, fixed, tilt, { id: egress, regions: [US] }], default: tilt }
+  width: { type: mm, min: 300, max: 1500, default: 800 }
+  height: { type: mm, min: 200, max: 1200, default: 500 }
+sources: [din276:334, masterformat:08 50 00, uniclass:Ss_25_30_95]
+planSection: "8.2"

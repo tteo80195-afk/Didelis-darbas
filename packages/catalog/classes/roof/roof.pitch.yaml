@@ -1,0 +1,27 @@
+id: roof.pitch
+version: 1
+level: property
+parentClass: roof
+label: { lt: Stogo nuolydis, en: Roof pitch, de: Dachneigung }
+priority: P0
+periods: [all]
+props:
+  slopeDeg:
+    type: deg
+    min: 0
+    max: 75
+    default: 35
+    regionDefaults: { LT: 35, DE: 38, US: 26.6 }
+    periodDefaults: { pre1940: 45, 1940-1959: 45, 1960-1992: 50, 1993-2009: 35, 2010+: 30 }
+  ratio12:
+    type: number
+    min: 0
+    max: 24
+    default: 6
+    label: { lt: Nuolydis colių 12-ai (US), en: Rise per 12 (US), de: Steigung pro 12 (US) }
+  perPlane:
+    type: bool
+    default: false
+    label: { lt: Atskiras nuolydis kiekvienam šlaitui, en: Separate pitch per roof plane, de: Neigung je Dachfläche }
+sources: [aruodas, din276:361, uniclass:Ss_30_10_30, irc]
+planSection: "8.6"

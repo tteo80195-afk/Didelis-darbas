@@ -1,0 +1,34 @@
+id: structure.beam
+version: 1
+level: component
+parentClass: structure
+ifc: IfcBeam
+label: { lt: Sija, en: Beam, de: Träger }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: timber.hewn, periods: [pre1940, 1940-1959, 1960-1992] }
+      - timber.sawn
+      - timber.glulam
+      - timber.lvl
+      - timber.i-joist
+      - steel
+      - rc
+      - decorative.pu
+    default: timber.glulam
+  visible: { type: bool, default: false }
+  width: { type: mm, min: 50, max: 600, default: 160 }
+  depth: { type: mm, min: 100, max: 1200, default: 240 }
+sources:
+  - din276:351
+  - masterformat:05 12 00
+  - masterformat:06 18 00
+  - masterformat:06 70 00
+  - uniclass:Ss_20_20_75
+  - uniclass:Pr_20_76_88
+  - uniclass:Pr_20_76_51
+  - ifc:IfcBeam
+planSection: "8.4"

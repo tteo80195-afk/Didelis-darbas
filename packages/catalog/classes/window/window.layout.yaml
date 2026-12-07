@@ -1,0 +1,26 @@
+id: window.layout
+version: 1
+level: component
+parentClass: window
+label: { lt: Lango konfigūracija, en: Window layout, de: Fensterteilung }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - sections-1
+      - sections-2
+      - sections-3
+      - sections-4
+      - sections-5
+      - sections-6
+      - transom
+      - bottom-fixed
+      - corner-glass
+      - balcony-door
+      - curtain-wall
+    default: sections-2
+  transomHeight: { type: mm, min: 200, max: 1000, default: 400, visibleIf: "type == 'transom'" }
+sources: [din276:334, masterformat:08 50 00, uniclass:Pr_30_59_98, uniclass:Pr_30_59_99]
+planSection: "9.4"

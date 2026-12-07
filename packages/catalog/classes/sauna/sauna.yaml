@@ -1,0 +1,9 @@
+id: sauna
+version: 1
+level: system
+label: { lt: Pirtis, en: Sauna, de: Sauna }
+priority: P1
+periods: [all]
+props: {}
+sources: [aruodas, din276:471, masterformat:13 24 00, uniclass:Ss_40_15_77]
+planSection: "10.9"

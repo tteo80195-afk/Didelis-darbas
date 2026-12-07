@@ -1,0 +1,130 @@
+materials:
+  - id: material.insulation.eps-white
+    version: 1
+    label: { lt: "Polistireninis putplastis EPS, baltas", en: "Expanded polystyrene EPS, white", de: "EPS-Dämmplatte, weiß" }
+    category: insulation/eps
+    periods: [1960-1992, 1993-2009, 2010+]
+    pbr: { baseColor: "#f4f4f1", roughness: 0.9 }
+    proceduralParams: { unit: { w: 1000, h: 500 } }
+    physical: { densityKgM3: 18, lambdaWmK: 0.038, fireClass: E, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.insulation.eps-graphite
+    version: 1
+    label: { lt: Grafitinis polistireninis putplastis EPS, en: Graphite EPS, de: Graphit-EPS (Neopor-Typ) }
+    category: insulation/eps
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#8e9092", roughness: 0.9 }
+    proceduralParams: { unit: { w: 1000, h: 500 } }
+    physical: { densityKgM3: 16, lambdaWmK: 0.031, fireClass: E, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.insulation.xps
+    version: 1
+    label: { lt: Ekstruzinis polistirenas XPS, en: Extruded polystyrene XPS, de: XPS-Hartschaumplatte }
+    category: insulation/xps
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#a9cfe6", roughness: 0.6 }
+    proceduralParams: { unit: { w: 1250, h: 600 } }
+    physical: { densityKgM3: 33, lambdaWmK: 0.034, fireClass: E, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.insulation.stone-wool
+    version: 1
+    label: { lt: Akmens vata (plokštės tarp karkaso), en: Stone wool batts, de: Steinwolle-Klemmfilz }
+    category: insulation/mineral-wool
+    periods: [1960-1992, 1993-2009, 2010+]
+    pbr: { baseColor: "#b9a77a", roughness: 1 }
+    physical: { densityKgM3: 40, lambdaWmK: 0.035, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.insulation.stone-wool-facade
+    version: 1
+    label: { lt: Akmens vata fasadinė (ETICS), en: Stone wool facade slab (ETICS), de: Steinwolle-Fassadendämmplatte }
+    category: insulation/mineral-wool
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#a8996e", roughness: 1 }
+    proceduralParams: { unit: { w: 1000, h: 600 } }
+    physical: { densityKgM3: 140, lambdaWmK: 0.036, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.insulation.glass-wool
+    version: 1
+    label: { lt: Stiklo vata, en: Glass wool, de: Glaswolle }
+    category: insulation/mineral-wool
+    periods: [1960-1992, 1993-2009, 2010+]
+    pbr: { baseColor: "#e9d27a", roughness: 1 }
+    physical: { densityKgM3: 15, lambdaWmK: 0.035, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.insulation.wood-fibre
+    version: 1
+    label: { lt: Medienos plaušo plokštė, en: Wood fibre board, de: Holzfaserdämmplatte }
+    category: insulation/wood-fibre
+    periods: [1993-2009, 2010+]
+    regions: [DE, GENERIC]
+    pbr: { baseColor: "#a7845a", roughness: 0.95 }
+    proceduralParams: { unit: { w: 1250, h: 600 } }
+    physical: { densityKgM3: 150, lambdaWmK: 0.04, fireClass: E, unit: m3, wastePct: 5 }
+    sources: [plan:16.1]
+  - id: material.insulation.pir
+    version: 1
+    label: { lt: PIR plokštė su folija, en: "PIR board, foil-faced", de: "PIR-Dämmplatte, alukaschiert" }
+    category: insulation/pir
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#c9cccb", roughness: 0.5, metalness: 0.4 }
+    proceduralParams: { unit: { w: 1200, h: 600 } }
+    physical: { densityKgM3: 32, lambdaWmK: 0.022, fireClass: E, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.insulation.cellulose
+    version: 1
+    label: { lt: Celiuliozės vata (ekovata), en: Cellulose fibre insulation, de: Zellulosedämmung }
+    category: insulation/cellulose
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#9a968c", roughness: 1 }
+    physical: { densityKgM3: 50, lambdaWmK: 0.039, fireClass: E, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.insulation.sawdust
+    version: 1
+    label: { lt: Pjuvenų užpilas, en: Sawdust fill, de: Sägemehlschüttung }
+    category: insulation/loose
+    periods: [pre1940, 1940-1959, 1960-1992]
+    regions: [LT, GENERIC]
+    pbr: { baseColor: "#c9a774", roughness: 1 }
+    physical: { densityKgM3: 200, lambdaWmK: 0.08, fireClass: E, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.insulation.expanded-clay
+    version: 1
+    label: { lt: Keramzito užpilas, en: Expanded clay aggregate fill, de: Blähtonschüttung }
+    category: insulation/loose
+    periods: [1960-1992, 1993-2009]
+    pbr: { baseColor: "#8a5a3c", roughness: 1 }
+    physical: { densityKgM3: 300, lambdaWmK: 0.1, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.insulation.spray-foam
+    version: 1
+    label: { lt: Purškiamas poliuretanas (PUR), en: Spray polyurethane foam, de: PUR-Spritzschaum }
+    category: insulation/pur
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#efe6c8", roughness: 0.95 }
+    physical: { densityKgM3: 35, lambdaWmK: 0.025, fireClass: E, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.insulation.hemp
+    version: 1
+    label: { lt: Kanapių pluošto izoliacija, en: Hemp fibre insulation, de: Hanfdämmung }
+    category: insulation/natural
+    periods: [2010+]
+    pbr: { baseColor: "#b9ab86", roughness: 1 }
+    physical: { densityKgM3: 40, lambdaWmK: 0.04, fireClass: E, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.insulation.foam-glass-gravel
+    version: 1
+    label: { lt: Putstiklio granulės, en: Foam glass gravel, de: Schaumglasschotter }
+    category: insulation/loose
+    periods: [2010+]
+    pbr: { baseColor: "#3e4144", roughness: 1 }
+    physical: { densityKgM3: 200, lambdaWmK: 0.08, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.insulation.straw-bale
+    version: 1
+    label: { lt: Presuotų šiaudų blokai, en: Straw bales, de: Strohballen }
+    category: insulation/natural
+    periods: [2010+]
+    pbr: { baseColor: "#c8ad6a", roughness: 1 }
+    proceduralParams: { unit: { w: 900, h: 360, d: 460 } }
+    physical: { densityKgM3: 100, lambdaWmK: 0.052, fireClass: "B-s1,d0", unit: m3, wastePct: 5 }
+    sources: [aruodas]

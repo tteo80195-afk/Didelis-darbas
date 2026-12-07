@@ -1,0 +1,26 @@
+id: roof.underlay
+version: 1
+level: component
+parentClass: roof
+label: { lt: Stogo paklotas, en: Roof underlay, de: Unterdach }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: diffusion-membrane, material: material.membrane.diffusion-roof }
+      - { id: sarking-boards, material: material.wood.spruce-natural }
+      - { id: bitumen-underlay, material: material.membrane.bitumen-sbs }
+      - { id: roofing-felt, periods: [pre1940, 1940-1959, 1960-1992], material: material.roof.roofing-felt }
+    default: diffusion-membrane
+  counterBattens: { type: bool, default: true }
+  ventilationGap: { type: mm, min: 0, max: 100, default: 40 }
+sources:
+  - din276:363
+  - masterformat:07 25 00
+  - masterformat:06 16 00
+  - uniclass:Pr_25_57_10
+  - uniclass:Pr_25_57_08
+  - uniclass:Pr_25_57_51
+planSection: "8.7"

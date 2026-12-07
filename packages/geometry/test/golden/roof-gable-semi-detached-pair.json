@@ -1,0 +1,23 @@
+{
+ "faces": 8,
+ "verticalFaces": 2,
+ "eaveZ": 2549.8,
+ "ridgeZ": 7051.8,
+ "areaM2": 251.633,
+ "lines": {
+  "eave": 6,
+  "gable-base": 2,
+  "hip": 4,
+  "ridge": 3,
+  "valley": 2,
+  "verge": 4
+ },
+ "lineLengths": {
+  "eave": 39.2,
+  "gable-base": 20,
+  "hip": 18.442,
+  "ridge": 17.6,
+  "valley": 15.089,
+  "verge": 26.913
+ }
+}

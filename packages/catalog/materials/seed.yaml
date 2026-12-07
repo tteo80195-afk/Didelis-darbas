@@ -1,0 +1,19 @@
+materials:
+  - id: material.brick.silicate-white
+    version: 1
+    label: { lt: Silikatinė plyta, balta, en: Sand-lime brick, white, de: Kalksandstein weiß }
+    category: masonry/brick
+    periods: [1960-1992, 1940-1959]
+    regions: [LT, DE]
+    pbr: { baseColor: "#e4e1d8", roughness: 0.85, tileSizeMm: { w: 1000, h: 1000 } }
+    proceduralParams: { pattern: pattern.brick.stretcher, unit: { w: 250, h: 65, d: 120 }, jointMm: 10, jointColor: "#bdb8ac", colorVariation: 0.12, mixPalette: ["#e8e5dc", "#dcd8cc", "#ece9e1"] }
+    physical: { densityKgM3: 1800, lambdaWmK: 0.87, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.render.lime-plaster
+    version: 1
+    label: { lt: Kalkių tinkas, en: Lime plaster, de: Kalkputz }
+    category: render/lime
+    periods: [all]
+    pbr: { baseColor: "#f1eee6", roughness: 0.9 }
+    physical: { densityKgM3: 1600, lambdaWmK: 0.7, unit: m2 }
+    sources: [aruodas]

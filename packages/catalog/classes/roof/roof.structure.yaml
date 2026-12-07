@@ -1,0 +1,42 @@
+id: roof.structure
+version: 1
+level: component
+parentClass: roof
+ifc: IfcMember
+label: { lt: Stogo laikančioji konstrukcija, en: Roof structure, de: Dachtragwerk }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [rafters, trusses, glulam, exposed-interior, rc-slab]
+    default: rafters
+    regionDefaults: { US: trusses }
+  rafterWidth: { type: mm, min: 40, max: 200, default: 50, visibleIf: "type in [rafters, exposed-interior]" }
+  rafterDepth: { type: mm, min: 100, max: 300, default: 200, visibleIf: "type in [rafters, exposed-interior]" }
+  spacing: { type: mm, min: 300, max: 1200, default: 900, regionDefaults: { US: 610 } }
+  wallPlate: { type: bool, default: true, label: { lt: Murlatas, en: Wall plate, de: Fußpfette } }
+  collarTies: { type: bool, default: true, label: { lt: Sąvaržos, en: Collar ties, de: Kehlbalken } }
+  kneeWallHeight:
+    type: mm
+    min: 0
+    max: 2000
+    default: 1000
+    label: { lt: Statų sienelė (Kniestock), en: Knee wall (Kniestock), de: Kniestock }
+  exposedFinish:
+    type: enum
+    values: [natural, whitewashed, dark-stain, painted]
+    default: natural
+    visibleIf: "type == 'exposed-interior'"
+sources:
+  - aruodas
+  - din276:361
+  - din276:365
+  - masterformat:06 10 00
+  - masterformat:06 11 00
+  - masterformat:06 17 00
+  - masterformat:06 18 00
+  - uniclass:Ss_30_10_30
+  - uniclass:Ss_30_10_50
+  - uniclass:Pr_20_29_31
+planSection: "8.7"

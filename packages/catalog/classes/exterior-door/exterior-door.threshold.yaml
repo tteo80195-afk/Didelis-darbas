@@ -1,0 +1,19 @@
+id: exterior-door.threshold
+version: 1
+level: component
+parentClass: exterior-door
+label: { lt: Durų slenkstis, en: Door threshold, de: Türschwelle }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - aluminium
+      - { id: oak, material: material.wood.oak-natural }
+      - { id: stone, material: material.stone.granite-grey }
+      - none
+    default: aluminium
+  height: { type: mm, min: 0, max: 50, default: 20 }
+sources: [masterformat:08 71 00, uniclass:Pr_35_90_31, uniclass:Pr_35_90_33]
+planSection: "9.5"

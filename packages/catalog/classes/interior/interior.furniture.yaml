@@ -1,0 +1,39 @@
+id: interior.furniture
+version: 1
+level: component
+parentClass: interior
+label: { lt: Baldai, en: Furniture, de: Möbel }
+priority: P2
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - sofa
+      - armchair
+      - dining-table
+      - chair
+      - bed
+      - wardrobe
+      - chest
+      - desk
+      - bookshelf
+      - tv-unit
+      - { id: sideboard-soviet, periods: [pre1940, 1940-1959, 1960-1992] }
+      - { id: wall-unit-soviet, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT] }
+      - piano
+    default: sofa
+  style:
+    type: enum
+    values: [modern, scandinavian, classic, rustic, { id: soviet, periods: [pre1940, 1940-1959, 1960-1992] }, mid-century]
+    default: modern
+  color: { type: color, systems: [RAL, NCS, WOOD_STAIN] }
+sources:
+  - masterformat:12 50 00
+  - uniclass:Ss_40_45_70
+  - uniclass:Pr_40_50_06
+  - uniclass:Pr_40_50_12
+  - uniclass:Pr_40_50_21
+  - uniclass:Pr_40_30_87
+  - uniclass:Pr_40_30_55
+planSection: "10.6"

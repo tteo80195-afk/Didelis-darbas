@@ -1,0 +1,10 @@
+id: facade
+version: 1
+level: system
+label: { lt: Fasadas, en: Facade, de: Fassade }
+priority: P0
+periods: [all]
+props:
+  zoneCount: { type: int, min: 1, max: 30, default: 1 }
+sources: [aruodas, din276:335, masterformat:07 46 00, uniclass:Ss_25_20_60]
+planSection: "9.1"

@@ -1,0 +1,13 @@
+id: interior.door.hardware
+version: 1
+level: component
+parentClass: interior
+label: { lt: Vidaus durų furnitūra, en: Interior door hardware, de: Innentürbeschlag }
+priority: P2
+periods: [all]
+props:
+  handle: { type: enum, values: [lever-rose, lever-plate, knob, flush-pull], default: lever-rose }
+  finish: { type: enum, values: [matt-black, satin-steel, brass, bronze, chrome], default: satin-steel }
+  lock: { type: enum, values: [none, wc-lock, key], default: none }
+sources: [masterformat:08 71 00, uniclass:Pr_30_36_59]
+planSection: "10.4"

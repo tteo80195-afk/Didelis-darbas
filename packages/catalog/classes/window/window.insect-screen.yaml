@@ -1,0 +1,12 @@
+id: window.insect-screen
+version: 1
+level: component
+parentClass: window
+label: { lt: Tinklelis nuo vabzdžių, en: Insect screen, de: Insektenschutz }
+priority: P0
+periods: [all]
+props:
+  type: { type: enum, values: [none, frame, roller, pleated], default: none }
+  color: { type: color, default: RAL9016, systems: [RAL] }
+sources: [din276:334, masterformat:08 50 00]
+planSection: "9.4"

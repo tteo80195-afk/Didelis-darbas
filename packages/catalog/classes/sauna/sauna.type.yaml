@@ -1,0 +1,16 @@
+id: sauna.type
+version: 1
+level: component
+parentClass: sauna
+label: { lt: Pirties tipas, en: Sauna type, de: Saunatyp }
+priority: P1
+periods: [all]
+props:
+  type: { type: enum, values: [finnish, steam, infrared, smoke, barrel, hot-tub], default: finnish }
+  location:
+    type: enum
+    values: [in-house, basement, separate-building, garden-barrel]
+    default: in-house
+    label: { lt: Vieta, en: Location, de: Lage }
+sources: [aruodas, masterformat:13 24 00, uniclass:Ss_40_15_77, uniclass:Ss_40_15_85]
+planSection: "10.9"

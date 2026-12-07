@@ -1,0 +1,13 @@
+id: foundation.drainage
+version: 1
+level: component
+parentClass: foundation
+label: { lt: Drenažas, en: Foundation drainage, de: Dränage }
+priority: P1
+periods: [all]
+props:
+  present: { type: bool, default: false }
+  type: { type: enum, values: [ring-drain, rainwater-system, infiltration-blocks], default: ring-drain, visibleIf: present }
+  inspectionWells: { type: int, min: 0, max: 8, default: 4, visibleIf: present }
+sources: [din276:326, uniclass:Ss_50_35_45, uniclass:Ss_50_35_82, uniclass:Ss_50_35_65]
+planSection: "8.2"

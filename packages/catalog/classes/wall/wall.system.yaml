@@ -1,0 +1,84 @@
+id: wall.system
+version: 1
+level: component
+parentClass: wall
+label: { lt: Sienų sistema, en: Wall system, de: Wandsystem }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: masonry.brick.ceramic, regions: [LT, DE] }
+      - { id: masonry.brick.silicate, periods: [pre1940, 1940-1959, 1960-1992] }
+      - { id: masonry.brick.handmade, periods: [pre1940, 1940-1959, 1960-1992] }
+      - masonry.block.ceramic
+      - masonry.block.aac
+      - masonry.block.expanded-clay
+      - masonry.block.silicate
+      - { id: masonry.block.cinder, periods: [pre1940, 1940-1959, 1960-1992] }
+      - { id: masonry.block.cmu, regions: [US] }
+      - { id: masonry.cavity-wall, regions: [LT, DE] }
+      - { id: log.round.hand-hewn, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT] }
+      - log.round.cylindrical
+      - { id: log.squared, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT] }
+      - log.glulam
+      - log.double
+      - timber-frame.platform
+      - { id: timber-frame.holzrahmen, regions: [DE] }
+      - timber-frame.double
+      - mass-timber.clt
+      - { id: panel.prefab, regions: [LT, DE] }
+      - { id: panel.soviet, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT] }
+      - panel.sip
+      - concrete.monolithic
+      - concrete.icf
+      - concrete.precast
+      - steel.lsf
+      - { id: half-timber.fachwerk, periods: [pre1940, 1940-1959, 1960-1992], regions: [DE] }
+      - { id: stone.fieldstone, periods: [pre1940, 1940-1959, 1960-1992] }
+      - { id: stone.limestone, periods: [pre1940, 1940-1959, 1960-1992] }
+      - earth.straw-clay
+      - earth.straw-bale
+      - { id: earth.rammed, periods: [2010+] }
+      - { id: earth.adobe, regions: [US] }
+      - { id: panel.brick-prefab, periods: [1960-1992], regions: [LT] }
+    default: masonry.block.ceramic
+    regionDefaults: { LT: masonry.block.ceramic, DE: masonry.block.ceramic, US: timber-frame.platform }
+    periodDefaults:
+      pre1940: log.round.hand-hewn
+      1940-1959: log.squared
+      1960-1992: masonry.brick.silicate
+      1993-2009: masonry.block.ceramic
+      2010+: masonry.block.aac
+  assembly:
+    type: string
+    default: assembly.wall.ceramic-block-eps-200
+    label: { lt: Sluoksnių rinkinys, en: Layer set (assembly id), de: Schichtaufbau }
+  structureThickness: { type: mm, min: 80, max: 900, default: 250 }
+sources:
+  - aruodas
+  - din276:331
+  - din276:332
+  - din276:337
+  - masterformat:04 20 00
+  - masterformat:04 22 00
+  - masterformat:06 11 00
+  - masterformat:03 30 00
+  - masterformat:03 11 13
+  - masterformat:05 40 00
+  - uniclass:Ss_25_13_50
+  - uniclass:Ss_25_10_32
+  - uniclass:Ss_25_11_16
+  - uniclass:Ss_25_11_90
+  - uniclass:Ss_25_11_15
+  - uniclass:Ss_25_11_13
+  - uniclass:Ss_25_13_85
+  - uniclass:Ss_25_12_15
+  - uniclass:Ss_20_10_60
+  - uniclass:Ss_25_13_70
+  - uniclass:Ss_25_11_70
+  - uniclass:Ss_25_13_05
+  - uniclass:Ss_25_12_10
+  - uniclass:Pr_20_29_85
+planSection: "8.3"

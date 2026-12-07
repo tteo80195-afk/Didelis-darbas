@@ -1,0 +1,12 @@
+id: site-element.outbuilding.gazebo
+version: 1
+level: component
+parentClass: site-element.outbuilding
+label: { lt: Pavėsinė, en: Gazebo, de: Pavillon }
+priority: P2
+periods: [all]
+props:
+  shape: { type: enum, values: [square, hexagon, octagon, rectangle], default: hexagon }
+  walls: { type: enum, values: [open, half-walls, glazed], default: open }
+sources: [din276:545, masterformat:13 34 00]
+planSection: "12.5"

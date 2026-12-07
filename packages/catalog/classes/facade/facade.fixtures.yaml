@@ -1,0 +1,27 @@
+id: facade.fixtures
+version: 1
+level: component
+parentClass: facade
+label: { lt: Fasado objektai, en: Facade fixtures, de: Fassadenzubehör }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - house-number
+      - mailbox
+      - ac-unit
+      - heat-pump-unit
+      - meter-box
+      - hose-holder
+      - flag-holder
+      - planter
+      - birdhouse
+      - satellite-dish
+    multi: true
+  houseNumberStyle: { type: enum, values: [plate, individual-digits, illuminated], default: plate }
+  mailbox: { type: enum, values: [wall, post, in-fence], default: wall }
+  unitCover: { type: bool, default: false, label: { lt: Bloko dangtis, en: Unit cover, de: Geräteabdeckung } }
+sources: [din276:386, uniclass:Pr_40_30_50, uniclass:Ss_40_70_95, uniclass:Pr_40_70_50]
+planSection: "9.3"

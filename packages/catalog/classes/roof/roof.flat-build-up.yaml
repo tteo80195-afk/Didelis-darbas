@@ -1,0 +1,43 @@
+id: roof.flat-build-up
+version: 1
+level: component
+parentClass: roof
+label: { lt: Plokščio stogo sluoksniai, en: Flat roof build-up, de: Flachdachaufbau }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: bitumen, material: material.membrane.bitumen-sbs }
+      - { id: pvc, material: material.membrane.pvc-roofing }
+      - { id: tpo, material: material.membrane.tpo }
+      - { id: epdm, material: material.membrane.epdm }
+      - { id: tapered-insulation, material: material.insulation.eps-white }
+      - { id: green.extensive, material: material.roof.sedum }
+      - { id: green.intensive, material: material.site.lawn }
+      - { id: gravel, material: material.aggregate.gravel }
+      - { id: pedestal-tiles, material: material.paver.concrete-slab-500 }
+    default: bitumen
+  fallPct: { type: number, min: 0, max: 10, default: 2, label: { lt: "Nuolydis, %", en: "Fall, %", de: "Gefälle, %" } }
+  insulationThickness: { type: mm, min: 0, max: 400, default: 200, step: 10 }
+  build: { type: enum, values: [warm, inverted, cold-ventilated], default: warm }
+  membraneColor: { type: color, default: RAL7035, systems: [RAL] }
+  parapetCapping: { type: enum, values: [metal, concrete, stone, none], default: metal }
+  coping:
+    type: enum
+    values: [metal, concrete, stone, none]
+    default: metal
+    label: { lt: Parapeto apskardinimas, en: Parapet coping, de: Attikaabdeckung }
+sources:
+  - din276:363
+  - masterformat:07 50 00
+  - masterformat:07 55 00
+  - uniclass:Ss_30_40_30
+  - uniclass:Ss_45_40_47
+  - uniclass:Pr_25_57_65
+  - uniclass:Pr_25_93_54
+  - uniclass:Pr_25_93_50
+  - uniclass:Pr_25_57_53
+  - uniclass:Pr_25_57_85
+planSection: "8.7"

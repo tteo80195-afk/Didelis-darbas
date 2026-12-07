@@ -1,0 +1,24 @@
+id: mep.exterior-light
+version: 1
+level: component
+parentClass: mep
+label: { lt: Lauko apšvietimas, en: Exterior lighting, de: Außenbeleuchtung }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - wall-up-down
+      - wall-lantern
+      - bollards
+      - in-ground
+      - post-lamp
+      - soffit-downlights
+      - path-lights
+      - garden-spots
+      - string-lights
+    multi: true
+  motionSensor: { type: bool, default: true }
+sources: [din276:445, din276:556, masterformat:26 56 00, uniclass:Ss_70_80_25, uniclass:Pr_70_70_48]
+planSection: "11.4"

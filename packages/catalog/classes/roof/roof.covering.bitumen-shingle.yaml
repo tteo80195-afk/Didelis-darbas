@@ -1,0 +1,23 @@
+id: roof.covering.bitumen-shingle
+version: 1
+level: variant
+parentClass: roof.covering
+ifc: IfcCovering/ROOFING
+label: { lt: Bituminės čerpės (gontai), en: Bitumen shingles, de: Bitumenschindeln }
+priority: P0
+periods: [1993-2009, 2010+]
+props:
+  shape: { type: enum, values: [rectangular, hexagonal, beaver-tail, mosaic, dragon], default: hexagonal }
+  tone:
+    type: enum
+    values:
+      - { id: brown, material: material.roof.bitumen-shingle-brown }
+      - { id: red, material: material.roof.bitumen-shingle-red }
+      - green
+      - grey
+      - black
+      - mixed
+    default: brown
+  condition: { type: enum, values: [new, weathered, mossy, curled], default: new }
+sources: [aruodas, din276:363, masterformat:07 31 00, uniclass:Ss_30_40_95]
+planSection: "8.8"

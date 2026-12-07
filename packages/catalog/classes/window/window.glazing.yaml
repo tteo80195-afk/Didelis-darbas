@@ -1,0 +1,29 @@
+id: window.glazing
+version: 1
+level: component
+parentClass: window
+label: { lt: Stiklo paketas, en: Glazing unit, de: Verglasung }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: single, periods: [pre1940, 1940-1959, 1960-1992] }
+      - { id: double-separate-sash, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT] }
+      - ig-1
+      - ig-2
+      - ig-3
+    default: ig-2
+    regionDefaults: { LT: ig-2, DE: ig-2, US: ig-1 }
+    periodDefaults:
+      pre1940: single
+      1940-1959: double-separate-sash
+      1960-1992: double-separate-sash
+      1993-2009: ig-1
+      2010+: ig-2
+  uValue: { type: number, min: 0.4, max: 5.8, default: 0.6, label: { lt: "Ug, W/m²K", en: "Ug, W/m²K", de: "Ug, W/m²K" } }
+  gValue: { type: number, min: 0.2, max: 0.9, default: 0.5 }
+  spacer: { type: enum, values: [aluminium, warm-edge-black, warm-edge-grey], default: warm-edge-black }
+sources: [din276:334, masterformat:08 80 00, uniclass:Ss_25_60_35, uniclass:Pr_25_71_33]
+planSection: "9.4"

@@ -1,0 +1,11 @@
+id: outdoor-space.loggia
+version: 1
+level: component
+parentClass: outdoor-space
+label: { lt: Lodžija, en: Loggia, de: Loggia }
+priority: P0
+periods: [all]
+props:
+  type: { type: enum, values: [open, glazed.framed, glazed.frameless], default: open }
+sources: [aruodas, uniclass:Ss_25_10_35]
+planSection: "9.7"

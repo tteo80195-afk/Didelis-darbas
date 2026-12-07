@@ -1,0 +1,34 @@
+rules:
+  - id: window.sill-inside.depth
+    scope: window
+    kind: derive
+    when: exists(host.wall.thickness)
+    derive:
+      sillInside.depth: host.wall.thickness - position.offsetFromExterior - frame.profileDepth + sillInside.overhang
+  - id: window.sill-outside.depth
+    scope: window
+    kind: derive
+    when: exists(position.offsetFromExterior)
+    derive:
+      sillOutside.depth: position.offsetFromExterior + sillOutside.overhang
+  - id: window.us-irc.egress
+    scope: window
+    kind: codeCheck
+    codeSet: US-IRC-2021
+    when: "region == 'US' and room.use == 'bedroom'"
+    assert: "clearOpeningArea >= 0.53 and clearWidth >= 508 and clearHeight >= 610 and sillHeight <= 1118"
+    severity: warning
+    message:
+      lt: "IRC R310: miegamojo evakuacinis langas (≥ 5,7 ft², ≥ 20 in pločio, ≥ 24 in aukščio, palangė ≤ 44 in)"
+      en: "IRC R310: bedroom emergency escape opening (≥ 5.7 ft², ≥ 20 in wide, ≥ 24 in high, sill ≤ 44 in)"
+      de: "IRC R310: Rettungsfenster im Schlafraum (≥ 5,7 ft², ≥ 20 in breit, ≥ 24 in hoch, Brüstung ≤ 44 in)"
+  - id: garage-door.wide-span-lintel
+    scope: garage-door
+    kind: physics
+    when: "width > 5000"
+    assert: exists(lintel)
+    severity: warning
+    message:
+      lt: "Garažo vartams > 5 m reikia skaičiuojamos sąramos ar sijos"
+      en: Garage doors wider than 5 m need an engineered lintel or beam
+      de: "Garagentore > 5 m brauchen einen bemessenen Sturz"

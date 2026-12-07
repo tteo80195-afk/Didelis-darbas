@@ -1,0 +1,12 @@
+id: site-element.outbuilding.cellar-earth
+version: 1
+level: variant
+parentClass: site-element.outbuilding
+label: { lt: Rūsys (žeminė), en: Earth cellar, de: Erdkeller }
+priority: P2
+periods: [pre1940, 1940-1959, 1960-1992]
+regions: [LT]
+props:
+  entrance: { type: enum, values: [stone-portal, timber-door, concrete], default: stone-portal }
+sources: [aruodas]
+planSection: "12.5"

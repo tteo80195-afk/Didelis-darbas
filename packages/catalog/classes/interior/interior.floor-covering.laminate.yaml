@@ -1,0 +1,14 @@
+id: interior.floor-covering.laminate
+version: 1
+level: variant
+parentClass: interior.floor-covering
+label: { lt: Laminatas, en: Laminate, de: Laminat }
+priority: P1
+periods: [1993-2009, 2010+]
+props:
+  decor: { type: enum, values: [oak-light, oak-natural, oak-grey, walnut, stone-look], default: oak-natural }
+  plankWidth: { type: mm, min: 120, max: 330, default: 193 }
+  plankLength: { type: mm, min: 600, max: 2400, default: 1380 }
+  bevel: { type: bool, default: true }
+sources: [masterformat:09 62 00, uniclass:Ss_30_20_90]
+planSection: "10.2"

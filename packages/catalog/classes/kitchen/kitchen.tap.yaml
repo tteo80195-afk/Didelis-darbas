@@ -1,0 +1,15 @@
+id: kitchen.tap
+version: 1
+level: component
+parentClass: kitchen
+label: { lt: Virtuvės maišytuvas, en: Kitchen tap, de: Küchenarmatur }
+priority: P2
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [single-lever, pull-out, { id: two-handle, periods: [pre1940, 1940-1959, 1960-1992] }, boiling-water]
+    default: single-lever
+  finish: { type: enum, values: [chrome, black, brushed-steel, brass], default: chrome }
+sources: [masterformat:22 41 00, uniclass:Pr_40_20_87]
+planSection: "10.7"

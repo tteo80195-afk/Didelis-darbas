@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      CI: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - name: Catalog build and validation
+        run: pnpm catalog:build
+      - run: pnpm test
+      - name: Coverage A (standards)
+        run: pnpm coverage
+      - name: Web build
+        run: pnpm --filter @hc/web build
+      - name: E2E (Playwright)
+        run: |
+          pnpm --filter @hc/web exec playwright install --with-deps chromium
+          pnpm --filter @hc/web e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: |
+            tools/standards/reports/
+            apps/web/test-results/

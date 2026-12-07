@@ -1,0 +1,68 @@
+rules:
+  - id: roof.thatch.min-pitch
+    scope: roof
+    kind: codeCheck
+    when: "startsWith(covering, 'roof.covering.thatch')"
+    assert: "slopeDeg >= 40"
+    severity: warning
+    message:
+      lt: Šiaudų / nendrių stogui reikia ≥ 40° nuolydžio
+      en: Thatch needs ≥ 40° pitch
+      de: Reetdach braucht ≥ 40° Neigung
+  - id: roof.steel-tile.min-pitch
+    scope: roof
+    kind: codeCheck
+    when: "startsWith(covering, 'roof.covering.steel-tile')"
+    assert: "slopeDeg >= 14"
+    severity: warning
+    message:
+      lt: Skardinėms čerpėms reikia ≥ 14° nuolydžio
+      en: Steel tile sheets need ≥ 14° pitch
+      de: Stahlpfannenbleche brauchen ≥ 14° Neigung
+  - id: roof.clay-tile.min-pitch
+    scope: roof
+    kind: codeCheck
+    when: "startsWith(covering, 'roof.covering.tile.clay')"
+    assert: "slopeDeg >= 22"
+    severity: warning
+    message:
+      lt: Molio čerpėms reikia ≥ 22° nuolydžio (be papildomo hidroizoliacinio sluoksnio)
+      en: Clay tiles need ≥ 22° pitch (regular pitch)
+      de: "Tondachziegel: Regeldachneigung ≥ 22°"
+  - id: roof.bitumen-shingle.min-pitch
+    scope: roof
+    kind: codeCheck
+    when: "startsWith(covering, 'roof.covering.bitumen-shingle')"
+    assert: "slopeDeg >= 12"
+    severity: warning
+    message:
+      lt: Bituminėms čerpelėms reikia ≥ 12° nuolydžio
+      en: Bitumen shingles need ≥ 12° pitch
+      de: Bitumenschindeln brauchen ≥ 12° Neigung
+  - id: roof.asphalt-shingle.irc-min-slope
+    scope: roof
+    kind: codeCheck
+    codeSet: US-IRC-2021
+    when: "startsWith(covering, 'roof.covering.asphalt-shingle')"
+    assert: "slopeDeg >= 9.46"
+    severity: warning
+    message:
+      lt: "IRC R905.2.2: asfaltinėms čerpelėms nuolydis ≥ 2:12"
+      en: "IRC R905.2.2: asphalt shingles need slope ≥ 2:12"
+      de: "IRC R905.2.2: Asphaltschindeln Neigung ≥ 2:12"
+  - id: roof.flat.min-fall
+    scope: roof
+    kind: codeCheck
+    when: "shape in ['flat.parapet', 'flat.no-parapet']"
+    assert: "fallPct >= 2"
+    severity: warning
+    message:
+      lt: "Plokščio stogo nuolydis turi būti ≥ 2 %"
+      en: "Flat roofs need a fall of at least 2 %"
+      de: "Flachdächer brauchen ≥ 2 % Gefälle"
+  - id: roof.gable.ridge-height
+    scope: roof
+    kind: derive
+    when: "shape in ['gable', 'gable.kick-eave']"
+    derive:
+      ridgeHeight: "eaveHeight + span / 2 * tan(slopeDeg)"

@@ -1,0 +1,49 @@
+id: interior.ceiling.finish
+version: 1
+level: component
+parentClass: interior
+ifc: IfcCovering/CEILING
+label: { lt: Lubų apdaila, en: Ceiling finish, de: Deckenbekleidung }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: plaster, material: material.paint.emulsion-white }
+      - { id: plasterboard, material: material.board.plasterboard }
+      - stretch.matte
+      - stretch.gloss
+      - stretch.printed
+      - stretch.backlit
+      - suspended-tiles
+      - { id: wood-boards, material: material.wood.spruce-natural }
+      - pvc-boards
+      - eps-tiles
+      - acoustic
+      - { id: exposed-concrete, material: material.concrete.fair-faced }
+      - { id: boards-with-battens, material: material.wood.pine-board-painted-white }
+      - { id: exposed-joists, material: material.wood.timber-c24 }
+      - { id: lime-plaster-on-lath, periods: [pre1940, 1940-1959, 1960-1992], material: material.render.lime-plaster }
+      - { id: popcorn, regions: [US] }
+    default: plaster
+    periodDefaults:
+      pre1940: boards-with-battens
+      1940-1959: plaster
+      1960-1992: plaster
+      1993-2009: plasterboard
+      2010+: plasterboard
+  color: { type: color, default: RAL9010, systems: [RAL, NCS] }
+sources:
+  - aruodas
+  - din276:354
+  - masterformat:09 51 00
+  - masterformat:09 29 00
+  - masterformat:09 54 00
+  - uniclass:Ss_30_25_10
+  - uniclass:Ss_30_25_22
+  - uniclass:Pr_35_93_13
+  - uniclass:Ss_32_46_65
+  - uniclass:Ss_32_46_50
+  - uniclass:Ss_25_45_86
+planSection: "10.3"

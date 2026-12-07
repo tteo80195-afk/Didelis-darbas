@@ -1,0 +1,28 @@
+id: mep.low-current
+version: 1
+level: component
+parentClass: mep
+label: { lt: Silpnosios srovės, en: Low-current systems, de: Schwachstrom }
+priority: P2
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - data-network
+      - tv-antenna
+      - satellite
+      - doorbell
+      - video-intercom
+      - { id: telephone, periods: [pre1940, 1940-1959, 1960-1992] }
+    multi: true
+sources:
+  - din276:451
+  - din276:452
+  - din276:455
+  - din276:457
+  - masterformat:27 00 00
+  - uniclass:Ss_75_10_21
+  - uniclass:Ss_75_10_70
+  - uniclass:Ss_75_50_11
+planSection: "11.4"

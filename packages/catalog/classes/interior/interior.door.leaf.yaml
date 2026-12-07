@@ -1,0 +1,35 @@
+id: interior.door.leaf
+version: 1
+level: component
+parentClass: interior
+label: { lt: Vidaus durų varčia, en: Interior door leaf, de: Innentürblatt }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - flush
+      - grooved
+      - panel-1
+      - panel-2
+      - panel-3
+      - panel-4
+      - panel-5
+      - panel-6
+      - glass-partial
+      - { id: glass-wave-90s, periods: [1993-2009] }
+      - stained
+      - glass-frameless
+      - glass-loft
+      - boards
+      - { id: soviet-top-glass, periods: [1960-1992] }
+      - printed
+      - mirror
+      - { id: shaker, regions: [US] }
+      - louvred
+    default: flush
+  material: { type: enum, values: [painted, veneer-oak, laminate, solid-pine, glass], default: painted }
+  color: { type: color, default: RAL9016, systems: [RAL, NCS, WOOD_STAIN] }
+sources: [masterformat:08 14 00, uniclass:Pr_30_59_23]
+planSection: "10.4"

@@ -1,0 +1,23 @@
+id: facade.brick.joint-profile
+version: 1
+level: component
+parentClass: facade
+label: { lt: Siūlės profilis, en: Mortar joint profile, de: Fugenprofil }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - recessed
+      - flush
+      - convex
+      - concave
+      - struck
+      - weathered
+      - glued-no-joint
+      - { id: eroded, periods: [pre1940, 1940-1959, 1960-1992] }
+    default: flush
+  depth: { type: mm, min: 0, max: 15, default: 2 }
+sources: [din276:335, masterformat:04 20 00, uniclass:Pr_35_90_50]
+planSection: "9.2"

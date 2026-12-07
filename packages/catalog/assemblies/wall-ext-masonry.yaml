@@ -1,0 +1,11 @@
+assemblies:
+  - id: assembly.wall.silicate-brick-510
+    version: 1
+    label: { lt: Silikatinių plytų mūras 510 mm, tinkas viduje, en: Sand-lime brick 510 mm, plastered inside }
+    appliesTo: [wall-ext]
+    periods: [1960-1992]
+    regions: [LT]
+    layers:
+      - { role: structure, material: material.brick.silicate-white, thickness: 510, isCore: true }
+      - { role: finish-int, material: material.render.lime-plaster, thickness: 20 }
+    sources: [aruodas, din276:331]

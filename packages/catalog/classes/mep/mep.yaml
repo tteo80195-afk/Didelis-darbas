@@ -1,0 +1,10 @@
+id: mep
+version: 1
+level: system
+label: { lt: Inžinerinės sistemos, en: Building services, de: Technische Gebäudeausrüstung }
+priority: P1
+periods: [all]
+props:
+  level: { type: enum, values: [visual-only, schematic, quantities], default: visual-only }
+sources: [aruodas, din276:400, masterformat:23 00 00, uniclass:Ss_60_40_37]
+planSection: "11.1"

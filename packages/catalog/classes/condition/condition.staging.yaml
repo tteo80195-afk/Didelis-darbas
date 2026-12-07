@@ -1,0 +1,11 @@
+id: condition.staging
+version: 1
+level: component
+parentClass: condition
+label: { lt: Interjero apstatymas, en: Staging, de: Möblierung }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [empty, staged, lived-in, renovation-mess], default: staged }
+sources: [aruodas]
+planSection: "13.2"

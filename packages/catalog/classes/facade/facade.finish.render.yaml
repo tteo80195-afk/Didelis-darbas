@@ -1,0 +1,39 @@
+id: facade.finish.render
+version: 1
+level: variant
+parentClass: facade.finish
+ifc: IfcCovering/CLADDING
+label: { lt: Tinkas, en: Render, de: Putz }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: mineral, material: material.render.mineral-white }
+      - { id: silicate, material: material.render.mineral-white }
+      - { id: silicone, material: material.render.silicone-white }
+      - { id: acrylic, material: material.render.silicone-white }
+      - { id: lime, periods: [pre1940, 1940-1959, 1960-1992], material: material.render.lime-ochre }
+      - { id: cement, periods: [pre1940, 1940-1959, 1960-1992], material: material.render.cement-grey }
+      - { id: venetian-ext, material: material.render.venetian-white }
+      - { id: etics, material: material.render.silicone-white }
+      - { id: eifs, regions: [US], material: material.render.silicone-white }
+      - { id: stucco-us, regions: [US], material: material.render.stucco-us }
+    default: silicone
+    regionDefaults: { LT: silicone, DE: etics, US: stucco-us }
+  texture: { type: ref, classPrefix: facade.render.texture, default: facade.render.texture }
+  grain: { type: mm, min: 0, max: 6, default: 1.5, step: 0.5 }
+  color: { type: color, default: NCS S 0502-Y, systems: [NCS, RAL, MANUFACTURER] }
+  insulationThickness: { type: mm, min: 0, max: 400, default: 200, step: 10, visibleIf: "type in [etics, eifs]" }
+  condition: { type: enum, values: [new, faded, stains-under-sills, spalled, cracked, green-algae-north], default: new }
+sources:
+  - aruodas
+  - din276:335
+  - masterformat:09 24 00
+  - masterformat:07 24 00
+  - uniclass:Ss_25_45_70
+  - uniclass:Pr_35_31_64
+  - uniclass:Pr_20_29_03
+  - uniclass:Ss_25_45_85
+planSection: "9.2"

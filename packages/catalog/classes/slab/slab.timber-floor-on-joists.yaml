@@ -1,0 +1,21 @@
+id: slab.timber-floor-on-joists
+version: 1
+level: component
+parentClass: slab
+label: { lt: Medinės grindys ant sijų / lagų, en: Timber floor on joists, de: Holzdielenboden auf Lagerhölzern }
+priority: P1
+periods: [all]
+props:
+  joistsOn: { type: enum, values: [posts, walls, ground-beams], default: posts }
+  insulation:
+    type: enum
+    values:
+      - { id: sawdust, periods: [pre1940, 1940-1959, 1960-1992], material: material.insulation.sawdust }
+      - { id: expanded-clay, material: material.insulation.expanded-clay }
+      - { id: mineral-wool, material: material.insulation.stone-wool }
+      - none
+    default: mineral-wool
+  boardWidth: { type: mm, min: 90, max: 200, default: 140 }
+  assembly: { type: string, default: assembly.slab.timber-joists }
+sources: [aruodas, din276:353, masterformat:06 10 00, uniclass:Ss_30_20_95, uniclass:Ss_30_12_33]
+planSection: "8.5"

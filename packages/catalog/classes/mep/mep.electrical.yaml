@@ -1,0 +1,30 @@
+id: mep.electrical
+version: 1
+level: component
+parentClass: mep
+label: { lt: Elektra, en: Electrical, de: Elektroinstallation }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - socket-series
+      - switch-series
+      - lighting.downlight
+      - lighting.track
+      - lighting.strip
+      - lighting.pendant
+      - lighting.chandelier
+      - lighting.ceiling
+      - lighting.wall
+      - lighting.mirror
+      - exterior-light
+      - security
+      - smart-home
+      - ev-charger
+    multi: true
+    label: { lt: Elektros elementai, en: Electrical items, de: Elektro-Elemente }
+  level: { type: enum, values: [visual, schematic], default: visual }
+sources: [din276:444, masterformat:26 05 00, uniclass:Ss_70_30_45]
+planSection: "11.4"

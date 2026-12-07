@@ -1,0 +1,13 @@
+id: foundation.basement-entry
+version: 1
+level: component
+parentClass: foundation
+label: { lt: Įėjimas į rūsį iš lauko, en: External basement entry, de: Außenkellertreppe }
+priority: P1
+periods: [all]
+props:
+  stairs: { type: enum, values: [concrete, stone, brick], default: concrete }
+  canopy: { type: bool, default: true }
+  door: { type: ref, classPrefix: exterior-door, default: exterior-door }
+sources: [din276:544, uniclass:Ss_35_10_25]
+planSection: "8.2"

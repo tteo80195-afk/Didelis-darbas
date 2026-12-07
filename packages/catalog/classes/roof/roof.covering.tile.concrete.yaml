@@ -1,0 +1,15 @@
+id: roof.covering.tile.concrete
+version: 1
+level: variant
+parentClass: roof.covering
+ifc: IfcCovering/ROOFING
+label: { lt: Betoninės čerpės, en: Concrete roof tiles, de: Betondachsteine }
+priority: P0
+periods: [1960-1992, 1993-2009, 2010+]
+props:
+  profile: { type: enum, values: [wave, flat, double-roman], default: wave }
+  surface: { type: enum, values: [matte, granulate, coated-glossy], default: matte }
+  tone: { type: enum, values: [red, brick-red, brown, graphite, black, grey], default: graphite }
+  condition: { type: enum, values: [new, weathered, mossy, faded], default: new }
+sources: [aruodas, din276:363, masterformat:07 32 00, uniclass:Ss_30_40_95, uniclass:Pr_25_93_72]
+planSection: "8.8"

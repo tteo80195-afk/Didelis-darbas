@@ -1,0 +1,31 @@
+id: facade.finish.metal
+version: 1
+level: variant
+parentClass: facade.finish
+ifc: IfcCovering/CLADDING
+label: { lt: Metalinė fasado apdaila, en: Metal cladding, de: Metallfassade }
+priority: P0
+periods: [all]
+props:
+  type: { type: enum, values: [standing-seam, perforated, cassette, corten, trapezoid, acm, slats], default: standing-seam }
+  material:
+    type: enum
+    values:
+      - { id: steel, material: material.metal.steel-sheet-ral7016 }
+      - { id: aluminium, material: material.metal.aluminium-anodised }
+      - { id: zinc, material: material.metal.zinc-titanium }
+      - { id: copper, material: material.metal.copper-new }
+      - { id: corten, material: material.metal.corten }
+    default: steel
+  color: { type: color, default: RAL7016, systems: [RAL] }
+sources:
+  - din276:335
+  - masterformat:07 42 00
+  - uniclass:Ss_25_20_50
+  - uniclass:Ss_25_20_68
+  - uniclass:Ss_25_20_14
+  - uniclass:Pr_25_71_50
+  - uniclass:Ss_25_20_72
+  - uniclass:Ss_40_90_05
+  - uniclass:Ss_40_90_65
+planSection: "9.2"

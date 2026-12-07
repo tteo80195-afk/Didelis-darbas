@@ -1,0 +1,35 @@
+id: slab.floor-structure
+version: 1
+level: component
+parentClass: slab
+label: { lt: Perdangos konstrukcija, en: Floor structure, de: Deckenkonstruktion }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: precast-hollowcore, material: material.concrete.precast-hollowcore }
+      - { id: rc-monolithic, material: material.concrete.reinforced-c25 }
+      - { id: timber-joists, material: material.frame.timber-mineral-wool }
+      - { id: clt, material: material.wood.clt }
+      - steel-deck
+      - { id: ceramic-block, material: material.block.ceramic }
+      - { id: brick-vault, periods: [pre1940, 1940-1959, 1960-1992], material: material.brick.ceramic-red-solid }
+    default: precast-hollowcore
+    regionDefaults: { LT: precast-hollowcore, DE: rc-monolithic, US: timber-joists }
+  thickness: { type: mm, min: 100, max: 500, default: 220 }
+  spanMm: { type: mm, min: 1000, max: 12000, default: 6000, label: { lt: Tarpatramis, en: Span, de: Spannweite } }
+  assembly: { type: string, default: assembly.slab.hollowcore-220 }
+sources:
+  - din276:351
+  - din276:355
+  - masterformat:03 40 00
+  - masterformat:03 30 00
+  - masterformat:06 11 00
+  - uniclass:Ss_30_12_15
+  - uniclass:Ss_30_12_05
+  - uniclass:Ss_30_12_33
+  - uniclass:Ss_30_12_50
+  - uniclass:Ss_30_12_85
+planSection: "8.5"

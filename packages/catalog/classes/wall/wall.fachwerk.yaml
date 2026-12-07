@@ -1,0 +1,23 @@
+id: wall.fachwerk
+version: 1
+level: variant
+parentClass: wall
+label: { lt: Puskarkasė siena (Fachwerk), en: Half-timbered wall (Fachwerk), de: Fachwerkwand }
+priority: P1
+periods: [pre1940, 1940-1959, 1960-1992]
+regions: [DE]
+props:
+  infill:
+    type: enum
+    values:
+      - { id: brick, material: material.brick.handmade-reclaimed-red }
+      - { id: wattle-and-daub, material: material.render.clay-plaster }
+      - { id: straw-clay, material: material.render.clay-plaster }
+      - { id: rendered-brick, material: material.render.lime-plaster }
+    default: rendered-brick
+  timberColor: { type: color, default: RAL8016, systems: [RAL, WOOD_STAIN] }
+  infillColor: { type: color, default: RAL9001, systems: [RAL, NCS] }
+  bracing: { type: enum, values: [k-strut, saint-andrews-cross, mannfigur, straight-brace], default: k-strut }
+  postSpacing: { type: mm, min: 600, max: 1500, default: 900 }
+sources: [din276:331, uniclass:Ss_25_10_32]
+planSection: "8.3"

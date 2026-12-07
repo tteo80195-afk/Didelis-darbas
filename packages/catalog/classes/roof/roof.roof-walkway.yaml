@@ -1,0 +1,11 @@
+id: roof.roof-walkway
+version: 1
+level: component
+parentClass: roof
+label: { lt: Stogo tiltai ir kopėčios, en: Roof walkways and ladders, de: Dachtritte und Dachleitern }
+periods: [all]
+props:
+  type: { type: enum, values: [walkway, ladder, both, none], default: none }
+  color: { type: color, default: RAL8017, systems: [RAL] }
+sources: [din276:369, masterformat:07 72 00, uniclass:Pr_25_30_85]
+planSection: "8.9"

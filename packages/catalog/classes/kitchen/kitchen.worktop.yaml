@@ -1,0 +1,28 @@
+id: kitchen.worktop
+version: 1
+level: component
+parentClass: kitchen
+label: { lt: Stalviršis, en: Worktop, de: Arbeitsplatte }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - laminate
+      - compact-hpl
+      - { id: wood, material: material.wood.oak-natural }
+      - quartz
+      - { id: granite, material: material.stone.granite-grey }
+      - { id: marble, material: material.stone.marble-white }
+      - quartzite
+      - sintered-stone
+      - { id: concrete, material: material.concrete.fair-faced }
+      - { id: steel, material: material.metal.stainless-steel }
+      - solid-surface
+      - { id: tile, material: material.tile.ceramic-white-subway }
+    default: laminate
+  thickness: { type: mm, min: 10, max: 80, default: 38 }
+  color: { type: color, systems: [RAL, MANUFACTURER] }
+sources: [masterformat:12 36 00, uniclass:Pr_40_30_30]
+planSection: "10.7"

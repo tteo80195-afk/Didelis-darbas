@@ -1,0 +1,21 @@
+id: facade.brick.details
+version: 1
+level: component
+parentClass: facade
+label: { lt: Plytų mūro detalės, en: Brickwork details, de: Ziegeldetails }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - corner-bricks
+      - band-courses
+      - corbelled-cornice
+      - { id: dentil-cornice, periods: [pre1940, 1940-1959, 1960-1992] }
+      - window-arches
+      - quoins
+      - rowlock-sill
+    multi: true
+sources: [din276:335, uniclass:Pr_25_93_51]
+planSection: "9.2"

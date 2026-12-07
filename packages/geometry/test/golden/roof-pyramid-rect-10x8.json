@@ -1,0 +1,17 @@
+{
+ "faces": 4,
+ "verticalFaces": 0,
+ "eaveZ": 2711.3,
+ "ridgeZ": 5309.4,
+ "areaM2": 114.315,
+ "lines": {
+  "eave": 4,
+  "hip": 4,
+  "ridge": 1
+ },
+ "lineLengths": {
+  "eave": 40,
+  "hip": 27.495,
+  "ridge": 2
+ }
+}

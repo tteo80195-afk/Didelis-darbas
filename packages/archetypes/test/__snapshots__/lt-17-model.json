@@ -1,0 +1,319 @@
+{
+  "meta": "LT-17",
+  "walls": [
+    {
+      "id": "W01",
+      "storey": "S0",
+      "pieces": 11,
+      "volumeM3": 13.015
+    },
+    {
+      "id": "W02",
+      "storey": "S0",
+      "pieces": 8,
+      "volumeM3": 3.284
+    },
+    {
+      "id": "W03",
+      "storey": "S0",
+      "pieces": 11,
+      "volumeM3": 13.015
+    },
+    {
+      "id": "W04",
+      "storey": "S0",
+      "pieces": 8,
+      "volumeM3": 6.325
+    },
+    {
+      "id": "W0-p1",
+      "storey": "S0",
+      "pieces": 3,
+      "volumeM3": 1.963
+    },
+    {
+      "id": "W11",
+      "storey": "S1",
+      "pieces": 11,
+      "volumeM3": 2.138
+    },
+    {
+      "id": "W12",
+      "storey": "S1",
+      "pieces": 8,
+      "volumeM3": 3.926
+    },
+    {
+      "id": "W13",
+      "storey": "S1",
+      "pieces": 11,
+      "volumeM3": 2.138
+    },
+    {
+      "id": "W14",
+      "storey": "S1",
+      "pieces": 8,
+      "volumeM3": 4.962
+    },
+    {
+      "id": "W1-p1",
+      "storey": "S1",
+      "pieces": 3,
+      "volumeM3": 1.61
+    }
+  ],
+  "openings": [
+    {
+      "id": "D0-1",
+      "host": "W01",
+      "parts": 10,
+      "u": [
+        9420,
+        10420
+      ],
+      "z": [
+        300,
+        2700
+      ]
+    },
+    {
+      "id": "O0-2",
+      "host": "W01",
+      "parts": 23,
+      "u": [
+        2000,
+        4400
+      ],
+      "z": [
+        1200,
+        2600
+      ]
+    },
+    {
+      "id": "O0-3",
+      "host": "W01",
+      "parts": 17,
+      "u": [
+        13000,
+        14200
+      ],
+      "z": [
+        1200,
+        2600
+      ]
+    },
+    {
+      "id": "O0-1",
+      "host": "W02",
+      "parts": 29,
+      "u": [
+        1400,
+        5600
+      ],
+      "z": [
+        400,
+        2900
+      ]
+    },
+    {
+      "id": "D0-2",
+      "host": "W03",
+      "parts": 10,
+      "u": [
+        3600,
+        6000
+      ],
+      "z": [
+        300,
+        2700
+      ]
+    },
+    {
+      "id": "O0-4",
+      "host": "W03",
+      "parts": 17,
+      "u": [
+        11400,
+        12600
+      ],
+      "z": [
+        1200,
+        2600
+      ]
+    },
+    {
+      "id": "O0-5",
+      "host": "W04",
+      "parts": 17,
+      "u": [
+        3000,
+        4000
+      ],
+      "z": [
+        1200,
+        2600
+      ]
+    },
+    {
+      "id": "O1-1",
+      "host": "W12",
+      "parts": 23,
+      "u": [
+        2600,
+        4400
+      ],
+      "z": [
+        3400,
+        5900
+      ]
+    },
+    {
+      "id": "O1-2",
+      "host": "W14",
+      "parts": 17,
+      "u": [
+        3000,
+        4000
+      ],
+      "z": [
+        3900,
+        5300
+      ]
+    }
+  ],
+  "slabs": [
+    {
+      "id": "SL-0",
+      "areaM2": 112,
+      "thickness": 579.2
+    },
+    {
+      "id": "SL-1",
+      "areaM2": 112,
+      "thickness": 295.5
+    }
+  ],
+  "roofs": [
+    {
+      "volume": "main",
+      "abutting": [],
+      "shape": "gable",
+      "eaveZ": 3600,
+      "wallPlateZ": 3600,
+      "ridgeZ": 7271.5,
+      "areaM2": 169.715,
+      "faces": 4,
+      "lines": [
+        "eave",
+        "eave",
+        "gable-base",
+        "gable-base",
+        "ridge",
+        "verge",
+        "verge",
+        "verge",
+        "verge"
+      ],
+      "covering": "material.roof.standing-seam-anthracite"
+    }
+  ],
+  "boxes": [],
+  "quantities": [
+    {
+      "materialId": "material.air.ventilated-cavity",
+      "unit": "m3",
+      "net": 3.743,
+      "source": "wall"
+    },
+    {
+      "materialId": "material.board.fibreboard-soft",
+      "unit": "m3",
+      "net": 3.726,
+      "source": "wall"
+    },
+    {
+      "materialId": "material.board.plasterboard",
+      "unit": "m3",
+      "net": 2.65,
+      "source": "wall"
+    },
+    {
+      "materialId": "material.frame.steel-mineral-wool",
+      "unit": "m3",
+      "net": 2.688,
+      "source": "wall"
+    },
+    {
+      "materialId": "material.frame.timber-mineral-wool",
+      "unit": "m3",
+      "net": 29.203,
+      "source": "wall"
+    },
+    {
+      "materialId": "material.insulation.stone-wool",
+      "unit": "m3",
+      "net": 7.105,
+      "source": "wall"
+    },
+    {
+      "materialId": "material.membrane.housewrap",
+      "unit": "m3",
+      "net": 0.075,
+      "source": "wall"
+    },
+    {
+      "materialId": "material.membrane.vapour-barrier-pe",
+      "unit": "m3",
+      "net": 0.029,
+      "source": "wall"
+    },
+    {
+      "materialId": "material.roof.standing-seam-anthracite",
+      "unit": "m2",
+      "net": 169.715,
+      "source": "roof"
+    },
+    {
+      "materialId": "material.tile.porcelain-grey-600",
+      "unit": "m2",
+      "net": 112,
+      "source": "slab"
+    },
+    {
+      "materialId": "material.wood.oak-plank-engineered",
+      "unit": "m2",
+      "net": 112,
+      "source": "slab"
+    },
+    {
+      "materialId": "material.wood.thermo-pine",
+      "unit": "m3",
+      "net": 3.157,
+      "source": "wall"
+    },
+    {
+      "materialId": "roof-line.eave",
+      "unit": "m",
+      "net": 32.686,
+      "source": "roof"
+    },
+    {
+      "materialId": "roof-line.gable-base",
+      "unit": "m",
+      "net": 14.686,
+      "source": "roof"
+    },
+    {
+      "materialId": "roof-line.ridge",
+      "unit": "m",
+      "net": 16.343,
+      "source": "roof"
+    },
+    {
+      "materialId": "roof-line.verge",
+      "unit": "m",
+      "net": 20.769,
+      "source": "roof"
+    }
+  ]
+}

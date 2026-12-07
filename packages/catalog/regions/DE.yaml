@@ -1,0 +1,41 @@
+id: DE
+version: 1
+label: { lt: Vokietija, en: Germany, de: Deutschland }
+units: { length: mm, area: m2, currency: EUR, plotArea: m2 }
+codeSets: [DE-GEG-2024, DE-DIN-18065, DE-LBO]
+costStructure: din276
+defaults:
+  window.frame.material: pvc
+  wall.system: masonry.block.ceramic
+  wall.insulation-material: eps.white
+  facade.finish: render.mineral
+  roof.shape: gable
+  roof.covering: tile.concrete
+  roof.gutter: zinc
+  window.glazing: ig-2
+  window.shading: roller.top-box
+  exterior-door.leaf.material: aluminium
+  foundation.type: keller.wu-concrete
+  slab.floor-structure: rc-monolithic
+  mep.heat-source: gas-boiler.condensing
+  mep.emitter: radiators
+  interior.floor-covering: parquet
+  storey.height: 2750
+priority:
+  roof.covering: [tile.concrete, tile.clay.double-wave, tile.clay.flat, tile.clay.beaver-tail, natural-slate, standing-seam.zinc]
+  wall.system: [masonry.block.ceramic, masonry.block.silicate, masonry.block.aac, timber-frame.holzrahmen, half-timber.fachwerk]
+  facade.finish: [render.mineral, render.silicone, brick.clinker-red, brick.clinker-anthracite, wood.larch]
+  foundation.type: [keller.wu-concrete, keller.masonry, slab.insulated]
+regionOnly: [wall.fachwerk, roof.covering.natural-slate]
+archetypes: []
+terms:
+  semi-detached: Doppelhaushälfte
+  terraced: Reihenhaus
+  detached: Einfamilienhaus
+  granny-flat: Einliegerwohnung
+  knee-wall: Kniestock
+  basement: Keller
+  attic-habitable: ausgebautes Dachgeschoss
+  partial-finish: Ausbauhaus
+  turnkey: schlüsselfertig
+  half-timber: Fachwerk

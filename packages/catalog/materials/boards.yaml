@@ -1,0 +1,68 @@
+materials:
+  - id: material.board.osb3
+    version: 1
+    label: { lt: OSB/3 plokštė, en: OSB/3 board, de: OSB/3-Platte }
+    category: board/wood-based
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#c9a66b", roughness: 0.8 }
+    proceduralParams: { unit: { w: 2500, h: 1250, d: 15 } }
+    physical: { densityKgM3: 620, lambdaWmK: 0.13, fireClass: "D-s2,d0", unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.board.plasterboard
+    version: 1
+    label: { lt: Gipso kartono plokštė, en: Gypsum plasterboard, de: Gipskartonplatte }
+    category: board/gypsum
+    periods: [1960-1992, 1993-2009, 2010+]
+    pbr: { baseColor: "#eceae6", roughness: 0.9 }
+    proceduralParams: { unit: { w: 1200, h: 2600, d: 12.5 } }
+    physical: { densityKgM3: 720, lambdaWmK: 0.25, fireClass: "A2-s1,d0", unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.board.gypsum-fibre
+    version: 1
+    label: { lt: Gipso pluošto plokštė, en: Gypsum fibreboard, de: Gipsfaserplatte }
+    category: board/gypsum
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#e5e1d8", roughness: 0.9 }
+    proceduralParams: { unit: { w: 1250, h: 2540, d: 12.5 } }
+    physical: { densityKgM3: 1150, lambdaWmK: 0.32, fireClass: "A2-s1,d0", unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.board.plywood-birch
+    version: 1
+    label: { lt: Beržo fanera, en: Birch plywood, de: Birkensperrholz }
+    category: board/wood-based
+    periods: [all]
+    pbr: { baseColor: "#dcc39b", roughness: 0.6 }
+    proceduralParams: { unit: { w: 2500, h: 1250, d: 18 } }
+    physical: { densityKgM3: 680, lambdaWmK: 0.17, fireClass: "D-s2,d0", unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.board.mdf
+    version: 1
+    label: { lt: MDF plokštė, en: MDF board, de: MDF-Platte }
+    category: board/wood-based
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#b79c7a", roughness: 0.7 }
+    proceduralParams: { unit: { w: 2800, h: 2070, d: 18 } }
+    physical: { densityKgM3: 750, lambdaWmK: 0.14, fireClass: "D-s2,d0", unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.board.silicate-partition
+    version: 1
+    label: { lt: Silikatinė pertvarinė plokštė, en: Sand-lime partition panel, de: Kalksandstein-Bauplatte }
+    category: board/silicate
+    periods: [pre1940, 1940-1959, 1960-1992]
+    regions: [LT]
+    pbr: { baseColor: "#e6e3da", roughness: 0.85 }
+    proceduralParams: { unit: { w: 1000, h: 500, d: 80 } }
+    physical: { densityKgM3: 1800, lambdaWmK: 0.9, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.board.fibreboard-soft
+    version: 1
+    label:
+      lt: Minkšta medienos plaušų plokštė (lubų)
+      en: Softboard (wood fibre ceiling board)
+      de: Holzweichfaserplatte (Decke)
+    category: board/wood-based
+    periods: [pre1940, 1940-1959, 1960-1992]
+    pbr: { baseColor: "#cdbb98", roughness: 0.95 }
+    proceduralParams: { unit: { w: 1700, h: 1200, d: 12 } }
+    physical: { densityKgM3: 250, lambdaWmK: 0.06, fireClass: E, unit: m2, wastePct: 10 }
+    sources: [aruodas]

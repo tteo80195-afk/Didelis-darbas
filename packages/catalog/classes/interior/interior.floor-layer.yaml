@@ -1,0 +1,46 @@
+id: interior.floor-layer
+version: 1
+level: component
+parentClass: interior
+label: { lt: Grindų sluoksniai, en: Floor build-up, de: Fußbodenaufbau }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [base, heating, screed, waterproofing, underlay]
+    multi: true
+    label: { lt: Sluoksniai, en: Layers, de: Schichten }
+  buildUp:
+    type: enum
+    values:
+      - screed-on-insulation
+      - dry-screed
+      - floating-boards-on-joists
+      - { id: boards-on-joists, periods: [pre1940, 1940-1959, 1960-1992] }
+      - concrete-direct
+      - raised-access
+      - { id: subfloor-osb-us, regions: [US] }
+    default: screed-on-insulation
+    label: { lt: Grindų konstrukcija, en: Build-up type, de: Aufbauart }
+  screedType:
+    type: enum
+    values:
+      - { id: cement, material: material.concrete.screed-cement }
+      - { id: anhydrite, material: material.concrete.screed-anhydrite }
+      - { id: dry-gypsum-fibre, material: material.board.gypsum-fibre }
+      - mastic-asphalt
+    default: cement
+  screedThickness: { type: mm, min: 25, max: 100, default: 60 }
+  insulationThickness: { type: mm, min: 0, max: 300, default: 50 }
+  underfloorHeating: { type: bool, default: false }
+sources:
+  - din276:352
+  - masterformat:03 54 00
+  - uniclass:Ss_30_42_15
+  - uniclass:Ss_30_42_10
+  - uniclass:Ss_30_42_52
+  - uniclass:Ss_30_20_70
+  - uniclass:Ss_30_20_10
+  - uniclass:Pr_35_31_06
+planSection: "10.2"

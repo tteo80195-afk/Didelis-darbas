@@ -1,0 +1,11 @@
+id: site-element.vegetable-garden
+version: 1
+level: component
+parentClass: site-element
+label: { lt: Daržas, en: Vegetable garden, de: Gemüsegarten }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [rows, raised-beds, polytunnel], default: rows }
+sources: [din276:573, uniclass:Ss_45_35_08]
+planSection: "12.3"

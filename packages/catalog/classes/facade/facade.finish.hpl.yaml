@@ -1,0 +1,13 @@
+id: facade.finish.hpl
+version: 1
+level: variant
+parentClass: facade.finish
+ifc: IfcCovering/CLADDING
+label: { lt: HPL plokštės, en: HPL panels, de: HPL-Platten }
+priority: P0
+periods: [2010+]
+props:
+  decor: { type: enum, values: [{ id: wood-imitation, material: material.hpl.wood-decor }, solid-colour], default: wood-imitation }
+  color: { type: color, default: RAL7016, systems: [RAL, MANUFACTURER], visibleIf: "decor == 'solid-colour'" }
+sources: [din276:335, masterformat:07 42 00, uniclass:Ss_25_20_60, uniclass:Pr_25_71_14]
+planSection: "9.2"

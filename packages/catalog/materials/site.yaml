@@ -1,0 +1,146 @@
+materials:
+  - id: material.paver.concrete-grey
+    version: 1
+    label: { lt: "Betoninės trinkelės 20×10, pilkos", en: "Concrete pavers 200×100, grey", de: "Betonpflaster 20×10, grau" }
+    category: paving/concrete
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#9c9a95", roughness: 0.9 }
+    proceduralParams:
+      pattern: pattern.paver.herringbone
+      unit: { w: 200, h: 100, d: 60 }
+      jointMm: 3
+      jointColor: "#b2ab9c"
+      colorVariation: 0.06
+    physical: { densityKgM3: 2300, fireClass: A1, unit: m2, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.paver.concrete-reddish
+    version: 1
+    label: { lt: "Betoninės trinkelės, rausvos", en: "Concrete pavers, reddish", de: "Betonpflaster, rötlich" }
+    category: paving/concrete
+    periods: [1993-2009]
+    pbr: { baseColor: "#a8786a", roughness: 0.9 }
+    proceduralParams:
+      pattern: pattern.paver.herringbone
+      unit: { w: 200, h: 100, d: 60 }
+      jointMm: 3
+      jointColor: "#b2ab9c"
+      colorVariation: 0.1
+    physical: { densityKgM3: 2300, fireClass: A1, unit: m2, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.paver.concrete-graphite
+    version: 1
+    label: { lt: "Betoninės trinkelės, grafitinės", en: "Concrete pavers, graphite", de: "Betonpflaster, anthrazit" }
+    category: paving/concrete
+    periods: [2010+]
+    pbr: { baseColor: "#4a4b4c", roughness: 0.9 }
+    proceduralParams:
+      pattern: pattern.paver.stretcher
+      unit: { w: 200, h: 100, d: 80 }
+      jointMm: 3
+      jointColor: "#8f8a80"
+      colorVariation: 0.05
+    physical: { densityKgM3: 2300, fireClass: A1, unit: m2, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.paver.concrete-slab-500
+    version: 1
+    label: { lt: Betoninės plytelės 50×50 (sovietinės), en: Concrete paving slab 500×500, de: Gehwegplatte 50×50 }
+    category: paving/concrete
+    periods: [pre1940, 1940-1959, 1960-1992]
+    regions: [LT, GENERIC]
+    pbr: { baseColor: "#a5a39c", roughness: 0.9 }
+    proceduralParams:
+      pattern: pattern.tile.straight
+      unit: { w: 500, h: 500, d: 50 }
+      jointMm: 8
+      jointColor: "#7f7a6c"
+      colorVariation: 0.1
+      edgeWear: 0.4
+    physical: { densityKgM3: 2300, fireClass: A1, unit: m2, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.paver.clinker-red
+    version: 1
+    label: { lt: Klinkerinės grindinio plytos, en: "Clay pavers, red", de: "Pflasterklinker, rot" }
+    category: paving/clay
+    periods: [all]
+    pbr: { baseColor: "#8f3d2d", roughness: 0.8 }
+    proceduralParams:
+      pattern: pattern.paver.herringbone
+      unit: { w: 200, h: 100, d: 52 }
+      jointMm: 3
+      jointColor: "#a59d8e"
+      colorVariation: 0.15
+    physical: { densityKgM3: 2000, fireClass: A1, unit: m2, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.paver.granite-sett
+    version: 1
+    label: { lt: Granito trinkelės, en: Granite setts, de: Granitpflaster }
+    category: paving/stone
+    periods: [all]
+    pbr: { baseColor: "#8e8b86", roughness: 0.7 }
+    proceduralParams:
+      pattern: pattern.paver.stretcher
+      unit: { w: 100, h: 100, d: 100 }
+      jointMm: 10
+      jointColor: "#77736b"
+      colorVariation: 0.2
+    physical: { densityKgM3: 2700, fireClass: A1, unit: m2, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.paver.cobblestone
+    version: 1
+    label: { lt: Lauko akmenų grindinys (brukas), en: Cobblestones, de: Kopfsteinpflaster }
+    category: paving/stone
+    periods: [pre1940, 1940-1959, 1960-1992]
+    pbr: { baseColor: "#7f7a72", roughness: 0.8 }
+    proceduralParams:
+      unit: { w: 150, h: 150, d: 150 }
+      jointMm: 20
+      jointColor: "#6a6155"
+      colorVariation: 0.45
+      mixPalette: ["#7f7a72", "#9a8f80", "#655f58", "#a29a8d"]
+    physical: { densityKgM3: 2600, fireClass: A1, unit: m2, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.paving.asphalt
+    version: 1
+    label: { lt: Asfaltas, en: Asphalt, de: Asphalt }
+    category: paving/asphalt
+    periods: [all]
+    pbr: { baseColor: "#3c3c3d", roughness: 0.9 }
+    proceduralParams: { colorVariation: 0.05 }
+    physical: { densityKgM3: 2300, lambdaWmK: 0.7, fireClass: Bfl-s1, unit: m2, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.paving.grass-grid
+    version: 1
+    label: { lt: Gazono grotelės (betoninės), en: Grass paver grid, de: Rasengitterstein }
+    category: paving/concrete
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#7c8a5a", roughness: 1 }
+    proceduralParams: { unit: { w: 600, h: 400, d: 80 }, jointMm: 0, colorVariation: 0.3, mixPalette: ["#9a988f", "#5e8a3a"] }
+    physical: { densityKgM3: 2300, fireClass: A1, unit: m2, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.site.lawn
+    version: 1
+    label: { lt: Veja, en: Lawn, de: Rasen }
+    category: site/vegetation
+    periods: [all]
+    pbr: { baseColor: "#5e8a3a", roughness: 1 }
+    proceduralParams: { colorVariation: 0.2 }
+    physical: { unit: m2, wastePct: 0 }
+    sources: [aruodas]
+  - id: material.site.soil
+    version: 1
+    label: { lt: Gruntas (žemė), en: Soil, de: Erdreich }
+    category: site/soil
+    periods: [all]
+    pbr: { baseColor: "#5b4636", roughness: 1 }
+    proceduralParams: { colorVariation: 0.2 }
+    physical: { densityKgM3: 1500, lambdaWmK: 1.5, unit: m3, wastePct: 0 }
+    sources: [aruodas]
+  - id: material.site.bark-mulch
+    version: 1
+    label: { lt: Žievės mulčias, en: Bark mulch, de: Rindenmulch }
+    category: site/mulch
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#5a3d2b", roughness: 1 }
+    proceduralParams: { colorVariation: 0.25 }
+    physical: { densityKgM3: 300, unit: m3, wastePct: 10 }
+    sources: [aruodas]

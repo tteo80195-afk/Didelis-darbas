@@ -1,0 +1,24 @@
+id: facade.render.texture
+version: 1
+level: component
+parentClass: facade
+label: { lt: Tinko faktūra, en: Render texture, de: Putzstruktur }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - scraped-1.5
+      - scraped-3
+      - grained
+      - smooth
+      - rough-swept
+      - { id: spritzputz, periods: [pre1940, 1940-1959, 1960-1992] }
+      - felted
+      - { id: pebbledash, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT] }
+      - worm-vertical
+      - worm-horizontal
+    default: grained
+sources: [aruodas, din276:335, uniclass:Ss_25_45_70]
+planSection: "9.2"

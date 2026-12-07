@@ -1,0 +1,26 @@
+id: mep.water
+version: 1
+level: component
+parentClass: mep
+label: { lt: Vandentiekis, en: Water supply, de: Wasserversorgung }
+priority: P1
+periods: [all]
+props:
+  source:
+    type: enum
+    values: [mains, well, borehole, { id: well-dug, periods: [pre1940, 1940-1959, 1960-1992] }]
+    default: mains
+  treatment: { type: enum, values: [none, iron-removal, softener, ro], default: none }
+  pipes: { type: enum, values: [pex, pp, copper, { id: steel-galvanised, periods: [pre1940, 1940-1959, 1960-1992] }], default: pex }
+sources:
+  - din276:412
+  - din276:552
+  - masterformat:22 11 00
+  - masterformat:33 11 00
+  - uniclass:Ss_55_70_38
+  - uniclass:Ss_55_15_85
+  - uniclass:Ss_55_15_72
+  - uniclass:Ss_55_15_65
+  - uniclass:Pr_40_70_15
+  - uniclass:Ss_55_70_98
+planSection: "11.3"

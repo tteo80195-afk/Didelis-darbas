@@ -1,0 +1,38 @@
+id: exterior-door
+version: 1
+level: element
+ifc: IfcDoor
+elementKind: door
+label: { lt: Lauko durys, en: Exterior door, de: Außentür }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - entrance
+      - side
+      - terrace
+      - technical
+      - { id: outbuilding.ledged-braced, periods: [pre1940, 1940-1959, 1960-1992] }
+      - barn-slider
+      - double
+      - sidelights-transom
+      - lift-slide-glass
+      - folding-glass
+    default: entrance
+  width: { type: mm, min: 700, max: 2500, default: 1000 }
+  height: { type: mm, min: 1900, max: 3000, default: 2100 }
+  swing: { type: enum, values: [inward, outward], default: inward, regionDefaults: { LT: outward, DE: inward, US: inward } }
+  hand: { type: enum, values: [left, right], default: left }
+  colorOutside: { type: color, default: RAL7016, systems: [RAL, WOOD_STAIN] }
+  colorInside: { type: color, default: RAL9016, systems: [RAL, WOOD_STAIN] }
+sources:
+  - aruodas
+  - din276:334
+  - masterformat:08 10 00
+  - masterformat:08 32 00
+  - uniclass:Ss_25_30_20
+  - uniclass:Pr_30_59_24
+  - ifc:IfcDoor
+planSection: "9.5"

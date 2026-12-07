@@ -1,0 +1,38 @@
+id: site-element.furniture
+version: 1
+level: component
+parentClass: site-element
+label: { lt: Lauko baldai ir įranga, en: Garden furniture and fittings, de: Gartenmöbel und Ausstattung }
+priority: P2
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - bench
+      - table-set
+      - lounger
+      - swing-bench
+      - hammock
+      - umbrella
+      - flag-pole
+      - clothes-line
+      - bike-stand
+      - bins-enclosure
+      - compost
+      - mailbox-post
+      - decor-figures
+      - bird-feeder
+    multi: true
+sources:
+  - din276:561
+  - din276:562
+  - masterformat:12 93 00
+  - masterformat:10 74 00
+  - uniclass:Pr_40_50_33
+  - uniclass:Pr_40_30_26
+  - uniclass:Pr_40_30_21
+  - uniclass:Pr_40_50_07
+  - uniclass:Pr_40_30_29
+  - uniclass:Ss_40_70_95
+planSection: "12.5"

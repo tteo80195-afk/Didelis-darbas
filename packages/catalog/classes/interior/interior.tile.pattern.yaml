@@ -1,0 +1,15 @@
+id: interior.tile.pattern
+version: 1
+level: component
+parentClass: interior
+label: { lt: Plytelių klojimo raštas, en: Tile layout, de: Fliesenverlegemuster }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [straight, offset-half, offset-third, herringbone, diagonal, checker, carpet-border, border-frieze, basket, versailles]
+    default: straight
+  pattern: { type: string, default: pattern.tile.straight }
+sources: [masterformat:09 30 00, uniclass:Ss_30_42_32]
+planSection: "10.2"

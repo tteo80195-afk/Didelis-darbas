@@ -1,0 +1,11 @@
+id: fireplace.log-store
+version: 1
+level: component
+parentClass: fireplace
+label: { lt: Malkų nišos, en: Log store, de: Holzlager }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [niche-below, side-niche, none], default: niche-below }
+sources: [uniclass:Pr_40_30_87]
+planSection: "10.11"

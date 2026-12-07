@@ -1,0 +1,11 @@
+id: interior.transition
+version: 1
+level: component
+parentClass: interior
+label: { lt: Grindų sandūros, en: Floor transition, de: Übergangsprofil }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [none, metal, threshold.wood, threshold.stone, cork], default: metal }
+sources: [masterformat:09 60 00, uniclass:Pr_35_90_87, uniclass:Pr_35_90_53, uniclass:Pr_35_90_27]
+planSection: "10.2"

@@ -1,0 +1,20 @@
+id: foundation.apron
+version: 1
+level: component
+parentClass: foundation
+label: { lt: Nuogrinda, en: Apron (perimeter paving), de: Traufpflaster }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: concrete, material: material.concrete.plain-c20 }
+      - { id: pavers, material: material.paver.concrete-grey }
+      - { id: gravel, material: material.aggregate.gravel }
+      - { id: slabs, material: material.paver.concrete-slab-500 }
+      - none
+    default: gravel
+  width: { type: mm, min: 0, max: 1500, default: 600 }
+sources: [aruodas, masterformat:32 13 00, uniclass:Ss_30_14_80]
+planSection: "8.2"

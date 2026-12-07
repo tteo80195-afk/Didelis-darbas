@@ -1,0 +1,70 @@
+id: facade.finish.brick
+version: 1
+level: variant
+parentClass: facade.finish
+ifc: IfcCovering/CLADDING
+label: { lt: Plytos ir klinkeris, en: Brick and clinker, de: Ziegel und Klinker }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: face, material: material.brick.face-red }
+      - { id: clinker, material: material.brick.clinker-red }
+      - { id: handform, material: material.brick.handform-red-brown }
+      - { id: handmade-antique, periods: [pre1940, 1940-1959, 1960-1992], material: material.brick.handmade-reclaimed-red }
+      - { id: reclaimed, periods: [pre1940, 1940-1959, 1960-1992], material: material.brick.handmade-reclaimed-red }
+      - { id: silicate, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT], material: material.brick.silicate-white }
+      - id: soviet-red-common
+        periods: [pre1940, 1940-1959, 1960-1992]
+        regions: [LT]
+        material: material.brick.soviet-red-common
+      - { id: glazed, material: material.brick.glazed-black }
+      - { id: long-format, material: material.brick.long-format-grey }
+      - { id: brick-slips, material: material.brick.slip-red }
+      - { id: brick-panel, regions: [US], material: material.brick.slip-red }
+      - { id: thin-brick-us, regions: [US], material: material.brick.us-modular-red }
+    default: clinker
+  format:
+    type: enum
+    values:
+      - nf-250x120x65
+      - df-240x115x52
+      - wdf-210x100x65
+      - wf-210x100x50
+      - 2df-240x115x113
+      - lt-250x120x88
+      - us-modular-194x57
+      - long-490x90x40
+      - custom
+    default: nf-250x120x65
+    regionDefaults: { LT: nf-250x120x65, DE: wdf-210x100x65, US: us-modular-194x57 }
+  tone:
+    type: enum
+    values: [red, red-brown, brown, dark-brown, black, anthracite, grey, sand, yellow, white, flashed, mix]
+    default: red
+    label: { lt: Spalva, en: Colour, de: Farbe }
+  colorMix:
+    type: string
+    default: "red:60,brown:30,black:10"
+    label: { lt: "Spalvų mišinys (%)", en: "Colour mix (%)", de: "Farbmischung (%)" }
+    visibleIf: "tone == 'mix'"
+  surface:
+    type: enum
+    values:
+      - smooth
+      - rough
+      - grooved
+      - tumbled
+      - sanded
+      - glazed
+      - engobed
+      - { id: lime-residue, periods: [pre1940, 1940-1959, 1960-1992] }
+    default: smooth
+  bond: { type: ref, classPrefix: facade.brick.bond, default: facade.brick.bond }
+  jointWidth: { type: mm, min: 0, max: 15, default: 10 }
+  jointColor: { type: enum, values: [white, grey, anthracite, black, sand, brown, brick-tone], default: grey }
+  condition: { type: enum, values: [new, stains, efflorescence, moss, chipped, patched, painted, render-remnants], default: new }
+sources: [aruodas, din276:335, masterformat:04 21 00, masterformat:04 20 00, uniclass:Ss_25_45_90, uniclass:Pr_20_93_52]
+planSection: "9.2"

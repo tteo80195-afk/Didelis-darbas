@@ -1,0 +1,11 @@
+id: foundation
+version: 1
+level: system
+ifc: IfcFooting
+label: { lt: Pamatai, en: Foundation, de: Gründung }
+priority: P1
+periods: [all]
+props:
+  depth: { type: mm, min: 300, max: 4000, default: 1200, regionDefaults: { LT: 1200, DE: 800, US: 900 } }
+sources: [aruodas, din276:322, masterformat:03 30 00, uniclass:Ss_20_05_15, ifc:IfcFooting]
+planSection: "8.2"

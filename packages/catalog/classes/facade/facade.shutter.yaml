@@ -1,0 +1,24 @@
+id: facade.shutter
+version: 1
+level: component
+parentClass: facade
+label: { lt: Langinės, en: Shutters, de: Fensterläden }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - board-ledged
+      - panel
+      - louvered
+      - { id: decorative-fixed, regions: [US] }
+      - { id: cut-out-ornament, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT] }
+    default: board-ledged
+    regionDefaults: { US: decorative-fixed }
+  cutout: { type: enum, values: [heart, sun, star, diamond, tulip], default: heart, visibleIf: "type == 'cut-out-ornament'" }
+  operable: { type: bool, default: true }
+  hardware: { type: enum, values: [strap-hinges-hooks, hidden], default: strap-hinges-hooks }
+  color: { type: color, default: RAL6005, systems: [RAL, NCS] }
+sources: [aruodas, din276:338, uniclass:Ss_25_50_80, uniclass:Pr_30_59_84]
+planSection: "9.3"

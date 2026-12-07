@@ -1,0 +1,13 @@
+id: foundation.light-well
+version: 1
+level: component
+parentClass: foundation
+label: { lt: Langų duobės, en: Light wells, de: Lichtschächte }
+priority: P1
+periods: [all]
+props:
+  material: { type: enum, values: [concrete, plastic-with-grating, masonry], default: plastic-with-grating }
+  depth: { type: mm, min: 300, max: 2000, default: 800 }
+  grating: { type: bool, default: true }
+sources: [din276:334, uniclass:Pr_25_30_30, uniclass:Pr_30_59_28]
+planSection: "8.2"

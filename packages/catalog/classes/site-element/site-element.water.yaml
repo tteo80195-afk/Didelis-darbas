@@ -1,0 +1,30 @@
+id: site-element.water
+version: 1
+level: component
+parentClass: site-element
+label: { lt: Vandens elementai, en: Water features, de: Wasseranlagen }
+priority: P2
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - pond.natural
+      - pond.liner
+      - pond.decorative
+      - swimming-pond
+      - pool.inground
+      - pool.above-ground
+      - pool.enclosure
+      - hot-tub.wood
+      - hot-tub.acrylic
+      - well.dug
+      - { id: well.sweep, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT] }
+      - { id: well.windlass, periods: [pre1940, 1940-1959, 1960-1992] }
+      - { id: well.hand-pump, periods: [pre1940, 1940-1959, 1960-1992] }
+      - fountain
+      - stream
+      - birdbath
+    default: pond.liner
+sources: [din276:548, masterformat:13 12 00, uniclass:Ss_55_70_96]
+planSection: "12.4"

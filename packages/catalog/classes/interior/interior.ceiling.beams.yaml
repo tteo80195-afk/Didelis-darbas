@@ -1,0 +1,16 @@
+id: interior.ceiling.beams
+version: 1
+level: component
+parentClass: interior
+label: { lt: Lubų sijos, en: Ceiling beams, de: Deckenbalken }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [none, structural-exposed, decorative, { id: hewn, periods: [pre1940, 1940-1959, 1960-1992] }]
+    default: none
+  spacing: { type: mm, min: 400, max: 2000, default: 800 }
+  color: { type: color, systems: [WOOD_STAIN, RAL] }
+sources: [masterformat:06 10 00, uniclass:Pr_20_76_88]
+planSection: "10.3"

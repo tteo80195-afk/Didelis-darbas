@@ -1,0 +1,44 @@
+# Plan 6.6 reference example.
+id: window.frame
+version: 4
+level: component
+parentClass: window
+ifc: IfcWindow/FRAME
+label: { lt: Rėmas, en: Frame, de: Rahmen }
+priority: P0
+periods: [all]
+props:
+  material:
+    type: enum
+    values:
+      - pvc
+      - { id: wood, periods: [pre1940, 1940-1959, 1960-1992, 2010+] }
+      - wood-alu
+      - alu
+      - steel
+      - composite
+      - { id: vinyl, regions: [US] }
+      - { id: fiberglass, regions: [US], periods: [1993-2009, 2010+] }
+    default: pvc
+    regionDefaults: { LT: pvc, DE: pvc, US: vinyl }
+  profileDepth: { type: mm, min: 58, max: 120, default: 82 }
+  chambers: { type: int, min: 3, max: 8, default: 6, visibleIf: "material in [pvc]" }
+  colorOutside: { type: color, default: RAL9016, systems: [RAL, NCS, WOOD_STAIN] }
+  colorInside: { type: color, default: RAL9016, systems: [RAL, NCS, WOOD_STAIN] }
+  surface: { type: enum, values: [smooth, woodgrain-foil, brushed, painted, oiled, stained], default: smooth }
+  profileStyle: { type: enum, values: [square, chamfered, rounded, historic-ogee, slim-steel], default: square }
+  woodSpecies:
+    type: enum
+    values: [pine, spruce, larch, oak, meranti, accoya]
+    default: pine
+    visibleIf: "material in [wood, wood-alu]"
+  aluType:
+    type: enum
+    values: [thermally-broken, cold-profile]
+    default: thermally-broken
+    visibleIf: "material in [alu, wood-alu]"
+rules:
+  - when: "material == 'wood'"
+    set: { surface: [painted, oiled, stained] }
+sources: [aruodas, din276:334, masterformat:08 50 00, masterformat:08 51 00, masterformat:08 52 00, masterformat:08 53 00, masterformat:08 54 00, uniclass:Pr_30_59_98]
+planSection: "6.6"

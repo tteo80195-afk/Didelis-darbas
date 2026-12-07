@@ -1,0 +1,16 @@
+id: interior.floor-covering.terrazzo
+version: 1
+level: variant
+parentClass: interior.floor-covering
+label: { lt: Terazas (mozaikinės grindys), en: Terrazzo, de: Terrazzo }
+priority: P1
+periods: [all]
+props:
+  aggregate:
+    type: enum
+    values: [marble-white, multicolour, { id: grey, periods: [pre1940, 1940-1959, 1960-1992] }]
+    default: grey
+  dividerStrips: { type: bool, default: true }
+  gridSize: { type: mm, min: 500, max: 2000, default: 1000, visibleIf: dividerStrips }
+sources: [masterformat:09 66 00, uniclass:Ss_30_42_90]
+planSection: "10.2"

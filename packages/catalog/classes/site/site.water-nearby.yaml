@@ -1,0 +1,13 @@
+id: site.water-nearby
+version: 1
+level: component
+parentClass: site
+label: { lt: Vandens telkinys šalia, en: Nearby water, de: Gewässer in der Nähe }
+priority: P1
+periods: [all]
+props:
+  type: { type: enum, values: [lake, river, stream, pond, sea, lagoon, canal, ditch], default: lake }
+  distance: { type: number, min: 0, max: 5000, default: 100, unit: m }
+  direction: { type: deg, min: 0, max: 360, default: 0 }
+sources: [aruodas]
+planSection: "8.1"

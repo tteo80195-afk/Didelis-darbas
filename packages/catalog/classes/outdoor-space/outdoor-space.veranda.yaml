@@ -1,0 +1,18 @@
+id: outdoor-space.veranda
+version: 1
+level: component
+parentClass: outdoor-space
+label: { lt: Veranda, en: Veranda, de: Veranda }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - open
+      - { id: glazed.small-panes, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT] }
+      - winter-garden
+      - { id: screened-porch, regions: [US] }
+    default: open
+sources: [aruodas, uniclass:Pr_20_65_34]
+planSection: "9.7"

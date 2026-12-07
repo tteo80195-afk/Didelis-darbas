@@ -1,0 +1,27 @@
+id: interior.stair.tread
+version: 1
+level: component
+parentClass: interior.stair
+label: { lt: Laiptų pakopos danga, en: Stair tread, de: Trittstufe }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: oak, material: material.wood.oak-natural }
+      - ash
+      - { id: pine, material: material.wood.pine-natural }
+      - beech
+      - { id: stone, material: material.stone.granite-grey }
+      - { id: terrazzo, material: material.floor.terrazzo-grey }
+      - { id: concrete, material: material.concrete.plain-c20 }
+      - { id: tile, material: material.tile.porcelain-grey-600 }
+      - { id: microcement, material: material.render.microcement-grey }
+      - { id: carpet, material: material.floor.carpet-grey }
+      - { id: glass, material: material.glass.float-clear }
+      - { id: metal, material: material.metal.steel-structural }
+    default: oak
+  thickness: { type: mm, min: 20, max: 80, default: 40 }
+sources: [masterformat:06 43 00, uniclass:Pr_25_30_90, uniclass:Ss_35_40_82]
+planSection: "10.5"

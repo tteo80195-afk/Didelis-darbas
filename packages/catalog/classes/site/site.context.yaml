@@ -1,0 +1,16 @@
+id: site.context
+version: 1
+level: component
+parentClass: site
+label: { lt: Kaimynystė ir kontekstas, en: Surroundings, de: Umgebung }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [street.asphalt, street.gravel, street.dirt, street.pavers, neighbors.massing, forest, field, allotment, urban]
+    multi: true
+  streetFurniture: { type: enum, values: [street-lamp, hydrant, bus-stop, signs], multi: true }
+  neighborStyle: { type: enum, values: [same-period, mixed, modern, soviet, rural], default: mixed }
+sources: [aruodas, plan:8.1]
+planSection: "8.1"

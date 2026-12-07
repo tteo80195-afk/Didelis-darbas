@@ -1,0 +1,11 @@
+id: interior.stair.under
+version: 1
+level: component
+parentClass: interior.stair
+label: { lt: Erdvė po laiptais, en: Under-stair space, de: Raum unter der Treppe }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [open, closet, drawers, shelving, wc], default: open }
+sources: [masterformat:12 35 00, uniclass:Pr_40_30_87]
+planSection: "10.5"

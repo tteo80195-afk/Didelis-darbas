@@ -1,0 +1,28 @@
+id: facade.wood.finish
+version: 1
+level: component
+parentClass: facade
+label: { lt: Medienos apdaila, en: Timber finish, de: Holzoberfläche }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - opaque-paint
+      - stain-transparent
+      - stain-semi
+      - oil
+      - natural-grey
+      - primer
+      - { id: falu-red, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT], material: material.paint.falu-red }
+    default: opaque-paint
+  color: { type: color, default: NCS S 3060-Y90R, systems: [NCS, RAL, WOOD_STAIN] }
+sources:
+  - masterformat:09 91 00
+  - masterformat:09 93 00
+  - uniclass:Pr_35_31_95
+  - uniclass:Ss_40_90_60
+  - uniclass:Pr_35_31_67
+  - uniclass:Ss_40_90_95
+planSection: "9.2"

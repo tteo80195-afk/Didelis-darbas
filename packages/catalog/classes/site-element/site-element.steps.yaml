@@ -1,0 +1,13 @@
+id: site-element.steps
+version: 1
+level: component
+parentClass: site-element
+label: { lt: Lauko laiptai, en: Garden steps, de: Außentreppen }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [block-steps, granite-blocks, timber-sleepers, concrete, stone-slabs], default: block-steps }
+  count: { type: int, min: 1, max: 30, default: 3 }
+  rise: { type: mm, min: 100, max: 200, default: 150 }
+sources: [din276:542, uniclass:Ss_35_10_30, uniclass:Ss_35_10_25]
+planSection: "12.2"

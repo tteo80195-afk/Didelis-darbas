@@ -1,0 +1,21 @@
+id: interior.textile
+version: 1
+level: component
+parentClass: interior
+label: { lt: Tekstilė, en: Textiles, de: Textilien }
+priority: P2
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [curtains, roman-blinds, roller-blinds, venetian-blinds, rug, { id: tulle, periods: [pre1940, 1940-1959, 1960-1992] }]
+    multi: true
+  color: { type: color, systems: [NCS, MANUFACTURER] }
+sources:
+  - masterformat:12 24 00
+  - masterformat:12 20 00
+  - uniclass:Pr_40_30_20
+  - uniclass:Pr_40_50_81
+  - uniclass:Pr_35_57_88
+  - uniclass:Ss_25_45_25
+planSection: "10.6"

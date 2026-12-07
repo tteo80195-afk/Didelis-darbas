@@ -1,0 +1,12 @@
+id: site-element.water.hot-tub
+version: 1
+level: component
+parentClass: site-element.water
+label: { lt: Kubilas / SPA, en: Hot tub, de: Badefass / Whirlpool }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [{ id: wood-fired-tub, regions: [LT] }, acrylic-spa, barrel], default: wood-fired-tub }
+  diameter: { type: mm, min: 1200, max: 2500, default: 1800 }
+sources: [din276:562, masterformat:13 11 00]
+planSection: "12.4"

@@ -1,0 +1,21 @@
+id: interior.door.frame
+version: 1
+level: component
+parentClass: interior
+label: { lt: Durų stakta, en: Interior door frame, de: Türzarge }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - classic-architrave
+      - hidden
+      - { id: steel-soviet, periods: [1960-1992] }
+      - portal
+      - telescopic-casing
+      - { id: wood-block, periods: [pre1940, 1940-1959, 1960-1992] }
+    default: telescopic-casing
+  casingWidth: { type: mm, min: 0, max: 120, default: 70 }
+sources: [masterformat:08 11 00, uniclass:Pr_30_59_23]
+planSection: "10.4"

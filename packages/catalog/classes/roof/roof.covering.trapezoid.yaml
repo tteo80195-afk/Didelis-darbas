@@ -1,0 +1,15 @@
+id: roof.covering.trapezoid
+version: 1
+level: variant
+parentClass: roof.covering
+ifc: IfcCovering/ROOFING
+label: { lt: Profiliuota (trapecinė) skarda, en: Trapezoidal profiled sheet, de: Trapezblech }
+priority: P0
+periods: [all]
+props:
+  profileHeight: { type: mm, min: 8, max: 45, default: 20 }
+  finish: { type: enum, values: [galvanized, painted], default: painted }
+  color: { type: color, default: RAL7024, systems: [RAL], visibleIf: "finish == 'painted'" }
+  condition: { type: enum, values: [new, weathered, mossy, rust], default: new }
+sources: [aruodas, din276:363, masterformat:07 41 00, uniclass:Ss_30_40_65]
+planSection: "8.8"

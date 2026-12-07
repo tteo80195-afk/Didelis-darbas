@@ -1,0 +1,23 @@
+id: bathroom.wc
+version: 1
+level: component
+parentClass: bathroom
+label: { lt: Klozetas, en: WC, de: WC }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - wall-hung
+      - close-coupled
+      - shower-toilet
+      - { id: soviet-high-tank, periods: [1940-1959, 1960-1992] }
+      - { id: outhouse, periods: [pre1940, 1940-1959, 1960-1992] }
+      - floor-standing
+      - bidet
+    default: wall-hung
+    regionDefaults: { US: close-coupled }
+  flushPlate: { type: enum, values: [white, chrome, black, none], default: white }
+sources: [din276:412, masterformat:22 41 00, uniclass:Pr_40_20_93]
+planSection: "10.8"

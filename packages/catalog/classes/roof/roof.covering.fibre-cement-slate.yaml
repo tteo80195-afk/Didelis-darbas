@@ -1,0 +1,15 @@
+id: roof.covering.fibre-cement-slate
+version: 1
+level: variant
+parentClass: roof.covering
+ifc: IfcCovering/ROOFING
+label: { lt: Nebanguotas fibrocementis (skalos), en: Fibre-cement slates, de: Faserzementschiefer }
+priority: P0
+periods: [all]
+props:
+  shape: { type: enum, values: [rhombic, rectangular, scale], default: rhombic }
+  size: { type: enum, values: [400x400, 600x300, 400x240], default: 400x400 }
+  tone: { type: enum, values: [grey, anthracite, red-brown], default: anthracite }
+  condition: { type: enum, values: [new, weathered, mossy], default: new }
+sources: [aruodas, din276:363, masterformat:07 31 00, uniclass:Ss_30_40_95]
+planSection: "8.8"

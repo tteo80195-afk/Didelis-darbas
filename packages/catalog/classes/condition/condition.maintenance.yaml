@@ -1,0 +1,11 @@
+id: condition.maintenance
+version: 1
+level: component
+parentClass: condition
+label: { lt: Priežiūra, en: Maintenance, de: Pflegezustand }
+priority: P1
+periods: [all]
+props:
+  type: { type: enum, values: [well-kept, average, neglected, derelict], default: well-kept }
+sources: [aruodas, din276:395]
+planSection: "13.1"

@@ -1,0 +1,22 @@
+id: interior.cornice
+version: 1
+level: component
+parentClass: interior
+label: { lt: Karnizai (lubų), en: Cornice / crown moulding, de: Stuckleiste }
+priority: P2
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - none
+      - gypsum
+      - pu
+      - shadow-gap
+      - led-cove
+      - { id: gypsum-historic, periods: [pre1940, 1940-1959, 1960-1992] }
+      - { id: wood-crown, regions: [US] }
+    default: none
+  height: { type: mm, min: 0, max: 300, default: 80 }
+sources: [masterformat:06 40 00, uniclass:Pr_35_90_07]
+planSection: "10.3"

@@ -1,0 +1,16 @@
+id: site-element.water.pool
+version: 1
+level: component
+parentClass: site-element.water
+label: { lt: Baseinas, en: Swimming pool, de: Schwimmbecken }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [in-ground-concrete, in-ground-liner, above-ground, frame, natural], default: in-ground-liner }
+  shape: { type: enum, values: [rectangle, oval, round, freeform, l-shape], default: rectangle }
+  length: { type: mm, min: 2000, max: 25000, default: 8000 }
+  width: { type: mm, min: 2000, max: 12000, default: 4000 }
+  linerColor: { type: enum, values: [white, light-blue, sand, grey, anthracite], default: light-blue }
+  cover: { type: enum, values: [none, roller, enclosure], default: none }
+sources: [din276:548, masterformat:13 11 00, uniclass:Ss_40_70_60, uniclass:Pr_40_30_86, uniclass:Pr_40_70_86, uniclass:Pr_40_50_86]
+planSection: "12.4"

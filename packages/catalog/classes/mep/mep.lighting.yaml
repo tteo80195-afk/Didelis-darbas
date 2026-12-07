@@ -1,0 +1,23 @@
+id: mep.lighting
+version: 1
+level: component
+parentClass: mep
+label: { lt: Vidaus apšvietimas, en: Interior lighting, de: Innenbeleuchtung }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - pendant
+      - recessed-downlights
+      - surface-ceiling
+      - track
+      - led-strip-cove
+      - wall-sconce
+      - { id: chandelier, periods: [pre1940, 1940-1959, 1960-1992] }
+      - floor-lamp
+    multi: true
+  colorTemperature: { type: int, min: 2200, max: 6500, default: 3000, unit: K }
+sources: [din276:445, masterformat:26 51 00, uniclass:Ss_70_80_33, uniclass:Pr_70_70_46, uniclass:Pr_70_70_47, uniclass:Pr_70_70_48]
+planSection: "11.4"

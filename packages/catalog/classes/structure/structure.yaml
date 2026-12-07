@@ -1,0 +1,10 @@
+id: structure
+version: 1
+level: system
+ifc: IfcElementAssembly
+label: { lt: Laikantieji elementai, en: Structural members, de: Tragwerksteile }
+priority: P1
+periods: [all]
+props: {}
+sources: [din276:333, uniclass:Ss_20_10_75]
+planSection: "8.4"

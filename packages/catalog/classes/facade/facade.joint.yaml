@@ -1,0 +1,16 @@
+id: facade.joint
+version: 1
+level: component
+parentClass: facade
+label: { lt: Zonų sandūra, en: Zone joint, de: Zonenübergang }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [butt, metal-profile.l, metal-profile.z, board-strip, recessed, projecting, shadow-gap]
+    default: butt
+  width: { type: mm, min: 0, max: 50, default: 10 }
+  color: { type: color, default: RAL7016, systems: [RAL] }
+sources: [din276:335, masterformat:07 92 00, uniclass:Pr_35_90_22, uniclass:Pr_25_71_44]
+planSection: "9.1"

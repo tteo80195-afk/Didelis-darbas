@@ -1,0 +1,11 @@
+id: site-element.outbuilding.woodshed
+version: 1
+level: component
+parentClass: site-element.outbuilding
+label: { lt: Malkinė, en: Woodshed, de: Holzschuppen }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [lean-to, freestanding, open-rack], default: lean-to }
+sources: [din276:561, uniclass:Pr_40_30_28]
+planSection: "12.5"

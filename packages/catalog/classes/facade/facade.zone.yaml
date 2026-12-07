@@ -1,0 +1,23 @@
+id: facade.zone
+version: 1
+level: component
+parentClass: facade
+label: { lt: Fasado zona, en: Facade zone, de: Fassadenzone }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [whole, side, storey-band, height-band, gable, polygon, volume, around-openings, element-face]
+    default: whole
+  fromHeight: { type: mm, min: 0, max: 20000, default: 0, visibleIf: "type == 'height-band'" }
+  toHeight: { type: mm, min: 0, max: 20000, default: 600, visibleIf: "type == 'height-band'" }
+  bandWidth: { type: mm, min: 50, max: 600, default: 150, visibleIf: "type == 'around-openings'" }
+  priority:
+    type: int
+    min: 0
+    max: 99
+    default: 0
+  finish: { type: ref, classPrefix: facade.finish, default: facade.finish }
+sources: [aruodas, din276:335]
+planSection: "9.1"

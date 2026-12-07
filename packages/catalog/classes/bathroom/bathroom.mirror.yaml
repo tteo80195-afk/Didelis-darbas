@@ -1,0 +1,11 @@
+id: bathroom.mirror
+version: 1
+level: component
+parentClass: bathroom
+label: { lt: Veidrodis, en: Mirror, de: Spiegel }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [plain, led-backlit, cabinet, round], default: plain }
+sources: [masterformat:10 28 00, uniclass:Pr_40_30_53, uniclass:Pr_25_71_53]
+planSection: "10.8"

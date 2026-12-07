@@ -1,0 +1,25 @@
+id: interior.stair.railing
+version: 1
+level: component
+parentClass: interior.stair
+label: { lt: Laiptų turėklai, en: Stair railing, de: Treppengeländer }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - wood-balusters
+      - { id: turned-balusters, periods: [pre1940, 1940-1959, 1960-1992] }
+      - metal-bars
+      - glass
+      - cable
+      - wall-handrail-only
+      - { id: wrought, periods: [pre1940, 1940-1959, 1960-1992], material: material.metal.wrought-iron-black }
+      - perforated-sheet
+    default: metal-bars
+  height: { type: mm, min: 700, max: 1200, default: 900, regionDefaults: { LT: 900, DE: 900, US: 914 } }
+  balusterGap: { type: mm, min: 50, max: 200, default: 100 }
+  color: { type: color, default: RAL9005, systems: [RAL, WOOD_STAIN] }
+sources: [din276:359, masterformat:05 52 00, masterformat:06 43 00, uniclass:Ss_25_15_60, uniclass:Pr_25_30_36]
+planSection: "10.5"

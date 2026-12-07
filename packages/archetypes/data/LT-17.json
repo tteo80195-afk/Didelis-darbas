@@ -1,0 +1,756 @@
+{
+  "id": "archetype-lt-17",
+  "schemaVersion": 1,
+  "catalogVersion": "2026.12.0",
+  "region": "LT",
+  "units": "metric",
+  "codeSet": [
+    "LT-STR"
+  ],
+  "variants": [
+    {
+      "id": "existing",
+      "name": "Esama būklė",
+      "site": {
+        "boundary": [
+          {
+            "x": -10000,
+            "y": -12000
+          },
+          {
+            "x": 26000,
+            "y": -12000
+          },
+          {
+            "x": 26000,
+            "y": 27000
+          },
+          {
+            "x": -10000,
+            "y": 27000
+          }
+        ],
+        "northAngle": 0,
+        "terrain": {
+          "kind": "flat",
+          "groundCover": []
+        },
+        "context": {
+          "neighbors": []
+        },
+        "elements": []
+      },
+      "buildings": [
+        {
+          "id": "house",
+          "name": "Gyvenamasis namas",
+          "use": "building.use@1",
+          "yearBuilt": 2023,
+          "placement": {
+            "origin": {
+              "x": 0,
+              "y": 0
+            },
+            "rotationDeg": 0,
+            "baseElevation": 0
+          },
+          "volumes": [
+            {
+              "id": "main",
+              "role": "main",
+              "footprint": [
+                {
+                  "x": -171.5,
+                  "y": -171.5
+                },
+                {
+                  "x": 16171.5,
+                  "y": -171.5
+                },
+                {
+                  "x": 16171.5,
+                  "y": 7171.5
+                },
+                {
+                  "x": -171.5,
+                  "y": 7171.5
+                }
+              ],
+              "storeyIds": [
+                "S0",
+                "S1"
+              ],
+              "roof": {
+                "shape": "gable",
+                "pitchDeg": 45,
+                "eaveOverhang": 0,
+                "vergeOverhang": 0,
+                "ridgeEdge": 0,
+                "thickness": 300,
+                "assembly": {
+                  "assemblyId": "assembly.roof.standing-seam-deck@1"
+                },
+                "covering": {
+                  "classRef": "roof.covering@1",
+                  "props": {
+                    "type": "standing-seam.steel",
+                    "color": "RAL7016"
+                  }
+                },
+                "components": {}
+              }
+            }
+          ],
+          "storeys": [
+            {
+              "id": "S0",
+              "name": "1 aukštas",
+              "kind": "ground",
+              "elevation": 300,
+              "height": 2900,
+              "spaces": []
+            },
+            {
+              "id": "S1",
+              "name": "Mansarda",
+              "kind": "attic-habitable",
+              "elevation": 3200,
+              "height": 3000,
+              "kneeWall": 400,
+              "spaces": []
+            }
+          ],
+          "elements": [
+            {
+              "id": "W01",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16000,
+                  "y": 0
+                },
+                "storeyId": "S0",
+                "height": 2900,
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.timber-frame-200@1",
+                "overrides": [
+                  {
+                    "index": 0,
+                    "materialId": "material.wood.thermo-pine@1"
+                  }
+                ]
+              },
+              "components": {}
+            },
+            {
+              "id": "W02",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 16000,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16000,
+                  "y": 7000
+                },
+                "storeyId": "S0",
+                "height": 2900,
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.timber-frame-200@1",
+                "overrides": [
+                  {
+                    "index": 0,
+                    "materialId": "material.wood.thermo-pine@1"
+                  }
+                ]
+              },
+              "components": {}
+            },
+            {
+              "id": "W03",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 16000,
+                  "y": 7000
+                },
+                "end": {
+                  "x": 0,
+                  "y": 7000
+                },
+                "storeyId": "S0",
+                "height": 2900,
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.timber-frame-200@1",
+                "overrides": [
+                  {
+                    "index": 0,
+                    "materialId": "material.wood.thermo-pine@1"
+                  }
+                ]
+              },
+              "components": {}
+            },
+            {
+              "id": "W04",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 0,
+                  "y": 7000
+                },
+                "end": {
+                  "x": 0,
+                  "y": 0
+                },
+                "storeyId": "S0",
+                "height": 2900,
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.timber-frame-200@1",
+                "overrides": [
+                  {
+                    "index": 0,
+                    "materialId": "material.wood.thermo-pine@1"
+                  }
+                ]
+              },
+              "components": {}
+            },
+            {
+              "id": "W11",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16000,
+                  "y": 0
+                },
+                "storeyId": "S1",
+                "height": 400,
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.timber-frame-200@1",
+                "overrides": [
+                  {
+                    "index": 0,
+                    "materialId": "material.wood.thermo-pine@1"
+                  }
+                ]
+              },
+              "components": {}
+            },
+            {
+              "id": "W12",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 16000,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16000,
+                  "y": 7000
+                },
+                "storeyId": "S1",
+                "height": "roof",
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.timber-frame-200@1",
+                "overrides": [
+                  {
+                    "index": 0,
+                    "materialId": "material.wood.thermo-pine@1"
+                  }
+                ]
+              },
+              "components": {}
+            },
+            {
+              "id": "W13",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 16000,
+                  "y": 7000
+                },
+                "end": {
+                  "x": 0,
+                  "y": 7000
+                },
+                "storeyId": "S1",
+                "height": 400,
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.timber-frame-200@1",
+                "overrides": [
+                  {
+                    "index": 0,
+                    "materialId": "material.wood.thermo-pine@1"
+                  }
+                ]
+              },
+              "components": {}
+            },
+            {
+              "id": "W14",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 0,
+                  "y": 7000
+                },
+                "end": {
+                  "x": 0,
+                  "y": 0
+                },
+                "storeyId": "S1",
+                "height": "roof",
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.timber-frame-200@1",
+                "overrides": [
+                  {
+                    "index": 0,
+                    "materialId": "material.wood.thermo-pine@1"
+                  }
+                ]
+              },
+              "components": {}
+            },
+            {
+              "id": "W0-p1",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 8800,
+                  "y": 0
+                },
+                "end": {
+                  "x": 8800,
+                  "y": 7000
+                },
+                "storeyId": "S0",
+                "height": 2900,
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.partition-plasterboard-100@1"
+              },
+              "components": {}
+            },
+            {
+              "id": "W1-p1",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 8800,
+                  "y": 0
+                },
+                "end": {
+                  "x": 8800,
+                  "y": 7000
+                },
+                "storeyId": "S1",
+                "height": "roof",
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.partition-plasterboard-100@1"
+              },
+              "components": {}
+            },
+            {
+              "id": "O0-1",
+              "kind": "window",
+              "classRef": "window@1",
+              "host": "W02",
+              "geometry": {
+                "type": "opening",
+                "offset": 3500,
+                "width": 4200,
+                "height": 2500,
+                "sillHeight": 100,
+                "shape": "rectangle"
+              },
+              "components": {
+                "frame": {
+                  "classRef": "window.frame@4",
+                  "props": {
+                    "material": "alu",
+                    "colorOutside": "RAL7016",
+                    "colorInside": "RAL7016",
+                    "sections": 3
+                  }
+                },
+                "glazing": {
+                  "classRef": "window.glazing@1",
+                  "props": {
+                    "type": "ig-3"
+                  }
+                }
+              }
+            },
+            {
+              "id": "D0-1",
+              "kind": "door",
+              "classRef": "exterior-door@1",
+              "host": "W01",
+              "geometry": {
+                "type": "opening",
+                "offset": 9920,
+                "width": 1000,
+                "height": 2400,
+                "sillHeight": 0,
+                "shape": "rectangle"
+              },
+              "components": {
+                "leaf": {
+                  "classRef": "exterior-door@1",
+                  "props": {
+                    "type": "entrance",
+                    "colorOutside": "RAL7016"
+                  }
+                }
+              }
+            },
+            {
+              "id": "O0-2",
+              "kind": "window",
+              "classRef": "window@1",
+              "host": "W01",
+              "geometry": {
+                "type": "opening",
+                "offset": 3200,
+                "width": 2400,
+                "height": 1400,
+                "sillHeight": 900,
+                "shape": "rectangle"
+              },
+              "components": {
+                "frame": {
+                  "classRef": "window.frame@4",
+                  "props": {
+                    "material": "alu",
+                    "colorOutside": "RAL7016",
+                    "colorInside": "RAL7016"
+                  }
+                },
+                "glazing": {
+                  "classRef": "window.glazing@1",
+                  "props": {
+                    "type": "ig-3"
+                  }
+                }
+              }
+            },
+            {
+              "id": "O0-3",
+              "kind": "window",
+              "classRef": "window@1",
+              "host": "W01",
+              "geometry": {
+                "type": "opening",
+                "offset": 13600,
+                "width": 1200,
+                "height": 1400,
+                "sillHeight": 900,
+                "shape": "rectangle"
+              },
+              "components": {
+                "frame": {
+                  "classRef": "window.frame@4",
+                  "props": {
+                    "material": "alu",
+                    "colorOutside": "RAL7016",
+                    "colorInside": "RAL7016"
+                  }
+                },
+                "glazing": {
+                  "classRef": "window.glazing@1",
+                  "props": {
+                    "type": "ig-3"
+                  }
+                }
+              }
+            },
+            {
+              "id": "D0-2",
+              "kind": "door",
+              "classRef": "exterior-door@1",
+              "host": "W03",
+              "geometry": {
+                "type": "opening",
+                "offset": 4800,
+                "width": 2400,
+                "height": 2400,
+                "sillHeight": 0,
+                "shape": "rectangle"
+              },
+              "components": {
+                "leaf": {
+                  "classRef": "exterior-door@1",
+                  "props": {
+                    "type": "lift-slide-glass",
+                    "colorOutside": "RAL7016"
+                  }
+                }
+              }
+            },
+            {
+              "id": "O0-4",
+              "kind": "window",
+              "classRef": "window@1",
+              "host": "W03",
+              "geometry": {
+                "type": "opening",
+                "offset": 12000,
+                "width": 1200,
+                "height": 1400,
+                "sillHeight": 900,
+                "shape": "rectangle"
+              },
+              "components": {
+                "frame": {
+                  "classRef": "window.frame@4",
+                  "props": {
+                    "material": "alu",
+                    "colorOutside": "RAL7016",
+                    "colorInside": "RAL7016"
+                  }
+                },
+                "glazing": {
+                  "classRef": "window.glazing@1",
+                  "props": {
+                    "type": "ig-3"
+                  }
+                }
+              }
+            },
+            {
+              "id": "O0-5",
+              "kind": "window",
+              "classRef": "window@1",
+              "host": "W04",
+              "geometry": {
+                "type": "opening",
+                "offset": 3500,
+                "width": 1000,
+                "height": 1400,
+                "sillHeight": 900,
+                "shape": "rectangle"
+              },
+              "components": {
+                "frame": {
+                  "classRef": "window.frame@4",
+                  "props": {
+                    "material": "alu",
+                    "colorOutside": "RAL7016",
+                    "colorInside": "RAL7016"
+                  }
+                },
+                "glazing": {
+                  "classRef": "window.glazing@1",
+                  "props": {
+                    "type": "ig-3"
+                  }
+                }
+              }
+            },
+            {
+              "id": "O1-1",
+              "kind": "window",
+              "classRef": "window@1",
+              "host": "W12",
+              "geometry": {
+                "type": "opening",
+                "offset": 3500,
+                "width": 1800,
+                "height": 2499.9999999999995,
+                "sillHeight": 200,
+                "shape": "rectangle"
+              },
+              "components": {
+                "frame": {
+                  "classRef": "window.frame@4",
+                  "props": {
+                    "material": "alu",
+                    "colorOutside": "RAL7016",
+                    "colorInside": "RAL7016",
+                    "sections": 2
+                  }
+                },
+                "glazing": {
+                  "classRef": "window.glazing@1",
+                  "props": {
+                    "type": "ig-3"
+                  }
+                }
+              }
+            },
+            {
+              "id": "O1-2",
+              "kind": "window",
+              "classRef": "window@1",
+              "host": "W14",
+              "geometry": {
+                "type": "opening",
+                "offset": 3500,
+                "width": 1000,
+                "height": 1400,
+                "sillHeight": 700,
+                "shape": "rectangle"
+              },
+              "components": {
+                "frame": {
+                  "classRef": "window.frame@4",
+                  "props": {
+                    "material": "alu",
+                    "colorOutside": "RAL7016",
+                    "colorInside": "RAL7016"
+                  }
+                },
+                "glazing": {
+                  "classRef": "window.glazing@1",
+                  "props": {
+                    "type": "ig-3"
+                  }
+                }
+              }
+            },
+            {
+              "id": "SL-0",
+              "kind": "slab",
+              "classRef": "slab@1",
+              "geometry": {
+                "type": "slab",
+                "storeyId": "S0",
+                "outline": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 16000,
+                    "y": 0
+                  },
+                  {
+                    "x": 16000,
+                    "y": 7000
+                  },
+                  {
+                    "x": 0,
+                    "y": 7000
+                  }
+                ],
+                "holes": [],
+                "topOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.slab.ground-underfloor-heating@1"
+              },
+              "components": {}
+            },
+            {
+              "id": "SL-1",
+              "kind": "slab",
+              "classRef": "slab@1",
+              "geometry": {
+                "type": "slab",
+                "storeyId": "S1",
+                "outline": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 16000,
+                    "y": 0
+                  },
+                  {
+                    "x": 16000,
+                    "y": 7000
+                  },
+                  {
+                    "x": 0,
+                    "y": 7000
+                  }
+                ],
+                "holes": [],
+                "topOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.slab.timber-joists-modern@1"
+              },
+              "components": {}
+            }
+          ],
+          "facade": {
+            "zones": []
+          }
+        }
+      ],
+      "condition": {
+        "age": "new",
+        "maintenance": "maintained",
+        "completion": "finished"
+      },
+      "stylePackIds": []
+    }
+  ],
+  "activeVariantId": "existing",
+  "meta": {
+    "title": "LT-17 Modernus barnhouse",
+    "createdAt": "2026-12-07T00:00:00Z",
+    "archetype": "LT-17"
+  }
+}

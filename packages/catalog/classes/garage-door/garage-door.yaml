@@ -1,0 +1,14 @@
+id: garage-door
+version: 1
+level: element
+ifc: IfcDoor/GATE
+elementKind: door
+label: { lt: Garažo vartai, en: Garage door, de: Garagentor }
+priority: P0
+periods: [all]
+props:
+  width: { type: mm, min: 2000, max: 6000, default: 2500 }
+  height: { type: mm, min: 1800, max: 3000, default: 2125 }
+  color: { type: color, default: RAL7016, systems: [RAL, WOOD_STAIN] }
+sources: [aruodas, din276:334, masterformat:08 36 00, uniclass:Ss_25_30_20]
+planSection: "9.6"

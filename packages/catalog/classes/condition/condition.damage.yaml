@@ -1,0 +1,14 @@
+id: condition.damage
+version: 1
+level: component
+parentClass: condition
+label: { lt: Pažeidimai, en: Damage, de: Schäden }
+priority: P2
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [cracks, spalling, damp-patches, rot, rust, missing-tiles, broken-windows, sagging-roof]
+    multi: true
+sources: [aruodas, din276:395, uniclass:Ss_32_20_20, uniclass:Ss_25_60_10]
+planSection: "13.1"

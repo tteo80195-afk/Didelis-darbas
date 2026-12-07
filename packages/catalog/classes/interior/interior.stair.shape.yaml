@@ -1,0 +1,22 @@
+id: interior.stair.shape
+version: 1
+level: component
+parentClass: interior.stair
+label: { lt: Laiptų forma, en: Stair shape, de: Treppenform }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [straight, l-landing, l-winder, u, spiral, curved, alternating-tread, ladder, attic-folding, u-winder]
+    default: l-winder
+sources:
+  - din276:351
+  - masterformat:06 43 00
+  - masterformat:05 51 00
+  - masterformat:03 30 00
+  - uniclass:Ss_35_10_40
+  - uniclass:Ss_35_10_85
+  - uniclass:Pr_25_30_90
+  - uniclass:Pr_30_59_36
+planSection: "10.5"

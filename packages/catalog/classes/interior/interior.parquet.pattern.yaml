@@ -1,0 +1,30 @@
+id: interior.parquet.pattern
+version: 1
+level: component
+parentClass: interior
+label: { lt: Parketo raštas, en: Parquet pattern, de: Parkettmuster }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - plank-1strip
+      - plank-2strip
+      - plank-3strip
+      - herringbone-90
+      - herringbone-45
+      - chevron
+      - square
+      - versailles
+      - chantilly
+      - { id: mosaic-soviet, periods: [1960-1992] }
+      - end-grain
+      - frieze
+      - brick
+      - basket
+    default: plank-1strip
+  pattern: { type: string, default: pattern.parquet.plank }
+  border: { type: bool, default: false }
+sources: [masterformat:09 64 00, uniclass:Pr_35_93_97]
+planSection: "10.2"

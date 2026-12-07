@@ -1,0 +1,15 @@
+id: foundation.basement-finish
+version: 1
+level: component
+parentClass: foundation
+label: { lt: Rūsio sienų ir grindų apdaila, en: Basement finishes, de: Kellerausbau }
+priority: P1
+periods: [all]
+props:
+  walls:
+    type: enum
+    values: [bare-concrete, { id: limewash, periods: [pre1940, 1940-1959, 1960-1992] }, brick, render, tiles]
+    default: bare-concrete
+  floor: { type: enum, values: [concrete, screed, tiles, covering], default: concrete }
+sources: [aruodas, din276:336]
+planSection: "8.2"

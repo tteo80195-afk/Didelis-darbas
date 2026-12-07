@@ -1,0 +1,17 @@
+id: site
+version: 1
+level: system
+ifc: IfcSite
+label: { lt: Sklypas, en: Site (plot), de: Grundstück }
+priority: P1
+periods: [all]
+props:
+  areaAres:
+    type: number
+    min: 1
+    max: 10000
+    default: 10
+    label: { lt: Sklypo plotas, en: Plot area, de: Grundstücksfläche }
+    unit: a
+sources: [aruodas, din276:511, ifc:IfcSite]
+planSection: "8.1"

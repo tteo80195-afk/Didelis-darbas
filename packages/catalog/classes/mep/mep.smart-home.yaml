@@ -1,0 +1,12 @@
+id: mep.smart-home
+version: 1
+level: component
+parentClass: mep
+label: { lt: Išmanusis namas, en: Smart home, de: Smart Home }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [none, knx, wireless, proprietary], default: none }
+  functions: { type: enum, values: [lighting, heating, shading, security, energy-monitoring], multi: true }
+sources: [din276:481, masterformat:25 00 00, uniclass:Ss_75_70_52, uniclass:Ss_75_70_54]
+planSection: "11.4"

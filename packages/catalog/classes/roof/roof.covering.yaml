@@ -1,0 +1,73 @@
+id: roof.covering
+version: 1
+level: component
+parentClass: roof
+ifc: IfcCovering/ROOFING
+label: { lt: Stogo danga, en: Roof covering, de: Dachdeckung }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: tile.clay.flat, material: material.roof.clay-tile-engobe-black }
+      - { id: tile.clay.s, material: material.roof.clay-tile-natural-red }
+      - { id: tile.clay.double-wave, material: material.roof.clay-tile-engobe-brown }
+      - id: tile.clay.beaver-tail
+        periods: [pre1940, 1940-1959, 1960-1992]
+        regions: [DE]
+        material: material.roof.clay-beaver-tail-red
+      - { id: tile.clay.roman, material: material.roof.clay-tile-natural-red }
+      - { id: tile.concrete, material: material.roof.concrete-tile-graphite }
+      - { id: steel-tile.classic, periods: [1993-2009, 2010+], regions: [LT], material: material.roof.steel-tile-ral8017 }
+      - { id: steel-tile.modular, periods: [2010+], regions: [LT], material: material.roof.steel-tile-ral7024 }
+      - { id: standing-seam.steel, material: material.roof.standing-seam-anthracite }
+      - { id: standing-seam.zinc, material: material.metal.zinc-titanium }
+      - { id: standing-seam.copper, material: material.metal.copper-new }
+      - { id: standing-seam.aluminium, material: material.metal.aluminium-anodised }
+      - { id: trapezoid, material: material.metal.steel-galvanized }
+      - id: asbestos-corrugated
+        periods: [pre1940, 1940-1959, 1960-1992]
+        regions: [LT]
+        material: material.roof.asbestos-slate-grey
+      - { id: fibre-cement.slate, material: material.roof.fibre-cement-slate }
+      - { id: bitumen-shingle, material: material.roof.bitumen-shingle-brown }
+      - { id: asphalt-shingle.3tab, regions: [US], material: material.roof.asphalt-shingle-charcoal }
+      - { id: asphalt-shingle.architectural, regions: [US], material: material.roof.asphalt-shingle-weathered-wood }
+      - { id: bitumen-corrugated, material: material.roof.bitumen-corrugated-red }
+      - { id: natural-slate, regions: [DE], material: material.roof.natural-slate }
+      - id: wood-shingle
+        periods: [pre1940, 1940-1959, 1960-1992]
+        regions: [LT, US]
+        material: material.roof.wood-shingle-aspen
+      - { id: wood-shake, regions: [US], material: material.wood.cedar-shake }
+      - { id: thatch.reed, regions: [LT, DE], material: material.roof.reed-thatch }
+      - { id: thatch.straw, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT, DE], material: material.roof.straw-thatch }
+      - { id: roofing-felt, periods: [pre1940, 1940-1959, 1960-1992], material: material.roof.roofing-felt }
+      - { id: polycarbonate, material: material.roof.polycarbonate-clear }
+      - { id: glass, material: material.glass.float-clear }
+      - { id: green, material: material.roof.sedum }
+      - { id: solar-tile, periods: [2010+], material: material.roof.solar-tile-black }
+      - { id: sandwich-panel, material: material.metal.steel-sheet-ral7016 }
+    default: steel-tile.classic
+    regionDefaults: { LT: steel-tile.classic, DE: tile.concrete, US: asphalt-shingle.architectural }
+    periodDefaults:
+      pre1940: thatch.straw
+      1940-1959: asbestos-corrugated
+      1960-1992: asbestos-corrugated
+      1993-2009: steel-tile.classic
+      2010+: standing-seam.steel
+  color: { type: color, default: RAL8017, systems: [RAL, NCS, MANUFACTURER] }
+  condition: { type: enum, values: [new, weathered, faded, mossy, damaged], default: new }
+sources:
+  - aruodas
+  - din276:363
+  - masterformat:07 31 00
+  - masterformat:07 32 00
+  - masterformat:07 41 00
+  - masterformat:07 61 00
+  - uniclass:Ss_30_40_95
+  - uniclass:Pr_25_93_72
+  - ifc:IfcCovering
+  - uniclass:Ss_30_40_55
+planSection: "8.8"

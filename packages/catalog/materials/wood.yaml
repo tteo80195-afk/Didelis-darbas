@@ -1,0 +1,261 @@
+materials:
+  - id: material.wood.pine-natural
+    version: 1
+    label: { lt: "Pušis, natūrali", en: "Pine, natural", de: "Kiefer, natur" }
+    category: wood/softwood
+    periods: [all]
+    pbr: { baseColor: "#d9b382", roughness: 0.75 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 4000, h: 140, d: 21 }, colorVariation: 0.15 }
+    physical: { densityKgM3: 500, lambdaWmK: 0.13, fireClass: "D-s2,d0", unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.wood.spruce-natural
+    version: 1
+    label: { lt: "Eglė, natūrali", en: "Spruce, natural", de: "Fichte, natur" }
+    category: wood/softwood
+    periods: [all]
+    pbr: { baseColor: "#e3c597", roughness: 0.75 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 4000, h: 140, d: 21 }, colorVariation: 0.12 }
+    physical: { densityKgM3: 450, lambdaWmK: 0.12, fireClass: "D-s2,d0", unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.wood.pine-board-painted-red
+    version: 1
+    label: { lt: "Dažytos pušinės lentos, raudonos", en: "Painted pine boards, red", de: "Gestrichene Kiefernschalung, rot" }
+    category: wood/painted
+    periods: [all]
+    regions: [LT, GENERIC]
+    pbr: { baseColor: "#8b2e22", roughness: 0.8 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 4000, h: 140, d: 21 }, colorVariation: 0.06, edgeWear: 0.2 }
+    physical: { densityKgM3: 500, lambdaWmK: 0.13, fireClass: "D-s2,d0", unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.wood.pine-board-painted-yellow
+    version: 1
+    label: { lt: "Dažytos pušinės lentos, geltonos", en: "Painted pine boards, yellow", de: "Gestrichene Kiefernschalung, gelb" }
+    category: wood/painted
+    periods: [all]
+    regions: [LT, GENERIC]
+    pbr: { baseColor: "#d9a83a", roughness: 0.8 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 4000, h: 140, d: 21 }, colorVariation: 0.06, edgeWear: 0.2 }
+    physical: { densityKgM3: 500, lambdaWmK: 0.13, fireClass: "D-s2,d0", unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.wood.pine-board-painted-green
+    version: 1
+    label: { lt: "Dažytos pušinės lentos, žalios", en: "Painted pine boards, green", de: "Gestrichene Kiefernschalung, grün" }
+    category: wood/painted
+    periods: [all]
+    regions: [LT, GENERIC]
+    pbr: { baseColor: "#3e5c3a", roughness: 0.8 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 4000, h: 140, d: 21 }, colorVariation: 0.06, edgeWear: 0.2 }
+    physical: { densityKgM3: 500, lambdaWmK: 0.13, fireClass: "D-s2,d0", unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.wood.pine-board-painted-white
+    version: 1
+    label: { lt: "Dažytos pušinės lentos, baltos", en: "Painted pine boards, white", de: "Gestrichene Kiefernschalung, weiß" }
+    category: wood/painted
+    periods: [all]
+    regions: [LT, GENERIC]
+    pbr: { baseColor: "#eeece4", roughness: 0.8 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 4000, h: 140, d: 21 }, colorVariation: 0.06, edgeWear: 0.2 }
+    physical: { densityKgM3: 500, lambdaWmK: 0.13, fireClass: "D-s2,d0", unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.wood.pine-board-painted-blue
+    version: 1
+    label: { lt: "Dažytos pušinės lentos, mėlynos", en: "Painted pine boards, blue", de: "Gestrichene Kiefernschalung, blau" }
+    category: wood/painted
+    periods: [all]
+    regions: [LT, GENERIC]
+    pbr: { baseColor: "#3d5f87", roughness: 0.8 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 4000, h: 140, d: 21 }, colorVariation: 0.06, edgeWear: 0.2 }
+    physical: { densityKgM3: 500, lambdaWmK: 0.13, fireClass: "D-s2,d0", unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.wood.pine-weathered-grey
+    version: 1
+    label: { lt: Pilkėjanti pušies mediena, en: Weathered grey pine, de: Vergraute Kiefer }
+    category: wood/softwood
+    periods: [all]
+    pbr: { baseColor: "#8d8a82", roughness: 0.9 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 4000, h: 140, d: 21 }, colorVariation: 0.25, edgeWear: 0.4 }
+    physical: { densityKgM3: 480, lambdaWmK: 0.13, fireClass: "D-s2,d0", unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.wood.larch-natural
+    version: 1
+    label: { lt: "Maumedis, natūralus", en: "Larch, natural", de: "Lärche, natur" }
+    category: wood/softwood
+    periods: [all]
+    pbr: { baseColor: "#c98d55", roughness: 0.7 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 4000, h: 140, d: 21 }, colorVariation: 0.2 }
+    physical: { densityKgM3: 600, lambdaWmK: 0.14, fireClass: "D-s2,d0", unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.wood.thermo-pine
+    version: 1
+    label: { lt: Termiškai modifikuota pušis, en: Thermally modified pine, de: Thermokiefer }
+    category: wood/thermo
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#7b5034", roughness: 0.7 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 4000, h: 140, d: 21 }, colorVariation: 0.15 }
+    physical: { densityKgM3: 430, lambdaWmK: 0.11, fireClass: "D-s2,d0", unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.wood.thermo-ash
+    version: 1
+    label: { lt: Termiškai modifikuotas uosis, en: Thermally modified ash, de: Thermoesche }
+    category: wood/thermo
+    periods: [2010+]
+    pbr: { baseColor: "#6a4630", roughness: 0.65 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 4000, h: 140, d: 21 }, colorVariation: 0.15 }
+    physical: { densityKgM3: 600, lambdaWmK: 0.13, fireClass: "D-s2,d0", unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.wood.cedar-red
+    version: 1
+    label: { lt: Kanadinis raudonasis kedras, en: Western red cedar, de: Rotzeder }
+    category: wood/softwood
+    periods: [all]
+    regions: [US, GENERIC]
+    pbr: { baseColor: "#a8653f", roughness: 0.7 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 4000, h: 140, d: 21 }, colorVariation: 0.25 }
+    physical: { densityKgM3: 380, lambdaWmK: 0.11, fireClass: "D-s2,d0", unit: m2, wastePct: 10 }
+    sources: [plan:16.1]
+  - id: material.wood.charred
+    version: 1
+    label: { lt: Deginta mediena (Shou Sugi Ban), en: Charred timber (shou sugi ban), de: Verkohltes Holz (Yakisugi) }
+    category: wood/charred
+    periods: [2010+]
+    pbr: { baseColor: "#1d1b1a", roughness: 0.85 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 4000, h: 140, d: 21 }, colorVariation: 0.08 }
+    physical: { densityKgM3: 450, lambdaWmK: 0.12, fireClass: "D-s2,d0", unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.wood.oak-natural
+    version: 1
+    label: { lt: "Ąžuolas, natūralus", en: "Oak, natural", de: "Eiche, natur" }
+    category: wood/hardwood
+    periods: [all]
+    pbr: { baseColor: "#b88c5a", roughness: 0.6 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 4000, h: 140, d: 21 }, colorVariation: 0.15 }
+    physical: { densityKgM3: 700, lambdaWmK: 0.18, fireClass: "D-s2,d0", unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.wood.log-pine
+    version: 1
+    label: { lt: Pušies rąstas, en: Pine log, de: Kiefernrundholz }
+    category: wood/log
+    periods: [all]
+    regions: [LT, GENERIC]
+    pbr: { baseColor: "#b98f5f", roughness: 0.8 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 6000, h: 220, d: 220 }, colorVariation: 0.2 }
+    physical: { densityKgM3: 500, lambdaWmK: 0.13, fireClass: "D-s2,d0", unit: m3, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.wood.log-weathered
+    version: 1
+    label: { lt: Senas pajuodavęs rąstas, en: Old weathered log, de: Verwittertes Rundholz }
+    category: wood/log
+    periods: [pre1940, 1940-1959, 1960-1992]
+    regions: [LT, GENERIC]
+    pbr: { baseColor: "#5c4b3c", roughness: 0.95 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 6000, h: 220, d: 220 }, colorVariation: 0.3, edgeWear: 0.6 }
+    physical: { densityKgM3: 480, lambdaWmK: 0.13, fireClass: "D-s2,d0", unit: m3, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.wood.timber-c24
+    version: 1
+    label: { lt: Konstrukcinė mediena C24, en: Structural timber C24, de: Bauholz C24 }
+    category: wood/structural
+    periods: [all]
+    pbr: { baseColor: "#d8b98a", roughness: 0.8 }
+    physical: { densityKgM3: 420, lambdaWmK: 0.13, fireClass: "D-s2,d0", unit: m3, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.wood.glulam-gl24
+    version: 1
+    label: { lt: Klijuota mediena GL24h, en: Glued laminated timber GL24h, de: Brettschichtholz GL24h }
+    category: wood/structural
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#dcbc8d", roughness: 0.6 }
+    physical: { densityKgM3: 450, lambdaWmK: 0.13, fireClass: "D-s2,d0", unit: m3, wastePct: 3 }
+    sources: [aruodas]
+  - id: material.wood.clt
+    version: 1
+    label: { lt: CLT plokštė, en: Cross-laminated timber panel, de: Brettsperrholz }
+    category: wood/structural
+    periods: [2010+]
+    pbr: { baseColor: "#e0c08f", roughness: 0.6 }
+    physical: { densityKgM3: 470, lambdaWmK: 0.12, fireClass: "D-s2,d0", unit: m3, wastePct: 3 }
+    sources: [aruodas]
+  - id: material.wood.aspen-sauna
+    version: 1
+    label: { lt: Drebulė (pirčiai), en: Aspen (sauna lining), de: Espe (Saunaholz) }
+    category: wood/hardwood
+    periods: [all]
+    pbr: { baseColor: "#e6d9bd", roughness: 0.7 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 2400, h: 90, d: 15 }, colorVariation: 0.08 }
+    physical: { densityKgM3: 420, lambdaWmK: 0.12, fireClass: "D-s2,d0", unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.wood.linden-sauna
+    version: 1
+    label: { lt: Liepa (pirčiai), en: Linden (sauna lining), de: Linde (Saunaholz) }
+    category: wood/hardwood
+    periods: [all]
+    pbr: { baseColor: "#e9dcc0", roughness: 0.7 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 2400, h: 90, d: 15 }, colorVariation: 0.06 }
+    physical: { densityKgM3: 500, lambdaWmK: 0.13, fireClass: "D-s2,d0", unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.wood.alder-sauna
+    version: 1
+    label: { lt: Juodalksnis (pirčiai), en: Alder (sauna lining), de: Erle (Saunaholz) }
+    category: wood/hardwood
+    periods: [all]
+    pbr: { baseColor: "#c98f63", roughness: 0.7 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 2400, h: 90, d: 15 }, colorVariation: 0.1 }
+    physical: { densityKgM3: 530, lambdaWmK: 0.13, fireClass: "D-s2,d0", unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.wood.cedar-shake
+    version: 1
+    label: { lt: Kedro skaldytos skalos (shakes), en: Cedar shakes, de: Zedernschindeln }
+    category: wood/shingle
+    periods: [all]
+    regions: [US]
+    pbr: { baseColor: "#8e6a4c", roughness: 0.9 }
+    proceduralParams: { pattern: pattern.roof-tile.half-bond, unit: { w: 200, h: 600, d: 15 }, colorVariation: 0.3 }
+    physical: { densityKgM3: 380, lambdaWmK: 0.11, fireClass: E, unit: m2, wastePct: 10 }
+    sources: [nahb]
+  - id: material.wood.oak-parquet
+    version: 1
+    label: { lt: Ąžuolinis parketas (eglutė), en: Oak parquet (herringbone staves), de: Eichenparkett (Fischgrät) }
+    category: floor/wood
+    periods: [all]
+    pbr: { baseColor: "#b48a5a", roughness: 0.45 }
+    proceduralParams: { pattern: pattern.parquet.herringbone-90, unit: { w: 350, h: 70, d: 15 }, colorVariation: 0.18 }
+    physical: { densityKgM3: 700, lambdaWmK: 0.18, fireClass: Cfl-s1, unit: m2, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.wood.oak-plank-engineered
+    version: 1
+    label: { lt: Trisluoksnė ąžuolo grindų lenta, en: Engineered oak plank, de: Landhausdiele Eiche }
+    category: floor/wood
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#b9915f", roughness: 0.5 }
+    proceduralParams: { pattern: pattern.parquet.plank, unit: { w: 2200, h: 190, d: 14 }, colorVariation: 0.2 }
+    physical: { densityKgM3: 650, lambdaWmK: 0.15, fireClass: Cfl-s1, unit: m2, wastePct: 7 }
+    sources: [aruodas]
+  - id: material.wood.pine-floorboard-painted
+    version: 1
+    label: { lt: "Dažytos grindlentės, raudonai rudos", en: "Painted floorboards, red-brown", de: "Gestrichene Dielen, rotbraun" }
+    category: floor/wood
+    periods: [pre1940, 1940-1959, 1960-1992]
+    regions: [LT, GENERIC]
+    pbr: { baseColor: "#6b2f24", roughness: 0.5 }
+    proceduralParams: { pattern: pattern.parquet.plank, unit: { w: 4000, h: 140, d: 35 }, colorVariation: 0.08, edgeWear: 0.4 }
+    physical: { densityKgM3: 500, lambdaWmK: 0.13, fireClass: Dfl-s1, unit: m2, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.wood.mosaic-parquet-soviet
+    version: 1
+    label: { lt: Mozaikinis parketas (sovietinis), en: Soviet mosaic parquet, de: Mosaikparkett }
+    category: floor/wood
+    periods: [pre1940, 1940-1959, 1960-1992]
+    regions: [LT]
+    pbr: { baseColor: "#b7905e", roughness: 0.5 }
+    proceduralParams: { pattern: pattern.parquet.mosaic-soviet, unit: { w: 120, h: 24, d: 8 }, colorVariation: 0.25 }
+    physical: { densityKgM3: 650, lambdaWmK: 0.18, fireClass: Cfl-s1, unit: m2, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.composite.wpc-grey
+    version: 1
+    label: { lt: "Medienos ir polimerų kompozitas, pilkas", en: "Wood-plastic composite, grey", de: "WPC, grau" }
+    category: composite/wpc
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#6e6a64", roughness: 0.7 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 4000, h: 140, d: 25 }, colorVariation: 0.05 }
+    physical: { densityKgM3: 1300, lambdaWmK: 0.3, fireClass: E, unit: m2, wastePct: 8 }
+    sources: [aruodas]

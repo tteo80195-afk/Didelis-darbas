@@ -1,0 +1,22 @@
+id: mep.hot-water
+version: 1
+level: component
+parentClass: mep
+label: { lt: Karštas vanduo, en: Hot water, de: Warmwasser }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - heat-pump-cylinder
+      - boiler-cylinder
+      - electric-cylinder
+      - instantaneous-gas
+      - instantaneous-electric
+      - solar-thermal
+      - { id: tank-heater-us, regions: [US] }
+    default: boiler-cylinder
+  volume: { type: int, min: 30, max: 500, default: 200, unit: l }
+sources: [din276:412, masterformat:22 33 00, uniclass:Pr_60_60_96, uniclass:Pr_60_60_81]
+planSection: "11.3"

@@ -1,0 +1,11 @@
+id: exterior-door.accessories
+version: 1
+level: component
+parentClass: exterior-door
+label: { lt: Durų priedai, en: Door accessories, de: Türzubehör }
+priority: P0
+periods: [all]
+props:
+  type: { type: enum, values: [peephole, knocker, bell, video-intercom, entrance-mat], multi: true }
+sources: [din276:452, masterformat:08 71 00, uniclass:Pr_30_36_33, uniclass:Ss_30_60_30]
+planSection: "9.5"

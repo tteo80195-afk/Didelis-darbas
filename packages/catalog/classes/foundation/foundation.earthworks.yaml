@@ -1,0 +1,13 @@
+id: foundation.earthworks
+version: 1
+level: component
+parentClass: foundation
+label: { lt: Žemės darbai, en: Earthworks, de: Erdarbeiten }
+priority: P1
+periods: [all]
+props:
+  excavationDepth: { type: mm, min: 0, max: 5000, default: 1200 }
+  frostDepth: { type: mm, min: 0, max: 2500, default: 1200, regionDefaults: { LT: 1200, DE: 800, US: 900 } }
+  backfill: { type: enum, values: [excavated-soil, sand, gravel], default: sand }
+sources: [din276:311, masterformat:31 20 00, uniclass:Ss_15_10_30]
+planSection: "8.2"

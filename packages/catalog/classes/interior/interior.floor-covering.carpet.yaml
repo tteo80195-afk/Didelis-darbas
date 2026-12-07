@@ -1,0 +1,13 @@
+id: interior.floor-covering.carpet
+version: 1
+level: variant
+parentClass: interior.floor-covering
+label: { lt: Kilimine danga, en: Carpet, de: Teppichboden }
+priority: P1
+periods: [all]
+props:
+  type: { type: enum, values: [wall-to-wall, carpet-tiles, stair-runner], default: wall-to-wall }
+  pile: { type: enum, values: [loop, cut, shag], default: cut }
+  color: { type: color, default: NCS S 5502-Y, systems: [NCS, MANUFACTURER] }
+sources: [masterformat:09 68 00, uniclass:Pr_35_57_11, uniclass:Ss_35_40_82]
+planSection: "10.2"

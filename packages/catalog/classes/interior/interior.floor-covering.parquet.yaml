@@ -1,0 +1,29 @@
+id: interior.floor-covering.parquet
+version: 1
+level: variant
+parentClass: interior.floor-covering
+label: { lt: Parketas, en: Parquet, de: Parkett }
+priority: P1
+periods: [all]
+props:
+  species:
+    type: enum
+    values:
+      - { id: oak, material: material.wood.oak-parquet }
+      - ash
+      - beech
+      - walnut
+      - maple
+      - merbau
+      - { id: pine, periods: [pre1940, 1940-1959, 1960-1992], material: material.wood.pine-natural }
+    default: oak
+  grade: { type: enum, values: [select, natur, rustic], default: natur }
+  pattern: { type: ref, classPrefix: interior.parquet.pattern, default: interior.parquet.pattern }
+  staveLength: { type: mm, min: 200, max: 1000, default: 500 }
+  staveWidth: { type: mm, min: 40, max: 120, default: 70 }
+  finish:
+    type: enum
+    values: [lacquer-matt, { id: lacquer-gloss, periods: [pre1940, 1940-1959, 1960-1992] }, oil, oil-white, smoked, brushed]
+    default: oil
+sources: [din276:353, masterformat:09 64 00, uniclass:Pr_35_93_97]
+planSection: "10.2"

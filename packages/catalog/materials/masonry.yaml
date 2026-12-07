@@ -1,0 +1,335 @@
+materials:
+  - id: material.brick.ceramic-red-solid
+    version: 1
+    label: { lt: "Keraminė pilnavidurė plyta, raudona", en: "Solid clay brick, red", de: "Vollziegel, rot" }
+    category: masonry/brick
+    periods: [all]
+    regions: [LT, DE, GENERIC]
+    pbr: { baseColor: "#a4503a", roughness: 0.85 }
+    proceduralParams:
+      pattern: pattern.brick.stretcher
+      unit: { w: 250, h: 65, d: 120 }
+      jointMm: 10
+      jointColor: "#c9c2b6"
+      colorVariation: 0.2
+      mixPalette: ["#a4503a", "#94452f", "#b25a40"]
+    physical: { densityKgM3: 1800, lambdaWmK: 0.72, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.brick.ceramic-red-hollow
+    version: 1
+    label: { lt: "Keraminė tuščiavidurė plyta, raudona", en: "Cored clay brick, red", de: "Lochziegel, rot" }
+    category: masonry/brick
+    periods: [1960-1992, 1993-2009, 2010+]
+    regions: [LT, DE, GENERIC]
+    pbr: { baseColor: "#b0583e", roughness: 0.85 }
+    proceduralParams:
+      pattern: pattern.brick.stretcher
+      unit: { w: 250, h: 65, d: 120 }
+      jointMm: 10
+      jointColor: "#c9c2b6"
+      colorVariation: 0.15
+    physical: { densityKgM3: 1300, lambdaWmK: 0.45, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.brick.soviet-red-common
+    version: 1
+    label:
+      lt: Sovietinė raudona mūro plyta (netinkuota)
+      en: "Soviet common red brick, unrendered"
+      de: "Sowjetischer Mauerziegel, unverputzt"
+    category: masonry/brick
+    periods: [1940-1959, 1960-1992]
+    regions: [LT]
+    pbr: { baseColor: "#9a4632", roughness: 0.9 }
+    proceduralParams:
+      pattern: pattern.brick.stretcher
+      unit: { w: 250, h: 65, d: 120 }
+      jointMm: 12
+      jointColor: "#a9a296"
+      colorVariation: 0.3
+      edgeWear: 0.4
+      mixPalette: ["#9a4632", "#87402e", "#a8553b", "#6e3426"]
+    physical: { densityKgM3: 1750, lambdaWmK: 0.7, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.brick.face-red
+    version: 1
+    label: { lt: "Apdailinė plyta, raudona", en: "Facing brick, red", de: "Verblender, rot" }
+    category: masonry/brick
+    periods: [all]
+    pbr: { baseColor: "#a3432f", roughness: 0.8 }
+    proceduralParams:
+      pattern: pattern.brick.stretcher
+      unit: { w: 250, h: 65, d: 120 }
+      jointMm: 10
+      jointColor: "#d3cdc2"
+      colorVariation: 0.12
+    physical: { densityKgM3: 1900, lambdaWmK: 0.8, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.brick.clinker-red
+    version: 1
+    label: { lt: "Klinkerinė plyta, raudona", en: "Clinker brick, red", de: "Klinkerziegel, rot" }
+    category: masonry/brick
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#8e3324", roughness: 0.6 }
+    proceduralParams:
+      pattern: pattern.brick.stretcher
+      unit: { w: 250, h: 65, d: 120 }
+      jointMm: 10
+      jointColor: "#bdb8ae"
+      colorVariation: 0.15
+      mixPalette: ["#8e3324", "#7c2c20", "#a03b2b"]
+    physical: { densityKgM3: 2000, lambdaWmK: 0.9, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.brick.clinker-brown
+    version: 1
+    label: { lt: "Klinkerinė plyta, ruda", en: "Clinker brick, brown", de: "Klinkerziegel, braun" }
+    category: masonry/brick
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#5e3a2a", roughness: 0.6 }
+    proceduralParams:
+      pattern: pattern.brick.stretcher
+      unit: { w: 250, h: 65, d: 120 }
+      jointMm: 10
+      jointColor: "#bdb8ae"
+      colorVariation: 0.15
+      mixPalette: ["#5e3a2a", "#4d2f22", "#6f4633"]
+    physical: { densityKgM3: 2000, lambdaWmK: 0.9, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.brick.clinker-anthracite
+    version: 1
+    label: { lt: "Klinkerinė plyta, antracitinė", en: "Clinker brick, anthracite", de: "Klinkerziegel, anthrazit" }
+    category: masonry/brick
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#36363a", roughness: 0.6 }
+    proceduralParams:
+      pattern: pattern.brick.stretcher
+      unit: { w: 250, h: 65, d: 120 }
+      jointMm: 10
+      jointColor: "#bdb8ae"
+      colorVariation: 0.15
+      mixPalette: ["#36363a", "#2b2b2f", "#45444a"]
+    physical: { densityKgM3: 2000, lambdaWmK: 0.9, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.brick.clinker-sand
+    version: 1
+    label: { lt: "Klinkerinė plyta, smėlio", en: "Clinker brick, sand", de: "Klinkerziegel, sandfarben" }
+    category: masonry/brick
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#c9b48a", roughness: 0.6 }
+    proceduralParams:
+      pattern: pattern.brick.stretcher
+      unit: { w: 250, h: 65, d: 120 }
+      jointMm: 10
+      jointColor: "#bdb8ae"
+      colorVariation: 0.15
+      mixPalette: ["#c9b48a", "#bba277", "#d6c39b"]
+    physical: { densityKgM3: 2000, lambdaWmK: 0.9, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.brick.handmade-reclaimed-red
+    version: 1
+    label: { lt: Sena rankų darbo plyta (išardyta), en: "Handmade reclaimed brick, red", de: "Altziegel, handgeformt" }
+    category: masonry/brick
+    periods: [pre1940, 1940-1959]
+    regions: [LT, DE, GENERIC]
+    pbr: { baseColor: "#8a3b2a", roughness: 0.92 }
+    proceduralParams:
+      pattern: pattern.brick.stretcher
+      unit: { w: 250, h: 70, d: 120 }
+      jointMm: 14
+      jointColor: "#cfc7b5"
+      colorVariation: 0.35
+      edgeWear: 0.6
+      mixPalette: ["#8a3b2a", "#6f2f22", "#a14b33", "#3c2a24"]
+    physical: { densityKgM3: 1800, lambdaWmK: 0.72, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.brick.handform-red-brown
+    version: 1
+    label: { lt: "Rankų formavimo plyta, raudonai ruda", en: "Handform brick, red-brown", de: "Handformziegel, rotbraun" }
+    category: masonry/brick
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#8c4a36", roughness: 0.9 }
+    proceduralParams:
+      pattern: pattern.brick.stretcher
+      unit: { w: 240, h: 71, d: 115 }
+      jointMm: 10
+      jointColor: "#c4bcae"
+      colorVariation: 0.3
+      edgeWear: 0.3
+      mixPalette: ["#8c4a36", "#9c573f", "#6d3b2c", "#a7684a"]
+    physical: { densityKgM3: 1850, lambdaWmK: 0.8, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.brick.long-format-grey
+    version: 1
+    label: { lt: "Ilgo formato plyta, pilka", en: "Long-format brick, grey", de: "Langformatziegel, grau" }
+    category: masonry/brick
+    periods: [2010+]
+    pbr: { baseColor: "#6f6b66", roughness: 0.75 }
+    proceduralParams:
+      pattern: pattern.brick.stretcher
+      unit: { w: 490, h: 40, d: 90 }
+      jointMm: 10
+      jointColor: "#8a857e"
+      colorVariation: 0.12
+    physical: { densityKgM3: 2000, lambdaWmK: 0.9, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.brick.slip-red
+    version: 1
+    label: { lt: Klinkerinės plytų juostelės, en: Clinker brick slips, de: Klinkerriemchen }
+    category: masonry/brick-slip
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#9b4532", roughness: 0.65 }
+    proceduralParams:
+      pattern: pattern.brick.stretcher
+      unit: { w: 240, h: 71, d: 15 }
+      jointMm: 10
+      jointColor: "#c9c2b6"
+      colorVariation: 0.15
+    physical: { densityKgM3: 2000, lambdaWmK: 0.9, fireClass: A1, unit: m2, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.brick.us-modular-red
+    version: 1
+    label: { lt: "JAV modulinė plyta, raudona", en: "US modular brick, red", de: "US-Modulziegel, rot" }
+    category: masonry/brick
+    periods: [all]
+    regions: [US]
+    pbr: { baseColor: "#9d4a36", roughness: 0.85 }
+    proceduralParams:
+      pattern: pattern.brick.stretcher
+      unit: { w: 194, h: 57, d: 92 }
+      jointMm: 10
+      jointColor: "#c8c1b4"
+      colorVariation: 0.18
+    physical: { densityKgM3: 1900, lambdaWmK: 0.8, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [nahb]
+  - id: material.brick.glazed-black
+    version: 1
+    label: { lt: "Glazūruota plyta, juoda", en: "Glazed brick, black", de: "Glasierter Ziegel, schwarz" }
+    category: masonry/brick
+    periods: [pre1940, 2010+]
+    pbr: { baseColor: "#1c1c1e", roughness: 0.2 }
+    proceduralParams:
+      pattern: pattern.brick.stretcher
+      unit: { w: 250, h: 65, d: 120 }
+      jointMm: 10
+      jointColor: "#5a5a5c"
+      colorVariation: 0.05
+    physical: { densityKgM3: 2000, lambdaWmK: 0.9, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.block.ceramic
+    version: 1
+    label: { lt: Keraminis blokelis (Porotherm tipo), en: Clay hollow block (Porotherm type), de: Hochlochziegel (Poroton-Typ) }
+    category: masonry/block
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#c06d4c", roughness: 0.9 }
+    proceduralParams:
+      pattern: pattern.brick.stretcher
+      unit: { w: 250, h: 249, d: 380 }
+      jointMm: 10
+      jointColor: "#cfc8bc"
+      colorVariation: 0.1
+    physical: { densityKgM3: 750, lambdaWmK: 0.13, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.block.aac
+    version: 1
+    label: { lt: Akytojo betono blokelis, en: Autoclaved aerated concrete block, de: Porenbetonstein }
+    category: masonry/block
+    periods: [1960-1992, 1993-2009, 2010+]
+    pbr: { baseColor: "#e6e4df", roughness: 0.95 }
+    proceduralParams:
+      pattern: pattern.brick.stretcher
+      unit: { w: 600, h: 200, d: 300 }
+      jointMm: 2
+      jointColor: "#e0ddd6"
+      colorVariation: 0.04
+    physical: { densityKgM3: 450, lambdaWmK: 0.11, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.block.expanded-clay
+    version: 1
+    label: { lt: Keramzitbetonio blokas, en: Expanded clay concrete block, de: Blähtonstein }
+    category: masonry/block
+    periods: [1960-1992, 1993-2009]
+    regions: [LT, DE, GENERIC]
+    pbr: { baseColor: "#8f8b84", roughness: 0.95 }
+    proceduralParams:
+      pattern: pattern.brick.stretcher
+      unit: { w: 490, h: 185, d: 250 }
+      jointMm: 10
+      jointColor: "#a7a39b"
+      colorVariation: 0.08
+    physical: { densityKgM3: 900, lambdaWmK: 0.27, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.block.cinder
+    version: 1
+    label: { lt: Pelenų betono blokas, en: Cinder block, de: Schlackenstein }
+    category: masonry/block
+    periods: [1940-1959, 1960-1992]
+    regions: [LT, GENERIC]
+    pbr: { baseColor: "#6e6c67", roughness: 0.95 }
+    proceduralParams:
+      pattern: pattern.brick.stretcher
+      unit: { w: 390, h: 188, d: 190 }
+      jointMm: 12
+      jointColor: "#8a877f"
+      colorVariation: 0.15
+      edgeWear: 0.3
+    physical: { densityKgM3: 1400, lambdaWmK: 0.65, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.block.silicate
+    version: 1
+    label: { lt: Silikatinis blokas (Silka tipo), en: Sand-lime block, de: Kalksandstein-Planstein }
+    category: masonry/block
+    periods: [1993-2009, 2010+]
+    regions: [LT, DE, GENERIC]
+    pbr: { baseColor: "#ebe9e2", roughness: 0.85 }
+    proceduralParams:
+      pattern: pattern.brick.stretcher
+      unit: { w: 333, h: 198, d: 240 }
+      jointMm: 2
+      jointColor: "#e3e0d8"
+      colorVariation: 0.04
+    physical: { densityKgM3: 1800, lambdaWmK: 0.99, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.block.cmu
+    version: 1
+    label: { lt: Tuščiaviduris betono blokas (CMU), en: Hollow concrete masonry unit (CMU), de: Hohlblockstein (CMU) }
+    category: masonry/block
+    periods: [all]
+    regions: [US]
+    pbr: { baseColor: "#9a9893", roughness: 0.9 }
+    proceduralParams:
+      pattern: pattern.brick.stretcher
+      unit: { w: 397, h: 194, d: 194 }
+      jointMm: 10
+      jointColor: "#a9a6a0"
+      colorVariation: 0.08
+    physical: { densityKgM3: 1350, lambdaWmK: 1, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [nahb]
+  - id: material.block.fbs
+    version: 1
+    label: { lt: FBS pamatų blokas, en: FBS precast foundation block, de: Fundamentblock FBS }
+    category: masonry/block
+    periods: [1940-1959, 1960-1992]
+    regions: [LT]
+    pbr: { baseColor: "#8d8b86", roughness: 0.9 }
+    proceduralParams:
+      pattern: pattern.brick.stretcher
+      unit: { w: 2380, h: 580, d: 600 }
+      jointMm: 20
+      jointColor: "#9c9a94"
+      colorVariation: 0.1
+      edgeWear: 0.3
+    physical: { densityKgM3: 2400, lambdaWmK: 2, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.block.split-face
+    version: 1
+    label: { lt: Skaldyto paviršiaus betono blokelis, en: Split-face concrete block, de: Spaltstein }
+    category: masonry/block
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#a7a39b", roughness: 0.95 }
+    proceduralParams:
+      pattern: pattern.brick.stretcher
+      unit: { w: 390, h: 190, d: 190 }
+      jointMm: 10
+      jointColor: "#b7b3aa"
+      colorVariation: 0.12
+    physical: { densityKgM3: 2000, lambdaWmK: 1.1, fireClass: A1, unit: m3, wastePct: 5 }
+    sources: [aruodas]

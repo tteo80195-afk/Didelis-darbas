@@ -1,0 +1,23 @@
+id: exterior-door.leaf.material
+version: 1
+level: component
+parentClass: exterior-door
+label: { lt: Varčios medžiaga, en: Door leaf material, de: Türblattmaterial }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: steel, material: material.metal.steel-sheet-ral7016 }
+      - { id: aluminium, material: material.metal.aluminium-coated-ral7016 }
+      - { id: wood.solid, material: material.wood.oak-natural }
+      - { id: wood.panel, material: material.wood.pine-natural }
+      - pvc
+      - { id: fiberglass, regions: [US] }
+      - security
+    default: aluminium
+    regionDefaults: { LT: aluminium, DE: aluminium, US: fiberglass }
+    periodDefaults: { pre1940: wood.panel, 1940-1959: wood.panel, 1960-1992: wood.solid, 1993-2009: steel, 2010+: aluminium }
+sources: [masterformat:08 10 00, masterformat:08 14 00, masterformat:08 16 00, uniclass:Pr_30_59_23]
+planSection: "9.5"

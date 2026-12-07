@@ -1,0 +1,25 @@
+id: mep.electrical.supply
+version: 1
+level: component
+parentClass: mep.electrical
+label: { lt: Elektros įvadas, en: Electrical supply, de: Hausanschluss Strom }
+priority: P1
+periods: [all]
+props:
+  type: { type: enum, values: [underground, { id: overhead, periods: [pre1940, 1940-1959, 1960-1992] }], default: underground }
+  phases: { type: enum, values: [single, three], default: three, regionDefaults: { US: single } }
+  meterBox: { type: enum, values: [fence, facade, inside], default: fence }
+  board: { type: enum, values: [flush, surface], default: flush }
+  backupGenerator:
+    type: bool
+    default: false
+    label: { lt: Rezervinis generatorius, en: Standby generator, de: Notstromaggregat }
+sources:
+  - din276:443
+  - din276:444
+  - masterformat:26 05 00
+  - uniclass:Ss_70_30_45
+  - uniclass:Ss_70_30_25
+  - uniclass:Ss_70_30_10
+  - uniclass:Ss_70_10_30
+planSection: "11.4"

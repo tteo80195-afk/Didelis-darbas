@@ -1,0 +1,38 @@
+id: roof.covering.tile.clay
+version: 1
+level: variant
+parentClass: roof.covering
+ifc: IfcCovering/ROOFING
+label: { lt: Keraminės čerpės, en: Clay roof tiles, de: Tondachziegel }
+priority: P0
+periods: [all]
+props:
+  profile:
+    type: enum
+    values:
+      - flat
+      - s
+      - double-wave
+      - { id: beaver-tail, periods: [pre1940, 1940-1959, 1960-1992], regions: [DE] }
+      - roman
+      - { id: monk-and-nun, periods: [pre1940, 1940-1959, 1960-1992] }
+    default: s
+  surface: { type: enum, values: [natural, engobe, glazed], default: natural }
+  tone:
+    type: enum
+    values: [natural-red, red-brown, brown, black, graphite, anthracite, glazed-green]
+    default: natural-red
+    label: { lt: Spalva, en: Colour, de: Farbe }
+  laying:
+    type: enum
+    values: [double, crown, scale]
+    default: double
+    label: { lt: Dengimo raštas, en: Laying pattern, de: Deckart }
+    visibleIf: "profile == 'beaver-tail'"
+  tileLength: { type: mm, min: 300, max: 500, default: 420 }
+  coverWidth: { type: mm, min: 150, max: 350, default: 300 }
+  condition: { type: enum, values: [new, weathered, mossy, broken-tiles], default: new }
+rules:
+  - { when: "profile == 'beaver-tail'", set: { surface: [natural, engobe] } }
+sources: [aruodas, din276:363, masterformat:07 32 00, uniclass:Ss_30_40_95, uniclass:Pr_25_93_72, uniclass:Pr_20_29_88]
+planSection: "8.8"
