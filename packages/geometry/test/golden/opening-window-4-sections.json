@@ -27,5 +27,11 @@
  "sash-3-b:3.148dm3",
  "glass-3:21.942dm3",
  "sill-outside:25.452dm3",
- "sill-inside:21.25dm3"
+ "sill-inside:21.25dm3",
+ "reveal-ext-left:2.24dm3",
+ "reveal-ext-right:2.24dm3",
+ "reveal-ext-head:6.368dm3",
+ "reveal-int-left:3.262dm3",
+ "reveal-int-right:3.262dm3",
+ "reveal-int-head:9.273dm3"
 ]

@@ -14,5 +14,8 @@
  "sash-1-t:2.099dm3",
  "sash-1-b:2.099dm3",
  "glass-1:14.628dm3",
- "sill-inside:13.028dm3"
+ "sill-inside:13.028dm3",
+ "reveal-int-left:5.502dm3",
+ "reveal-int-right:5.502dm3",
+ "reveal-int-head:5.816dm3"
 ]

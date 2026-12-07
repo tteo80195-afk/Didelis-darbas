@@ -52,7 +52,8 @@ export interface DerivedBuilding {
   boxes: DerivedBox[];
 }
 
-export interface QuantityLine { materialId: string; unit: 'm3' | 'm2'; net: number; source: string }
+/** Net quantity: material volume / area, or for roof lines (`roof-line.<kind>`) a length in metres. */
+export interface QuantityLine { materialId: string; unit: 'm3' | 'm2' | 'm'; net: number; source: string }
 
 export interface DerivedModel {
   variantId: string;
@@ -258,7 +259,7 @@ function fillParts(op: Element, frame: WallFrame, cut: WallOpeningCut): Part[] {
 /** Net quantities per material (plan H.6, first cut: wall layers by volume, slabs and roofs by area). */
 function quantities(buildings: DerivedBuilding[]): QuantityLine[] {
   const acc = new Map<string, QuantityLine>();
-  const addQ = (materialId: string, unit: 'm3' | 'm2', v: number, source: string) => {
+  const addQ = (materialId: string, unit: QuantityLine['unit'], v: number, source: string) => {
     const k = `${materialId}|${unit}|${source}`;
     const cur = acc.get(k) ?? { materialId, unit, net: 0, source };
     cur.net += v;
@@ -268,7 +269,10 @@ function quantities(buildings: DerivedBuilding[]): QuantityLine[] {
     for (const w of b.walls) for (const p of w.pieces) addQ(p.piece.materialId, 'm3', p.volumeM3, 'wall');
     for (const s of b.slabs) addQ(s.materialId, 'm2', s.areaM2, 'slab');
     for (const x of b.boxes) addQ(x.materialId, 'm3', x.volumeM3, x.kind);
-    for (const r of b.roofs) addQ(r.coveringMaterial, 'm2', r.roof.areaM2, 'roof');
+    for (const r of b.roofs) {
+      addQ(r.coveringMaterial, 'm2', r.roof.areaM2, 'roof');
+      for (const l of r.roof.lines) addQ(`roof-line.${l.kind}`, 'm', l.lengthMm / 1000, 'roof');
+    }
   }
   return [...acc.values()].map((q) => ({ ...q, net: Math.round(q.net * 1000) / 1000 })).sort((a, b) => a.materialId.localeCompare(b.materialId) || a.source.localeCompare(b.source));
 }

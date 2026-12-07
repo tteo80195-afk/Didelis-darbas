@@ -33,7 +33,7 @@
   "id": "front",
   "eaveZ": 2664.4,
   "ridgeZ": 5097.7,
-  "areaM2": 54.514,
+  "areaM2": 40.716,
   "eaveOutline": [
    [
     4600,
@@ -63,7 +63,7 @@
   "id": "back",
   "eaveZ": 2664.4,
   "ridgeZ": 4678.2,
-  "areaM2": 41.982,
+  "areaM2": 32.165,
   "eaveOutline": [
    [
     8600,

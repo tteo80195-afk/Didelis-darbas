@@ -1,7 +1,7 @@
 import type { DerivedModel } from '@hc/geometry';
 import type { Element, RoofSpec } from '@hc/schema';
 import { building, findElement, findVolume, useStore } from './store.ts';
-import { deleteElement } from './editing.ts';
+import { deleteElement, setKneeWall, setStoreyHeight } from './editing.ts';
 import { assembliesFor, catalog, label, materialLabel, refId, resolver } from './catalog.ts';
 import { ClassProps, NumberField, Row, Select } from './Fields.tsx';
 
@@ -11,6 +11,11 @@ const ROOF_SHAPES: { id: RoofSpec['shape']; label: string }[] = [
   { id: 'mansard', label: 'Mansardinis (laužtas)' }, { id: 'gable-kick-eave', label: 'Dvišlaitis su atlenkimu' },
   { id: 'saltbox', label: 'Asimetrinis dvišlaitis' }, { id: 'butterfly', label: 'Drugelio' },
 ];
+
+const ROOF_LINES: Record<string, string> = {
+  'roof-line.eave': 'Karnizas', 'roof-line.ridge': 'Kraigas', 'roof-line.hip': 'Briauna (kampinis kraigas)', 'roof-line.valley': 'Slėnis',
+  'roof-line.verge': 'Vėjalentė', 'roof-line.break': 'Šlaito lūžis', 'roof-line.gable-base': 'Frontono pagrindas',
+};
 
 function H({ children }: { children: string }) {
   return <h2 className="mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-stone-500">{children}</h2>;
@@ -120,6 +125,31 @@ function RoofPanel({ volumeId }: { volumeId: string }) {
   );
 }
 
+const KIND_LT: Record<string, string> = {
+  basement: 'rūsys', 'semi-basement': 'cokolinis', ground: '1 aukštas', upper: 'aukštas', 'attic-habitable': 'mansarda', 'attic-cold': 'šalta pastogė',
+};
+
+function Storeys() {
+  const project = useStore((s) => s.project);
+  const edit = useStore((s) => s.edit);
+  const b = building(project);
+  const storeys = [...b.storeys].sort((x, y) => y.elevation - x.elevation);
+  return (
+    <div className="mb-2" data-testid="storeys">
+      <H>Aukštai</H>
+      {storeys.map((s) => (
+        <div key={s.id} className="mb-1 rounded border border-stone-200 bg-white px-2 py-1">
+          <div className="text-xs text-stone-500">{s.name ?? s.id} · {KIND_LT[s.kind] ?? s.kind} · {s.elevation >= 0 ? '+' : '−'}{Math.abs(s.elevation / 1000).toFixed(2)} m</div>
+          <Row title="Aukštis"><NumberField value={s.height} min={1800} max={6000} unit="mm" onChange={(h) => edit((bb) => setStoreyHeight(bb, s.id, h))} /></Row>
+          {(s.kind === 'attic-habitable' || s.kind === 'attic-cold') && (
+            <Row title="Pastogės sienelė"><NumberField value={s.kneeWall ?? 0} min={0} max={2000} unit="mm" onChange={(k) => edit((bb) => setKneeWall(bb, s.id, k))} /></Row>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Summary({ model }: { model: DerivedModel }) {
   const project = useStore((s) => s.project);
   const b = building(project);
@@ -131,14 +161,15 @@ function Summary({ model }: { model: DerivedModel }) {
       <p className="mb-2 text-xs text-stone-500">{b.yearBuilt ? `Statytas ${b.yearBuilt} m. · ` : ''}{b.storeys.length} lygiai · katalogas {catalog.version}</p>
       {roof && <p className="text-sm">Stogas: {roof.areaM2.toFixed(1)} m², kraigas {(roof.ridgeZ / 1000).toFixed(2)} m</p>}
       <p className="mt-2 text-xs text-stone-500">Spustelėkite sieną, langą ar stogą plane arba 3D vaizde.</p>
+      <Storeys />
       <H>Kiekiai (neto)</H>
       <table className="w-full text-xs">
         <tbody>
           {model.quantities.map((q) => (
             <tr key={`${q.materialId}-${q.source}`} className="border-b border-stone-200">
-              <td className="py-0.5 pr-2">{materialLabel(q.materialId)}</td>
+              <td className="py-0.5 pr-2">{ROOF_LINES[q.materialId] ?? materialLabel(q.materialId)}</td>
               <td className="text-stone-500">{q.source}</td>
-              <td className="text-right tabular-nums">{q.net.toFixed(2)} {q.unit === 'm3' ? 'm³' : 'm²'}</td>
+              <td className="text-right tabular-nums">{q.net.toFixed(2)} {q.unit === 'm3' ? 'm³' : q.unit === 'm2' ? 'm²' : 'm'}</td>
             </tr>
           ))}
         </tbody>

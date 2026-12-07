@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react';
-import { Canvas, type ThreeEvent } from '@react-three/fiber';
-import { OrbitControls, Environment, ContactShadows } from '@react-three/drei';
+import { Canvas, useThree, type ThreeEvent } from '@react-three/fiber';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { OrbitControls, ContactShadows } from '@react-three/drei';
 import * as THREE from 'three';
 import type { DerivedBuilding, Mesh } from '@hc/geometry';
 import { useStore } from './store.ts';
@@ -11,6 +12,24 @@ function useDisposable<T extends { dispose(): void }>(make: () => T, deps: unkno
   const v = useMemo(make, deps);
   useEffect(() => () => v.dispose(), [v]);
   return v;
+}
+
+/**
+ * Image-based lighting generated locally (no HDR download): a remote environment map suspends the whole
+ * app while it loads and fails offline, which froze the plan editor.
+ */
+function LocalEnvironment({ intensity = 0.35 }: { intensity?: number }) {
+  const gl = useThree((s) => s.gl);
+  const scene = useThree((s) => s.scene);
+  useEffect(() => {
+    const pmrem = new THREE.PMREMGenerator(gl);
+    const room = new RoomEnvironment();
+    const tex = pmrem.fromScene(room, 0.04).texture;
+    scene.environment = tex;
+    scene.environmentIntensity = intensity;
+    return () => { scene.environment = null; tex.dispose(); room.dispose(); pmrem.dispose(); };
+  }, [gl, scene, intensity]);
+  return null;
 }
 
 function BatchMesh({ batch }: { batch: Batch }) {
@@ -68,9 +87,10 @@ export function View3D({ derived }: { derived: DerivedBuilding }) {
       onCreated={({ gl }) => { (window as unknown as { __hcRenderer?: THREE.WebGLRenderer }).__hcRenderer = gl; }}>
       <color attach="background" args={['#e9eef2']} />
       <hemisphereLight args={['#ffffff', '#b8b0a0', 0.6]} />
+      <LocalEnvironment />
       <directionalLight position={[20, 30, 12]} intensity={2.2} castShadow shadow-mapSize={[2048, 2048]}
         shadow-camera-left={-20} shadow-camera-right={20} shadow-camera-top={20} shadow-camera-bottom={-20} />
-      <Environment preset="city" environmentIntensity={0.35} />
+
       {/* project space: millimetres, z up -> three: metres, y up */}
       <group rotation={[-Math.PI / 2, 0, 0]} scale={0.001} position={[-center.x / 1000, 0, center.y / 1000]}>
         {batches.map((b) => <BatchMesh key={b.key} batch={b} />)}

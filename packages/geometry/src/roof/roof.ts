@@ -42,8 +42,10 @@ export interface RoofResult {
   wallPlateZ: number;
   ridgeZ: number;
   heightAt: (x: number, y: number) => number | null;
-  /** Total sloped area of non-vertical faces, m² */
+  /** Total sloped area of non-vertical faces, m² (for a roof running into a higher one: the visible part) */
   areaM2: number;
+  /** Area hidden under a higher roof of the same building, m² (composite roofs only). */
+  buriedAreaM2?: number;
 }
 
 /** Translate a RoofSpec preset into per-edge profiles for a CCW footprint. */

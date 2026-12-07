@@ -2,9 +2,11 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
 import { compileCatalog, formatDiagnostic } from '@hc/catalog';
 
 const catalogRoot = fileURLToPath(new URL('../../packages/catalog', import.meta.url));
+const catalogVersion = (JSON.parse(readFileSync(`${catalogRoot}/package.json`, 'utf8')) as { version: string }).version;
 
 /** Compiles the YAML catalog at dev/build time into `virtual:catalog` (reloads when a YAML file changes). */
 function catalogPlugin(): Plugin {
@@ -15,7 +17,7 @@ function catalogPlugin(): Plugin {
     resolveId: (s) => (s === id ? resolved : undefined),
     load(s) {
       if (s !== resolved) return;
-      const { catalog, diagnostics } = compileCatalog(catalogRoot);
+      const { catalog, diagnostics } = compileCatalog(catalogRoot, { version: catalogVersion });
       for (const d of diagnostics) this.warn(formatDiagnostic(d));
       return `export default ${JSON.stringify(catalog)};`;
     },

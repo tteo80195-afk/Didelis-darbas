@@ -170,3 +170,32 @@ export function moveOpening(b: Building, openingId: string, at: Pt): void {
 export function deleteElement(b: Building, id: string): void {
   b.elements = b.elements.filter((e) => e.id !== id && e.host !== id);
 }
+
+/**
+ * Change a storey height: storeys above move up or down by the difference, walls of the storey that were as
+ * high as the storey keep filling it, and walls/slabs above keep their relation to their own storey.
+ */
+export function setStoreyHeight(b: Building, storeyId: string, height: number): void {
+  const s = b.storeys.find((x) => x.id === storeyId);
+  if (!s || height <= 0) return;
+  const delta = height - s.height;
+  if (delta === 0) return;
+  for (const o of b.storeys) if (o.elevation > s.elevation) o.elevation += delta;
+  for (const w of wallsOf(b, storeyId)) if (w.geometry.height === s.height) w.geometry.height = height;
+  s.height = height;
+  // an explicit eave level moves only with volumes that sit entirely above the changed storey
+  for (const v of b.volumes) {
+    if (v.roof.eaveElevation === undefined) continue;
+    const lowest = Math.min(...v.storeyIds.map((id) => b.storeys.find((x) => x.id === id)?.elevation ?? Infinity));
+    if (lowest > s.elevation) v.roof.eaveElevation += delta;
+  }
+}
+
+/** Knee wall of an attic storey: its eave walls (as high as the old knee wall) follow. */
+export function setKneeWall(b: Building, storeyId: string, kneeWall: number): void {
+  const s = b.storeys.find((x) => x.id === storeyId);
+  if (!s || kneeWall < 0) return;
+  const old = s.kneeWall ?? 0;
+  for (const w of wallsOf(b, storeyId)) if (w.geometry.height === old) w.geometry.height = kneeWall;
+  s.kneeWall = kneeWall;
+}

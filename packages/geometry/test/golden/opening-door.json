@@ -2,5 +2,11 @@
  "frame-left:12.054dm3",
  "frame-right:12.054dm3",
  "frame-head:4.936dm3",
- "leaf:104.748dm3"
+ "leaf:104.748dm3",
+ "reveal-ext-left:3.36dm3",
+ "reveal-ext-right:3.36dm3",
+ "reveal-ext-head:1.568dm3",
+ "reveal-int-left:4.893dm3",
+ "reveal-int-right:4.893dm3",
+ "reveal-int-head:2.283dm3"
 ]

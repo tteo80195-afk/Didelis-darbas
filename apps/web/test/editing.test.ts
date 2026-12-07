@@ -100,3 +100,29 @@ describe('variants', async () => {
     expect(validateProject(p).ok).toBe(true);
   });
 });
+
+describe('storeys', async () => {
+  const { setStoreyHeight, setKneeWall } = await import('../src/editing.ts');
+  it('raising the ground floor lifts the attic and stretches its walls', () => {
+    const b = fresh('LT-08');
+    const attic = b.storeys.find((s) => s.id === 'S1')!;
+    const before = attic.elevation;
+    setStoreyHeight(b, 'S0', 3000);
+    expect(attic.elevation).toBe(before + 200);
+    expect(wall(b, 'W01').height).toBe(3000);
+    expect(b.storeys.find((s) => s.id === 'SB')!.elevation).toBe(-1700); // below stays
+  });
+  it('knee wall drives the attic eave walls but not the gables', () => {
+    const b = fresh('LT-08');
+    setKneeWall(b, 'S1', 1400);
+    expect(wall(b, 'W11').height).toBe(1400);
+    expect(wall(b, 'W12').height).toBe('roof');
+  });
+  it('LT-07 porch eave stays put when the storey it stands on gets taller', () => {
+    const b = fresh('LT-07');
+    const porch = b.volumes.find((v) => v.id === 'porch')!;
+    const e = porch.roof.eaveElevation!;
+    setStoreyHeight(b, 'S0', 3000);
+    expect(porch.roof.eaveElevation).toBe(e);
+  });
+});

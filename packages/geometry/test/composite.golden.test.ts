@@ -142,3 +142,40 @@ describe('mitred roof slabs', () => {
     expect(zMax - roof.ridgeZ).toBeCloseTo(250 / Math.cos(Math.PI / 6), 2);
   });
 });
+
+describe('valleys and buried area of composite roofs', () => {
+  it('cross gable: two valleys meet the main roof, buried part is not counted', () => {
+    const res = generateVolumeRoofs([
+      { id: 'main', footprint: rect(0, 0, 12000, 8000), spec: spec({ pitchDeg: 45 }), wallPlateZ: 3000 },
+      { id: 'wing', footprint: rect(3000, -5000, 8000, 0), spec: spec({ pitchDeg: 45, ridgeEdge: 1 }), wallPlateZ: 3000 },
+    ]);
+    const wing = res[1] as Extract<(typeof res)[number], { roof: RoofResult }>;
+    const valleys = wing.roof.lines.filter((l) => l.kind === 'valley');
+    expect(valleys).toHaveLength(2);
+    // equal 45° pitches: each valley runs at 45° in plan from the wing eave (z 2600) to the wing ridge (z 5500)
+    for (const v of valleys) {
+      const [lo, hi] = v.a.z < v.b.z ? [v.a, v.b] : [v.b, v.a];
+      expect(hi.z).toBeCloseTo(5500, 0);
+      expect(lo.z).toBeLessThanOrEqual(3000 + 1);
+      expect(Math.abs(hi.x - lo.x)).toBeCloseTo(Math.abs(hi.y - lo.y), 0);
+      expect(hi.y).toBeCloseTo(2500, 0);
+    }
+    expect(wing.roof.buriedAreaM2!).toBeGreaterThan(0);
+    // the buried verge at the far end of the extension is gone
+    expect(wing.roof.lines.filter((l) => l.kind === 'verge').every((l) => Math.max(l.a.y, l.b.y) <= 2500 + 1)).toBe(true);
+    golden('composite-cross-gable-valleys', {
+      valleys: valleys.map((v) => r3(v.lengthMm, 0)).sort((x, y) => x - y),
+      areaM2: r3(wing.roof.areaM2, 3), buriedAreaM2: r3(wing.roof.buriedAreaM2!, 3),
+    });
+  });
+
+  it('annex under the main verge overhang: nothing is buried, no valley', () => {
+    const res = generateVolumeRoofs([
+      { id: 'main', footprint: rect(0, 0, 10000, 8000), spec: spec({}), wallPlateZ: 5500 },
+      { id: 'garage', footprint: rect(10000, 0, 14000, 6000), spec: spec({ pitchDeg: 25, ridgeEdge: 1 }), wallPlateZ: 2600 },
+    ]);
+    const g = res[1] as Extract<(typeof res)[number], { roof: RoofResult }>;
+    expect(g.roof.buriedAreaM2 ?? 0).toBeCloseTo(0, 6);
+    expect(g.roof.lines.some((l) => l.kind === 'valley')).toBe(false);
+  });
+});

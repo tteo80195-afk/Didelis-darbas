@@ -27,6 +27,11 @@ export interface OpeningFill {
   sillInside: boolean;
 }
 
+/** Thickness of the reveal lining (render / board returned into the opening), mm. */
+export const REVEAL_LINING = 10;
+const LINED_OUTSIDE = new Set(['finish-ext', 'cladding']);
+const LINED_INSIDE = new Set(['finish-int', 'board']);
+
 export function openingParts(f: WallFrame, o: OpeningFill): Part[] {
   const U: P3 = { x: f.u.x, y: f.u.y, z: 0 };
   const N: P3 = { x: f.n.x, y: f.n.y, z: 0 };
@@ -78,5 +83,18 @@ export function openingParts(f: WallFrame, o: OpeningFill): Part[] {
   if (o.sillInside && !door && innerDepth > 1) {
     parts.push({ name: 'sill-inside', mesh: box(o.u0 - 20, d + fd - 10, o.z0 - 20, W + 40, innerDepth + 10 + 20, 20), material: { kind: 'color', code: 'RAL9016' } });
   }
+  // Reveal linings: the facade finish returns into the opening up to the frame, the interior finish behind
+  // it, so the insulation and the raw structure never show in a reveal (plan 7.3, 9.1 "angokraščiai").
+  const t = REVEAL_LINING;
+  const first = f.layers[0], last = f.layers[f.layers.length - 1];
+  const lining = (side: 'ext' | 'int', from: number, depth: number, material: PartMaterial, withBottom: boolean) => {
+    if (depth <= 1 || W <= 2 * t || H <= 2 * t) return;
+    parts.push({ name: `reveal-${side}-left`, mesh: box(o.u0, from, o.z0, t, depth, H), material });
+    parts.push({ name: `reveal-${side}-right`, mesh: box(o.u1 - t, from, o.z0, t, depth, H), material });
+    parts.push({ name: `reveal-${side}-head`, mesh: box(o.u0 + t, from, o.z1 - t, W - 2 * t, depth, t), material });
+    if (withBottom) parts.push({ name: `reveal-${side}-bottom`, mesh: box(o.u0 + t, from, o.z0, W - 2 * t, depth, t), material });
+  };
+  if (first && LINED_OUTSIDE.has(first.role)) lining('ext', 0, d, { kind: 'catalog', id: first.materialId }, !door && !o.sillOutside);
+  if (last && LINED_INSIDE.has(last.role)) lining('int', d + fd, innerDepth, { kind: 'catalog', id: last.materialId }, !door && !o.sillInside);
   return parts;
 }

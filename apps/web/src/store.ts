@@ -137,3 +137,6 @@ useStore.subscribe((s, prev) => {
   clearTimeout(timer);
   timer = setTimeout(() => localStorage.setItem(STORAGE_KEY, JSON.stringify(s.project)), 300);
 });
+
+// test / debugging hook (E2E tests read the store state)
+if (typeof window !== 'undefined') (window as unknown as { __hcStore?: typeof useStore }).__hcStore = useStore;
