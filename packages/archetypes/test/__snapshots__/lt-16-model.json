@@ -86,7 +86,7 @@
     {
       "id": "D0-1",
       "host": "W01",
-      "parts": 10,
+      "parts": 11,
       "u": [
         6950,
         8050
@@ -138,7 +138,7 @@
     {
       "id": "D0-2",
       "host": "W03",
-      "parts": 10,
+      "parts": 11,
       "u": [
         9750,
         12750
@@ -251,6 +251,19 @@
           4
         ]
       ]
+    },
+    {
+      "kind": "facade-joint",
+      "owner": {
+        "kind": "element",
+        "id": "W01"
+      },
+      "parts": [
+        [
+          "joint-shadow-gap",
+          1
+        ]
+      ]
     }
   ],
   "facade": [
@@ -285,6 +298,12 @@
       "unit": "m",
       "net": 32.84,
       "source": "roof"
+    },
+    {
+      "materialId": "accessory.joint-shadow-gap",
+      "unit": "m",
+      "net": 7.7,
+      "source": "facade"
     },
     {
       "materialId": "material.block.aac",

@@ -115,6 +115,8 @@ export function buildLT08(input: Partial<LT08Params> = {}): ProjectInput {
   window('O0-5', 'W03', Math.round(W * 0.3), 1500, 1450, 850, 2);
   window('O0-6', 'W03', Math.round(W * 0.75), 600, 900, 1350);
   window('O0-7', 'W04', Math.round(D * 0.5), 1200, 1450, 850);
+  // Soviet double-sash windows with a fixed fanlight above
+  for (const e of elements) if (['O0-1', 'O0-2', 'O0-5'].includes(e.id)) e.components.layout = { classRef: 'window.layout@1', props: { type: 'transom', transomHeight: 380 } } as never;
   // attic gable windows
   window('O1-1', 'W12', Math.round(D * 0.5), 1200, 1200, 900, 2);
   window('O1-2', 'W14', Math.round(D * 0.5), 1200, 1200, 900, 2);

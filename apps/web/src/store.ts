@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { validateProject, type Building, type Element, type Project, type Volume } from '@hc/schema';
 import { ARCHETYPES } from '@hc/archetypes';
 
-export type Tool = 'select' | 'wall' | 'window' | 'door' | 'chimney';
+export type Tool = 'select' | 'wall' | 'window' | 'door' | 'chimney' | 'skylight';
 
 export type Selection = { kind: 'element'; id: string } | { kind: 'roof'; volumeId: string } | null;
 

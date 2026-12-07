@@ -535,6 +535,13 @@
                   "props": {
                     "panes": 2
                   }
+                },
+                "layout": {
+                  "classRef": "window.layout@1",
+                  "props": {
+                    "type": "transom",
+                    "transomHeight": 380
+                  }
                 }
               }
             },
@@ -587,6 +594,13 @@
                   "classRef": "window.glazing@1",
                   "props": {
                     "panes": 2
+                  }
+                },
+                "layout": {
+                  "classRef": "window.layout@1",
+                  "props": {
+                    "type": "transom",
+                    "transomHeight": 380
                   }
                 }
               }
@@ -678,6 +692,13 @@
                   "classRef": "window.glazing@1",
                   "props": {
                     "panes": 2
+                  }
+                },
+                "layout": {
+                  "classRef": "window.layout@1",
+                  "props": {
+                    "type": "transom",
+                    "transomHeight": 380
                   }
                 }
               }

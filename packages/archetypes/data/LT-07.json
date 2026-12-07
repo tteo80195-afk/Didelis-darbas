@@ -414,6 +414,13 @@
                     "type": "board-ledged",
                     "color": "RAL6005"
                   }
+                },
+                "layout": {
+                  "classRef": "window.layout@1",
+                  "props": {
+                    "type": "transom",
+                    "transomHeight": 350
+                  }
                 }
               }
             },
@@ -484,6 +491,13 @@
                     "type": "board-ledged",
                     "color": "RAL6005"
                   }
+                },
+                "layout": {
+                  "classRef": "window.layout@1",
+                  "props": {
+                    "type": "transom",
+                    "transomHeight": 350
+                  }
                 }
               }
             },
@@ -523,6 +537,13 @@
                     "color": "RAL9010",
                     "width": 110
                   }
+                },
+                "layout": {
+                  "classRef": "window.layout@1",
+                  "props": {
+                    "type": "transom",
+                    "transomHeight": 350
+                  }
                 }
               }
             },
@@ -561,6 +582,13 @@
                     "type": "window-surround.wood-flat",
                     "color": "RAL9010",
                     "width": 110
+                  }
+                },
+                "layout": {
+                  "classRef": "window.layout@1",
+                  "props": {
+                    "type": "transom",
+                    "transomHeight": 350
                   }
                 }
               }
@@ -638,6 +666,13 @@
                     "type": "window-surround.wood-flat",
                     "color": "RAL9010",
                     "width": 110
+                  }
+                },
+                "layout": {
+                  "classRef": "window.layout@1",
+                  "props": {
+                    "type": "transom",
+                    "transomHeight": 350
                   }
                 }
               }

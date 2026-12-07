@@ -668,6 +668,54 @@
               }
             },
             {
+              "id": "RW-1",
+              "kind": "skylight",
+              "classRef": "window@1",
+              "geometry": {
+                "type": "generic",
+                "params": {
+                  "x": 3200,
+                  "y": 5040,
+                  "width": 780,
+                  "length": 1180
+                }
+              },
+              "components": {
+                "frame": {
+                  "classRef": "window.frame@4",
+                  "props": {
+                    "material": "wood",
+                    "colorOutside": "RAL7016",
+                    "colorInside": "RAL9016"
+                  }
+                }
+              }
+            },
+            {
+              "id": "RW-2",
+              "kind": "skylight",
+              "classRef": "window@1",
+              "geometry": {
+                "type": "generic",
+                "params": {
+                  "x": 6080,
+                  "y": 5040,
+                  "width": 780,
+                  "length": 1180
+                }
+              },
+              "components": {
+                "frame": {
+                  "classRef": "window.frame@4",
+                  "props": {
+                    "material": "wood",
+                    "colorOutside": "RAL7016",
+                    "colorInside": "RAL9016"
+                  }
+                }
+              }
+            },
+            {
               "id": "SL-0",
               "kind": "slab",
               "classRef": "slab@1",

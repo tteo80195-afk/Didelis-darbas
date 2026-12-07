@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as
 import type { DerivedBuilding } from '@hc/geometry';
 import { building, useStore, type Tool } from './store.ts';
 import { assembliesFor, label, materialColor } from './catalog.ts';
-import { addChimney, addOpening, addWall, applyNodeGrab, deleteElement, grabNode, moveOpening, snapPoint, translateWall, type NodeGrab, type Pt, type Snap } from './editing.ts';
+import { addChimney, addSkylight, addOpening, addWall, applyNodeGrab, deleteElement, grabNode, moveOpening, snapPoint, translateWall, type NodeGrab, type Pt, type Snap } from './editing.ts';
 import type { Project } from '@hc/schema';
 import { Select } from './Fields.tsx';
 
@@ -21,6 +21,7 @@ const TOOLS: { id: Tool; label: string; key: string }[] = [
   { id: 'window', label: 'Langas', key: 'L' },
   { id: 'door', label: 'Durys', key: 'D' },
   { id: 'chimney', label: 'Kaminas', key: 'K' },
+  { id: 'skylight', label: 'Stoglangis', key: 'T' },
 ];
 
 function fitBox(all: Pt[]): Box {
@@ -108,9 +109,9 @@ export function Plan2D({ derived }: { derived: DerivedBuilding }) {
     }
     if (e.button !== 0) return;
     const p = toPlan(e);
-    if (tool === 'chimney') {
+    if (tool === 'chimney' || tool === 'skylight') {
       let id: string | undefined;
-      edit((bb) => { id = addChimney(bb, p); });
+      edit((bb) => { id = tool === 'chimney' ? addChimney(bb, p) : addSkylight(bb, p); });
       if (id) { select({ kind: 'element', id }); setTool('select'); }
       return;
     }
@@ -249,6 +250,14 @@ export function Plan2D({ derived }: { derived: DerivedBuilding }) {
                 className="cursor-pointer" onPointerDown={(ev) => { if (tool !== 'select') return; ev.stopPropagation(); select({ kind: 'element', id: e.id }); }} />
             );
           })}
+          {b.elements.filter((e) => e.kind === 'skylight' && e.geometry.type === 'generic').map((e) => {
+            const g = (e.geometry as { params: Record<string, number> }).params;
+            const w = g.width ?? 780, l = (g.length ?? 1180) * 0.75; // plan length shrinks with the slope (approx.)
+            return (
+              <rect key={e.id} x={g.x! - w / 2} y={g.y! - l / 2} width={w} height={l} fill={selId === e.id ? '#fbbf24' : '#93c5fd'} stroke="#1e3a8a" strokeWidth={px}
+                className="cursor-pointer" onPointerDown={(ev) => { if (tool !== 'select') return; ev.stopPropagation(); select({ kind: 'element', id: e.id }); }} />
+            );
+          })}
           {sel && tool === 'select' && [sel.start, sel.end].map((p, i) => (
             <circle key={i} cx={p.x} cy={p.y} r={6 * px} fill="#fff" stroke="#d97706" strokeWidth={2 * px} className="cursor-move"
               onPointerDown={(e) => startNodeDrag(e, p)} data-testid={`handle-${i}`} />
@@ -273,6 +282,7 @@ export function Plan2D({ derived }: { derived: DerivedBuilding }) {
         {tool === 'wall' && (wallStart ? 'Spustelėkite kitą tašką; Esc arba dešinys pelės mygtukas – baigti.' : 'Spustelėkite sienos pradžią (pritraukiama prie galų ir ašių).')}
         {(tool === 'window' || tool === 'door') && `Spustelėkite sieną, kurioje įdėti ${tool === 'window' ? 'langą' : 'duris'}.`}
         {tool === 'chimney' && 'Spustelėkite plane vietą, kur kaminas eina pro stogą.'}
+        {tool === 'skylight' && 'Spustelėkite stogo šlaite (plane) stoglangio centrą.'}
       </div>
     </div>
   );

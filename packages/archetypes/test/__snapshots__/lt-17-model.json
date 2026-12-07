@@ -66,7 +66,7 @@
     {
       "id": "D0-1",
       "host": "W01",
-      "parts": 10,
+      "parts": 11,
       "u": [
         9420,
         10420
@@ -118,7 +118,7 @@
     {
       "id": "D0-2",
       "host": "W03",
-      "parts": 10,
+      "parts": 11,
       "u": [
         3600,
         6000
@@ -201,7 +201,7 @@
       "eaveZ": 3600,
       "wallPlateZ": 3600,
       "ridgeZ": 7271.5,
-      "areaM2": 169.715,
+      "areaM2": 167.874,
       "faces": 4,
       "lines": [
         "eave",
@@ -218,7 +218,74 @@
     }
   ],
   "boxes": [],
-  "extras": [],
+  "extras": [
+    {
+      "kind": "skylight",
+      "owner": {
+        "kind": "element",
+        "id": "RW-1"
+      },
+      "parts": [
+        [
+          "flashing",
+          1
+        ],
+        [
+          "frame-bottom",
+          1
+        ],
+        [
+          "frame-left",
+          1
+        ],
+        [
+          "frame-right",
+          1
+        ],
+        [
+          "frame-top",
+          1
+        ],
+        [
+          "glass",
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "skylight",
+      "owner": {
+        "kind": "element",
+        "id": "RW-2"
+      },
+      "parts": [
+        [
+          "flashing",
+          1
+        ],
+        [
+          "frame-bottom",
+          1
+        ],
+        [
+          "frame-left",
+          1
+        ],
+        [
+          "frame-right",
+          1
+        ],
+        [
+          "frame-top",
+          1
+        ],
+        [
+          "glass",
+          1
+        ]
+      ]
+    }
+  ],
   "facade": [
     {
       "zone": "cladding",
@@ -226,6 +293,12 @@
     }
   ],
   "quantities": [
+    {
+      "materialId": "accessory.roof-window",
+      "unit": "pcs",
+      "net": 2,
+      "source": "roof"
+    },
     {
       "materialId": "material.air.ventilated-cavity",
       "unit": "m3",
@@ -277,7 +350,7 @@
     {
       "materialId": "material.roof.standing-seam-anthracite",
       "unit": "m2",
-      "net": 169.715,
+      "net": 167.874,
       "source": "roof"
     },
     {

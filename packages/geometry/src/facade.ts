@@ -8,7 +8,7 @@ import polygonClipping, { type MultiPolygon, type Polygon as PcPolygon } from 'p
 import earcut from 'earcut';
 import type { Zone, ZoneFinish } from '@hc/schema';
 import { add, mul, pointInPolygon, type P2 } from './math.ts';
-import type { Mesh } from './mesh.ts';
+import { boxMesh, type Mesh } from './mesh.ts';
 import type { WallFrame, LayerPiece } from './wall/layout.ts';
 import type { TopProfile } from './wall/mesh.ts';
 
@@ -157,14 +157,79 @@ function skinMesh(f: WallFrame, mp: MultiPolygon, offset: number): Mesh & { uvs:
   return { positions, indices, uvs };
 }
 
+/** A visible joint where a zone meets another zone (plan 9.1 "sandūrų tipai"). */
+export interface FacadeJoint { wallId: string; zoneId: string; type: string; mesh: Mesh; color: string; lengthMm: number }
+
+const JOINTS: Record<string, { width: number; projection: number; color?: string }> = {
+  'metal-l': { width: 40, projection: 15 },
+  'metal-z': { width: 30, projection: 25 },
+  'board-strip': { width: 100, projection: 25 },
+  'shadow-gap': { width: 15, projection: 1, color: '#1d1d1b' },
+};
+
+function inRing(p: [number, number], ring: readonly [number, number][]): boolean {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i]!, [xj, yj] = ring[j]!;
+    if ((yi > p[1]) !== (yj > p[1]) && p[0] < ((xj - xi) * (p[1] - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+function distToRing(p: [number, number], ring: readonly [number, number][]): number {
+  let d = Infinity;
+  for (let i = 0; i + 1 < ring.length; i++) {
+    const [ax, ay] = ring[i]!, [bx, by] = ring[i + 1]!;
+    const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
+    const t = l2 ? Math.max(0, Math.min(1, ((p[0] - ax) * dx + (p[1] - ay) * dy) / l2)) : 0;
+    d = Math.min(d, Math.hypot(p[0] - ax - dx * t, p[1] - ay - dy * t));
+  }
+  return d;
+}
+/** Strictly inside the facade (not on its outline, the ground cut or an opening edge). */
+function interior(p: [number, number], mp: MultiPolygon): boolean {
+  for (const poly of mp) {
+    if (!inRing(p, poly[0]!) || poly.slice(1).some((h) => inRing(p, h))) continue;
+    return poly.every((r) => distToRing(p, r) > 1);
+  }
+  return false;
+}
+
+/** Joint strips along the edges of zone pieces that run through the facade (between two zones). */
+export function facadeJoints(f: WallFrame, outline: MultiPolygon, piece: MultiPolygon, type: string, color: string, relief = 0): { mesh: Mesh; lengthMm: number } | undefined {
+  const spec = JOINTS[type];
+  if (!spec) return undefined;
+  const positions: number[] = [], indices: number[] = [];
+  let length = 0;
+  const out = { x: -f.n.x, y: -f.n.y, z: 0 }; // towards the exterior
+  for (const poly of piece) for (const ring of poly) for (let i = 0; i + 1 < ring.length; i++) {
+    const a = ring[i]!, b = ring[i + 1]!;
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (L < 20 || !interior([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], outline)) continue;
+    length += L;
+    // edge direction in 3D and the in-plane perpendicular
+    const du = (b[0] - a[0]) / L, dz = (b[1] - a[1]) / L;
+    const dir = { x: f.u.x * du, y: f.u.y * du, z: dz };
+    const perp = { x: -f.u.x * dz, y: -f.u.y * dz, z: du };
+    const o = f.extFace - SKIN - relief;
+    const p0 = add(add(f.origin, mul(f.u, a[0])), mul(f.n, o));
+    const origin = { x: p0.x - perp.x * spec.width / 2, y: p0.y - perp.y * spec.width / 2, z: a[1] - perp.z * spec.width / 2 };
+    const m = boxMesh(origin, dir, perp, out, L, spec.width, spec.projection);
+    const base = positions.length / 3;
+    positions.push(...m.positions);
+    for (const k of m.indices) indices.push(k + base);
+  }
+  return length ? { mesh: { positions, indices }, lengthMm: length } : undefined;
+}
+
 /** Split the facade of every exterior wall into zone pieces. */
-export function deriveFacade(walls: readonly FacadeWallIn[], zones: readonly Zone[], ctx: FacadeContext): FacadePiece[] {
+export function deriveFacade(walls: readonly FacadeWallIn[], zones: readonly Zone[], ctx: FacadeContext, joints: FacadeJoint[] = []): FacadePiece[] {
   const out: FacadePiece[] = [];
   const lowest = Math.min(...ctx.storeys.map((s) => s.elevation));
   const lowestIds = new Set(ctx.storeys.filter((s) => s.elevation === lowest).map((s) => s.id));
   for (const w of walls) {
     if (!isExteriorWall(w.frame, ctx.volumes)) continue;
-    let remaining = facadeOutline(w, ctx.terrainZ, lowestIds.has(w.storeyId));
+    const outline = facadeOutline(w, ctx.terrainZ, lowestIds.has(w.storeyId));
+    let remaining = outline;
     if (!remaining.length) continue;
     const all = [...(w.zones ?? []), ...zones].sort((a, b) => b.priority - a.priority);
     for (const z of all) {
@@ -176,6 +241,11 @@ export function deriveFacade(walls: readonly FacadeWallIn[], zones: readonly Zon
       const area = mpArea(piece);
       if (area < 1) continue;
       out.push({ wallId: w.wallId, storeyId: w.storeyId, zoneId: z.id, finish: z.finish, polygons: piece, areaM2: area / 1e6, mesh: skinMesh(w.frame, piece, SKIN + (z.relief ?? 0)) });
+      if (z.joint && z.joint !== 'butt') {
+        const color = JOINTS[z.joint]?.color ?? (typeof z.finish.props.jointColor === 'string' ? z.finish.props.jointColor : 'RAL7016');
+        const j = facadeJoints(w.frame, outline, piece, z.joint, color, z.relief ?? 0);
+        if (j) joints.push({ wallId: w.wallId, zoneId: z.id, type: z.joint, color, ...j });
+      }
     }
     const rest = mpArea(remaining);
     if (rest >= 1) out.push({ wallId: w.wallId, storeyId: w.storeyId, zoneId: null, finish: null, polygons: remaining, areaM2: rest / 1e6, mesh: { positions: [], indices: [], uvs: [] } });

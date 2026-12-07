@@ -1,7 +1,7 @@
 import type { DerivedModel } from '@hc/geometry';
 import type { Element, RoofSpec } from '@hc/schema';
 import { building, findElement, findVolume, useStore } from './store.ts';
-import { addZone, deleteElement, setKneeWall, setStoreyHeight } from './editing.ts';
+import { addZone, deleteElement, setKneeWall, setParam, setStoreyHeight } from './editing.ts';
 import { assembliesFor, catalog, label, materialLabel, refId, resolver } from './catalog.ts';
 import { ClassProps, ComponentToggle, NumberField, Row, Select } from './Fields.tsx';
 import { FacadePanel } from './FacadePanel.tsx';
@@ -16,6 +16,8 @@ const ROOF_SHAPES: { id: RoofSpec['shape']; label: string }[] = [
 const ROOF_LINES: Record<string, string> = {
   'roof-line.eave': 'Karnizas', 'roof-line.ridge': 'Kraigas', 'roof-line.hip': 'Briauna (kampinis kraigas)', 'roof-line.valley': 'Slėnis',
   'roof-line.verge': 'Vėjalentė', 'roof-line.break': 'Šlaito lūžis', 'roof-line.gable-base': 'Frontono pagrindas',
+  'accessory.gutter': 'Latakai', 'accessory.downpipe': 'Lietvamzdžiai', 'accessory.fascia': 'Vėjalentės (karnizo lentos)',
+  'accessory.railing': 'Turėklai', 'accessory.roof-window': 'Stoglangiai',
 };
 
 function H({ children }: { children: string }) {
@@ -82,7 +84,7 @@ function OpeningPanel({ el }: { el: Element }) {
     const c = e.components[name];
     if (c) c.props = { ...c.props, [k]: v as never };
   });
-  const isDoor = el.kind === 'door';
+  const isDoor = el.kind === 'door' || el.kind === 'garage-door';
   return (
     <div>
       <H>{`${isDoor ? 'Durys' : 'Langas'} ${el.id}`}</H>
@@ -101,6 +103,20 @@ function OpeningPanel({ el }: { el: Element }) {
           <H>Stiklo paketas</H>
           <ClassProps classRef={el.components.glazing.classRef} values={el.components.glazing.props} onChange={comp('glazing')} />
         </>
+      )}
+      {!isDoor && (
+        <>
+          <H>Lango komponentai</H>
+          {([['layout', 'window.layout@1', 'Išdėstymas (orlaidė viršuje)', { type: 'transom', transomHeight: 400 }], ['grilles', 'window.grilles@1', 'Grotelės (skaidymas)', { type: 'applied', pattern: 'cross' }], ['shading', 'window.shading@1', 'Žaliuzės / ritininės užuolaidos', { type: 'roller.top-box' }], ['hardware', 'window.hardware@1', 'Rankenos', { handleColor: 'white' }]] as const).map(([key, cref, title, init]) => (
+            <ComponentToggle key={key} title={title} classRef={cref} value={el.components[key] as never}
+              onChange={(v) => set((e) => { if (v) e.components[key] = { ...v, props: { ...init, ...v.props } } as never; else delete e.components[key]; })} />
+          ))}
+        </>
+      )}
+      {isDoor && (
+        <Row title="Tipas">
+          <Select value={el.kind} options={[{ id: 'door', label: 'Durys' }, { id: 'garage-door', label: 'Garažo vartai (sekciniai)' }]} onChange={(v) => set((e) => { e.kind = v as Element['kind']; })} />
+        </Row>
       )}
       <H>Fasade</H>
       <ComponentToggle title="Apvadai" classRef="facade.trim@1" value={el.components.trim as never}
@@ -168,7 +184,7 @@ function Storeys() {
   );
 }
 
-const KIND_TITLE: Record<string, string> = { chimney: 'Kaminas', terrace: 'Terasa', balcony: 'Balkonas', porch: 'Prieangis', canopy: 'Stogelis', slab: 'Perdanga' };
+const KIND_TITLE: Record<string, string> = { skylight: 'Stoglangis', chimney: 'Kaminas', terrace: 'Terasa', balcony: 'Balkonas', porch: 'Prieangis', canopy: 'Stogelis', slab: 'Perdanga' };
 
 /** Small elements (chimney, terrace, balcony…): their catalog components, a railing switch for platforms. */
 function ElementPanel({ el }: { el: Element }) {
@@ -178,6 +194,11 @@ function ElementPanel({ el }: { el: Element }) {
   return (
     <div>
       <H>{`${KIND_TITLE[el.kind] ?? el.kind} ${el.id}`}</H>
+      {el.geometry.type === 'generic' && el.kind === 'skylight' && (['width', 'length'] as const).map((k) => (
+        <Row key={k} title={k === 'width' ? 'Plotis' : 'Ilgis (šlaitu)'}>
+          <NumberField value={Number((el.geometry as { params: Record<string, number> }).params[k] ?? 0)} min={400} max={3000} unit="mm" onChange={(v) => edit((b) => setParam(b, el.id, k, v))} />
+        </Row>
+      ))}
       {Object.entries(el.components).filter(([k]) => k !== 'railing').map(([k, c]) => (
         <div key={k}><ClassProps classRef={c.classRef} values={c.props} onChange={(p, v) => set((e) => { const cc = e.components[k]; if (cc) cc.props = { ...cc.props, [p]: v as never }; })} /></div>
       ))}
@@ -211,7 +232,7 @@ function Summary({ model }: { model: DerivedModel }) {
             <tr key={`${q.materialId}-${q.source}`} className="border-b border-stone-200">
               <td className="py-0.5 pr-2">{ROOF_LINES[q.materialId] ?? materialLabel(q.materialId)}</td>
               <td className="text-stone-500">{q.source}</td>
-              <td className="text-right tabular-nums">{q.net.toFixed(2)} {q.unit === 'm3' ? 'm³' : q.unit === 'm2' ? 'm²' : 'm'}</td>
+              <td className="text-right tabular-nums">{q.net.toFixed(2)} {q.unit === 'm3' ? 'm³' : q.unit === 'm2' ? 'm²' : q.unit === 'pcs' ? 'vnt.' : 'm'}</td>
             </tr>
           ))}
         </tbody>

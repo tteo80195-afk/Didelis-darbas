@@ -66,6 +66,9 @@ export function buildLT17(input: Partial<LT17Params> = {}): ProjectInput {
   const head = Math.min(gableTop(D / 2 - 900) - 300, 3000);
   e.window('O1-1', 'W12', D / 2, 1800, head - 200, 200, { ...win, sections: 2 }, 'ig-3')
     .window('O1-2', 'W14', D / 2, 1000, Math.min(1400, head - 700), 700, win, 'ig-3')
+    // roof windows on the back slope of the attic
+    .skylight('RW-1', Math.round(W * 0.2), Math.round(D * 0.72))
+    .skylight('RW-2', Math.round(W * 0.38), Math.round(D * 0.72))
     .slab('SL-0', 'S0', axis, 'assembly.slab.ground-underfloor-heating@1')
     .slab('SL-1', 'S1', axis, 'assembly.slab.timber-joists-modern@1');
 

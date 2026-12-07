@@ -45,9 +45,9 @@ Reikia Node 22+ ir pnpm 10.
 
 | Punktas | Būsena |
 | --- | --- |
-| Fasado zonavimas (9.1): visas, siena, tūris, aukšto ir aukščio juostos, frontonas, aplink angas, daugiakampis; prioritetai; cokolis iki žemės | ✔ geometrija, kiekiai, redaktorius |
+| Fasado zonavimas (9.1): visas, siena, tūris, aukšto ir aukščio juostos, frontonas, aplink angas, daugiakampis; prioritetai; cokolis iki žemės; sandūros (L/Z profilis, lentjuostė, šešėlinė siūlė) | ✔ geometrija, kiekiai, redaktorius |
 | Procedūrinės medžiagos su raštais (plytų rišimai, lentos, siūlės, spalvų sklaida) | ✔ 3D vaizde |
 | Apvadai (lentos, tinko, plytų, akmens, drožinėti), langinės; vėjalentės, pakalimai | ✔ (ornamentai – vėliau) |
-| Langai pilnai (9 komponentai), lauko durys, garažo vartai | — |
-| Balkonai, terasos, verandos, prieangiai, turėklai; stoglangiai, kaminai, lietvamzdžiai | ✔ turėklai, kaminai, latakai ir lietvamzdžiai; stoglangiai – vėliau |
+| Langai pilnai (9 komponentai), lauko durys, garažo vartai | ✔ rėmas, stiklas, išdėstymas ir orlaidė, grotelės, žaliuzių dėžė, rankenos, palangės, apvadai, langinės; durų rankena; sekciniai vartai |
+| Balkonai, terasos, verandos, prieangiai, turėklai; stoglangiai, kaminai, lietvamzdžiai | ✔ turėklai, kaminai, latakai ir lietvamzdžiai, stoglangiai (anga stogo plokštėje); balkono konsolės – vėliau |
 | Būklės sluoksnis išorėje (14.2) | ✔ fasado zonoms (išblukęs, dėmėtas, nusidėvėjęs, pažeistas) |

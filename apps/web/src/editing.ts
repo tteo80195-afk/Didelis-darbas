@@ -285,3 +285,20 @@ export function addChimney(b: Building, at: Pt): string {
   } as Element);
   return id;
 }
+
+/** A roof window at a plan point (standard 78 x 118 cm); the roof face is found when the model is derived. */
+export function addSkylight(b: Building, at: Pt): string {
+  const id = nextId(b, 'RW-');
+  b.elements.push({
+    id, kind: 'skylight', classRef: 'window@1',
+    geometry: { type: 'generic', params: { x: roundTo(at.x), y: roundTo(at.y), width: 780, length: 1180 } },
+    components: { frame: { classRef: 'window.frame@4', props: { material: 'wood', colorOutside: 'RAL7016', colorInside: 'RAL9016' } } },
+  } as Element);
+  return id;
+}
+
+/** Edit a numeric geometry parameter of a generic element (position, size). */
+export function setParam(b: Building, id: string, key: string, value: number): void {
+  const e = b.elements.find((x) => x.id === id);
+  if (e && e.geometry.type === 'generic') e.geometry.params = { ...e.geometry.params, [key]: value };
+}

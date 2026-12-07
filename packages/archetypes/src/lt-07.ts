@@ -63,6 +63,7 @@ export function buildLT07(input: Partial<LT07Params> = {}): ProjectInput {
     // rural look: white board surrounds everywhere, green ledged shutters on the street windows
     .dress(['O0-1', 'O0-2', 'O0-3', 'O0-4', 'O0-5', 'O0-6'], { trim: { type: 'window-surround.wood-flat', color: 'RAL9010', width: 110 } })
     .dress(['O0-1', 'O0-2'], { shutters: { type: 'board-ledged', color: 'RAL6005' } })
+    .dress(['O0-1', 'O0-2', 'O0-3', 'O0-4', 'O0-6'], { transom: 350 })
     .chimney('CH-1', Math.round(W * 0.6), Math.round(D * 0.5));
 
   const volumes: object[] = [{

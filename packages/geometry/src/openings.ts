@@ -25,6 +25,36 @@ export interface OpeningFill {
   colorInside: string;
   sillOutside: boolean;
   sillInside: boolean;
+  /** Fixed fanlight above a transom bar, mm (window.layout transom). */
+  transomHeight?: number;
+  /** Glazing bars (window.grilles): pattern, bar width, colour. */
+  grille?: { pattern: string; bar: number; color: string };
+  /** External shading (window.shading): type and box colour. */
+  shading?: { type: string; color: string };
+  /** Handles (window.hardware / door leaf): colour; windows get handles only when set. */
+  handleColor?: string;
+}
+
+/** Columns x rows of lites per glass pane for the common grille patterns. */
+const GRILLES: Record<string, [number, number]> = {
+  cross: [2, 2], '6-lite': [2, 3], '8-lite': [2, 4], '9-lite': [3, 3], georgian: [3, 4], t: [1, 2], prairie: [3, 3],
+};
+
+/** Glazing bars across one glass pane (u0..u1, z0..z1). */
+function grilleBars(parts: Part[], box: (u: number, depth: number, z: number, su: number, sv: number, sw: number) => Mesh, o: OpeningFill, u0: number, u1: number, z0: number, z1: number, depth: number): void {
+  if (!o.grille || o.grille.pattern === 'none') return;
+  const [cols, rows] = GRILLES[o.grille.pattern] ?? [2, 2];
+  const b = o.grille.bar, W = u1 - u0, H = z1 - z0;
+  const mat: PartMaterial = { kind: 'color', code: o.grille.color };
+  if (o.grille.pattern === 'prairie') {
+    // bars near the edges only
+    const inset = Math.min(W, H) * 0.18;
+    for (const u of [u0 + inset, u1 - inset - b]) parts.push({ name: 'grille', mesh: box(u, depth - 4, z0, b, 32, H), material: mat });
+    for (const z of [z0 + inset, z1 - inset - b]) parts.push({ name: 'grille', mesh: box(u0, depth - 4, z, W, 32, b), material: mat });
+    return;
+  }
+  for (let c = 1; c < cols; c++) parts.push({ name: 'grille', mesh: box(u0 + (W * c) / cols - b / 2, depth - 4, z0, b, 32, H), material: mat });
+  for (let r = 1; r < rows; r++) parts.push({ name: 'grille', mesh: box(u0, depth - 4, z0 + (H * r) / rows - b / 2, W, 32, b), material: mat });
 }
 
 /** Thickness of the reveal lining (render / board returned into the opening), mm. */
@@ -54,10 +84,29 @@ export function openingParts(f: WallFrame, o: OpeningFill): Part[] {
   if (!door) parts.push({ name: 'frame-sill', mesh: box(o.u0 + fw, d, o.z0, W - 2 * fw, fd, fw), material: frame });
 
   const innerU0 = o.u0 + fw, innerU1 = o.u1 - fw;
-  const innerZ0 = door ? o.z0 : o.z0 + fw, innerZ1 = o.z1 - fw;
+  const innerZ0 = door ? o.z0 : o.z0 + fw;
+  let innerZ1 = o.z1 - fw;
+  // a fixed fanlight above a transom bar (window.layout transom)
+  const tH = o.transomHeight && !door && o.transomHeight < (innerZ1 - innerZ0) * 0.6 ? o.transomHeight : 0;
+  if (tH) {
+    const tz = innerZ1 - tH;
+    parts.push({ name: 'transom', mesh: box(innerU0, d, tz - 60, innerU1 - innerU0, fd, 60), material: frame });
+    parts.push({ name: 'glass-fanlight', mesh: box(innerU0, d + fd / 2 - 12, tz, innerU1 - innerU0, 24, innerZ1 - tz), material: { kind: 'glass' } });
+    grilleBars(parts, box, o, innerU0, innerU1, tz, innerZ1, d + fd / 2 - 12);
+    innerZ1 = tz - 60;
+  }
   if (door) {
     const leafT = o.kind === 'garage-door' ? 45 : 60;
-    parts.push({ name: 'leaf', mesh: box(innerU0, d + (fd - leafT) / 2, innerZ0, innerU1 - innerU0, leafT, innerZ1 - innerZ0), material: frame });
+    const leafD = d + (fd - leafT) / 2;
+    parts.push({ name: 'leaf', mesh: box(innerU0, leafD, innerZ0, innerU1 - innerU0, leafT, innerZ1 - innerZ0), material: frame });
+    if (o.kind === 'garage-door') {
+      // sectional door: a dark groove at every panel joint (~500 mm sections)
+      const n = Math.max(2, Math.round((innerZ1 - innerZ0) / 520));
+      for (let k = 1; k < n; k++) parts.push({ name: `section-joint-${k}`, mesh: box(innerU0, leafD - 3, innerZ0 + ((innerZ1 - innerZ0) * k) / n - 8, innerU1 - innerU0, 3, 16), material: { kind: 'color', code: 'RAL7021' } });
+    } else {
+      // lever handle on the outside, lock side
+      parts.push({ name: 'handle', mesh: box(innerU1 - 110, leafD - 45, o.z0 + 1000, 130, 45, 25), material: { kind: 'color', code: o.handleColor ?? 'RAL9006' } });
+    }
   } else {
     const n = Math.max(1, Math.round(o.sections));
     const mull = 80;
@@ -72,8 +121,16 @@ export function openingParts(f: WallFrame, o: OpeningFill): Part[] {
       parts.push({ name: `sash-${i}-t`, mesh: box(su + sw, d + 5, innerZ1 - sw, clear - 2 * sw, sashD, sw), material: frame });
       parts.push({ name: `sash-${i}-b`, mesh: box(su + sw, d + 5, innerZ0, clear - 2 * sw, sashD, sw), material: frame });
       parts.push({ name: `glass-${i}`, mesh: box(su + sw, d + fd / 2 - 12, innerZ0 + sw, clear - 2 * sw, 24, innerZ1 - innerZ0 - 2 * sw), material: { kind: 'glass' } });
+      grilleBars(parts, box, o, su + sw, su + clear - sw, innerZ0 + sw, innerZ1 - sw, d + fd / 2 - 12);
       if (i < n - 1) parts.push({ name: `mullion-${i}`, mesh: box(su + clear, d, innerZ0, mull, fd, innerZ1 - innerZ0), material: frame });
+      // handle on the inside face of every opening sash (the middle of its free side)
+      if (o.handleColor) parts.push({ name: `handle-${i}`, mesh: box(i % 2 ? su + sw / 2 - 12 : su + clear - sw / 2 - 12, d + fd, innerZ0 + (innerZ1 - innerZ0) / 2 - 60, 24, 35, 120), material: { kind: 'color', code: o.handleColor } });
     }
+  }
+  // roller-shutter box above the opening (window.shading)
+  if (o.shading && o.shading.type !== 'none' && o.shading.type !== 'roller.recessed' && o.shading.type !== 'shutter') {
+    const h = o.shading.type === 'raffstore' ? 150 : 200;
+    parts.push({ name: 'shading-box', mesh: box(o.u0 - 20, -170, o.z1, W + 40, 170 + Math.max(0, d), h), material: { kind: 'color', code: o.shading.color } });
   }
   const thickness = f.intFace - f.extFace;
   if (o.sillOutside && !door && d > 1) {

@@ -1,6 +1,5 @@
-import earcut from 'earcut';
 import { MeshBuilder, type Mesh } from '../mesh.ts';
-import type { P3 } from '../math.ts';
+import type { P2, P3 } from '../math.ts';
 import type { RoofFace, RoofResult } from './roof.ts';
 
 /** Upward unit normal of a planar face outline (Newell's method). */
@@ -20,32 +19,51 @@ export function faceNormal(pts: readonly P3[]): P3 {
  * `topOf` may move individual top vertices (mitred joints with neighbouring faces); by default every
  * vertex is offset along the face normal.
  */
-export function roofFaceMesh(face: RoofFace, thickness: number, topOf?: (p: P3, n: P3) => P3): Mesh {
+export function roofFaceMesh(face: RoofFace, thickness: number, topOf?: (p: P3, n: P3) => P3, holes: readonly (readonly P2[])[] = []): Mesh {
   const b = new MeshBuilder();
   const pts = face.outline;
   if (pts.length < 3 || face.vertical) return b.build();
   const n = faceNormal(pts);
+  // holes (skylights) are given in plan: lift them onto the face plane
+  const p0 = pts[0]!;
+  const zAt = (x: number, y: number) => p0.z - (n.x * (x - p0.x) + n.y * (y - p0.y)) / n.z;
+  const holes3 = holes.filter((h) => h.length >= 3).map((h) => h.map((q) => ({ x: q.x, y: q.y, z: zAt(q.x, q.y) })));
   // in-plane basis for triangulation
-  const e1 = norm3(sub3(pts[1]!, pts[0]!));
+  const e1 = norm3(sub3(pts[1]!, p0));
   const e2 = cross3(n, e1);
-  const uv = pts.map((p) => ({ x: dot3(sub3(p, pts[0]!), e1), y: dot3(sub3(p, pts[0]!), e2) }));
-  const flat = uv.flatMap((p) => [p.x, p.y]);
-  const tris = earcut(flat, [], 2);
-  const top = pts.map((p) => topOf?.(p, n) ?? { x: p.x + n.x * thickness, y: p.y + n.y * thickness, z: p.z + n.z * thickness });
+  const toUV = (p: P3) => ({ x: dot3(sub3(p, p0), e1), y: dot3(sub3(p, p0), e2) });
+  const all = [...pts, ...holes3.flat()];
+  const uv = all.map(toUV);
+  const plain = (p: P3) => ({ x: p.x + n.x * thickness, y: p.y + n.y * thickness, z: p.z + n.z * thickness });
+  const top = all.map((p, i) => (i < pts.length ? topOf?.(p, n) ?? plain(p) : plain(p)));
   const neg = { x: -n.x, y: -n.y, z: -n.z };
-  for (let i = 0; i < tris.length; i += 3) {
-    b.tri(top[tris[i]!]!, top[tris[i + 1]!]!, top[tris[i + 2]!]!, n);
-    b.tri(pts[tris[i]!]!, pts[tris[i + 1]!]!, pts[tris[i + 2]!]!, neg);
-  }
-  // outward side of each boundary edge from the polygon orientation (robust for non-convex faces)
-  let area2 = 0;
-  for (let i = 0; i < uv.length; i++) area2 += uv[i]!.x * uv[(i + 1) % uv.length]!.y - uv[(i + 1) % uv.length]!.x * uv[i]!.y;
-  for (let i = 0; i < pts.length; i++) {
-    const a = pts[i]!, c = pts[(i + 1) % pts.length]!;
-    const edge = sub3(c, a);
-    const side = area2 > 0 ? cross3(edge, n) : cross3(n, edge);
-    b.convex([a, c, top[(i + 1) % pts.length]!, top[i]!], side);
-  }
+  // MeshBuilder.polygon resolves the T-junctions earcut makes when holes line up (two roof windows side by side)
+  const rings = (src: P3[]) => {
+    const outer = pts.map((_, i) => ({ p: src[i]!, uv: uv[i]! }));
+    const hs: { p: P3; uv: { x: number; y: number } }[][] = [];
+    let k0 = pts.length;
+    for (const h of holes3) { hs.push(h.map((_, j) => ({ p: src[k0 + j]!, uv: uv[k0 + j]! }))); k0 += h.length; }
+    return { outer, hs };
+  };
+  const bot = rings(all), tp = rings(top);
+  b.polygon(tp.outer, tp.hs, n);
+  b.polygon(bot.outer, bot.hs, neg);
+  // outward side of each boundary edge from the ring orientation (robust for non-convex faces);
+  // for holes the solid lies outside the ring, so the side faces point into the hole
+  const ring = (start: number, count: number, isHole: boolean) => {
+    let area2 = 0;
+    for (let i = 0; i < count; i++) { const a = uv[start + i]!, c = uv[start + (i + 1) % count]!; area2 += a.x * c.y - c.x * a.y; }
+    const outerRule = (area2 > 0) !== isHole;
+    for (let i = 0; i < count; i++) {
+      const ia = start + i, ic = start + (i + 1) % count;
+      const edge = sub3(all[ic]!, all[ia]!);
+      const side = outerRule ? cross3(edge, n) : cross3(n, edge);
+      b.convex([all[ia]!, all[ic]!, top[ic]!, top[ia]!], side);
+    }
+  };
+  ring(0, pts.length, false);
+  let start = pts.length;
+  for (const h of holes3) { ring(start, h.length, true); start += h.length; }
   return b.build();
 }
 
@@ -58,7 +76,8 @@ const norm3 = (a: P3): P3 => { const l = Math.hypot(a.x, a.y, a.z) || 1; return 
  * Meshes for all sloped faces of a roof with mitred ridges, hips and valleys: a top vertex shared by
  * several faces is placed where all their offset planes meet, so the slabs close without grooves or overlaps.
  */
-export function roofMeshes(roof: RoofResult, thickness: number): { faceIndex: number; mesh: Mesh }[] {
+/** `holes`: plan polygons to cut out of individual faces (skylights), by face index. */
+export function roofMeshes(roof: RoofResult, thickness: number, holes: ReadonlyMap<number, readonly (readonly P2[])[]> = new Map()): { faceIndex: number; mesh: Mesh }[] {
   const key = (p: P3) => `${Math.round(p.x)}|${Math.round(p.y)}|${Math.round(p.z)}`;
   const normalsAt = new Map<string, P3[]>();
   roof.faces.forEach((f) => {
@@ -76,7 +95,7 @@ export function roofMeshes(roof: RoofResult, thickness: number): { faceIndex: nu
     return { x: p.x + off.x, y: p.y + off.y, z: p.z + off.z };
   };
   return roof.faces
-    .map((f, i) => ({ faceIndex: i, mesh: roofFaceMesh(f, thickness, topOf) }))
+    .map((f, i) => ({ faceIndex: i, mesh: roofFaceMesh(f, thickness, topOf, holes.get(i) ?? []) }))
     .filter((m) => m.mesh.indices.length > 0);
 }
 

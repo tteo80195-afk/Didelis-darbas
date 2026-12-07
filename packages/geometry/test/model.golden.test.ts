@@ -308,6 +308,20 @@ describe('facade zones (plan 9.1)', () => {
     expect(area(deriveModel(q, resolver).buildings[0]! as never, 'plinth')).toBeCloseTo(38 * 0.45, 3);
   });
 
+  it('zone joints: a metal profile along the top of the plinth band only (not along the ground or openings)', () => {
+    const b = withZones([
+      { id: 'render', priority: 0, shape: { kind: 'whole' }, finish: fin('render.silicone') },
+      { id: 'plinth', priority: 10, joint: 'metal-l', shape: { kind: 'height-band', from: 0, to: 600 }, finish: fin('render.cement') },
+      { id: 'frame', priority: 5, joint: 'shadow-gap', shape: { kind: 'around-openings', margin: 150 }, finish: fin('wood.painted-red') },
+    ], [win]);
+    const j = b.extras.filter((x) => x.kind === 'facade-joint');
+    const len = (type: string) => j.flatMap((x) => x.parts).filter((p) => p.name === `joint-${type}`).reduce((s, p) => s + p.lengthMm!, 0);
+    expect(len('metal-l')).toBeCloseTo(2 * 10500 + 2 * 8500, 3);
+    // the shadow gap runs round the outer edge of the 150 mm frame band, not along the window itself
+    expect(len('shadow-gap')).toBeCloseTo(2 * (1800 + 1700), 3);
+    for (const x of j) for (const p of x.parts) expect(meshStats(p.mesh).volumeM3).toBeGreaterThan(0);
+  });
+
   it('quantities list facade finishes by material', () => {
     const p = two([]);
     p.variants[0]!.buildings[0]!.facade = { zones: [{ id: 'all', priority: 0, shape: { kind: 'whole' }, finish: fin('steel') }] as never };
@@ -402,5 +416,77 @@ describe('stage 2: accessories, chimneys, railings, trims, shutters', () => {
     const left = meshStats(o.parts.find((p) => p.name === 'shutter-left')!.mesh).bbox;
     expect(left.max.x).toBeCloseTo(5000 - 600 - 20, 6);
     expect(left.max.x - left.min.x).toBeCloseTo(600, 6);
+  });
+});
+
+describe('stage 2: roof windows', () => {
+  const sky = (id: string, x: number, y: number, width = 780, length = 1180) => ({ id, kind: 'skylight', classRef: 'window@1', geometry: { type: 'generic', params: { x, y, width, length } } }) as El;
+  const gable = (extra: El[]) => house({
+    storeys: [{ id: 'S0', kind: 'ground', elevation: 0, height: 3000 }],
+    volumes: [{ id: 'V', role: 'main', footprint: rect(-250, -250, 10250, 8250), storeyIds: ['S0'], roof: { shape: 'gable', pitchDeg: 45, ridgeEdge: 0, eaveOverhang: 0, vergeOverhang: 0 } }],
+    elements: [...ring('W', 'S0', 10000, 8000, 'assembly.wall.brick-500', [3000, 3000, 3000, 3000]), ...extra],
+  });
+
+  it('cuts a closed hole in the slab and takes the window area off the covering', () => {
+    const plain = deriveModel(gable([]), resolver).buildings[0]!;
+    const m = deriveModel(gable([sky('S1', 3000, 1500), sky('S2', 7000, 6500)]), resolver);
+    expect(m.warnings).toEqual([]);
+    const b = m.buildings[0]!;
+    expect(b.roofs[0]!.roof.areaM2).toBeCloseTo(plain.roofs[0]!.roof.areaM2 - 2 * 0.78 * 1.18, 6);
+    for (const r of b.roofs[0]!.meshes) expect(meshStats(r.mesh).closed).toBe(true);
+    // slab volume shrinks by window area x thickness
+    const vol = (x: typeof b) => x.roofs[0]!.meshes.reduce((s, r) => s + meshStats(r.mesh).volumeM3, 0);
+    expect(vol(plain) - vol(b)).toBeCloseTo(2 * 0.78 * 1.18 * 0.3, 3);
+    const parts = b.extras.filter((x) => x.kind === 'skylight');
+    expect(parts).toHaveLength(2);
+    for (const x of parts) for (const p of x.parts) expect(meshStats(p.mesh).closed, p.name).toBe(true);
+    expect(m.quantities.find((q) => q.materialId === 'accessory.roof-window')).toMatchObject({ unit: 'pcs', net: 2 });
+  });
+
+  it('the window lies in the roof plane: its glass follows the 45° slope', () => {
+    const b = deriveModel(gable([sky('S1', 5000, 1500)]), resolver).buildings[0]!;
+    const g = meshStats(b.extras[0]!.parts.find((p) => p.name === 'glass')!.mesh).bbox;
+    expect((g.max.z - g.min.z) / (g.max.y - g.min.y)).toBeCloseTo(1, 1);
+  });
+
+  it('two windows side by side at the same height keep the slab closed (no T-junctions)', () => {
+    const b = deriveModel(gable([sky('S1', 2500, 1500), sky('S2', 4500, 1500), sky('S3', 6500, 1500)]), resolver).buildings[0]!;
+    for (const r of b.roofs[0]!.meshes) expect(meshStats(r.mesh).closed).toBe(true);
+  });
+
+  it('a window that does not fit on its face is refused with a warning', () => {
+    const m = deriveModel(gable([sky('S1', 5000, 3900, 780, 1800)]), resolver);
+    expect(m.warnings).toEqual([expect.stringMatching(/skylight S1: does not fit/)]);
+    expect(m.buildings[0]!.roofs[0]!.meshes.every((r) => meshStats(r.mesh).closed)).toBe(true);
+  });
+});
+
+describe('stage 2: window components (plan 9.4)', () => {
+  const win = (components: object, kind = 'window', geo: object = { offset: 5000, width: 1500, height: 1600, sillHeight: 800 }) => ({ id: 'O', kind, classRef: 'window@1', host: 'W1', geometry: { type: 'opening', ...geo }, components }) as El;
+  const parts = (el: El) => deriveModel(house({ elements: [...ring('W', 'S0', 10000, 8000, 'assembly.wall.brick-500', [3000, 3000, 3000, 3000]), el] }), resolver).buildings[0]!.openings[0]!.parts;
+
+  it('transom: a fixed fanlight above a bar', () => {
+    const p = parts(win({ layout: { classRef: 'window.layout@1', props: { type: 'transom', transomHeight: 400 } } }));
+    expect(p.map((x) => x.name)).toEqual(expect.arrayContaining(['transom', 'glass-fanlight']));
+    expect(p.filter((x) => x.material.kind === 'glass')).toHaveLength(3); // fanlight + 2 sashes
+  });
+  it('grilles: a cross on every pane, georgian 3x4', () => {
+    const cross = parts(win({ g: { classRef: 'window.grilles@1', props: { type: 'applied', pattern: 'cross' } } }));
+    expect(cross.filter((x) => x.name === 'grille')).toHaveLength(2 * 2); // 2 sashes x (1 vertical + 1 horizontal)
+    const geo = parts(win({ g: { classRef: 'window.grilles@1', props: { type: 'true-divided', pattern: 'georgian' } } }));
+    expect(geo.filter((x) => x.name === 'grille')).toHaveLength(2 * (2 + 3));
+  });
+  it('roller shutter box above the window, handles inside, everything closed', () => {
+    const p = parts(win({ s: { classRef: 'window.shading@1', props: { type: 'roller.top-box', color: 'RAL7016' } }, h: { classRef: 'window.hardware@1', props: { handleColor: 'silver' } } }));
+    const box = meshStats(p.find((x) => x.name === 'shading-box')!.mesh).bbox;
+    expect(box.min.z).toBeCloseTo(2400, 6);
+    expect(p.filter((x) => x.name.startsWith('handle'))).toHaveLength(2);
+    for (const x of p) expect(meshStats(x.mesh).closed, x.name).toBe(true);
+  });
+  it('sectional garage door shows its panel joints; an entrance door gets a handle', () => {
+    const g = parts(win({}, 'garage-door', { offset: 5000, width: 2500, height: 2125, sillHeight: 0 }));
+    expect(g.filter((x) => x.name.startsWith('section-joint'))).toHaveLength(3);
+    const d = parts(win({}, 'door', { offset: 5000, width: 1000, height: 2100, sillHeight: 0 }));
+    expect(d.some((x) => x.name === 'handle')).toBe(true);
   });
 });

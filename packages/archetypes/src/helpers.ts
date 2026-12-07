@@ -95,10 +95,21 @@ export class ElementList {
     return this;
   }
 
-  /** Add surrounds and/or shutters to existing openings. */
-  dress(ids: string[], o: { trim?: { type: string; color: string; width?: number }; shutters?: { type: string; color: string } }): this {
+  /** A roof window centred on a plan point; the model finds the roof face under it. */
+  skylight(id: string, x: number, y: number, width = 780, length = 1180, color = 'RAL7016'): this {
+    this.items.push({
+      id, kind: 'skylight', classRef: 'window@1',
+      geometry: { type: 'generic', params: { x, y, width, length } },
+      components: { frame: { classRef: 'window.frame@4', props: { material: 'wood', colorOutside: color, colorInside: 'RAL9016' } } },
+    } as Element);
+    return this;
+  }
+
+  /** Add surrounds, shutters or a fanlight (transom) to existing openings. */
+  dress(ids: string[], o: { trim?: { type: string; color: string; width?: number }; shutters?: { type: string; color: string }; transom?: number }): this {
     for (const e of this.items) {
       if (!ids.includes(e.id)) continue;
+      if (o.transom) e.components.layout = { classRef: 'window.layout@1', props: { type: 'transom', transomHeight: o.transom } } as never;
       if (o.trim) e.components.trim = { classRef: 'facade.trim@1', props: { type: o.trim.type, color: o.trim.color, width: o.trim.width ?? 120 } } as never;
       if (o.shutters) e.components.shutters = { classRef: 'facade.shutter@1', props: { type: o.shutters.type, color: o.shutters.color } } as never;
     }
