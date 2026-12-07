@@ -1,0 +1,44 @@
+id: builtins
+version: 1
+level: system
+label: { lt: Įmontuoti baldai, en: Built-in joinery, de: Einbaumöbel }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - wardrobe.hinged
+      - wardrobe.sliding
+      - walk-in
+      - hallway
+      - bookcase
+      - tv-wall
+      - window-seat
+      - laundry
+      - utility
+      - eaves-storage
+      - stair-storage
+      - pantry
+      - { id: mudroom-bench, regions: [US] }
+      - bed-niche
+      - desk-nook
+      - safe
+    default: wardrobe.hinged
+  front: { type: enum, values: [hinged, sliding, open, mirror], default: hinged }
+  color: { type: color, default: RAL9016, systems: [RAL, NCS, WOOD_STAIN] }
+sources:
+  - din276:381
+  - din276:382
+  - masterformat:12 35 00
+  - masterformat:06 40 00
+  - uniclass:Ss_40_15_44
+  - uniclass:Ss_40_15_35
+  - uniclass:Pr_40_30_87
+  - uniclass:Pr_40_30_78
+  - uniclass:Pr_40_30_29
+  - uniclass:Pr_40_30_30
+  - uniclass:Pr_40_70_46
+  - uniclass:Ss_55_70_94
+  - uniclass:Pr_40_30_75
+planSection: "10.10"

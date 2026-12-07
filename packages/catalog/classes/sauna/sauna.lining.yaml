@@ -1,0 +1,28 @@
+id: sauna.lining
+version: 1
+level: component
+parentClass: sauna
+label: { lt: Pirties apdaila, en: Sauna lining, de: Saunaverkleidung }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: aspen, material: material.wood.aspen-sauna }
+      - { id: alder, material: material.wood.alder-sauna }
+      - { id: linden, material: material.wood.linden-sauna }
+      - { id: cedar, material: material.wood.cedar-red }
+      - abachi
+      - { id: thermo-aspen, material: material.wood.thermo-ash }
+      - salt-bricks
+      - { id: log, material: material.wood.log-pine }
+      - { id: stone-wall, material: material.stone.fieldstone-split }
+      - { id: spruce, material: material.wood.spruce-natural }
+    default: aspen
+  stoneWall:
+    type: bool
+    default: false
+    label: { lt: Akmens siena už krosnies, en: Stone wall behind stove, de: Steinwand hinter dem Ofen }
+sources: [masterformat:13 24 00, uniclass:Ss_40_15_77]
+planSection: "10.9"

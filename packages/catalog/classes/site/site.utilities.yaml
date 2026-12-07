@@ -1,0 +1,25 @@
+id: site.utilities
+version: 1
+level: component
+parentClass: site
+label: { lt: Inžineriniai tinklai (prisijungimai), en: Utility connections, de: Hausanschlüsse }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - power.overhead
+      - power.underground
+      - meter-cabinet
+      - water.mains
+      - water.well
+      - water.borehole
+      - sewer.mains
+      - sewer.treatment-plant
+      - sewer.holding-tank
+      - gas
+      - fiber
+    multi: true
+sources: [aruodas, uniclass:Ss_55_70_95]
+planSection: "8.1"

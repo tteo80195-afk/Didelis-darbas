@@ -1,0 +1,18 @@
+id: roof
+version: 1
+level: system
+ifc: IfcRoof
+elementKind: roof
+label: { lt: Stogas, en: Roof, de: Dach }
+priority: P0
+periods: [all]
+props:
+  pitchUnit:
+    type: enum
+    values: [deg, ratio-12]
+    default: deg
+    label: { lt: Nuolydžio vienetai, en: Pitch unit, de: Neigungsangabe }
+    regionDefaults: { LT: deg, DE: deg, US: ratio-12 }
+  volumes: { type: int, min: 1, max: 12, default: 1, label: { lt: Stogo dalių skaičius, en: Roof volumes, de: Dachkörper } }
+sources: [aruodas, din276:361, din276:363, uniclass:Ss_30_10_30, ifc:IfcRoof]
+planSection: "8.6"

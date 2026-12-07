@@ -1,0 +1,41 @@
+id: roof.insulation
+version: 1
+level: component
+parentClass: roof
+label: { lt: Stogo šiltinimas, en: Roof insulation, de: Dachdämmung }
+priority: P1
+periods: [all]
+props:
+  position:
+    type: enum
+    values:
+      - between-rafters
+      - over-rafters
+      - between-and-under
+      - cold-attic-floor
+      - { id: uninsulated, periods: [pre1940, 1940-1959, 1960-1992] }
+    default: between-rafters
+  material:
+    type: enum
+    values:
+      - { id: stone-wool, material: material.insulation.stone-wool }
+      - { id: glass-wool, material: material.insulation.glass-wool }
+      - { id: pir, material: material.insulation.pir }
+      - { id: wood-fibre, material: material.insulation.wood-fibre }
+      - { id: cellulose, material: material.insulation.cellulose }
+      - { id: eps.white, material: material.insulation.eps-white }
+      - { id: spray-foam, material: material.insulation.spray-foam }
+      - { id: sawdust, periods: [pre1940, 1940-1959, 1960-1992], material: material.insulation.sawdust }
+      - { id: expanded-clay, periods: [pre1940, 1940-1959, 1960-1992], material: material.insulation.expanded-clay }
+      - none
+    default: stone-wool
+  thickness:
+    type: mm
+    min: 0
+    max: 500
+    default: 250
+    step: 10
+    periodDefaults: { pre1940: 0, 1940-1959: 0, 1960-1992: 100, 1993-2009: 150, 2010+: 250 }
+  innerLining: { type: enum, values: [plasterboard, wood-boards, osb, none], default: plasterboard }
+sources: [din276:361, din276:364, masterformat:07 21 00, uniclass:Pr_25_57_06]
+planSection: "8.7"

@@ -1,0 +1,12 @@
+id: interior.rosette
+version: 1
+level: component
+parentClass: interior
+label: { lt: Lubų rozetė, en: Ceiling rosette, de: Deckenrosette }
+priority: P2
+periods: [all]
+props:
+  present: { type: bool, default: false }
+  diameter: { type: mm, min: 150, max: 1200, default: 450, visibleIf: present }
+sources: [uniclass:Pr_40_50_05]
+planSection: "10.3"

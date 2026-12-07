@@ -1,0 +1,23 @@
+id: outdoor-space.porch
+version: 1
+level: component
+parentClass: outdoor-space
+label: { lt: Prieangis, en: Porch, de: Eingangsvorbau }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - stoop
+      - entrance-platform
+      - { id: front-porch, regions: [US] }
+      - { id: wrap-around, regions: [US] }
+      - { id: with-bench, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT] }
+    default: entrance-platform
+    regionDefaults: { US: front-porch }
+  steps: { type: int, min: 0, max: 12, default: 3 }
+  columns: { type: enum, values: [none, timber-square, timber-turned, masonry, classical], default: none }
+  ramp: { type: bool, default: false, label: { lt: Pandusas, en: Access ramp, de: Rampe } }
+sources: [aruodas, din276:544, uniclass:Ss_35_10_25, nahb, uniclass:Pr_30_59_01]
+planSection: "9.7"

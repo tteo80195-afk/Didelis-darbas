@@ -1,0 +1,20 @@
+id: roof.covering.polycarbonate
+version: 1
+level: variant
+parentClass: roof.covering
+ifc: IfcCovering/ROOFING
+label: { lt: Polikarbonatas, en: Polycarbonate roofing, de: Polycarbonat-Dach }
+priority: P0
+periods: [1993-2009, 2010+]
+props:
+  type: { type: enum, values: [twinwall, solid, corrugated], default: twinwall }
+  tint:
+    type: enum
+    values:
+      - { id: clear, material: material.roof.polycarbonate-clear }
+      - { id: opal, material: material.roof.polycarbonate-opal }
+      - bronze
+    default: clear
+  thickness: { type: mm, min: 2, max: 32, default: 16 }
+sources: [aruodas, din276:363, uniclass:Ss_30_40_32, uniclass:Pr_25_71_63]
+planSection: "8.8"

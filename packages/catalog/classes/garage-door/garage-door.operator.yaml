@@ -1,0 +1,11 @@
+id: garage-door.operator
+version: 1
+level: component
+parentClass: garage-door
+label: { lt: Vartų pavara, en: Garage door operator, de: Torantrieb }
+priority: P0
+periods: [all]
+props:
+  type: { type: enum, values: [electric, manual], default: electric }
+sources: [din276:444, masterformat:08 36 00]
+planSection: "9.6"

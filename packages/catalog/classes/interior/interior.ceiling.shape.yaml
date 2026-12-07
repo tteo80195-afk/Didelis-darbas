@@ -1,0 +1,16 @@
+id: interior.ceiling.shape
+version: 1
+level: component
+parentClass: interior
+label: { lt: Lubų forma, en: Ceiling shape, de: Deckenform }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [flat, sloped, cathedral, tray, coffered, vaulted, stepped, dropped-zone, barrel, cove]
+    default: flat
+  height: { type: mm, min: 2100, max: 6000, default: 2700 }
+  dropHeight: { type: mm, min: 0, max: 600, default: 0 }
+sources: [din276:354, masterformat:09 54 00, uniclass:Ss_30_25_10]
+planSection: "10.3"

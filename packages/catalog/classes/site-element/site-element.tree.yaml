@@ -1,0 +1,29 @@
+id: site-element.tree
+version: 1
+level: component
+parentClass: site-element
+label: { lt: Medžiai, en: Trees, de: Bäume }
+priority: P2
+periods: [all]
+props:
+  species:
+    type: enum
+    values:
+      - birch
+      - oak
+      - maple
+      - linden
+      - pine
+      - spruce
+      - { id: apple, periods: [pre1940, 1940-1959, 1960-1992] }
+      - pear
+      - cherry
+      - rowan
+      - willow
+      - ash
+      - thuja
+    default: birch
+  height: { type: mm, min: 1000, max: 30000, default: 8000 }
+  age: { type: enum, values: [young, mature, old], default: mature }
+sources: [din276:573, masterformat:32 93 00, uniclass:Pr_45_30_90, uniclass:Ss_45_35_05]
+planSection: "12.3"

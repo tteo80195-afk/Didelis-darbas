@@ -1,0 +1,20 @@
+id: interior.floor-covering.stone
+version: 1
+level: variant
+parentClass: interior.floor-covering
+label: { lt: Akmens grindys, en: Stone floor, de: Natursteinboden }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: granite, material: material.stone.granite-grey }
+      - { id: marble, material: material.stone.marble-white }
+      - { id: limestone, material: material.stone.limestone-dolomite }
+      - { id: slate, material: material.stone.slate-black }
+    default: granite
+  finish: { type: enum, values: [polished, honed, flamed, brushed], default: honed }
+  format: { type: enum, values: [300x300, 400x400, 600x600, random], default: 600x600 }
+sources: [masterformat:09 63 00, uniclass:Ss_30_42_56]
+planSection: "10.2"

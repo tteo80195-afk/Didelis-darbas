@@ -1,0 +1,139 @@
+# Pattern cells are in unit multiples. x, y = cell origin (lower-left before rotation), w, h = size,
+# rot = degrees counter-clockwise about the cell origin. Cells may overhang the repeat box and wrap
+# around it (running bonds). Units per kind:
+#   brick-bond  w 1 = one brick length incl. joint, h 1 = one course; a header is 0.5 wide.
+#               herringbone and basket use the brick width as the unit (brick = 2 x 1 on the bed face,
+#               4 x 1 on the stretcher face for herringbone panels).
+#   parquet     1 = stave width; stave lengths are given in widths.
+#   tile, paver 1 = the module (square tile / paver width); rectangular formats scale the cell.
+#   board       w = board length module, h = one board width (exposure).
+#   roof-tile   1 = one tile cover width / batten gauge.
+patterns:
+  - id: pattern.parquet.plank
+    version: 1
+    label: { lt: Lentelės (pakopomis), en: "Plank, offset", de: Schiffsboden }
+    kind: parquet
+    repeat: { w: 6, h: 3 }
+    cells:
+      - { x: 0, "y": 0, w: 6, h: 1 }
+      - { x: 2, "y": 1, w: 6, h: 1 }
+      - { x: 4, "y": 2, w: 6, h: 1 }
+    periods: [all]
+    sources: [aruodas, masterformat:09 64 00]
+  - id: pattern.parquet.herringbone-90
+    version: 1
+    label: { lt: Eglutė 90°, en: Herringbone 90°, de: Fischgrät 90° }
+    kind: parquet
+    repeat: { w: 10, h: 10 }
+    cells:
+      - { x: 0, "y": 0, w: 5, h: 1, kind: h }
+      - { x: 0, "y": 1, w: 1, h: 5, kind: v }
+      - { x: 1, "y": 1, w: 5, h: 1, kind: h }
+      - { x: 1, "y": 2, w: 1, h: 5, kind: v }
+      - { x: 2, "y": 2, w: 5, h: 1, kind: h }
+      - { x: 2, "y": 3, w: 1, h: 5, kind: v }
+      - { x: 3, "y": 3, w: 5, h: 1, kind: h }
+      - { x: 3, "y": 4, w: 1, h: 5, kind: v }
+      - { x: 4, "y": 4, w: 5, h: 1, kind: h }
+      - { x: 4, "y": 5, w: 1, h: 5, kind: v }
+      - { x: 5, "y": 5, w: 5, h: 1, kind: h }
+      - { x: 5, "y": 6, w: 1, h: 5, kind: v }
+      - { x: 6, "y": 6, w: 5, h: 1, kind: h }
+      - { x: 6, "y": 7, w: 1, h: 5, kind: v }
+      - { x: 7, "y": 7, w: 5, h: 1, kind: h }
+      - { x: 7, "y": 8, w: 1, h: 5, kind: v }
+      - { x: 8, "y": 8, w: 5, h: 1, kind: h }
+      - { x: 8, "y": 9, w: 1, h: 5, kind: v }
+      - { x: 9, "y": 9, w: 5, h: 1, kind: h }
+      - { x: 9, "y": 10, w: 1, h: 5, kind: v }
+    periods: [all]
+    sources: [aruodas, masterformat:09 64 00]
+  - id: pattern.parquet.herringbone-45
+    version: 1
+    label: { lt: Eglutė 45°, en: Herringbone 45°, de: Fischgrät 45° }
+    kind: parquet
+    repeat: { w: 7.071068, h: 1.414214 }
+    cells:
+      - { x: 0, "y": 0, w: 5, h: 1, rot: 45, kind: h }
+      - { x: -0.707107, "y": 0.707107, w: 1, h: 5, rot: 45, kind: v }
+    periods: [all]
+    sources: [aruodas, masterformat:09 64 00]
+  - id: pattern.parquet.chevron
+    version: 1
+    label: { lt: Prancūziška eglutė (chevron), en: Chevron, de: Französisches Fischgrät }
+    kind: parquet
+    repeat: { w: 7.07107, h: 1.414214 }
+    cells:
+      - { x: 0, "y": 0, w: 5, h: 1, rot: 45, kind: chevron-left }
+      - { x: 7.07107, "y": 0, w: 5, h: 1, rot: 135, kind: chevron-right }
+    periods: [all]
+    sources: [aruodas, masterformat:09 64 00]
+  - id: pattern.parquet.square
+    version: 1
+    label: { lt: Kvadratai (šachmatais), en: Square (checkerboard), de: Würfelmuster }
+    kind: parquet
+    repeat: { w: 8, h: 8 }
+    cells:
+      - { x: 0, "y": 0, w: 4, h: 1, kind: h }
+      - { x: 0, "y": 1, w: 4, h: 1, kind: h }
+      - { x: 0, "y": 2, w: 4, h: 1, kind: h }
+      - { x: 0, "y": 3, w: 4, h: 1, kind: h }
+      - { x: 4, "y": 0, w: 1, h: 4, kind: v }
+      - { x: 5, "y": 0, w: 1, h: 4, kind: v }
+      - { x: 6, "y": 0, w: 1, h: 4, kind: v }
+      - { x: 7, "y": 0, w: 1, h: 4, kind: v }
+      - { x: 0, "y": 4, w: 1, h: 4, kind: v }
+      - { x: 1, "y": 4, w: 1, h: 4, kind: v }
+      - { x: 2, "y": 4, w: 1, h: 4, kind: v }
+      - { x: 3, "y": 4, w: 1, h: 4, kind: v }
+      - { x: 4, "y": 4, w: 4, h: 1, kind: h }
+      - { x: 4, "y": 5, w: 4, h: 1, kind: h }
+      - { x: 4, "y": 6, w: 4, h: 1, kind: h }
+      - { x: 4, "y": 7, w: 4, h: 1, kind: h }
+    periods: [all]
+    sources: [aruodas, masterformat:09 64 00]
+  - id: pattern.parquet.versailles
+    version: 1
+    label: { lt: Versalio plokštės, en: Versailles panel, de: Versailles-Tafel }
+    kind: parquet
+    repeat: { w: 12, h: 12 }
+    cells:
+      - { x: 0, "y": 0, w: 12, h: 1, kind: frame }
+      - { x: 0, "y": 11, w: 12, h: 1, kind: frame }
+      - { x: 0, "y": 1, w: 1, h: 10, kind: frame }
+      - { x: 11, "y": 1, w: 1, h: 10, kind: frame }
+      - { x: 1, "y": 1, w: 10, h: 10, kind: versailles-lattice }
+    periods: [pre1940, 1993-2009, 2010+]
+    sources: [plan:10.2, masterformat:09 64 00]
+  - id: pattern.parquet.mosaic-soviet
+    version: 1
+    label: { lt: Mozaikinis parketas (sovietinis), en: Mosaic parquet (Soviet), de: Mosaikparkett }
+    kind: parquet
+    repeat: { w: 12, h: 12 }
+    cells:
+      - { x: 0, "y": 0, w: 6, h: 1, kind: h }
+      - { x: 0, "y": 1, w: 6, h: 1, kind: h }
+      - { x: 0, "y": 2, w: 6, h: 1, kind: h }
+      - { x: 0, "y": 3, w: 6, h: 1, kind: h }
+      - { x: 0, "y": 4, w: 6, h: 1, kind: h }
+      - { x: 0, "y": 5, w: 6, h: 1, kind: h }
+      - { x: 6, "y": 0, w: 1, h: 6, kind: v }
+      - { x: 7, "y": 0, w: 1, h: 6, kind: v }
+      - { x: 8, "y": 0, w: 1, h: 6, kind: v }
+      - { x: 9, "y": 0, w: 1, h: 6, kind: v }
+      - { x: 10, "y": 0, w: 1, h: 6, kind: v }
+      - { x: 11, "y": 0, w: 1, h: 6, kind: v }
+      - { x: 0, "y": 6, w: 1, h: 6, kind: v }
+      - { x: 1, "y": 6, w: 1, h: 6, kind: v }
+      - { x: 2, "y": 6, w: 1, h: 6, kind: v }
+      - { x: 3, "y": 6, w: 1, h: 6, kind: v }
+      - { x: 4, "y": 6, w: 1, h: 6, kind: v }
+      - { x: 5, "y": 6, w: 1, h: 6, kind: v }
+      - { x: 6, "y": 6, w: 6, h: 1, kind: h }
+      - { x: 6, "y": 7, w: 6, h: 1, kind: h }
+      - { x: 6, "y": 8, w: 6, h: 1, kind: h }
+      - { x: 6, "y": 9, w: 6, h: 1, kind: h }
+      - { x: 6, "y": 10, w: 6, h: 1, kind: h }
+      - { x: 6, "y": 11, w: 6, h: 1, kind: h }
+    periods: [1960-1992]
+    sources: [aruodas]

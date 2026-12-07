@@ -1,0 +1,46 @@
+id: facade.finish.wood
+version: 1
+level: variant
+parentClass: facade.finish
+ifc: IfcCovering/CLADDING
+label: { lt: Medinė apdaila ir dailylentės, en: Timber cladding, de: Holzfassade }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - shiplap
+      - lap-clapboard
+      - board-and-batten
+      - board-on-board
+      - open-slat
+      - log-imitation
+      - glulam-visible
+      - round-log.corner-notch
+      - round-log.no-overhang
+      - { id: shingle, periods: [pre1940, 1940-1959, 1960-1992], regions: [US] }
+      - half-timber
+    default: shiplap
+  profile:
+    type: enum
+    values: [rectangular, rhombus, bevel-lap, sofit, sts, uyl, utv, uts, { id: dutch-lap, regions: [US] }, tongue-and-groove]
+    default: uts
+  boardWidth: { type: mm, min: 70, max: 250, default: 140 }
+  boardThickness: { type: mm, min: 18, max: 45, default: 21 }
+  orientation: { type: enum, values: [horizontal, vertical, diagonal], default: horizontal }
+  species: { type: ref, classPrefix: facade.wood.species, default: facade.wood.species }
+  woodFinish: { type: ref, classPrefix: facade.wood.finish, default: facade.wood.finish }
+  color: { type: color, default: NCS S 3060-Y90R, systems: [NCS, RAL, WOOD_STAIN] }
+  trimColor: { type: color, default: RAL9010, systems: [RAL, NCS] }
+  corners: { type: enum, values: [corner-boards, mitred, metal-corners], default: corner-boards }
+  condition: { type: enum, values: [new, peeling-partial, faded, greyed, cracked-missing, green-algae-plinth], default: new }
+sources:
+  - aruodas
+  - din276:335
+  - masterformat:07 46 00
+  - masterformat:06 20 00
+  - uniclass:Ss_25_20_08
+  - uniclass:Pr_20_29_56
+  - uniclass:Pr_20_29_76
+planSection: "9.2"

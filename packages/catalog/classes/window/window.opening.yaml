@@ -1,0 +1,19 @@
+id: window.opening
+version: 1
+level: component
+parentClass: window
+label: { lt: Lango anga, en: Window opening, de: Fensteröffnung }
+priority: P0
+periods: [all]
+props:
+  shape:
+    type: enum
+    values: [rectangle, square, segmental-arch, semicircle, round, oval, triangle, trapezoid, gothic, free]
+    default: rectangle
+  width: { type: mm, min: 300, max: 6000, default: 1200 }
+  height: { type: mm, min: 300, max: 3500, default: 1500 }
+  sillHeight: { type: mm, min: 0, max: 2000, default: 850 }
+  positionInWall: { type: enum, values: [outer-face, insulation-plane, middle, inner-face], default: insulation-plane }
+  offsetFromExterior: { type: mm, min: 0, max: 700, default: 150 }
+sources: [din276:334, masterformat:08 50 00, uniclass:Ss_25_30_95]
+planSection: "9.4"

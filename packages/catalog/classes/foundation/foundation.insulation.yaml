@@ -1,0 +1,21 @@
+id: foundation.insulation
+version: 1
+level: component
+parentClass: foundation
+label: { lt: Pamatų šiltinimas, en: Foundation insulation, de: Perimeterdämmung }
+priority: P1
+periods: [all]
+props:
+  material:
+    type: enum
+    values:
+      - { id: xps, material: material.insulation.xps }
+      - { id: eps, material: material.insulation.eps-white }
+      - { id: pur-foam, material: material.insulation.spray-foam }
+      - { id: foam-glass-gravel, material: material.insulation.foam-glass-gravel }
+      - { id: none, periods: [pre1940, 1940-1959, 1960-1992] }
+    default: xps
+  thickness: { type: mm, min: 0, max: 300, default: 100, step: 10 }
+  position: { type: enum, values: [perimeter-vertical, under-slab, both], default: perimeter-vertical }
+sources: [din276:325, masterformat:07 21 00]
+planSection: "8.2"

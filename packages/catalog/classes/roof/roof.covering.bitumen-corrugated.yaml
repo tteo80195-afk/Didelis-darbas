@@ -1,0 +1,13 @@
+id: roof.covering.bitumen-corrugated
+version: 1
+level: variant
+parentClass: roof.covering
+ifc: IfcCovering/ROOFING
+label: { lt: Bitumo banguoti lakštai, en: Corrugated bitumen sheets, de: Bitumenwellplatten }
+priority: P0
+periods: [1993-2009, 2010+]
+props:
+  tone: { type: enum, values: [red, green, brown, black], default: red }
+  condition: { type: enum, values: [new, weathered, mossy, faded], default: new }
+sources: [aruodas, din276:363, uniclass:Ss_30_40_65]
+planSection: "8.8"

@@ -1,0 +1,12 @@
+id: mep.boiler-room
+version: 1
+level: component
+parentClass: mep
+label: { lt: Katilinė, en: Boiler room, de: Heizraum }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [separate-room, utility-combined, basement, outbuilding], default: utility-combined }
+  bufferTank: { type: bool, default: false }
+sources: [din276:421, masterformat:23 52 00]
+planSection: "11.1"

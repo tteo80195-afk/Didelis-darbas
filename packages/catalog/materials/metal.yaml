@@ -1,0 +1,205 @@
+materials:
+  - id: material.metal.steel-sheet-ral8017
+    version: 1
+    label:
+      lt: "Plieno skarda su danga, RAL 8017 (šokoladinė ruda)"
+      en: "Coated steel sheet, RAL 8017 (chocolate brown)"
+      de: "Stahlblech beschichtet, RAL 8017 (schokoladenbraun)"
+    category: metal/steel-coated
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#45322e", roughness: 0.45 }
+    physical: { densityKgM3: 7850, lambdaWmK: 50, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.metal.steel-sheet-ral3009
+    version: 1
+    label:
+      lt: "Plieno skarda su danga, RAL 3009 (oksido raudona)"
+      en: "Coated steel sheet, RAL 3009 (oxide red)"
+      de: "Stahlblech beschichtet, RAL 3009 (oxidrot)"
+    category: metal/steel-coated
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#642424", roughness: 0.45 }
+    physical: { densityKgM3: 7850, lambdaWmK: 50, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.metal.steel-sheet-ral3011
+    version: 1
+    label:
+      lt: "Plieno skarda su danga, RAL 3011 (rusvai raudona)"
+      en: "Coated steel sheet, RAL 3011 (brown red)"
+      de: "Stahlblech beschichtet, RAL 3011 (braunrot)"
+    category: metal/steel-coated
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#781f19", roughness: 0.45 }
+    physical: { densityKgM3: 7850, lambdaWmK: 50, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.metal.steel-sheet-ral7024
+    version: 1
+    label:
+      lt: "Plieno skarda su danga, RAL 7024 (grafito pilka)"
+      en: "Coated steel sheet, RAL 7024 (graphite grey)"
+      de: "Stahlblech beschichtet, RAL 7024 (graphitgrau)"
+    category: metal/steel-coated
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#474a51", roughness: 0.45 }
+    physical: { densityKgM3: 7850, lambdaWmK: 50, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.metal.steel-sheet-ral9005
+    version: 1
+    label:
+      lt: "Plieno skarda su danga, RAL 9005 (juoda)"
+      en: "Coated steel sheet, RAL 9005 (jet black)"
+      de: "Stahlblech beschichtet, RAL 9005 (tiefschwarz)"
+    category: metal/steel-coated
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#0e0e10", roughness: 0.45 }
+    physical: { densityKgM3: 7850, lambdaWmK: 50, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.metal.steel-sheet-ral6020
+    version: 1
+    label:
+      lt: "Plieno skarda su danga, RAL 6020 (chromo žalia)"
+      en: "Coated steel sheet, RAL 6020 (chrome green)"
+      de: "Stahlblech beschichtet, RAL 6020 (chromoxidgrün)"
+    category: metal/steel-coated
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#2e3a23", roughness: 0.45 }
+    physical: { densityKgM3: 7850, lambdaWmK: 50, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.metal.steel-sheet-ral8019
+    version: 1
+    label:
+      lt: "Plieno skarda su danga, RAL 8019 (pilkai ruda)"
+      en: "Coated steel sheet, RAL 8019 (grey brown)"
+      de: "Stahlblech beschichtet, RAL 8019 (graubraun)"
+    category: metal/steel-coated
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#403a3a", roughness: 0.45 }
+    physical: { densityKgM3: 7850, lambdaWmK: 50, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.metal.steel-sheet-ral7016
+    version: 1
+    label:
+      lt: "Plieno skarda su danga, RAL 7016 (antracitas)"
+      en: "Coated steel sheet, RAL 7016 (anthracite grey)"
+      de: "Stahlblech beschichtet, RAL 7016 (anthrazitgrau)"
+    category: metal/steel-coated
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#383e42", roughness: 0.45 }
+    physical: { densityKgM3: 7850, lambdaWmK: 50, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.metal.steel-sheet-ral9010
+    version: 1
+    label:
+      lt: "Plieno skarda su danga, RAL 9010 (balta)"
+      en: "Coated steel sheet, RAL 9010 (pure white)"
+      de: "Stahlblech beschichtet, RAL 9010 (reinweiß)"
+    category: metal/steel-coated
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#f1ece1", roughness: 0.45 }
+    physical: { densityKgM3: 7850, lambdaWmK: 50, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.metal.steel-galvanized
+    version: 1
+    label: { lt: Cinkuota plieno skarda, en: Galvanized steel sheet, de: Verzinktes Stahlblech }
+    category: metal/steel
+    periods: [all]
+    pbr: { baseColor: "#a8acae", roughness: 0.45, metalness: 1 }
+    physical: { densityKgM3: 7850, lambdaWmK: 50, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.metal.zinc-titanium
+    version: 1
+    label: { lt: "Cinkas-titanas, iš anksto patinuotas", en: "Titanium zinc, pre-weathered", de: "Titanzink, vorbewittert" }
+    category: metal/zinc
+    periods: [all]
+    regions: [DE, GENERIC]
+    pbr: { baseColor: "#7f8689", roughness: 0.55, metalness: 1 }
+    physical: { densityKgM3: 7200, lambdaWmK: 110, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [plan:16.1]
+  - id: material.metal.copper-new
+    version: 1
+    label: { lt: "Varis, naujas", en: "Copper, new", de: "Kupfer, blank" }
+    category: metal/copper
+    periods: [all]
+    pbr: { baseColor: "#b87333", roughness: 0.3, metalness: 1 }
+    physical: { densityKgM3: 8930, lambdaWmK: 380, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.metal.copper-patina
+    version: 1
+    label: { lt: Varis su žalia patina, en: "Copper, green patina", de: "Kupfer, Patina" }
+    category: metal/copper
+    periods: [all]
+    pbr: { baseColor: "#6a9c86", roughness: 0.8, metalness: 0.1 }
+    proceduralParams: { colorVariation: 0.2 }
+    physical: { densityKgM3: 8930, lambdaWmK: 380, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.metal.corten
+    version: 1
+    label: { lt: Corten plienas, en: Weathering steel (Corten), de: Cortenstahl }
+    category: metal/steel
+    periods: [2010+]
+    pbr: { baseColor: "#8a4a2a", roughness: 0.9, metalness: 0.3 }
+    proceduralParams: { colorVariation: 0.25 }
+    physical: { densityKgM3: 7850, lambdaWmK: 50, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.metal.aluminium-anodised
+    version: 1
+    label: { lt: Anoduotas aliuminis, en: Anodised aluminium, de: Eloxiertes Aluminium }
+    category: metal/aluminium
+    periods: [all]
+    pbr: { baseColor: "#c4c6c8", roughness: 0.35, metalness: 1 }
+    physical: { densityKgM3: 2700, lambdaWmK: 160, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.metal.aluminium-coated-ral7016
+    version: 1
+    label:
+      lt: "Aliuminis su milteline danga, RAL 7016"
+      en: "Powder-coated aluminium, RAL 7016"
+      de: "Aluminium pulverbeschichtet, RAL 7016"
+    category: metal/aluminium
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#383e42", roughness: 0.5 }
+    physical: { densityKgM3: 2700, lambdaWmK: 160, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.metal.steel-structural
+    version: 1
+    label: { lt: Konstrukcinis plienas S235, en: Structural steel S235, de: Baustahl S235 }
+    category: metal/structural
+    periods: [all]
+    pbr: { baseColor: "#6f7275", roughness: 0.6, metalness: 1 }
+    physical: { densityKgM3: 7850, lambdaWmK: 50, fireClass: A1, unit: kg, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.metal.cast-iron
+    version: 1
+    label: { lt: Ketus, en: Cast iron, de: Gusseisen }
+    category: metal/cast-iron
+    periods: [all]
+    pbr: { baseColor: "#3b3a38", roughness: 0.7, metalness: 0.8 }
+    physical: { densityKgM3: 7200, lambdaWmK: 50, fireClass: A1, unit: kg, wastePct: 0 }
+    sources: [aruodas]
+  - id: material.metal.wrought-iron-black
+    version: 1
+    label: { lt: "Kalvio darbo metalas, juodas", en: "Wrought iron, black", de: "Schmiedeeisen, schwarz" }
+    category: metal/wrought
+    periods: [all]
+    pbr: { baseColor: "#1f1f1f", roughness: 0.6, metalness: 0.3 }
+    physical: { densityKgM3: 7700, lambdaWmK: 60, fireClass: A1, unit: kg, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.metal.stainless-steel
+    version: 1
+    label: { lt: Nerūdijantis plienas, en: Stainless steel, de: Edelstahl }
+    category: metal/stainless
+    periods: [all]
+    pbr: { baseColor: "#c0c2c3", roughness: 0.3, metalness: 1 }
+    physical: { densityKgM3: 7900, lambdaWmK: 16, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.metal.welded-panel-ral6005
+    version: 1
+    label:
+      lt: "Segmentinė suvirintų strypų tvora, RAL 6005"
+      en: "Welded mesh fence panel, RAL 6005"
+      de: "Doppelstabmatte, RAL 6005"
+    category: metal/steel-coated
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#2f4538", roughness: 0.5 }
+    physical: { densityKgM3: 7850, lambdaWmK: 50, fireClass: A1, unit: m, wastePct: 2 }
+    sources: [aruodas]

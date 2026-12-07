@@ -1,0 +1,12 @@
+id: site-element.climber
+version: 1
+level: component
+parentClass: site-element
+label: { lt: Vijokliai, en: Climbing plants, de: Kletterpflanzen }
+priority: P2
+periods: [all]
+props:
+  species: { type: enum, values: [wild-vine, grapevine, hop, clematis, ivy, rose], default: wild-vine }
+  support: { type: enum, values: [trellis, pergola, wall, fence], default: trellis }
+sources: [din276:573, uniclass:Pr_45_30_80, uniclass:Ss_45_40_95]
+planSection: "12.3"

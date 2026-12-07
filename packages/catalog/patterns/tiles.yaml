@@ -1,0 +1,103 @@
+# Pattern cells are in unit multiples. x, y = cell origin (lower-left before rotation), w, h = size,
+# rot = degrees counter-clockwise about the cell origin. Cells may overhang the repeat box and wrap
+# around it (running bonds). Units per kind:
+#   brick-bond  w 1 = one brick length incl. joint, h 1 = one course; a header is 0.5 wide.
+#               herringbone and basket use the brick width as the unit (brick = 2 x 1 on the bed face,
+#               4 x 1 on the stretcher face for herringbone panels).
+#   parquet     1 = stave width; stave lengths are given in widths.
+#   tile, paver 1 = the module (square tile / paver width); rectangular formats scale the cell.
+#   board       w = board length module, h = one board width (exposure).
+#   roof-tile   1 = one tile cover width / batten gauge.
+patterns:
+  - id: pattern.tile.straight
+    version: 1
+    label: { lt: Tiesiai (siūlė į siūlę), en: Straight grid, de: Kreuzfuge }
+    kind: tile
+    repeat: { w: 1, h: 1 }
+    cells:
+      - { x: 0, "y": 0, w: 1, h: 1 }
+    periods: [all]
+    sources: [aruodas, masterformat:09 30 00]
+  - id: pattern.tile.offset-half
+    version: 1
+    label: { lt: Perslinkta per pusę, en: Half offset, de: Halbverband }
+    kind: tile
+    repeat: { w: 1, h: 2 }
+    cells:
+      - { x: 0, "y": 0, w: 1, h: 1 }
+      - { x: 0.5, "y": 1, w: 1, h: 1 }
+    periods: [all]
+    sources: [aruodas, masterformat:09 30 00]
+  - id: pattern.tile.offset-third
+    version: 1
+    label: { lt: Perslinkta per trečdalį, en: Third offset, de: Drittelverband }
+    kind: tile
+    repeat: { w: 1, h: 3 }
+    cells:
+      - { x: 0, "y": 0, w: 1, h: 1 }
+      - { x: 0.333333, "y": 1, w: 1, h: 1 }
+      - { x: 0.666667, "y": 2, w: 1, h: 1 }
+    periods: [all]
+    sources: [aruodas, masterformat:09 30 00]
+  - id: pattern.tile.herringbone
+    version: 1
+    label: { lt: Eglutė (plytelės), en: Tile herringbone, de: Fischgrät (Fliesen) }
+    kind: tile
+    repeat: { w: 8, h: 8 }
+    cells:
+      - { x: 0, "y": 0, w: 4, h: 1, kind: h }
+      - { x: 0, "y": 1, w: 1, h: 4, kind: v }
+      - { x: 1, "y": 1, w: 4, h: 1, kind: h }
+      - { x: 1, "y": 2, w: 1, h: 4, kind: v }
+      - { x: 2, "y": 2, w: 4, h: 1, kind: h }
+      - { x: 2, "y": 3, w: 1, h: 4, kind: v }
+      - { x: 3, "y": 3, w: 4, h: 1, kind: h }
+      - { x: 3, "y": 4, w: 1, h: 4, kind: v }
+      - { x: 4, "y": 4, w: 4, h: 1, kind: h }
+      - { x: 4, "y": 5, w: 1, h: 4, kind: v }
+      - { x: 5, "y": 5, w: 4, h: 1, kind: h }
+      - { x: 5, "y": 6, w: 1, h: 4, kind: v }
+      - { x: 6, "y": 6, w: 4, h: 1, kind: h }
+      - { x: 6, "y": 7, w: 1, h: 4, kind: v }
+      - { x: 7, "y": 7, w: 4, h: 1, kind: h }
+      - { x: 7, "y": 8, w: 1, h: 4, kind: v }
+    periods: [2010+]
+    sources: [aruodas, masterformat:09 30 00]
+  - id: pattern.tile.diagonal
+    version: 1
+    label: { lt: Įstrižai (45°), en: Diagonal, de: Diagonal }
+    kind: tile
+    repeat: { w: 1.414214, h: 1.414214 }
+    cells:
+      - { x: 0, "y": 0, w: 1, h: 1, rot: 45 }
+      - { x: 0.707107, "y": 0.707107, w: 1, h: 1, rot: 45 }
+    periods: [all]
+    sources: [aruodas, masterformat:09 30 00]
+  - id: pattern.tile.checker
+    version: 1
+    label: { lt: Šachmatais, en: Checkerboard, de: Schachbrett }
+    kind: tile
+    repeat: { w: 2, h: 2 }
+    cells:
+      - { x: 0, "y": 0, w: 1, h: 1, kind: a }
+      - { x: 1, "y": 0, w: 1, h: 1, kind: b }
+      - { x: 0, "y": 1, w: 1, h: 1, kind: b }
+      - { x: 1, "y": 1, w: 1, h: 1, kind: a }
+    periods: [all]
+    sources: [aruodas, masterformat:09 30 00]
+  - id: pattern.tile.basket
+    version: 1
+    label: { lt: Pintinė (plytelės), en: Tile basket weave, de: Korbmuster (Fliesen) }
+    kind: tile
+    repeat: { w: 4, h: 4 }
+    cells:
+      - { x: 0, "y": 0, w: 2, h: 1, kind: h }
+      - { x: 0, "y": 1, w: 2, h: 1, kind: h }
+      - { x: 2, "y": 0, w: 1, h: 2, kind: v }
+      - { x: 3, "y": 0, w: 1, h: 2, kind: v }
+      - { x: 0, "y": 2, w: 1, h: 2, kind: v }
+      - { x: 1, "y": 2, w: 1, h: 2, kind: v }
+      - { x: 2, "y": 2, w: 2, h: 1, kind: h }
+      - { x: 2, "y": 3, w: 2, h: 1, kind: h }
+    periods: [all]
+    sources: [plan:10.2, masterformat:09 30 00]

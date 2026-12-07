@@ -1,0 +1,12 @@
+id: roof.downpipe-end
+version: 1
+level: component
+parentClass: roof
+label: { lt: Lietvamzdžio užbaigimas, en: Downpipe outlet, de: Fallrohrauslauf }
+periods: [all]
+props:
+  type: { type: enum, values: [barrel, drain, splash-channel, rain-chain], default: drain }
+  position: { type: enum, values: [corners, at-windows, custom], default: corners }
+  count: { type: int, min: 1, max: 12, default: 4 }
+sources: [din276:411, masterformat:07 71 00, uniclass:Ss_50_30_02]
+planSection: "8.9"

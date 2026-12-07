@@ -1,0 +1,12 @@
+id: garage-door.wicket-door
+version: 1
+level: component
+parentClass: garage-door
+label: { lt: Pėsčiųjų durelės, en: Wicket door, de: Schlupftür }
+priority: P0
+periods: [all]
+props:
+  present: { type: bool, default: false }
+  position: { type: enum, values: [left, center, right], default: center, visibleIf: present }
+sources: [masterformat:08 36 00]
+planSection: "9.6"

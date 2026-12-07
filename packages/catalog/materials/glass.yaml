@@ -1,0 +1,33 @@
+materials:
+  - id: material.glass.float-clear
+    version: 1
+    label: { lt: Skaidrus stiklas, en: Clear float glass, de: "Floatglas, klar" }
+    category: glass/float
+    periods: [all]
+    pbr: { baseColor: "#dfe9ec", roughness: 0.05, opacity: 0.15 }
+    physical: { densityKgM3: 2500, lambdaWmK: 1, fireClass: A1, unit: m2, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.glass.frosted
+    version: 1
+    label: { lt: Matinis stiklas, en: Frosted (satin) glass, de: Satiniertes Glas }
+    category: glass/frosted
+    periods: [all]
+    pbr: { baseColor: "#e6ecee", roughness: 0.4, opacity: 0.6 }
+    physical: { densityKgM3: 2500, lambdaWmK: 1, fireClass: A1, unit: m2, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.glass.patterned-rain
+    version: 1
+    label: { lt: Ornamentinis stiklas „lietus“, en: "Patterned glass, rain", de: Ornamentglas „Regen“ }
+    category: glass/patterned
+    periods: [pre1940, 1940-1959, 1960-1992]
+    pbr: { baseColor: "#e3eaeb", roughness: 0.25, opacity: 0.5 }
+    physical: { densityKgM3: 2500, lambdaWmK: 1, fireClass: A1, unit: m2, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.glass.stained
+    version: 1
+    label: { lt: Vitražas (spalvotas stiklas), en: Stained glass, de: Bleiverglasung (Buntglas) }
+    category: glass/stained
+    periods: [pre1940, 1940-1959]
+    pbr: { baseColor: "#7a5d8a", roughness: 0.2, opacity: 0.4 }
+    physical: { densityKgM3: 2500, lambdaWmK: 1, fireClass: A1, unit: m2, wastePct: 5 }
+    sources: [aruodas]

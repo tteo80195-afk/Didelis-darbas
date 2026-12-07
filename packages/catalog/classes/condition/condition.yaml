@@ -1,0 +1,9 @@
+id: condition
+version: 1
+level: system
+label: { lt: Būklė, en: Condition, de: Zustand }
+priority: P1
+periods: [all]
+props: {}
+sources: [aruodas, din276:395]
+planSection: "13.1"

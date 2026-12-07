@@ -1,0 +1,359 @@
+{
+  "meta": "LT-08",
+  "walls": [
+    {
+      "id": "WB1",
+      "storey": "SB",
+      "pieces": 3,
+      "volumeM3": 9.165
+    },
+    {
+      "id": "WB2",
+      "storey": "SB",
+      "pieces": 3,
+      "volumeM3": 8.365
+    },
+    {
+      "id": "WB3",
+      "storey": "SB",
+      "pieces": 3,
+      "volumeM3": 9.165
+    },
+    {
+      "id": "WB4",
+      "storey": "SB",
+      "pieces": 3,
+      "volumeM3": 8.365
+    },
+    {
+      "id": "W01",
+      "storey": "S0",
+      "pieces": 3,
+      "volumeM3": 11.385
+    },
+    {
+      "id": "W02",
+      "storey": "S0",
+      "pieces": 3,
+      "volumeM3": 11.825
+    },
+    {
+      "id": "W03",
+      "storey": "S0",
+      "pieces": 2,
+      "volumeM3": 13.371
+    },
+    {
+      "id": "W04",
+      "storey": "S0",
+      "pieces": 3,
+      "volumeM3": 12.401
+    },
+    {
+      "id": "W0-spine",
+      "storey": "S0",
+      "pieces": 4,
+      "volumeM3": 3.977
+    },
+    {
+      "id": "W0-cross",
+      "storey": "S0",
+      "pieces": 3,
+      "volumeM3": 1.944
+    },
+    {
+      "id": "W11",
+      "storey": "S1",
+      "pieces": 3,
+      "volumeM3": 5.287
+    },
+    {
+      "id": "W12",
+      "storey": "S1",
+      "pieces": 2,
+      "volumeM3": 14.741
+    },
+    {
+      "id": "W13",
+      "storey": "S1",
+      "pieces": 3,
+      "volumeM3": 5.287
+    },
+    {
+      "id": "W14",
+      "storey": "S1",
+      "pieces": 2,
+      "volumeM3": 14.741
+    },
+    {
+      "id": "W1-cross",
+      "storey": "S1",
+      "pieces": 3,
+      "volumeM3": 4.29
+    }
+  ],
+  "openings": [
+    {
+      "id": "OB-1",
+      "host": "WB1",
+      "parts": 11,
+      "u": [
+        1600,
+        2400
+      ],
+      "z": [
+        50,
+        450
+      ]
+    },
+    {
+      "id": "OB-2",
+      "host": "WB3",
+      "parts": 11,
+      "u": [
+        6600,
+        7400
+      ],
+      "z": [
+        50,
+        450
+      ]
+    },
+    {
+      "id": "O0-1",
+      "host": "W01",
+      "parts": 16,
+      "u": [
+        1250,
+        2750
+      ],
+      "z": [
+        1450,
+        2900
+      ]
+    },
+    {
+      "id": "D0-1",
+      "host": "W01",
+      "parts": 4,
+      "u": [
+        4900,
+        5900
+      ],
+      "z": [
+        600,
+        2700
+      ]
+    },
+    {
+      "id": "O0-2",
+      "host": "W01",
+      "parts": 16,
+      "u": [
+        7250,
+        8750
+      ],
+      "z": [
+        1450,
+        2900
+      ]
+    },
+    {
+      "id": "O0-3",
+      "host": "W02",
+      "parts": 10,
+      "u": [
+        2100,
+        3300
+      ],
+      "z": [
+        1450,
+        2900
+      ]
+    },
+    {
+      "id": "O0-4",
+      "host": "W02",
+      "parts": 10,
+      "u": [
+        6300,
+        7200
+      ],
+      "z": [
+        1700,
+        2900
+      ]
+    },
+    {
+      "id": "O0-5",
+      "host": "W03",
+      "parts": 16,
+      "u": [
+        2250,
+        3750
+      ],
+      "z": [
+        1450,
+        2900
+      ]
+    },
+    {
+      "id": "O0-6",
+      "host": "W03",
+      "parts": 10,
+      "u": [
+        7200,
+        7800
+      ],
+      "z": [
+        1950,
+        2850
+      ]
+    },
+    {
+      "id": "O0-7",
+      "host": "W04",
+      "parts": 10,
+      "u": [
+        3900,
+        5100
+      ],
+      "z": [
+        1450,
+        2900
+      ]
+    },
+    {
+      "id": "O1-1",
+      "host": "W12",
+      "parts": 16,
+      "u": [
+        3900,
+        5100
+      ],
+      "z": [
+        4300,
+        5500
+      ]
+    },
+    {
+      "id": "O1-2",
+      "host": "W14",
+      "parts": 16,
+      "u": [
+        3900,
+        5100
+      ],
+      "z": [
+        4300,
+        5500
+      ]
+    }
+  ],
+  "slabs": [
+    {
+      "id": "SL-B",
+      "areaM2": 90,
+      "thickness": 293
+    },
+    {
+      "id": "SL-0",
+      "areaM2": 90,
+      "thickness": 276
+    },
+    {
+      "id": "SL-1",
+      "areaM2": 90,
+      "thickness": 302
+    }
+  ],
+  "roof": {
+    "shape": "gable",
+    "eaveZ": 3994.8,
+    "wallPlateZ": 4400,
+    "ridgeZ": 8681.4,
+    "areaM2": 154.228,
+    "faces": 4,
+    "lines": [
+      "eave",
+      "eave",
+      "gable-base",
+      "gable-base",
+      "ridge",
+      "verge",
+      "verge",
+      "verge",
+      "verge"
+    ],
+    "covering": "material.roof.asbestos-slate-grey"
+  },
+  "boxes": [
+    {
+      "id": "C-1",
+      "kind": "canopy",
+      "volumeM3": 0.288
+    }
+  ],
+  "quantities": [
+    {
+      "materialId": "material.block.fbs",
+      "unit": "m3",
+      "net": 34.704,
+      "source": "wall"
+    },
+    {
+      "materialId": "material.brick.ceramic-red-solid",
+      "unit": "m3",
+      "net": 8.18,
+      "source": "wall"
+    },
+    {
+      "materialId": "material.brick.silicate-white",
+      "unit": "m3",
+      "net": 85.861,
+      "source": "wall"
+    },
+    {
+      "materialId": "material.concrete.reinforced-c25",
+      "unit": "m3",
+      "net": 0.288,
+      "source": "canopy"
+    },
+    {
+      "materialId": "material.floor.linoleum-soviet",
+      "unit": "m2",
+      "net": 180,
+      "source": "slab"
+    },
+    {
+      "materialId": "material.membrane.bitumen-dpc",
+      "unit": "m3",
+      "net": 0.271,
+      "source": "wall"
+    },
+    {
+      "materialId": "material.paint.limewash",
+      "unit": "m3",
+      "net": 0.083,
+      "source": "wall"
+    },
+    {
+      "materialId": "material.render.lime-plaster",
+      "unit": "m3",
+      "net": 5.21,
+      "source": "wall"
+    },
+    {
+      "materialId": "material.roof.asbestos-slate-grey",
+      "unit": "m2",
+      "net": 154.228,
+      "source": "roof"
+    },
+    {
+      "materialId": "material.wood.pine-floorboard-painted",
+      "unit": "m2",
+      "net": 90,
+      "source": "slab"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+id: site-element.shrub
+version: 1
+level: component
+parentClass: site-element
+label: { lt: Krūmai, en: Shrubs, de: Sträucher }
+priority: P2
+periods: [all]
+props:
+  species: { type: enum, values: [lilac, jasmine, currant, gooseberry, hydrangea, spiraea, juniper, rose], default: lilac }
+  height: { type: mm, min: 300, max: 4000, default: 1200 }
+sources: [din276:573, masterformat:32 93 00, uniclass:Pr_45_30_80]
+planSection: "12.3"

@@ -1,0 +1,22 @@
+id: site-element.path
+version: 1
+level: component
+parentClass: site-element
+label: { lt: Takai, en: Paths, de: Wege }
+priority: P2
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: stepping-stones, material: material.stone.granite-grey }
+      - { id: soviet-slabs, periods: [1960-1992], material: material.paver.concrete-slab-500 }
+      - { id: boardwalk, material: material.wood.thermo-pine }
+      - { id: gravel, material: material.aggregate.gravel }
+      - { id: mulch, material: material.site.bark-mulch }
+      - pavers
+    default: pavers
+  width: { type: mm, min: 400, max: 3000, default: 1200 }
+  material: { type: ref, classPrefix: site-element.paving, default: site-element.paving, visibleIf: "type == 'pavers'" }
+sources: [din276:531, din276:546, masterformat:32 14 00, uniclass:Ss_30_12_32]
+planSection: "12.2"

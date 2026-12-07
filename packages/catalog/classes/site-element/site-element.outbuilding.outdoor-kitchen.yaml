@@ -1,0 +1,14 @@
+id: site-element.outbuilding.outdoor-kitchen
+version: 1
+level: component
+parentClass: site-element.outbuilding
+label: { lt: Lauko virtuvė / grilis, en: Outdoor kitchen, de: Außenküche }
+priority: P2
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [bbq-grill, masonry-grill, pizza-oven, full-kitchen, fire-pit, { id: kazan, regions: [LT] }]
+    default: bbq-grill
+sources: [din276:562, uniclass:Pr_40_70_24]
+planSection: "12.5"

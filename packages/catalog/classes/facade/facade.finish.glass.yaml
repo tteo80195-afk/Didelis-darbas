@@ -1,0 +1,13 @@
+id: facade.finish.glass
+version: 1
+level: variant
+parentClass: facade.finish
+ifc: IfcCovering/CLADDING
+label: { lt: Stiklo fasadas, en: Glass facade, de: Glasfassade }
+priority: P0
+periods: [2010+]
+props:
+  type: { type: enum, values: [glazed-wall, glass-panels, enamelled], default: glazed-wall }
+  frameColor: { type: color, default: RAL7016, systems: [RAL] }
+sources: [din276:335, masterformat:08 80 00, uniclass:Ss_25_10_20, uniclass:Ss_25_10_35]
+planSection: "9.2"

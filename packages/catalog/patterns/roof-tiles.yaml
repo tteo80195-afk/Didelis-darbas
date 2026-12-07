@@ -1,0 +1,74 @@
+# Pattern cells are in unit multiples. x, y = cell origin (lower-left before rotation), w, h = size,
+# rot = degrees counter-clockwise about the cell origin. Cells may overhang the repeat box and wrap
+# around it (running bonds). Units per kind:
+#   brick-bond  w 1 = one brick length incl. joint, h 1 = one course; a header is 0.5 wide.
+#               herringbone and basket use the brick width as the unit (brick = 2 x 1 on the bed face,
+#               4 x 1 on the stretcher face for herringbone panels).
+#   parquet     1 = stave width; stave lengths are given in widths.
+#   tile, paver 1 = the module (square tile / paver width); rectangular formats scale the cell.
+#   board       w = board length module, h = one board width (exposure).
+#   roof-tile   1 = one tile cover width / batten gauge.
+patterns:
+  - id: pattern.roof-tile.aligned
+    version: 1
+    label: { lt: Čerpės eilėmis (be poslinkio), en: Tiles aligned, de: Ziegel im Verband ohne Versatz }
+    kind: roof-tile
+    repeat: { w: 1, h: 1 }
+    cells:
+      - { x: 0, "y": 0, w: 1, h: 1 }
+    periods: [all]
+    sources: [aruodas, masterformat:07 32 00]
+  - id: pattern.roof-tile.half-bond
+    version: 1
+    label: { lt: Čerpės perslinktos per pusę, en: Tiles half bond, de: Ziegel im Halbverband }
+    kind: roof-tile
+    repeat: { w: 1, h: 2 }
+    cells:
+      - { x: 0, "y": 0, w: 1, h: 1 }
+      - { x: 0.5, "y": 1, w: 1, h: 1 }
+    periods: [all]
+    sources: [aruodas, masterformat:07 31 00]
+  - id: pattern.roof-tile.beaver-double
+    version: 1
+    label: { lt: "Bebrauodegės, dvigubas dengimas", en: Beaver-tail double lap, de: Biberschwanz Doppeldeckung }
+    kind: roof-tile
+    repeat: { w: 1, h: 2 }
+    cells:
+      - { x: 0, "y": 0, w: 1, h: 1, kind: beaver }
+      - { x: 0.5, "y": 1, w: 1, h: 1, kind: beaver }
+    periods: [all]
+    sources: [plan:8.7, masterformat:07 32 00]
+  - id: pattern.roof-tile.fish-scale
+    version: 1
+    label: { lt: Žvynelis (apvalios uodegos), en: Fish scale, de: Schuppendeckung }
+    kind: roof-tile
+    repeat: { w: 1, h: 2 }
+    cells:
+      - { x: 0, "y": 0, w: 1, h: 1, kind: scale }
+      - { x: 0.5, "y": 1, w: 1, h: 1, kind: scale }
+    periods: [all]
+    sources: [plan:8.7, masterformat:07 31 00]
+  - id: pattern.roof-tile.diamond
+    version: 1
+    label: { lt: Rombai (šiferio plokštelės), en: Diamond slates, de: Rhombusdeckung }
+    kind: roof-tile
+    repeat: { w: 1.414214, h: 1.414214 }
+    cells:
+      - { x: 0, "y": 0, w: 1, h: 1, rot: 45, kind: diamond }
+      - { x: 0.707107, "y": 0.707107, w: 1, h: 1, rot: 45, kind: diamond }
+    periods: [1960-1992, 1993-2009]
+    sources: [aruodas, masterformat:07 31 00]
+  - id: pattern.roof-tile.shingle-3tab
+    version: 1
+    label: { lt: Trijų liežuvėlių čerpelės, en: Three-tab shingles, de: Dreiblatt-Schindeln }
+    kind: roof-tile
+    repeat: { w: 3, h: 2 }
+    cells:
+      - { x: 0, "y": 0, w: 1, h: 1, kind: tab }
+      - { x: 1, "y": 0, w: 1, h: 1, kind: tab }
+      - { x: 2, "y": 0, w: 1, h: 1, kind: tab }
+      - { x: 0.5, "y": 1, w: 1, h: 1, kind: tab }
+      - { x: 1.5, "y": 1, w: 1, h: 1, kind: tab }
+      - { x: 2.5, "y": 1, w: 1, h: 1, kind: tab }
+    periods: [all]
+    sources: [nahb, masterformat:07 31 00]

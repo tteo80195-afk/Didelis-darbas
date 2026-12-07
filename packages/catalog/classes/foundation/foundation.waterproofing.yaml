@@ -1,0 +1,20 @@
+id: foundation.waterproofing
+version: 1
+level: component
+parentClass: foundation
+label: { lt: Pamatų hidroizoliacija, en: Foundation waterproofing, de: Bauwerksabdichtung }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: bitumen-mastic, material: material.membrane.bitumen-dpc }
+      - { id: bitumen-rolls, material: material.membrane.bitumen-sbs }
+      - { id: dimpled-membrane, material: material.membrane.dimpled-hdpe }
+      - liquid-rubber
+      - crystalline
+      - none
+    default: bitumen-mastic
+sources: [din276:325, masterformat:07 10 00, uniclass:Ss_32_80_03, uniclass:Ss_32_80_79, uniclass:Ss_32_20_95, uniclass:Pr_25_57_21]
+planSection: "8.2"

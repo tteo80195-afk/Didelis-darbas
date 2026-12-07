@@ -1,0 +1,12 @@
+id: site-element.bed
+version: 1
+level: component
+parentClass: site-element
+label: { lt: Gėlynai, en: Flower beds, de: Beete }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [perennial, annual, rock-garden, raised, gravel-garden, rose-bed], default: perennial }
+  edging: { type: enum, values: [none, stone, steel, timber], default: none }
+sources: [din276:573, masterformat:32 93 00, uniclass:Ss_45_35_05, uniclass:Ss_45_40_28, uniclass:Pr_45_30_36, uniclass:Pr_45_30_10]
+planSection: "12.3"

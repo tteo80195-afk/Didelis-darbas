@@ -1,0 +1,17 @@
+id: window.shading
+version: 1
+level: component
+parentClass: window
+label: { lt: Saulės apsauga, en: Solar shading, de: Sonnenschutz }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [none, roller.recessed, roller.surface, roller.top-box, raffstore, awning, screen, shutter]
+    default: none
+    regionDefaults: { LT: none, DE: roller.top-box, US: none }
+  drive: { type: enum, values: [manual, electric], default: electric }
+  color: { type: color, default: RAL7016, systems: [RAL] }
+sources: [din276:338, masterformat:12 21 00, uniclass:Ss_25_50_45, uniclass:Ss_25_50_05, uniclass:Pr_30_59_07, uniclass:Pr_30_59_09]
+planSection: "9.4"

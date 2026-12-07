@@ -1,0 +1,49 @@
+id: US
+version: 1
+label: { lt: JAV, en: United States, de: USA }
+units: { length: in, area: sqft, currency: USD, plotArea: acre }
+codeSets: [US-IRC-2021, US-IECC-2021]
+costStructure: masterformat
+defaults:
+  window.frame.material: vinyl
+  window.operation: double-hung
+  wall.system: timber-frame.platform
+  wall.insulation-material: glass-wool
+  facade.finish: vinyl.white
+  roof.shape: gable
+  roof.covering: asphalt-shingle.architectural
+  roof.gutter: k-style
+  window.glazing: ig-1
+  exterior-door.leaf.material: fiberglass
+  garage-door.surface: cassette
+  foundation.type: basement.full
+  slab.floor-structure: timber-joists
+  mep.heat-source: forced-air-furnace.gas
+  mep.emitter: air-heating
+  mep.cooling: central-ac
+  interior.floor-covering: engineered-board
+  site-element.fence: none
+  storey.height: 2743
+priority:
+  roof.covering: [asphalt-shingle.architectural, asphalt-shingle.3tab, standing-seam.steel, wood-shake, tile.clay.s, tile.concrete]
+  wall.system: [timber-frame.platform, masonry.block.cmu, concrete.icf, steel.lsf]
+  facade.finish: [vinyl.white, fibre-cement.lap, brick.thin-brick-us, render.stucco-us, wood.cedar, stone.manufactured]
+  foundation.type: [basement.full, crawlspace.vented, slab.on-grade, basement.walkout]
+regionOnly: [roof.covering.asphalt-shingle, facade.finish.vinyl]
+archetypes: []
+terms:
+  semi-detached: Duplex
+  terraced: Townhouse
+  detached: Single-family home
+  storey: Story
+  ground: First floor
+  upper: Second floor
+  attic-habitable: Finished attic
+  basement: Basement
+  crawlspace: Crawl space
+  ranch: Ranch
+  split-level: Split-level
+  cape-cod: Cape Cod
+  colonial: Colonial
+  craftsman: Craftsman bungalow
+  mudroom: Mudroom

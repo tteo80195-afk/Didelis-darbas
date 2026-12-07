@@ -1,0 +1,444 @@
+assemblies:
+  - id: assembly.wall.red-brick-380
+    version: 1
+    label: { lt: "Raudonų plytų mūras 380 mm (1,5 plytos)", en: Red brick masonry 380 mm, de: Ziegelmauerwerk 380 mm }
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [pre1940, 1940-1959, 1960-1992]
+    regions: [LT]
+    layers:
+      - { role: finish-ext, material: material.render.cement-grey, thickness: 20 }
+      - { role: structure, material: material.brick.soviet-red-common, thickness: 380, isCore: true }
+      - { role: finish-int, material: material.render.lime-plaster, thickness: 20 }
+    sources: [aruodas, din276:331, masterformat:04 21 00, uniclass:Ss_25_13_50]
+  - id: assembly.wall.red-brick-510-exposed
+    version: 1
+    label:
+      lt: "Raudonų plytų mūras 510 mm, neapdailintas fasadas"
+      en: Exposed red brick 510 mm
+      de: Sichtziegelmauerwerk 510 mm
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [pre1940, 1940-1959]
+    regions: [LT, DE]
+    layers:
+      - { role: structure, material: material.brick.handmade-reclaimed-red, thickness: 510, isCore: true }
+      - { role: finish-int, material: material.render.lime-plaster, thickness: 20 }
+    sources: [aruodas, din276:331, masterformat:04 21 00, uniclass:Ss_25_13_50]
+  - id: assembly.wall.ceramic-block-eps-200
+    version: 1
+    label:
+      lt: "Keraminiai blokeliai 250 + EPS 200, tinkas"
+      en: Ceramic block 250 + EPS 200 ETICS
+      de: Hochlochziegel 250 + WDVS EPS 200
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [2010+]
+    regions: [LT, DE]
+    layers:
+      - { role: finish-ext, material: material.render.silicone-white, thickness: 10 }
+      - { role: insulation, material: material.insulation.eps-graphite, thickness: 200 }
+      - { role: structure, material: material.block.ceramic, thickness: 250, isCore: true }
+      - { role: finish-int, material: material.render.gypsum-plaster, thickness: 15 }
+    sources:
+      - aruodas
+      - din276:331
+      - din276:335
+      - masterformat:04 20 00
+      - masterformat:07 24 00
+      - uniclass:Ss_25_13_50
+      - uniclass:Ss_25_45_72
+      - uniclass:Ss_25_45_70
+  - id: assembly.wall.aac-wool-etics-150
+    version: 1
+    label:
+      lt: "Akytbetonis 300 + akmens vata 150, tinkas"
+      en: AAC 300 + stone wool 150 ETICS
+      de: Porenbeton 300 + Mineralwolle-WDVS 150
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [2010+]
+    regions: [LT]
+    layers:
+      - { role: finish-ext, material: material.render.mineral-white, thickness: 10 }
+      - { role: insulation, material: material.insulation.stone-wool-facade, thickness: 150 }
+      - { role: structure, material: material.block.aac, thickness: 300, isCore: true }
+      - { role: finish-int, material: material.render.gypsum-plaster, thickness: 15 }
+    sources:
+      - aruodas
+      - din276:331
+      - din276:335
+      - masterformat:04 22 00
+      - masterformat:07 24 00
+      - uniclass:Ss_25_13_50
+      - uniclass:Ss_25_45_72
+  - id: assembly.wall.aac-375-monolithic
+    version: 1
+    label: { lt: Akytbetonis 375 mm be apšiltinimo, en: AAC 375 monolithic, de: Porenbeton 375 monolithisch }
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [1993-2009, 2010+]
+    regions: [LT, DE]
+    layers:
+      - { role: finish-ext, material: material.render.mineral-white, thickness: 15 }
+      - { role: structure, material: material.block.aac, thickness: 375, isCore: true }
+      - { role: finish-int, material: material.render.gypsum-plaster, thickness: 15 }
+    sources: [aruodas, din276:331, masterformat:04 22 00, uniclass:Ss_25_13_50]
+  - id: assembly.wall.silicate-wool-clinker
+    version: 1
+    label:
+      lt: Silikatas 250 + vata 100 + klinkeris 120
+      en: Sand-lime 250 + wool 100 + clinker 120
+      de: KS 250 + Mineralwolle 100 + Klinker 120
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [1993-2009, 2010+]
+    regions: [LT]
+    layers:
+      - { role: cladding, material: material.brick.clinker-red, thickness: 120 }
+      - { role: ventilation-gap, material: material.air.ventilated-cavity, thickness: 20 }
+      - { role: insulation, material: material.insulation.stone-wool, thickness: 100 }
+      - { role: structure, material: material.block.silicate, thickness: 250, isCore: true }
+      - { role: finish-int, material: material.render.gypsum-plaster, thickness: 15 }
+    sources:
+      - aruodas
+      - din276:331
+      - din276:335
+      - masterformat:04 21 00
+      - masterformat:07 21 00
+      - uniclass:Ss_25_13_50
+      - uniclass:Ss_25_45_12
+  - id: assembly.wall.ceramic-hollow-cavity-face
+    version: 1
+    label:
+      lt: Keraminės tuštavidurės plytos 250 + vata + apdailinės plytos
+      en: Hollow brick 250 + cavity wool + face brick
+      de: Lochziegel 250 + Kerndämmung + Vormauerziegel
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [1993-2009]
+    regions: [LT, DE]
+    layers:
+      - { role: cladding, material: material.brick.face-red, thickness: 120 }
+      - { role: insulation, material: material.insulation.stone-wool, thickness: 100 }
+      - { role: structure, material: material.brick.ceramic-red-hollow, thickness: 250, isCore: true }
+      - { role: finish-int, material: material.render.gypsum-plaster, thickness: 15 }
+    sources: [aruodas, din276:331, masterformat:04 21 00, uniclass:Ss_25_13_50, uniclass:Ss_25_45_12]
+  - id: assembly.wall.cinder-block-390
+    version: 1
+    label: { lt: "Šlako blokeliai 390 mm, tinkas", en: "Cinder block 390 mm, rendered", de: "Schlackenstein 390 mm, verputzt" }
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [1940-1959, 1960-1992]
+    regions: [LT]
+    layers:
+      - { role: finish-ext, material: material.render.cement-grey, thickness: 20 }
+      - { role: structure, material: material.block.cinder, thickness: 390, isCore: true }
+      - { role: finish-int, material: material.render.lime-plaster, thickness: 20 }
+    sources: [aruodas, din276:331, masterformat:04 22 00, uniclass:Ss_25_13_50]
+  - id: assembly.wall.silicate-brick-380-pebbledash
+    version: 1
+    label:
+      lt: "Silikatinės plytos 380, „šuba“ tinkas"
+      en: "Sand-lime brick 380, pebbledash"
+      de: "KS-Mauerwerk 380, Kieselputz"
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [1960-1992]
+    regions: [LT]
+    layers:
+      - { role: finish-ext, material: material.render.pebbledash-grey, thickness: 20 }
+      - { role: structure, material: material.brick.silicate-white, thickness: 380, isCore: true }
+      - { role: finish-int, material: material.render.lime-plaster, thickness: 20 }
+    sources: [aruodas, din276:331, din276:335, masterformat:04 21 00, uniclass:Ss_25_13_50, uniclass:Ss_25_45_70]
+  - id: assembly.wall.expanded-clay-block-eps
+    version: 1
+    label: { lt: Keramzitbetonio blokai 300 + EPS 150, en: Expanded clay block 300 + EPS 150, de: Blähtonstein 300 + EPS 150 }
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [1993-2009, 2010+]
+    regions: [LT]
+    layers:
+      - { role: finish-ext, material: material.render.silicone-white, thickness: 10 }
+      - { role: insulation, material: material.insulation.eps-white, thickness: 150 }
+      - { role: structure, material: material.block.expanded-clay, thickness: 300, isCore: true }
+      - { role: finish-int, material: material.render.gypsum-plaster, thickness: 15 }
+    sources: [aruodas, din276:331, masterformat:04 22 00, uniclass:Ss_25_13_50, uniclass:Ss_25_45_72]
+  - id: assembly.wall.timber-frame-200
+    version: 1
+    label:
+      lt: "Karkasinė siena 200 mm, medinė apdaila"
+      en: "Timber frame 200, timber cladding"
+      de: "Holzrahmenbau 200, Holzfassade"
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [1993-2009, 2010+]
+    regions: [LT, DE]
+    layers:
+      - { role: cladding, material: material.wood.spruce-natural, thickness: 21 }
+      - { role: ventilation-gap, material: material.air.ventilated-cavity, thickness: 25 }
+      - { role: wind-barrier, material: material.membrane.housewrap, thickness: 0.5 }
+      - { role: board, material: material.board.fibreboard-soft, thickness: 25 }
+      - { role: structure, material: material.frame.timber-mineral-wool, thickness: 200, isCore: true }
+      - { role: vapor-barrier, material: material.membrane.vapour-barrier-pe, thickness: 0.2 }
+      - { role: service-cavity, material: material.insulation.stone-wool, thickness: 50 }
+      - { role: finish-int, material: material.board.plasterboard, thickness: 12.5 }
+    sources:
+      - aruodas
+      - din276:331
+      - din276:335
+      - masterformat:06 11 00
+      - masterformat:07 46 00
+      - masterformat:07 25 00
+      - masterformat:07 26 00
+      - uniclass:Ss_25_10_32
+      - uniclass:Ss_25_20_08
+      - uniclass:Ss_25_25_95
+  - id: assembly.wall.timber-frame-cellulose-wood-fibre
+    version: 1
+    label:
+      lt: Karkasinė siena su celiulioze ir medžio plaušo plokšte
+      en: "Timber frame, cellulose + wood-fibre board"
+      de: Holzrahmen mit Zellulose und Holzfaser
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [2010+]
+    regions: [DE, LT]
+    layers:
+      - { role: finish-ext, material: material.render.mineral-white, thickness: 8 }
+      - { role: insulation, material: material.insulation.wood-fibre, thickness: 60 }
+      - { role: structure, material: material.frame.timber-cellulose, thickness: 240, isCore: true }
+      - { role: board, material: material.board.osb3, thickness: 15 }
+      - { role: service-cavity, material: material.air.ventilated-cavity, thickness: 40 }
+      - { role: finish-int, material: material.board.gypsum-fibre, thickness: 12.5 }
+    sources: [plan:8.3, din276:331, masterformat:06 11 00, uniclass:Ss_25_10_32, uniclass:Ss_25_45_72]
+  - id: assembly.wall.us-stud-2x6-vinyl
+    version: 1
+    label: { lt: "JAV karkasas 2x6, vinilinis apmušimas", en: "US 2x6 stud wall, vinyl siding", de: "US-Ständerwand 2x6, Vinyl" }
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [1993-2009, 2010+]
+    regions: [US]
+    layers:
+      - { role: cladding, material: material.vinyl.siding-white, thickness: 12 }
+      - { role: wind-barrier, material: material.membrane.housewrap, thickness: 0.5 }
+      - { role: board, material: material.board.osb3, thickness: 11 }
+      - { role: structure, material: material.frame.timber-glass-wool-us, thickness: 140, isCore: true }
+      - { role: finish-int, material: material.board.plasterboard, thickness: 12.7 }
+    sources: [nahb, irc, masterformat:06 11 00, masterformat:06 16 00, masterformat:07 46 00, uniclass:Ss_25_10_32]
+  - id: assembly.wall.us-stud-2x4-fibre-cement
+    version: 1
+    label:
+      lt: "JAV karkasas 2x4, fibrocemento dailylentės"
+      en: "US 2x4 stud wall, fibre-cement lap"
+      de: "US-Ständerwand 2x4, Faserzement"
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [pre1940, 1940-1959, 1960-1992, 1993-2009]
+    regions: [US]
+    layers:
+      - { role: cladding, material: material.fibre-cement.lap-white, thickness: 8 }
+      - { role: wind-barrier, material: material.membrane.housewrap, thickness: 0.5 }
+      - { role: board, material: material.board.plywood-birch, thickness: 12 }
+      - { role: structure, material: material.frame.timber-glass-wool-us, thickness: 89, isCore: true }
+      - { role: finish-int, material: material.board.plasterboard, thickness: 12.7 }
+    sources: [nahb, irc, masterformat:06 11 00, masterformat:07 46 00, uniclass:Ss_25_10_32, uniclass:Ss_25_20_70]
+  - id: assembly.wall.us-brick-veneer-frame
+    version: 1
+    label: { lt: JAV plytų apdaila ant karkaso, en: US brick veneer on wood frame, de: US-Klinkervorsatz auf Holzständer }
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [pre1940, 1940-1959, 1960-1992, 1993-2009, 2010+]
+    regions: [US]
+    layers:
+      - { role: cladding, material: material.brick.us-modular-red, thickness: 92 }
+      - { role: ventilation-gap, material: material.air.ventilated-cavity, thickness: 25 }
+      - { role: wind-barrier, material: material.membrane.housewrap, thickness: 0.5 }
+      - { role: board, material: material.board.osb3, thickness: 11 }
+      - { role: structure, material: material.frame.timber-glass-wool-us, thickness: 89, isCore: true }
+      - { role: finish-int, material: material.board.plasterboard, thickness: 12.7 }
+    sources: [nahb, irc, masterformat:04 21 00, masterformat:06 11 00, uniclass:Ss_25_20_08, uniclass:Ss_25_10_32]
+  - id: assembly.wall.us-cmu-stucco
+    version: 1
+    label: { lt: JAV betono blokeliai su stiuko tinku, en: US CMU with stucco, de: US-Betonstein mit Stuck }
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [pre1940, 1940-1959, 1960-1992, 1993-2009, 2010+]
+    regions: [US]
+    layers:
+      - { role: finish-ext, material: material.render.stucco-us, thickness: 22 }
+      - { role: structure, material: material.block.cmu, thickness: 203, isCore: true }
+      - { role: insulation, material: material.insulation.xps, thickness: 25 }
+      - { role: finish-int, material: material.board.plasterboard, thickness: 12.7 }
+    sources: [nahb, irc, masterformat:04 22 00, masterformat:09 24 00, uniclass:Ss_25_13_50, uniclass:Ss_25_13_70]
+  - id: assembly.wall.icf-150
+    version: 1
+    label: { lt: Nuolatinių klojinių (ICF) siena, en: Insulated concrete forms (ICF), de: Schalungsstein mit Dämmung (ICF) }
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [1993-2009, 2010+]
+    regions: [US, DE, LT]
+    layers:
+      - { role: finish-ext, material: material.render.silicone-white, thickness: 10 }
+      - { role: insulation, material: material.insulation.eps-white, thickness: 65 }
+      - { role: structure, material: material.concrete.reinforced-c25, thickness: 150, isCore: true }
+      - { role: insulation, material: material.insulation.eps-white, thickness: 65 }
+      - { role: finish-int, material: material.board.plasterboard, thickness: 12.5 }
+    sources: [nahb, din276:331, masterformat:03 11 13, uniclass:Ss_25_11_15, uniclass:Pr_25_71_29]
+  - id: assembly.wall.rc-wool-fibre-cement
+    version: 1
+    label:
+      lt: Monolitinis gelžbetonis + vata + fibrocementas
+      en: Cast concrete + wool + fibre-cement rainscreen
+      de: Stahlbeton + Mineralwolle + Faserzement
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [2010+]
+    regions: [LT, DE]
+    layers:
+      - { role: cladding, material: material.fibre-cement.panel-grey, thickness: 8 }
+      - { role: ventilation-gap, material: material.air.ventilated-cavity, thickness: 30 }
+      - { role: wind-barrier, material: material.membrane.housewrap, thickness: 0.5 }
+      - { role: insulation, material: material.insulation.stone-wool-facade, thickness: 150 }
+      - { role: structure, material: material.concrete.reinforced-c25, thickness: 200, isCore: true }
+      - { role: finish-int, material: material.render.gypsum-plaster, thickness: 10 }
+    sources:
+      - aruodas
+      - din276:331
+      - din276:335
+      - masterformat:03 30 00
+      - masterformat:07 42 00
+      - uniclass:Ss_25_11_16
+      - uniclass:Ss_25_20_70
+  - id: assembly.wall.clt-wood-fibre-larch
+    version: 1
+    label:
+      lt: CLT 100 + medžio plaušas 120 + maumedis
+      en: CLT 100 + wood fibre 120 + larch
+      de: BSP 100 + Holzfaser 120 + Lärche
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [2010+]
+    regions: [DE, LT]
+    layers:
+      - { role: cladding, material: material.wood.larch-natural, thickness: 21 }
+      - { role: ventilation-gap, material: material.air.ventilated-cavity, thickness: 30 }
+      - { role: insulation, material: material.insulation.wood-fibre, thickness: 120 }
+      - { role: structure, material: material.wood.clt, thickness: 100, isCore: true }
+    sources: [plan:8.3, din276:331, masterformat:06 18 00, uniclass:Ss_25_11_90, uniclass:Ss_25_12_60]
+  - id: assembly.wall.steel-frame-200
+    version: 1
+    label: { lt: Plieninis karkasas 200 + HPL, en: Light steel frame 200 + HPL, de: Stahlleichtbau 200 + HPL }
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [2010+]
+    layers:
+      - { role: cladding, material: material.hpl.wood-decor, thickness: 8 }
+      - { role: ventilation-gap, material: material.air.ventilated-cavity, thickness: 30 }
+      - { role: board, material: material.board.gypsum-fibre, thickness: 12.5 }
+      - { role: structure, material: material.frame.steel-mineral-wool, thickness: 200, isCore: true }
+      - { role: vapor-barrier, material: material.membrane.vapour-barrier-pe, thickness: 0.2 }
+      - { role: finish-int, material: material.board.plasterboard, thickness: 12.5 }
+    sources: [plan:8.3, din276:331, masterformat:05 40 00, uniclass:Ss_25_10_32, uniclass:Ss_25_12_85]
+  - id: assembly.wall.log-200
+    version: 1
+    label: { lt: Rąstų siena 200 mm, en: Log wall 200 mm, de: Blockbohlenwand 200 mm }
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [pre1940, 1940-1959, 1993-2009, 2010+]
+    regions: [LT]
+    layers:
+      - { role: structure, material: material.wood.log-pine, thickness: 200, isCore: true }
+    sources: [aruodas, din276:331, masterformat:06 10 00, uniclass:Ss_25_11_90]
+  - id: assembly.wall.log-180-board-clad
+    version: 1
+    label:
+      lt: "Rąstai 180, apkalta dažytomis lentomis"
+      en: "Log 180, painted board cladding"
+      de: "Blockwand 180, Bretterschalung gestrichen"
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [pre1940, 1940-1959]
+    regions: [LT]
+    layers:
+      - { role: cladding, material: material.wood.pine-board-painted-red, thickness: 22 }
+      - { role: ventilation-gap, material: material.air.ventilated-cavity, thickness: 25 }
+      - { role: structure, material: material.wood.log-weathered, thickness: 180, isCore: true }
+      - { role: finish-int, material: material.render.lime-plaster, thickness: 20 }
+    sources:
+      - aruodas
+      - din276:331
+      - din276:335
+      - masterformat:06 10 00
+      - masterformat:07 46 00
+      - uniclass:Ss_25_11_90
+      - uniclass:Ss_25_20_08
+  - id: assembly.wall.fachwerk-brick-infill
+    version: 1
+    label: { lt: Fachverkas su plytų užpildu, en: Half-timbering with brick infill, de: Fachwerk mit Ziegelausfachung }
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [pre1940, 1940-1959]
+    regions: [DE]
+    layers:
+      - { role: structure, material: material.frame.fachwerk-brick-infill, thickness: 140, isCore: true }
+      - { role: insulation, material: material.insulation.wood-fibre, thickness: 60 }
+      - { role: finish-int, material: material.render.clay-plaster, thickness: 20 }
+    sources: [plan:8.3, din276:331, masterformat:06 10 00, uniclass:Ss_25_10_32]
+  - id: assembly.wall.fieldstone-500
+    version: 1
+    label: { lt: Laukakmenių mūras 500 mm, en: Fieldstone masonry 500 mm, de: Feldsteinmauerwerk 500 mm }
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [pre1940]
+    regions: [LT, DE]
+    layers:
+      - { role: structure, material: material.stone.fieldstone, thickness: 500, isCore: true }
+      - { role: finish-int, material: material.render.lime-plaster, thickness: 25 }
+    sources: [aruodas, din276:331, masterformat:04 40 00, uniclass:Ss_25_13_50, uniclass:Ss_25_13_24]
+  - id: assembly.wall.straw-bale-450
+    version: 1
+    label: { lt: Šiaudų blokų siena su moliniu tinku, en: "Straw-bale wall, clay plastered", de: Strohballenwand mit Lehmputz }
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [2010+]
+    layers:
+      - { role: finish-ext, material: material.render.lime-ochre, thickness: 30 }
+      - { role: structure, material: material.insulation.straw-bale, thickness: 450, isCore: true }
+      - { role: finish-int, material: material.render.clay-plaster, thickness: 30 }
+    sources: [plan:8.3, din276:331, uniclass:Ss_25_13_85]
+  - id: assembly.wall.basement-rc-xps
+    version: 1
+    label:
+      lt: "Rūsio siena: gelžbetonis + XPS + hidroizoliacija"
+      en: "Basement wall: RC + XPS + waterproofing"
+      de: "Kellerwand: Stahlbeton + XPS + Abdichtung"
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [1993-2009, 2010+]
+    layers:
+      - { role: membrane, material: material.membrane.dimpled-hdpe, thickness: 8 }
+      - { role: insulation, material: material.insulation.xps, thickness: 100 }
+      - { role: damp-proof, material: material.membrane.bitumen-dpc, thickness: 4 }
+      - { role: structure, material: material.concrete.reinforced-c25, thickness: 250, isCore: true }
+      - { role: finish-int, material: material.render.gypsum-plaster, thickness: 10 }
+    sources:
+      - aruodas
+      - din276:331
+      - din276:326
+      - masterformat:07 10 00
+      - uniclass:Ss_25_11_16
+      - uniclass:Ss_32_80_03
+      - uniclass:Ss_20_05_65
+  - id: assembly.wall.fbs-basement-soviet
+    version: 1
+    label: { lt: Rūsio siena iš FBS blokų, en: Basement wall of FBS concrete blocks, de: Kellerwand aus Betonblöcken (FBS) }
+    appliesTo: [wall-ext]
+    system: wall.system
+    periods: [1960-1992]
+    regions: [LT]
+    layers:
+      - { role: damp-proof, material: material.membrane.bitumen-dpc, thickness: 3 }
+      - { role: structure, material: material.block.fbs, thickness: 400, isCore: true }
+      - { role: finish-int, material: material.paint.limewash, thickness: 1 }
+    sources: [aruodas, din276:331, din276:322, masterformat:04 22 00, uniclass:Ss_25_13_50, uniclass:Ss_32_20_95]

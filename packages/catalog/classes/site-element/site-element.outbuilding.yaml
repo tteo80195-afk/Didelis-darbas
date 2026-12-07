@@ -1,0 +1,48 @@
+id: site-element.outbuilding
+version: 1
+level: element
+parentClass: site-element
+label: { lt: Ūkiniai pastatai, en: Outbuildings, de: Nebengebäude }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - garage
+      - carport
+      - shed
+      - barn
+      - { id: granary, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT] }
+      - { id: cellar.earth, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT] }
+      - woodshed
+      - sauna
+      - greenhouse
+      - gazebo
+      - bbq-hut
+      - outdoor-kitchen
+      - fire-pit
+      - playground
+      - sports-court
+      - kennel
+      - coop
+      - beehive
+      - compost
+      - bin-store
+      - { id: outhouse, periods: [pre1940, 1940-1959, 1960-1992] }
+      - clothesline
+      - { id: summer-kitchen, regions: [LT] }
+      - workshop
+    default: shed
+  footprintWidth: { type: mm, min: 1000, max: 20000, default: 3000 }
+  footprintDepth: { type: mm, min: 1000, max: 30000, default: 4000 }
+sources:
+  - aruodas
+  - din276:545
+  - masterformat:13 34 00
+  - uniclass:Ss_20_10_65
+  - uniclass:Ss_20_10_70
+  - uniclass:Pr_20_65_50
+  - uniclass:Pr_20_65_95
+  - uniclass:Pr_20_65_60
+planSection: "12.5"

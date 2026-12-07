@@ -154,6 +154,11 @@ export function deriveBuilding(b: Building, catalog: CatalogResolver, warnings: 
         cuts.push(cut);
         openings.push({ elementId: op.id, hostId: e.id, kind: op.kind, parts: fillParts(op, frame, cut), ...cut });
       }
+      // an opening must stay below the wall top (e.g. a gable window after switching to a hip roof)
+      for (const c of cuts) {
+        const topAt = (u: number) => (typeof top === 'number' ? top : top.at({ x: frame.origin.x + frame.u.x * u, y: frame.origin.y + frame.u.y * u }));
+        if (Math.min(topAt(c.u0), topAt(c.u1)) < c.z1 - 1) warnings.push(`opening ${c.id} reaches above the top of wall ${e.id}`);
+      }
       const pieces = layout.pieces.filter((p) => p.wallId === e.id).map((piece) => {
         const { mesh, clippedOpenings } = wallPieceMesh(frame, piece, zBase, top, cuts);
         if (piece.layer === 0) for (const id of clippedOpenings) warnings.push(`opening ${id} was clipped by a wall join`);
@@ -191,7 +196,7 @@ export function deriveBuilding(b: Building, catalog: CatalogResolver, warnings: 
       continue;
     }
     const mesh = extrudePolygon([{ x: x0, y: y0 }, { x: x1, y: y0 }, { x: x1, y: y1 }, { x: x0, y: y1 }], [], zTop - t, zTop);
-    boxes.push({ elementId: e.id, kind: e.kind, mesh, materialId: typeof g.material === 'string' ? g.material : 'material.concrete.reinforced', volumeM3: meshStats(mesh).volumeM3 });
+    boxes.push({ elementId: e.id, kind: e.kind, mesh, materialId: typeof g.material === 'string' ? g.material : 'material.concrete.reinforced-c25', volumeM3: meshStats(mesh).volumeM3 });
   }
   return { id: b.id, placement: b.placement, walls, openings, slabs, roofs, boxes };
 }

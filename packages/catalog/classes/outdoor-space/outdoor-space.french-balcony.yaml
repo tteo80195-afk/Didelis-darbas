@@ -1,0 +1,12 @@
+id: outdoor-space.french-balcony
+version: 1
+level: component
+parentClass: outdoor-space
+label: { lt: Prancūziškas balkonas, en: French balcony, de: Französischer Balkon }
+priority: P0
+periods: [all]
+props:
+  railing: { type: enum, values: [glass, metal], default: glass }
+  width: { type: mm, min: 600, max: 3000, default: 1200 }
+sources: [masterformat:05 52 00, uniclass:Ss_25_60_05]
+planSection: "9.7"

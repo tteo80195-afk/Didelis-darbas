@@ -1,0 +1,15 @@
+id: facade.brick.bond
+version: 1
+level: component
+parentClass: facade
+label: { lt: Plytų rišimas (raštas), en: Brick bond, de: Mauerverband }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [stretcher, stack, flemish, english, cross, gothic, herringbone, basket, perforated, projecting-3d]
+    default: stretcher
+  pattern: { type: string, default: pattern.brick.stretcher }
+sources: [din276:335, masterformat:04 21 00, uniclass:Ss_25_13_50]
+planSection: "9.2"

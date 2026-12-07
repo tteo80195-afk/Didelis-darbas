@@ -1,0 +1,13 @@
+id: site.boundary
+version: 1
+level: component
+parentClass: site
+label: { lt: Sklypo ribos, en: Plot boundary, de: Grundstücksgrenze }
+priority: P1
+periods: [all]
+props:
+  source: { type: enum, values: [polygon, cadastre-import, geojson, dxf, aruodas-area], default: polygon }
+  areaAres: { type: number, min: 1, max: 10000, default: 10, unit: a }
+  corners: { type: int, min: 3, max: 64, default: 4 }
+sources: [aruodas, plan:8.1]
+planSection: "8.1"

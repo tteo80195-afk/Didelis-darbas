@@ -1,0 +1,12 @@
+id: site-element.outbuilding.sports-court
+version: 1
+level: component
+parentClass: site-element.outbuilding
+label: { lt: Sporto aikštelė, en: Sports court, de: Sportplatz }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [basketball, tennis, volleyball, football-goal], default: basketball }
+  surface: { type: enum, values: [asphalt, rubber, artificial-grass, sand], default: rubber }
+sources: [din276:535, uniclass:Ss_40_70_75, uniclass:Pr_40_30_83, uniclass:Pr_40_30_84, uniclass:Pr_40_30_85, uniclass:Pr_40_70_84]
+planSection: "12.5"

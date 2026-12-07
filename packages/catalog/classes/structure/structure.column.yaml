@@ -1,0 +1,23 @@
+id: structure.column
+version: 1
+level: component
+parentClass: structure
+ifc: IfcColumn
+label: { lt: Kolona, en: Column, de: Stütze }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [rc, steel.tube, steel.ibeam, timber.solid, timber.glulam, timber.round, masonry, decorative.classical, pilaster]
+    default: timber.glulam
+  section: { type: enum, values: [round, square, rectangular], default: square }
+  width: { type: mm, min: 80, max: 800, default: 160 }
+  finish: { type: enum, values: [painted, clad, exposed], default: exposed }
+  capital:
+    type: enum
+    values: [none, doric, ionic, tuscan, corinthian]
+    default: none
+    visibleIf: "type == 'decorative.classical'"
+sources: [din276:333, din276:343, masterformat:05 12 00, masterformat:06 18 00, uniclass:Ss_20_30_75, ifc:IfcColumn]
+planSection: "8.4"

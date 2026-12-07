@@ -1,0 +1,24 @@
+id: outdoor-space.entrance-canopy
+version: 1
+level: element
+parentClass: outdoor-space
+elementKind: canopy
+label: { lt: Įėjimo stogelis, en: Entrance canopy, de: Vordach }
+description:
+  lt: Stogelis virš lauko durų; sovietiniuose namuose dažniausiai gelžbetonio plokštė ant konsolių.
+  en: Canopy above the entrance door; in Soviet-era houses usually a cantilevered reinforced-concrete slab.
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: rc-slab, label: { lt: Gelžbetonio plokštė, en: Reinforced-concrete slab }, periods: [pre1940, 1940-1959, 1960-1992], material: material.concrete.reinforced-c25 }
+      - { id: timber, label: { lt: Medinis, en: Timber } }
+      - { id: metal-glass, label: { lt: Metalas ir stiklas, en: Metal and glass }, periods: [1993-2009, 2010+] }
+      - { id: polycarbonate, label: { lt: Polikarbonatas, en: Polycarbonate }, periods: [1993-2009, 2010+] }
+    default: rc-slab
+  depth: { type: mm, min: 300, max: 3000, default: 1200, label: { lt: Išsikišimas, en: Projection } }
+  thickness: { type: mm, min: 20, max: 300, default: 120, label: { lt: Storis, en: Thickness } }
+sources: [aruodas, din276:369, masterformat:10 73 00, uniclass:Ss_25_50_45_10]
+planSection: "9.7"

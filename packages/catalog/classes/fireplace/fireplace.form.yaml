@@ -1,0 +1,12 @@
+id: fireplace.form
+version: 1
+level: component
+parentClass: fireplace
+label: { lt: Židinio forma, en: Fireplace form, de: Kaminform }
+priority: P1
+periods: [all]
+props:
+  type: { type: enum, values: [front, corner, double-sided, three-sided, island, tunnel], default: front }
+  width: { type: mm, min: 400, max: 2500, default: 800 }
+sources: [masterformat:10 31 00]
+planSection: "10.11"

@@ -1,0 +1,24 @@
+id: facade.render.decor
+version: 1
+level: component
+parentClass: facade
+label: { lt: Tinko dekoras, en: Render decoration, de: Putzdekor }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - rustication
+      - band
+      - window-surround
+      - cornice
+      - pilaster
+      - pediment
+      - quoin
+      - { id: ornament, periods: [pre1940, 1940-1959, 1960-1992] }
+    multi: true
+  projection: { type: mm, min: 0, max: 300, default: 40 }
+  color: { type: color, default: RAL9010, systems: [NCS, RAL] }
+sources: [din276:335, uniclass:Pr_25_71_22]
+planSection: "9.2"

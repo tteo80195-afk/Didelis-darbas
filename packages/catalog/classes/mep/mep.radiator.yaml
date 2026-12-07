@@ -1,0 +1,25 @@
+id: mep.radiator
+version: 1
+level: component
+parentClass: mep
+label: { lt: Radiatorius, en: Radiator, de: Heizkörper }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - steel-panel
+      - { id: cast-iron-soviet, periods: [pre1940, 1940-1959, 1960-1992] }
+      - aluminium
+      - designer-vertical
+      - column
+      - low-floor
+      - trench-convector
+      - skirting-heater
+      - { id: soviet-convector, periods: [1960-1992] }
+    default: steel-panel
+  height: { type: mm, min: 200, max: 2000, default: 600 }
+  color: { type: color, default: RAL9016, systems: [RAL] }
+sources: [din276:423, masterformat:23 82 00, uniclass:Pr_70_60_36]
+planSection: "11.1"

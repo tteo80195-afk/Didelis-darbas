@@ -1,0 +1,23 @@
+id: window.sill-outside
+version: 1
+level: component
+parentClass: window
+label: { lt: Išorinė palangė, en: Exterior sill, de: Außenfensterbank }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: steel, material: material.metal.steel-sheet-ral7016 }
+      - { id: aluminium, material: material.metal.aluminium-coated-ral7016 }
+      - { id: concrete, material: material.concrete.fair-faced }
+      - { id: clinker, material: material.brick.clinker-red }
+      - { id: stone, material: material.stone.granite-grey }
+      - { id: wood, periods: [pre1940, 1940-1959, 1960-1992], material: material.wood.pine-board-painted-white }
+    default: steel
+  overhang: { type: mm, min: 20, max: 80, default: 40 }
+  depth: { type: mm, min: 0, max: 600, default: 200 }
+  color: { type: color, default: RAL7016, systems: [RAL] }
+sources: [din276:335, masterformat:07 60 00, uniclass:Pr_25_93_55, uniclass:Pr_35_90_28]
+planSection: "9.4"

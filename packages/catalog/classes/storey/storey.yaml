@@ -1,0 +1,26 @@
+id: storey
+version: 1
+level: element
+ifc: IfcBuildingStorey
+label: { lt: Aukštas, en: Storey, de: Geschoss }
+priority: P0
+periods: [all]
+props:
+  kind: { type: enum, values: [basement, semi-basement, ground, upper, attic-habitable, attic-cold], default: ground }
+  height:
+    type: mm
+    min: 2000
+    max: 6000
+    default: 2800
+    label: { lt: Aukščio žingsnis, en: Floor-to-floor height, de: Geschosshöhe }
+  clearHeight: { type: mm, min: 1800, max: 5500, default: 2600 }
+  kneeWall:
+    type: mm
+    min: 0
+    max: 2000
+    default: 1000
+    label: { lt: Pastogės sienutė, en: Knee wall, de: Kniestock }
+    visibleIf: "kind == 'attic-habitable'"
+  slab: { type: string, default: assembly.slab.hollowcore-220 }
+sources: [aruodas, din276:350, masterformat:03 30 00, uniclass:Ss_30_12_15]
+planSection: "6.2"

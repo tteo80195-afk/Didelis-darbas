@@ -1,0 +1,12 @@
+id: bathroom.towel-rail
+version: 1
+level: component
+parentClass: bathroom
+label: { lt: Rankšluosčių džiovintuvas, en: Towel rail, de: Handtuchheizkörper }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [water, electric, none], default: water }
+  finish: { type: enum, values: [chrome, white, black], default: chrome }
+sources: [din276:423, masterformat:10 28 00, uniclass:Pr_70_60_36]
+planSection: "10.8"

@@ -1,0 +1,20 @@
+id: interior.wall-finish.wallpaper
+version: 1
+level: component
+parentClass: interior.wall-finish
+label: { lt: Tapetai, en: Wallpaper, de: Tapete }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [paper, vinyl, non-woven, textile, photo, { id: paintable-woodchip, periods: [pre1940, 1940-1959, 1960-1992] }]
+    default: non-woven
+  pattern:
+    type: enum
+    values: [plain, stripes, floral, damask, geometric, { id: soviet-floral, periods: [pre1940, 1940-1959, 1960-1992] }]
+    default: plain
+  color: { type: color, default: NCS S 1002-Y, systems: [NCS, MANUFACTURER] }
+  scale: { type: mm, min: 10, max: 1000, default: 100 }
+sources: [masterformat:09 72 00, uniclass:Pr_35_57_22, uniclass:Ss_25_45_74]
+planSection: "10.1"

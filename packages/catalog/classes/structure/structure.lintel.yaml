@@ -1,0 +1,23 @@
+id: structure.lintel
+version: 1
+level: component
+parentClass: structure
+ifc: IfcBeam/LINTEL
+label: { lt: Sąrama, en: Lintel, de: Sturz }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - rc
+      - steel-angle
+      - timber
+      - brick-arch.segmental
+      - brick-arch.flat
+      - { id: stone, periods: [pre1940, 1940-1959, 1960-1992] }
+    default: rc
+  bearing: { type: mm, min: 100, max: 400, default: 250 }
+  height: { type: mm, min: 65, max: 600, default: 220 }
+sources: [din276:331, masterformat:05 50 00, masterformat:04 21 00, uniclass:Pr_25_93_52]
+planSection: "8.4"

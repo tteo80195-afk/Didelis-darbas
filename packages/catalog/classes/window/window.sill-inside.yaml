@@ -1,0 +1,28 @@
+id: window.sill-inside
+version: 1
+level: component
+parentClass: window
+label: { lt: Vidinė palangė, en: Interior window board, de: Innenfensterbank }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - pvc
+      - mdf
+      - wood
+      - { id: granite, material: material.stone.granite-grey }
+      - { id: marble, material: material.stone.marble-white }
+      - quartz
+      - tile
+      - render
+      - { id: terrazzo, periods: [pre1940, 1940-1959, 1960-1992], material: material.floor.terrazzo-grey }
+      - none
+    default: pvc
+  overhang: { type: mm, min: 0, max: 100, default: 30 }
+  depth: { type: mm, min: 0, max: 600, default: 250 }
+  edgeProfile: { type: enum, values: [square, rounded, bullnose, ogee], default: rounded }
+  color: { type: color, default: RAL9016, systems: [RAL, NCS] }
+sources: [din276:336, masterformat:06 20 00, uniclass:Pr_35_90_43]
+planSection: "9.4"

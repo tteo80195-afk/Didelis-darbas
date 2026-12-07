@@ -1,0 +1,12 @@
+id: slab
+version: 1
+level: element
+ifc: IfcSlab
+elementKind: slab
+label: { lt: Perdanga, en: Floor slab, de: Decke }
+priority: P1
+periods: [all]
+props:
+  thickness: { type: mm, min: 100, max: 600, default: 300 }
+sources: [din276:351, masterformat:03 30 00, uniclass:Ss_30_12_33, ifc:IfcSlab]
+planSection: "8.5"

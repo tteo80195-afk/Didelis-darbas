@@ -1,0 +1,26 @@
+id: facade.wood.species
+version: 1
+level: component
+parentClass: facade
+label: { lt: Mediena, en: Timber species, de: Holzart }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: pine, material: material.wood.pine-natural }
+      - { id: spruce, material: material.wood.spruce-natural }
+      - { id: larch.siberian, material: material.wood.larch-natural }
+      - { id: larch.european, material: material.wood.larch-natural }
+      - { id: thermo-pine, material: material.wood.thermo-pine }
+      - { id: thermo-ash, material: material.wood.thermo-ash }
+      - { id: cedar, material: material.wood.cedar-red }
+      - { id: oak, material: material.wood.oak-natural }
+      - { id: charred-shou-sugi-ban, material: material.wood.charred }
+      - accoya
+      - kebony
+      - { id: wpc, material: material.composite.wpc-grey }
+    default: spruce
+sources: [din276:335, masterformat:06 20 00, uniclass:Ss_25_20_08]
+planSection: "9.2"

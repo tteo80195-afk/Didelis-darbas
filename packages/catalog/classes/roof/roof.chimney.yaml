@@ -1,0 +1,26 @@
+id: roof.chimney
+version: 1
+level: component
+parentClass: roof
+label: { lt: Kaminas virš stogo, en: Chimney stack, de: Schornsteinkopf }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [brick.red, brick.clinker, rendered, metal-clad, stainless-pipe, ceramic-system]
+    default: brick.red
+    periodDefaults:
+      pre1940: brick.red
+      1940-1959: brick.red
+      1960-1992: brick.red
+      1993-2009: brick.clinker
+      2010+: ceramic-system
+  flues: { type: int, min: 1, max: 6, default: 1 }
+  cap: { type: enum, values: [metal-cap, deflector, brick-corbel, none], default: metal-cap }
+  heightAboveRidge: { type: mm, min: 0, max: 3000, default: 600 }
+  width: { type: mm, min: 150, max: 1500, default: 520 }
+  depth: { type: mm, min: 150, max: 1500, default: 520 }
+  capColor: { type: color, default: RAL8017, systems: [RAL] }
+sources: [aruodas, din276:429, uniclass:Ss_37_17_13]
+planSection: "8.6"

@@ -1,0 +1,47 @@
+id: roof.gutter
+version: 1
+level: component
+parentClass: roof
+label: { lt: Lietvamzdžių sistema (latakai), en: Gutter system, de: Dachrinne }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - pvc
+      - steel-coated
+      - { id: steel-galvanized, periods: [pre1940, 1940-1959, 1960-1992] }
+      - zinc
+      - copper
+      - aluminium
+      - { id: k-style, regions: [US] }
+      - hidden
+      - none
+    default: steel-coated
+    regionDefaults: { LT: steel-coated, DE: zinc, US: k-style }
+    periodDefaults: { pre1940: none, 1940-1959: steel-galvanized, 1960-1992: steel-galvanized, 1993-2009: pvc, 2010+: steel-coated }
+  profile:
+    type: enum
+    values: [half-round, rectangular, { id: k-style, regions: [US] }, box-hidden]
+    default: half-round
+    regionDefaults: { US: k-style }
+  size: { type: mm, min: 80, max: 200, default: 125, label: { lt: Latako plotis, en: Gutter width, de: Rinnenbreite } }
+  downpipeDiameter: { type: mm, min: 60, max: 150, default: 90 }
+  color: { type: color, default: RAL8017, systems: [RAL] }
+  brackets: { type: enum, values: [rafter-hooks, fascia-brackets, hidden], default: fascia-brackets }
+  gutterGuards: { type: bool, default: false }
+  heatingCable:
+    type: bool
+    default: false
+    label: { lt: Latakų šildymo kabelis, en: Gutter heating cable, de: Dachrinnenheizung }
+sources:
+  - aruodas
+  - din276:363
+  - masterformat:07 71 00
+  - uniclass:Pr_65_50_35
+  - uniclass:Ss_50_30_02
+  - uniclass:Ss_30_75_50
+  - uniclass:Ss_60_40_90
+  - uniclass:Ss_40_90_35
+planSection: "8.9"

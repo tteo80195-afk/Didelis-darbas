@@ -1,0 +1,21 @@
+id: garage-door.type
+version: 1
+level: component
+parentClass: garage-door
+label: { lt: Garažo vartų tipas, en: Garage door type, de: Garagentorart }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - sectional
+      - roller
+      - { id: swing.wood, periods: [pre1940, 1940-1959, 1960-1992] }
+      - { id: swing.metal, periods: [pre1940, 1940-1959, 1960-1992] }
+      - side-sliding
+      - { id: up-and-over, periods: [pre1940, 1940-1959, 1960-1992] }
+      - folding
+    default: sectional
+sources: [masterformat:08 36 00, uniclass:Pr_30_59_24]
+planSection: "9.6"

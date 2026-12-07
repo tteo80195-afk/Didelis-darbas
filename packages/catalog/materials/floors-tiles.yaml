@@ -1,0 +1,140 @@
+materials:
+  - id: material.tile.porcelain-grey-600
+    version: 1
+    label: { lt: "Akmens masės plytelės 60×60, pilkos", en: "Porcelain tile 600×600, grey", de: "Feinsteinzeug 60×60, grau" }
+    category: tile/porcelain
+    periods: [2010+]
+    pbr: { baseColor: "#8f8e8a", roughness: 0.6 }
+    proceduralParams: { pattern: pattern.tile.straight, unit: { w: 600, h: 600, d: 10 }, jointMm: 2, jointColor: "#9a9894" }
+    physical: { densityKgM3: 2300, lambdaWmK: 1.3, fireClass: A1fl, unit: m2, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.tile.porcelain-marble-1200
+    version: 1
+    label:
+      lt: "Akmens masės plytelės 60×120, Calacatta imitacija"
+      en: "Porcelain tile 600×1200, Calacatta look"
+      de: "Feinsteinzeug 60×120, Calacatta-Optik"
+    category: tile/porcelain
+    periods: [2010+]
+    pbr: { baseColor: "#ecebe8", roughness: 0.15 }
+    proceduralParams: { pattern: pattern.tile.straight, unit: { w: 1200, h: 600, d: 9 }, jointMm: 2, jointColor: "#d8d6d2" }
+    physical: { densityKgM3: 2300, lambdaWmK: 1.3, fireClass: A1fl, unit: m2, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.tile.ceramic-terracotta-300
+    version: 1
+    label: { lt: Terakotos plytelės 30×30, en: Terracotta-look tile 300×300, de: Terrakotta-Fliese 30×30 }
+    category: tile/ceramic
+    periods: [1993-2009]
+    pbr: { baseColor: "#a65a3b", roughness: 0.6 }
+    proceduralParams:
+      pattern: pattern.tile.straight
+      unit: { w: 300, h: 300, d: 9 }
+      jointMm: 5
+      jointColor: "#8e8a84"
+      colorVariation: 0.12
+    physical: { densityKgM3: 2000, lambdaWmK: 1.3, fireClass: A1fl, unit: m2, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.tile.ceramic-soviet-brown-150
+    version: 1
+    label: { lt: Sovietinės rudos plytelės 15×15, en: Soviet brown ceramic tile 150×150, de: "Keramikfliese 15×15, braun" }
+    category: tile/ceramic
+    periods: [pre1940, 1940-1959, 1960-1992]
+    regions: [LT]
+    pbr: { baseColor: "#7a4b33", roughness: 0.4 }
+    proceduralParams:
+      pattern: pattern.tile.straight
+      unit: { w: 150, h: 150, d: 8 }
+      jointMm: 3
+      jointColor: "#b9b3a8"
+      colorVariation: 0.1
+      edgeWear: 0.3
+    physical: { densityKgM3: 2000, lambdaWmK: 1.3, fireClass: A1fl, unit: m2, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.tile.ceramic-white-subway
+    version: 1
+    label: { lt: "Metro plytelės 7,5×15, baltos", en: "Subway tile 75×150, white", de: "Metro-Fliese 7,5×15, weiß" }
+    category: tile/ceramic
+    periods: [all]
+    pbr: { baseColor: "#f2f1ed", roughness: 0.15 }
+    proceduralParams: { pattern: pattern.tile.offset-half, unit: { w: 150, h: 75, d: 8 }, jointMm: 2, jointColor: "#d9d7d2" }
+    physical: { densityKgM3: 2000, lambdaWmK: 1.3, fireClass: A1fl, unit: m2, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.tile.cement-encaustic
+    version: 1
+    label: { lt: Cementinės ornamentinės plytelės, en: Encaustic cement tile, de: Zementfliese }
+    category: tile/cement
+    periods: [pre1940, 2010+]
+    pbr: { baseColor: "#7d8a8f", roughness: 0.6 }
+    proceduralParams:
+      pattern: pattern.tile.straight
+      unit: { w: 200, h: 200, d: 16 }
+      jointMm: 1
+      jointColor: "#c7c4bd"
+      colorVariation: 0.05
+    physical: { densityKgM3: 2100, lambdaWmK: 1.1, fireClass: A1fl, unit: m2, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.floor.laminate-oak
+    version: 1
+    label: { lt: "Laminatas, ąžuolo imitacija", en: "Laminate, oak decor", de: "Laminat, Eiche-Dekor" }
+    category: floor/laminate
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#b08a5c", roughness: 0.5 }
+    proceduralParams: { pattern: pattern.parquet.plank, unit: { w: 1285, h: 192, d: 8 }, colorVariation: 0.12 }
+    physical: { densityKgM3: 850, lambdaWmK: 0.17, fireClass: Cfl-s1, unit: m2, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.floor.vinyl-lvt-oak
+    version: 1
+    label:
+      lt: "Vinilinės grindys (LVT), ąžuolo imitacija"
+      en: "Luxury vinyl tile, oak look"
+      de: "Vinyl-Designboden, Eiche-Optik"
+    category: floor/vinyl
+    periods: [2010+]
+    pbr: { baseColor: "#a98a63", roughness: 0.55 }
+    proceduralParams: { pattern: pattern.parquet.plank, unit: { w: 1220, h: 180, d: 5 }, colorVariation: 0.12 }
+    physical: { densityKgM3: 1800, lambdaWmK: 0.25, fireClass: Bfl-s1, unit: m2, wastePct: 6 }
+    sources: [aruodas]
+  - id: material.floor.linoleum-soviet
+    version: 1
+    label: { lt: Sovietinis linoleumas su parketo raštu, en: "Soviet linoleum, parquet print", de: "Linoleum, Parkettdruck" }
+    category: floor/linoleum
+    periods: [pre1940, 1940-1959, 1960-1992]
+    regions: [LT]
+    pbr: { baseColor: "#8a5a3a", roughness: 0.45 }
+    proceduralParams: { colorVariation: 0.1, edgeWear: 0.3 }
+    physical: { densityKgM3: 1200, lambdaWmK: 0.17, fireClass: Cfl-s1, unit: m2, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.floor.terrazzo-grey
+    version: 1
+    label: { lt: "Terazo, pilkas", en: "Terrazzo, grey", de: "Terrazzo, grau" }
+    category: floor/terrazzo
+    periods: [all]
+    pbr: { baseColor: "#b9b5ad", roughness: 0.3 }
+    proceduralParams: { colorVariation: 0.35, mixPalette: ["#b9b5ad", "#ece9e2", "#6d6a65", "#9c8c7a"] }
+    physical: { densityKgM3: 2300, lambdaWmK: 1.3, fireClass: A1fl, unit: m2, wastePct: 5 }
+    sources: [aruodas]
+  - id: material.floor.carpet-grey
+    version: 1
+    label: { lt: "Kiliminė danga, pilka", en: "Carpet, grey", de: "Teppichboden, grau" }
+    category: floor/carpet
+    periods: [1960-1992, 1993-2009, 2010+]
+    pbr: { baseColor: "#7d7d7b", roughness: 1 }
+    physical: { densityKgM3: 200, lambdaWmK: 0.06, fireClass: Cfl-s1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.floor.cork
+    version: 1
+    label: { lt: Kamštinė danga, en: Cork flooring, de: Korkboden }
+    category: floor/cork
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#b48a5c", roughness: 0.8 }
+    proceduralParams: { unit: { w: 600, h: 300, d: 6 }, colorVariation: 0.2 }
+    physical: { densityKgM3: 450, lambdaWmK: 0.065, fireClass: Efl, unit: m2, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.floor.rubber-black
+    version: 1
+    label: { lt: "Guminė danga, juoda", en: "Rubber flooring, black", de: "Kautschukboden, schwarz" }
+    category: floor/rubber
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#262626", roughness: 0.85 }
+    physical: { densityKgM3: 1200, lambdaWmK: 0.17, fireClass: Bfl-s1, unit: m2, wastePct: 5 }
+    sources: [aruodas]

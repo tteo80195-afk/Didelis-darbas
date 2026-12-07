@@ -1,0 +1,12 @@
+id: slab.acoustic
+version: 1
+level: component
+parentClass: slab
+label: { lt: Garso izoliacija tarp aukštų, en: Impact sound insulation, de: Trittschalldämmung }
+priority: P1
+periods: [all]
+props:
+  type: { type: enum, values: [floating-floor, mineral-wool, none], default: floating-floor }
+  thickness: { type: mm, min: 0, max: 60, default: 20 }
+sources: [din276:353, masterformat:07 21 00]
+planSection: "8.5"

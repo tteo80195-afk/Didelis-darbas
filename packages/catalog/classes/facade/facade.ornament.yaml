@@ -1,0 +1,31 @@
+id: facade.ornament
+version: 1
+level: component
+parentClass: facade
+label: { lt: Fasado dekoras, en: Facade ornaments, de: Fassadenschmuck }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - band
+      - cornice
+      - { id: dentil, periods: [pre1940, 1940-1959, 1960-1992] }
+      - quoin
+      - pilaster
+      - column.doric
+      - column.ionic
+      - column.tuscan
+      - { id: porch-column, regions: [US] }
+      - sandrik
+      - pediment
+      - bracket
+      - rosette
+      - date-plaque
+      - relief
+    multi: true
+  material: { type: enum, values: [render, pu, eps, stone, wood, brick], default: render }
+  color: { type: color, default: RAL9010, systems: [RAL, NCS] }
+sources: [din276:335, uniclass:Pr_25_71_22]
+planSection: "9.3"

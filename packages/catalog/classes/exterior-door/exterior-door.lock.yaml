@@ -1,0 +1,11 @@
+id: exterior-door.lock
+version: 1
+level: component
+parentClass: exterior-door
+label: { lt: Durų spyna, en: Door lock, de: Türschloss }
+priority: P0
+periods: [all]
+props:
+  type: { type: enum, values: [mechanical, electronic-code, fingerprint], default: mechanical }
+sources: [masterformat:08 71 00, uniclass:Pr_30_36_08, uniclass:Ss_75_40_02]
+planSection: "9.5"

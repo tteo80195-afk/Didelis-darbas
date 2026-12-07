@@ -1,0 +1,23 @@
+id: facade.trim
+version: 1
+level: component
+parentClass: facade
+label: { lt: Langų apvadai, en: Window surrounds, de: Fensterfaschen }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - none
+      - window-surround.render
+      - window-surround.brick
+      - window-surround.wood-flat
+      - { id: window-surround.carved-crown, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT] }
+      - window-surround.pu
+      - window-surround.stone
+    default: none
+  width: { type: mm, min: 40, max: 300, default: 120 }
+  color: { type: color, default: RAL9010, systems: [RAL, NCS, WOOD_STAIN] }
+sources: [aruodas, din276:335, masterformat:06 20 00, uniclass:Pr_35_90_28]
+planSection: "9.3"

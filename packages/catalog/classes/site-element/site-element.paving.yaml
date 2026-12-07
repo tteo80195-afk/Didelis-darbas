@@ -1,0 +1,58 @@
+id: site-element.paving
+version: 1
+level: component
+parentClass: site-element
+label: { lt: Kiemo danga, en: Paving, de: Belag }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: pavers.concrete, material: material.paver.concrete-grey }
+      - { id: pavers.clinker, material: material.paver.clinker-red }
+      - { id: setts.granite, material: material.paver.granite-sett }
+      - { id: cobbles, periods: [pre1940, 1940-1959, 1960-1992], material: material.paver.cobblestone }
+      - { id: asphalt, material: material.paving.asphalt }
+      - { id: gravel, material: material.aggregate.gravel }
+      - { id: concrete.smooth, material: material.concrete.fair-faced }
+      - { id: concrete.exposed, material: material.concrete.plain-c20 }
+      - { id: grass-grid, material: material.paving.grass-grid }
+      - { id: wheel-tracks, material: material.paver.concrete-slab-500 }
+      - { id: soil, material: material.site.soil }
+      - { id: pavers.concrete-reddish, material: material.paver.concrete-reddish }
+      - { id: pavers.graphite, material: material.paver.concrete-graphite }
+      - { id: slabs.concrete, periods: [pre1940, 1940-1959, 1960-1992], material: material.paver.concrete-slab-500 }
+      - { id: crushed-stone, material: material.aggregate.crushed-stone }
+      - { id: stepping-stones, material: material.stone.granite-grey }
+      - { id: decking, material: material.wood.thermo-pine }
+      - { id: bark, material: material.site.bark-mulch }
+    default: pavers.concrete
+    regionDefaults: { US: concrete.smooth }
+    periodDefaults:
+      pre1940: soil
+      1940-1959: soil
+      1960-1992: slabs.concrete
+      1993-2009: pavers.concrete-reddish
+      2010+: pavers.concrete
+  pattern: { type: ref, classPrefix: site-element.paving.pattern, default: site-element.paving.pattern }
+  use: { type: enum, values: [driveway, path, terrace, parking, yard], default: driveway }
+  heated: { type: bool, default: false, label: { lt: Šildoma danga, en: Heated paving, de: Beheizte Fläche } }
+sources:
+  - aruodas
+  - din276:531
+  - din276:532
+  - din276:534
+  - masterformat:32 14 00
+  - masterformat:32 12 00
+  - masterformat:32 13 00
+  - uniclass:Ss_30_14_90
+  - uniclass:Ss_30_14_05
+  - uniclass:Ss_30_14_15
+  - uniclass:Ss_30_14_02
+  - uniclass:Ss_30_14_50
+  - uniclass:Pr_25_93_60
+  - uniclass:Pr_35_31_05
+  - uniclass:Pr_70_60_60
+  - uniclass:Pr_20_93_51
+planSection: "12.2"

@@ -1,0 +1,35 @@
+id: roof.verge
+version: 1
+level: component
+parentClass: roof
+label: { lt: Vėjalentės / frontono kraštas, en: Verge (gable edge), de: Ortgang }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - plain-board
+      - profiled-board
+      - { id: carved-board, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT] }
+      - { id: carved-board.horse-heads, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT] }
+      - metal
+      - hidden
+      - brick-to-edge
+    default: metal
+    regionDefaults: { LT: metal, DE: metal, US: plain-board }
+  boardWidth: { type: mm, min: 100, max: 400, default: 200, visibleIf: "type not in [metal, hidden, brick-to-edge]" }
+  ornament:
+    type: enum
+    values: [sun, tulip, geometric, wave, rue-sprig, custom-svg]
+    default: sun
+    visibleIf: "startsWith(type, 'carved-board')"
+  ridgeFinial:
+    type: enum
+    values: [none, horse-heads, wings, cross, post]
+    default: none
+    label: { lt: Kraigo galo puošmuo („žirgeliai“), en: Ridge-end finial (horse heads), de: Giebelzier (Pferdeköpfe) }
+    visibleIf: "startsWith(type, 'carved-board')"
+  color: { type: color, default: RAL8017, systems: [RAL, NCS, WOOD_STAIN] }
+sources: [aruodas, din276:363, masterformat:06 20 00, uniclass:Pr_35_90_28]
+planSection: "8.6"

@@ -1,0 +1,26 @@
+id: mep.ventilation
+version: 1
+level: component
+parentClass: mep
+label: { lt: Vėdinimas, en: Ventilation, de: Lüftung }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [{ id: natural, periods: [pre1940, 1940-1959, 1960-1992] }, exhaust-only, mvhr.central, mvhr.decentral, window-trickle]
+    default: mvhr.central
+    regionDefaults: { LT: mvhr.central, DE: mvhr.central, US: exhaust-only }
+    periodDefaults: { pre1940: natural, 1940-1959: natural, 1960-1992: natural, 1993-2009: exhaust-only, 2010+: mvhr.central }
+  unitLocation: { type: enum, values: [attic, utility, ceiling-void, wall], default: utility }
+  terminals: { type: enum, values: [ceiling-discs, wall-grilles, linear-slots, floor-grilles], default: ceiling-discs }
+  outsideGrilles: { type: enum, values: [wall, roof], default: wall }
+sources:
+  - din276:431
+  - masterformat:23 00 00
+  - uniclass:Ss_65_40_33
+  - uniclass:Pr_60_60_36
+  - uniclass:Pr_30_59_94
+  - uniclass:Pr_30_59_96
+  - uniclass:Pr_30_59_48
+planSection: "11.2"

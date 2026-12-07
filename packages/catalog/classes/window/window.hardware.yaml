@@ -1,0 +1,16 @@
+id: window.hardware
+version: 1
+level: component
+parentClass: window
+label: { lt: Lango furnitūra, en: Window hardware, de: Fensterbeschlag }
+priority: P0
+periods: [all]
+props:
+  handleType:
+    type: enum
+    values: [standard, lockable, { id: espagnolette, periods: [pre1940, 1940-1959, 1960-1992] }]
+    default: standard
+  handleColor: { type: enum, values: [white, silver, bronze, black, brass], default: white }
+  hinges: { type: enum, values: [visible, concealed], default: visible }
+sources: [masterformat:08 71 00, uniclass:Pr_30_36_59, uniclass:Pr_30_36_36]
+planSection: "9.4"

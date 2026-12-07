@@ -1,0 +1,37 @@
+tests:
+  - { name: 175/270 is comfortable, rule: stair.comfort.step-formula, input: { rise: 175, going: 270 }, expect: { pass: true } }
+  - { name: 200/180 is too steep, rule: stair.comfort.step-formula, input: { rise: 200, going: 180 }, expect: { pass: false } }
+  - { name: 150/380 is too long, rule: stair.comfort.step-formula, input: { rise: 150, going: 380 }, expect: { pass: false } }
+  - { name: LT railing 900, rule: stair.lt.railing-height, input: { region: LT, railing: { height: 900 } }, expect: { pass: true } }
+  - name: LT railing 800 warns
+    rule: stair.lt.railing-height
+    input: { region: LT, railing: { height: 800 } }
+    expect: { pass: false }
+  - name: US railing not checked by LT rule
+    rule: stair.lt.railing-height
+    input: { region: US, railing: { height: 800 } }
+    expect: { pass: true }
+  - { name: LT balcony 1000, rule: outdoor.lt.railing-height, input: { region: LT, height: 1000 }, expect: { pass: true } }
+  - { name: LT balcony 850 warns, rule: outdoor.lt.railing-height, input: { region: LT, height: 850 }, expect: { pass: false } }
+  - { name: US riser 180, rule: stair.us-irc.max-riser, input: { region: US, rise: 180 }, expect: { pass: true } }
+  - { name: US riser 210 warns, rule: stair.us-irc.max-riser, input: { region: US, rise: 210 }, expect: { pass: false } }
+  - { name: US tread 260, rule: stair.us-irc.min-tread, input: { region: US, going: 260 }, expect: { pass: true } }
+  - { name: US tread 230 warns, rule: stair.us-irc.min-tread, input: { region: US, going: 230 }, expect: { pass: false } }
+  - name: US deck guard 914
+    rule: guard.us-irc.min-height
+    input: { region: US, dropHeight: 1200, height: 914 }
+    expect: { pass: true }
+  - name: US deck guard 860 warns
+    rule: guard.us-irc.min-height
+    input: { region: US, dropHeight: 1200, height: 860 }
+    expect: { pass: false }
+  - name: low deck needs no guard
+    rule: guard.us-irc.min-height
+    input: { region: US, dropHeight: 500, height: 0 }
+    expect: { pass: true }
+  - { name: US gap 90, rule: guard.us-irc.baluster-gap, input: { region: US, balusterGap: 90 }, expect: { pass: true } }
+  - { name: US gap 120 warns, rule: guard.us-irc.baluster-gap, input: { region: US, balusterGap: 120 }, expect: { pass: false } }
+  - { name: DE riser 180, rule: stair.de-din18065.riser, input: { region: DE, rise: 180 }, expect: { pass: true } }
+  - { name: DE riser 210 warns, rule: stair.de-din18065.riser, input: { region: DE, rise: 210 }, expect: { pass: false } }
+  - { name: DE going 270, rule: stair.de-din18065.going, input: { region: DE, going: 270 }, expect: { pass: true } }
+  - { name: DE going 200 warns, rule: stair.de-din18065.going, input: { region: DE, going: 200 }, expect: { pass: false } }

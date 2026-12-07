@@ -1,0 +1,17 @@
+id: site-element.water.pond
+version: 1
+level: component
+parentClass: site-element.water
+label: { lt: Tvenkinys, en: Pond, de: Teich }
+priority: P2
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [natural, lined-garden, swimming-pond, koi, { id: fire-pond, periods: [pre1940, 1940-1959, 1960-1992] }]
+    default: lined-garden
+  area: { type: number, min: 1, max: 2000, default: 20, unit: m2 }
+  edge: { type: enum, values: [natural, stone, deck, gravel], default: stone }
+  planting: { type: bool, default: true }
+sources: [din276:581, din276:582, din276:583, uniclass:Ss_32_80_90]
+planSection: "12.4"

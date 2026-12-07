@@ -1,0 +1,23 @@
+id: mep.cooling
+version: 1
+level: component
+parentClass: mep
+label: { lt: Vėsinimas ir kondicionavimas, en: Cooling and air conditioning, de: Kühlung und Klimatisierung }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [none, split-wall, multi-split, ducted, floor-cooling, { id: central-ac, regions: [US] }]
+    default: none
+    regionDefaults: { US: central-ac }
+  outdoorUnit: { type: enum, values: [wall-bracket, ground, roof, balcony], default: wall-bracket, visibleIf: "type != 'none'" }
+sources:
+  - din276:432
+  - din276:433
+  - masterformat:23 81 00
+  - uniclass:Ss_65_80_05
+  - uniclass:Ss_65_80_45
+  - uniclass:Ss_60_40_17
+  - uniclass:Pr_60_60_13
+planSection: "11.2"

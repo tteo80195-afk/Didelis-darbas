@@ -1,0 +1,13 @@
+id: roof.ridge
+version: 1
+level: property
+parentClass: roof
+label: { lt: "Kraigas: aukštis ir kryptis", en: Ridge height and direction, de: Firsthöhe und -richtung }
+priority: P0
+periods: [all]
+props:
+  heightMode: { type: enum, values: [auto-from-pitch, fixed], default: auto-from-pitch }
+  ridgeHeight: { type: mm, min: 0, max: 20000, default: 6000, visibleIf: "heightMode == 'fixed'" }
+  direction: { type: enum, values: [along, across], default: along }
+sources: [din276:361, uniclass:Ss_30_10_30]
+planSection: "8.6"

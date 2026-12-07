@@ -1,0 +1,14 @@
+id: site.landmarks
+version: 1
+level: component
+parentClass: site
+label: { lt: Sklypo objektai (ne pastatai), en: Site landmarks, de: Landmarken auf dem Grundstück }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [power-pole, { id: stork-nest, regions: [LT] }, { id: wayside-cross, regions: [LT] }, flagpole, satellite-dish]
+    multi: true
+sources: [aruodas, uniclass:Ss_37_17_50, uniclass:Pr_40_30_31, uniclass:Pr_40_30_71]
+planSection: "8.1"

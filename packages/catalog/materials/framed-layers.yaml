@@ -1,0 +1,76 @@
+materials:
+  - id: material.frame.timber-mineral-wool
+    version: 1
+    label:
+      lt: Medinis karkasas C24 su mineraline vata
+      en: Timber frame C24 with mineral wool
+      de: Holzständerwerk C24 mit Mineralwolle
+    category: frame/timber
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#d1b48a", roughness: 0.85 }
+    physical: { densityKgM3: 77, lambdaWmK: 0.046, fireClass: "D-s2,d0", unit: m2, wastePct: 5 }
+    sources: [aruodas, plan:8.3]
+  - id: material.frame.timber-cellulose
+    version: 1
+    label: { lt: Medinis karkasas su celiuliozės užpildu, en: Timber frame with blown cellulose, de: Holzständerwerk mit Zellulose }
+    category: frame/timber
+    periods: [2010+]
+    regions: [DE, GENERIC]
+    pbr: { baseColor: "#b9a988", roughness: 0.9 }
+    physical: { densityKgM3: 95, lambdaWmK: 0.048, fireClass: "D-s2,d0", unit: m2, wastePct: 5 }
+    sources: [plan:15.3]
+  - id: material.frame.timber-glass-wool-us
+    version: 1
+    label:
+      lt: Medinis karkasas 2×4 / 2×6 su stiklo vatos kilimėliais
+      en: Wood studs 2x4 / 2x6 with fiberglass batts
+      de: Holzständer 2x4 / 2x6 mit Glaswollmatten
+    category: frame/timber
+    periods: [all]
+    regions: [US]
+    pbr: { baseColor: "#e2c983", roughness: 0.9 }
+    physical: { densityKgM3: 70, lambdaWmK: 0.05, fireClass: "D-s2,d0", unit: m2, wastePct: 5 }
+    sources: [nahb, irc]
+  - id: material.frame.steel-mineral-wool
+    version: 1
+    label:
+      lt: Lengvasis plieno karkasas su mineraline vata
+      en: Light-gauge steel studs with mineral wool
+      de: Metallständerwerk mit Mineralwolle
+    category: frame/steel
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#b8b7ae", roughness: 0.8, metalness: 0.3 }
+    physical: { densityKgM3: 60, lambdaWmK: 0.08, fireClass: A1, unit: m2, wastePct: 5 }
+    sources: [plan:8.3]
+  - id: material.frame.fachwerk-brick-infill
+    version: 1
+    label:
+      lt: Ąžuolo karkasas su plytų užpildu (Fachwerk)
+      en: Oak half-timber frame with brick nogging
+      de: Eichenfachwerk mit Ziegelausfachung
+    category: frame/half-timber
+    periods: [pre1940]
+    regions: [DE]
+    pbr: { baseColor: "#5a3b28", roughness: 0.9 }
+    physical: { densityKgM3: 1450, lambdaWmK: 0.6, fireClass: "D-s2,d0", unit: m2, wastePct: 5 }
+    sources: [plan:8.3]
+  - id: material.frame.timber-joists-sawdust
+    version: 1
+    label:
+      lt: Medinės sijos su pjuvenų užpilu ant pakalos
+      en: Timber joists with sawdust pugging on sub-boards
+      de: Holzbalken mit Sägemehlschüttung auf Fehlboden
+    category: frame/timber
+    periods: [pre1940, 1940-1959, 1960-1992]
+    regions: [LT, GENERIC]
+    pbr: { baseColor: "#b99a6b", roughness: 0.9 }
+    physical: { densityKgM3: 240, lambdaWmK: 0.1, fireClass: "D-s2,d0", unit: m2, wastePct: 5 }
+    sources: [aruodas, plan:8.5]
+  - id: material.air.ventilated-cavity
+    version: 1
+    label: { lt: Vėdinamas oro tarpas (su grebėstais), en: Ventilated air cavity (on battens), de: Hinterlüftungsebene (Lattung) }
+    category: air/cavity
+    periods: [all]
+    pbr: { baseColor: "#202020", roughness: 1, opacity: 0 }
+    physical: { densityKgM3: 1.2, lambdaWmK: 0.18, unit: m2, wastePct: 0 }
+    sources: [plan:8.3]

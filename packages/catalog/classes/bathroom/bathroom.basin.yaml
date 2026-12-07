@@ -1,0 +1,15 @@
+id: bathroom.basin
+version: 1
+level: component
+parentClass: bathroom
+label: { lt: Praustuvas, en: Washbasin, de: Waschbecken }
+priority: P0
+periods: [all]
+props:
+  type: { type: enum, values: [on-vanity, countertop, inset, wall-hung, pedestal, double, undermount], default: countertop }
+  tap:
+    type: enum
+    values: [single-lever, wall-mounted, { id: two-handle, periods: [pre1940, 1940-1959, 1960-1992] }]
+    default: single-lever
+sources: [din276:412, masterformat:22 41 00, uniclass:Pr_40_20_96, uniclass:Pr_40_20_87]
+planSection: "10.8"

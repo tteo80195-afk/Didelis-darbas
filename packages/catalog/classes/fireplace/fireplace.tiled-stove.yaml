@@ -1,0 +1,15 @@
+id: fireplace.tiled-stove
+version: 1
+level: variant
+parentClass: fireplace
+label: { lt: Koklinė krosnis, en: Tiled stove, de: Kachelofen }
+priority: P1
+periods: [pre1940, 1940-1959, 1960-1992]
+regions: [LT, DE]
+props:
+  type: { type: enum, values: [rectangular, with-bench, round-dutch, with-cooktop, with-bread-oven], default: rectangular }
+  tileColor: { type: enum, values: [white, cream, green, brown, blue, patterned], default: white }
+  tileRelief: { type: enum, values: [flat, relief, crown-top], default: flat }
+  height: { type: mm, min: 1500, max: 3000, default: 2200 }
+sources: [aruodas, din276:421, masterformat:10 31 00]
+planSection: "10.11"

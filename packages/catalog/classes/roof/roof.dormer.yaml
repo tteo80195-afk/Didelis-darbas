@@ -1,0 +1,27 @@
+id: roof.dormer
+version: 1
+level: component
+parentClass: roof
+ifc: IfcRoof
+label: { lt: Stoglangis (dormeris), en: Dormer, de: Gaube }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [gable, shed, hip, { id: eyebrow, regions: [DE] }, round, triangle, wall-dormer, continuous]
+    default: gable
+    regionDefaults: { LT: gable, DE: shed, US: gable }
+  width: { type: mm, min: 600, max: 12000, default: 1500 }
+  frontHeight: { type: mm, min: 600, max: 3000, default: 1400 }
+  roofPitch: { type: deg, min: 0, max: 60, default: 35 }
+  setback:
+    type: mm
+    min: 0
+    max: 3000
+    default: 600
+    label: { lt: Atitraukimas nuo karnizo, en: Setback from eaves, de: Abstand zur Traufe }
+  cheekFinish: { type: enum, values: [metal, boards, render, tiles, same-as-roof, slate], default: metal }
+  windowCount: { type: int, min: 1, max: 8, default: 1 }
+sources: [aruodas, din276:362, uniclass:Ss_30_10_30]
+planSection: "8.6"

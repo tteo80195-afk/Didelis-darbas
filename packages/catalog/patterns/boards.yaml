@@ -1,0 +1,111 @@
+# Pattern cells are in unit multiples. x, y = cell origin (lower-left before rotation), w, h = size,
+# rot = degrees counter-clockwise about the cell origin. Cells may overhang the repeat box and wrap
+# around it (running bonds). Units per kind:
+#   brick-bond  w 1 = one brick length incl. joint, h 1 = one course; a header is 0.5 wide.
+#               herringbone and basket use the brick width as the unit (brick = 2 x 1 on the bed face,
+#               4 x 1 on the stretcher face for herringbone panels).
+#   parquet     1 = stave width; stave lengths are given in widths.
+#   tile, paver 1 = the module (square tile / paver width); rectangular formats scale the cell.
+#   board       w = board length module, h = one board width (exposure).
+#   roof-tile   1 = one tile cover width / batten gauge.
+patterns:
+  - id: pattern.board.horizontal
+    version: 1
+    label: { lt: Lentos horizontaliai, en: Boards horizontal, de: Bretter waagerecht }
+    kind: board
+    repeat: { w: 1, h: 1 }
+    cells:
+      - { x: 0, "y": 0, w: 1, h: 1 }
+    periods: [all]
+    sources: [aruodas, masterformat:07 46 00]
+  - id: pattern.board.vertical
+    version: 1
+    label: { lt: Lentos vertikaliai, en: Boards vertical, de: Bretter senkrecht }
+    kind: board
+    repeat: { w: 1, h: 1 }
+    cells:
+      - { x: 1, "y": 0, w: 1, h: 1, rot: 90 }
+    periods: [all]
+    sources: [aruodas, masterformat:07 46 00]
+  - id: pattern.board.diagonal
+    version: 1
+    label: { lt: Lentos įstrižai, en: Boards diagonal, de: Bretter diagonal }
+    kind: board
+    repeat: { w: 1.414214, h: 1.414214 }
+    cells:
+      - { x: 0, "y": 0, w: 2, h: 1, rot: 45 }
+    periods: [all]
+    sources: [aruodas, masterformat:07 46 00]
+  - id: pattern.board.staggered
+    version: 1
+    label: { lt: Lentos su sandūromis, en: Boards staggered joints, de: Bretter versetzt }
+    kind: board
+    repeat: { w: 4, h: 3 }
+    cells:
+      - { x: 0, "y": 0, w: 4, h: 1 }
+      - { x: 1.333333, "y": 1, w: 4, h: 1 }
+      - { x: 2.666667, "y": 2, w: 4, h: 1 }
+    periods: [all]
+    sources: [aruodas, masterformat:06 15 00]
+  - id: pattern.board.board-and-batten
+    version: 1
+    label: { lt: Lenta ir juostelė, en: Board and batten, de: Boden-Deckel-Schalung }
+    kind: board
+    repeat: { w: 1, h: 1.25 }
+    cells:
+      - { x: 1, "y": 0, w: 1, h: 1, rot: 90, kind: board }
+      - { x: 1, "y": 1, w: 1, h: 0.25, rot: 90, kind: batten }
+    periods: [all]
+    sources: [aruodas, masterformat:07 46 00]
+  - id: pattern.board.board-on-board
+    version: 1
+    label: { lt: Lenta ant lentos (dvigubas), en: Board on board, de: Stülpschalung }
+    kind: board
+    repeat: { w: 1, h: 1.6 }
+    cells:
+      - { x: 1, "y": 0, w: 1, h: 1, rot: 90, kind: back }
+      - { x: 1, "y": 0.8, w: 1, h: 1, rot: 90, kind: front }
+    periods: [all]
+    sources: [aruodas, masterformat:07 46 00]
+  - id: pattern.board.open-slat
+    version: 1
+    label: { lt: Tarpinės lentjuostės, en: Open slats, de: Lattenschalung offen }
+    kind: board
+    repeat: { w: 1, h: 1.5 }
+    cells:
+      - { x: 0, "y": 0, w: 1, h: 1, kind: slat }
+    periods: [2010+]
+    sources: [aruodas, masterformat:07 46 00]
+  - id: pattern.board.herringbone
+    version: 1
+    label: { lt: Lentų eglutė, en: Board herringbone, de: Fischgrät-Schalung }
+    kind: board
+    repeat: { w: 8, h: 8 }
+    cells:
+      - { x: 0, "y": 0, w: 4, h: 1, kind: h }
+      - { x: 0, "y": 1, w: 1, h: 4, kind: v }
+      - { x: 1, "y": 1, w: 4, h: 1, kind: h }
+      - { x: 1, "y": 2, w: 1, h: 4, kind: v }
+      - { x: 2, "y": 2, w: 4, h: 1, kind: h }
+      - { x: 2, "y": 3, w: 1, h: 4, kind: v }
+      - { x: 3, "y": 3, w: 4, h: 1, kind: h }
+      - { x: 3, "y": 4, w: 1, h: 4, kind: v }
+      - { x: 4, "y": 4, w: 4, h: 1, kind: h }
+      - { x: 4, "y": 5, w: 1, h: 4, kind: v }
+      - { x: 5, "y": 5, w: 4, h: 1, kind: h }
+      - { x: 5, "y": 6, w: 1, h: 4, kind: v }
+      - { x: 6, "y": 6, w: 4, h: 1, kind: h }
+      - { x: 6, "y": 7, w: 1, h: 4, kind: v }
+      - { x: 7, "y": 7, w: 4, h: 1, kind: h }
+      - { x: 7, "y": 8, w: 1, h: 4, kind: v }
+    periods: [all]
+    sources: [plan:9.2, masterformat:07 46 00]
+  - id: pattern.board.picture-frame
+    version: 1
+    label: { lt: Terasa su rėmu, en: Picture-frame decking, de: Terrassendielen mit Rahmen }
+    kind: board
+    repeat: { w: 1, h: 1 }
+    cells:
+      - { x: 0, "y": 0, w: 1, h: 1, kind: field }
+    periods: [all]
+    sources: [plan:9.7, masterformat:06 15 00]

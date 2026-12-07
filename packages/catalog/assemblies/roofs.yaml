@@ -1,0 +1,282 @@
+assemblies:
+  - id: assembly.roof.rafters-insulated-200
+    version: 1
+    label:
+      lt: "Šlaitinis stogas: gegnės su vata 200, skardinė čerpė"
+      en: "Pitched roof, rafters with 200 wool, steel tile"
+      de: "Steildach, Zwischensparrendämmung 200, Stahlziegel"
+    appliesTo: [roof-pitched]
+    system: roof.structure
+    periods: [1993-2009, 2010+]
+    regions: [LT]
+    layers:
+      - { role: covering, material: material.roof.steel-tile-ral8017, thickness: 0.5 }
+      - { role: ventilation-gap, material: material.air.ventilated-cavity, thickness: 50 }
+      - { role: membrane, material: material.membrane.diffusion-roof, thickness: 0.5 }
+      - { role: structure, material: material.frame.timber-mineral-wool, thickness: 200, isCore: true }
+      - { role: insulation, material: material.insulation.stone-wool, thickness: 50 }
+      - { role: vapor-barrier, material: material.membrane.vapour-barrier-pe, thickness: 0.2 }
+      - { role: finish-int, material: material.board.plasterboard, thickness: 12.5 }
+    sources:
+      - aruodas
+      - din276:361
+      - din276:363
+      - din276:364
+      - masterformat:06 10 00
+      - masterformat:07 41 00
+      - masterformat:07 21 00
+      - uniclass:Ss_30_10_30
+      - uniclass:Ss_30_40_65
+  - id: assembly.roof.cold-attic
+    version: 1
+    label:
+      lt: Šaltas palėpės stogas (šiltinama perdanga)
+      en: Cold attic roof (insulated ceiling)
+      de: Kaltdach (gedämmte oberste Geschossdecke)
+    appliesTo: [roof-pitched, ceiling]
+    system: roof.structure
+    periods: [pre1940, 1940-1959, 1960-1992, 1993-2009]
+    layers:
+      - { role: covering, material: material.roof.asbestos-slate-grey, thickness: 6 }
+      - { role: ventilation-gap, material: material.air.ventilated-cavity, thickness: 40 }
+      - { role: structure, material: material.wood.timber-c24, thickness: 150, isCore: true }
+      - { role: insulation, material: material.insulation.glass-wool, thickness: 200 }
+      - { role: vapor-barrier, material: material.membrane.vapour-barrier-pe, thickness: 0.2 }
+      - { role: board, material: material.frame.timber-joists-sawdust, thickness: 180 }
+      - { role: finish-int, material: material.render.lime-plaster, thickness: 20 }
+    sources: [aruodas, din276:361, din276:363, din276:351, masterformat:06 17 00, uniclass:Ss_30_10_30, uniclass:Ss_30_40_65]
+  - id: assembly.roof.flat-bitumen
+    version: 1
+    label:
+      lt: "Plokščias stogas: bitumas, akmens vata, gelžbetonis"
+      en: "Flat roof: bitumen, stone wool, RC deck"
+      de: "Flachdach: Bitumen, Mineralwolle, Stahlbeton"
+    appliesTo: [roof-flat]
+    system: roof.structure
+    periods: [1993-2009, 2010+]
+    layers:
+      - { role: covering, material: material.membrane.bitumen-sbs, thickness: 8 }
+      - { role: insulation, material: material.insulation.stone-wool, thickness: 200 }
+      - { role: insulation, material: material.insulation.eps-white, thickness: 50 }
+      - { role: vapor-barrier, material: material.membrane.bitumen-dpc, thickness: 4 }
+      - { role: structure, material: material.concrete.reinforced-c25, thickness: 200, isCore: true }
+      - { role: finish-int, material: material.render.gypsum-plaster, thickness: 10 }
+    sources: [aruodas, din276:361, din276:363, masterformat:07 50 00, uniclass:Ss_30_40_30, uniclass:Ss_30_10_50]
+  - id: assembly.roof.flat-soviet-ruberoid
+    version: 1
+    label:
+      lt: "Plokščias stogas: ruberoidas, keramzitas, kiaurymėtos plokštės"
+      en: "Soviet flat roof: felt, expanded clay, hollow-core"
+      de: "Flachdach: Bitumenpappe, Blähton, Hohldiele"
+    appliesTo: [roof-flat]
+    system: roof.structure
+    periods: [1960-1992]
+    regions: [LT]
+    layers:
+      - { role: covering, material: material.roof.roofing-felt, thickness: 10 }
+      - { role: screed, material: material.concrete.screed-cement, thickness: 30 }
+      - { role: insulation, material: material.insulation.expanded-clay, thickness: 150 }
+      - { role: structure, material: material.concrete.precast-hollowcore, thickness: 220, isCore: true }
+      - { role: finish-int, material: material.paint.limewash, thickness: 1 }
+    sources: [aruodas, din276:361, din276:363, masterformat:07 50 00, uniclass:Ss_30_40_30, uniclass:Ss_30_12_15]
+  - id: assembly.roof.flat-pvc-timber
+    version: 1
+    label: { lt: Plokščias medinis stogas su PVC membrana, en: Timber flat roof with PVC membrane, de: Holzflachdach mit PVC-Bahn }
+    appliesTo: [roof-flat]
+    system: roof.structure
+    periods: [2010+]
+    layers:
+      - { role: covering, material: material.membrane.pvc-roofing, thickness: 1.5 }
+      - { role: insulation, material: material.insulation.pir, thickness: 160 }
+      - { role: board, material: material.board.osb3, thickness: 22 }
+      - { role: structure, material: material.frame.timber-mineral-wool, thickness: 220, isCore: true }
+      - { role: vapor-barrier, material: material.membrane.vapour-barrier-pe, thickness: 0.2 }
+      - { role: finish-int, material: material.board.plasterboard, thickness: 12.5 }
+    sources:
+      - plan:8.8
+      - din276:361
+      - din276:363
+      - masterformat:07 50 00
+      - masterformat:06 11 00
+      - uniclass:Ss_30_40_30
+      - uniclass:Ss_30_10_30
+  - id: assembly.roof.flat-tpo-us
+    version: 1
+    label: { lt: JAV plokščias stogas TPO, en: "US low-slope roof, TPO", de: US-Flachdach TPO }
+    appliesTo: [roof-flat]
+    system: roof.structure
+    periods: [1993-2009, 2010+]
+    regions: [US]
+    layers:
+      - { role: covering, material: material.membrane.tpo, thickness: 1.5 }
+      - { role: insulation, material: material.insulation.pir, thickness: 100 }
+      - { role: board, material: material.board.plywood-birch, thickness: 16 }
+      - { role: structure, material: material.wood.timber-c24, thickness: 235, isCore: true }
+      - { role: finish-int, material: material.board.plasterboard, thickness: 12.7 }
+    sources: [nahb, irc, masterformat:07 50 00, uniclass:Ss_30_40_30]
+  - id: assembly.roof.green-extensive
+    version: 1
+    label:
+      lt: Žaliasis ekstensyvus stogas (inversinis)
+      en: Extensive green roof (inverted)
+      de: Extensives Gründach (Umkehrdach)
+    appliesTo: [roof-flat]
+    system: roof.structure
+    periods: [2010+]
+    layers:
+      - { role: covering, material: material.roof.sedum, thickness: 80 }
+      - { role: membrane, material: material.membrane.dimpled-hdpe, thickness: 20 }
+      - { role: insulation, material: material.insulation.xps, thickness: 200 }
+      - { role: membrane, material: material.membrane.epdm, thickness: 1.5 }
+      - { role: screed, material: material.concrete.screed-cement, thickness: 40 }
+      - { role: structure, material: material.concrete.reinforced-c25, thickness: 200, isCore: true }
+      - { role: finish-int, material: material.render.gypsum-plaster, thickness: 10 }
+    sources: [plan:8.8, din276:363, masterformat:07 55 00, uniclass:Ss_30_40_30, uniclass:Ss_32_80_79]
+  - id: assembly.roof.green-intensive-turf
+    version: 1
+    label: { lt: Velėninis stogas, en: Turf roof, de: Grassodendach }
+    appliesTo: [roof-pitched, roof-flat]
+    system: roof.structure
+    periods: [pre1940, 2010+]
+    layers:
+      - { role: covering, material: material.roof.turf, thickness: 150 }
+      - { role: membrane, material: material.membrane.dimpled-hdpe, thickness: 20 }
+      - { role: membrane, material: material.membrane.epdm, thickness: 1.5 }
+      - { role: board, material: material.wood.spruce-natural, thickness: 28 }
+      - { role: structure, material: material.frame.timber-mineral-wool, thickness: 200, isCore: true }
+      - { role: vapor-barrier, material: material.membrane.vapour-barrier-pe, thickness: 0.2 }
+      - { role: finish-int, material: material.wood.spruce-natural, thickness: 15 }
+    sources: [plan:8.8, din276:363, masterformat:07 55 00, uniclass:Ss_30_10_30]
+  - id: assembly.roof.clay-tile-sarking-wood-fibre
+    version: 1
+    label:
+      lt: "Molio čerpės, medžio plaušo sarkingas, gegnės su celiulioze"
+      en: "Clay tiles, wood-fibre sarking, cellulose between rafters"
+      de: "Tondach, Holzfaser-Aufdachdämmung, Zellulose"
+    appliesTo: [roof-pitched]
+    system: roof.structure
+    periods: [2010+]
+    regions: [DE]
+    layers:
+      - { role: covering, material: material.roof.clay-tile-natural-red, thickness: 20 }
+      - { role: ventilation-gap, material: material.air.ventilated-cavity, thickness: 40 }
+      - { role: insulation, material: material.insulation.wood-fibre, thickness: 60 }
+      - { role: structure, material: material.frame.timber-cellulose, thickness: 220, isCore: true }
+      - { role: board, material: material.board.osb3, thickness: 15 }
+      - { role: finish-int, material: material.board.gypsum-fibre, thickness: 12.5 }
+    sources: [plan:8.7, din276:361, din276:363, masterformat:07 32 00, uniclass:Ss_30_40_95, uniclass:Ss_30_10_30]
+  - id: assembly.roof.concrete-tile-rafters
+    version: 1
+    label:
+      lt: "Betoninės čerpės, gegnės su vata"
+      en: "Concrete tiles, insulated rafters"
+      de: "Betondachstein, Zwischensparrendämmung"
+    appliesTo: [roof-pitched]
+    system: roof.structure
+    periods: [1993-2009, 2010+]
+    regions: [LT, DE]
+    layers:
+      - { role: covering, material: material.roof.concrete-tile-graphite, thickness: 20 }
+      - { role: ventilation-gap, material: material.air.ventilated-cavity, thickness: 50 }
+      - { role: membrane, material: material.membrane.diffusion-roof, thickness: 0.5 }
+      - { role: structure, material: material.frame.timber-mineral-wool, thickness: 200, isCore: true }
+      - { role: vapor-barrier, material: material.membrane.vapour-barrier-pe, thickness: 0.2 }
+      - { role: finish-int, material: material.board.plasterboard, thickness: 12.5 }
+    sources: [aruodas, din276:361, din276:363, masterformat:07 32 00, uniclass:Ss_30_40_95]
+  - id: assembly.roof.standing-seam-deck
+    version: 1
+    label: { lt: Valcuota skarda ant ištisinio pagrindo, en: Standing seam on continuous deck, de: Stehfalz auf Vollschalung }
+    appliesTo: [roof-pitched]
+    system: roof.structure
+    periods: [2010+]
+    layers:
+      - { role: covering, material: material.roof.standing-seam-anthracite, thickness: 0.6 }
+      - { role: membrane, material: material.membrane.diffusion-roof, thickness: 0.5 }
+      - { role: board, material: material.board.osb3, thickness: 22 }
+      - { role: ventilation-gap, material: material.air.ventilated-cavity, thickness: 50 }
+      - { role: structure, material: material.frame.timber-mineral-wool, thickness: 220, isCore: true }
+      - { role: vapor-barrier, material: material.membrane.vapour-barrier-pe, thickness: 0.2 }
+      - { role: finish-int, material: material.board.plasterboard, thickness: 12.5 }
+    sources: [aruodas, din276:363, masterformat:07 61 00, uniclass:Ss_30_40_50]
+  - id: assembly.roof.thatch-reed
+    version: 1
+    label: { lt: Nendrių stogas, en: Reed thatch roof, de: Reetdach }
+    appliesTo: [roof-pitched]
+    system: roof.structure
+    periods: [pre1940, 1940-1959, 2010+]
+    regions: [LT, DE]
+    layers:
+      - { role: covering, material: material.roof.reed-thatch, thickness: 300 }
+      - { role: base, material: material.wood.timber-c24, thickness: 40 }
+      - { role: structure, material: material.wood.timber-c24, thickness: 150, isCore: true }
+    sources: [aruodas, din276:363, uniclass:Ss_30_40_92]
+  - id: assembly.roof.asbestos-cold-soviet
+    version: 1
+    label:
+      lt: "Banguoto šiferio stogas, šalta pastogė (sovietinis)"
+      en: "Corrugated asbestos-cement roof, cold attic"
+      de: "Wellasbestzement, Kaltdach"
+    appliesTo: [roof-pitched, ceiling]
+    system: roof.structure
+    periods: [1960-1992]
+    regions: [LT]
+    layers:
+      - { role: covering, material: material.roof.asbestos-slate-grey, thickness: 6 }
+      - { role: base, material: material.wood.timber-c24, thickness: 50 }
+      - { role: structure, material: material.wood.timber-c24, thickness: 150, isCore: true }
+      - { role: insulation, material: material.insulation.sawdust, thickness: 150 }
+      - { role: board, material: material.frame.timber-joists-sawdust, thickness: 180 }
+      - { role: finish-int, material: material.render.lime-plaster, thickness: 20 }
+    sources: [aruodas, din276:361, din276:363, masterformat:07 41 00, uniclass:Ss_30_40_65]
+  - id: assembly.roof.us-asphalt-truss-attic
+    version: 1
+    label:
+      lt: "JAV stogas: asfaltinės čerpelės, santvaros, šilta lubų izoliacija"
+      en: "US roof: asphalt shingles, trusses, attic insulation"
+      de: "US-Dach: Asphaltschindeln, Binder"
+    appliesTo: [roof-pitched, ceiling]
+    system: roof.structure
+    periods: [pre1940, 1940-1959, 1960-1992, 1993-2009, 2010+]
+    regions: [US]
+    layers:
+      - { role: covering, material: material.roof.asphalt-shingle-weathered-wood, thickness: 6 }
+      - { role: membrane, material: material.roof.roofing-felt, thickness: 1 }
+      - { role: board, material: material.board.osb3, thickness: 11 }
+      - { role: structure, material: material.wood.timber-c24, thickness: 140, isCore: true }
+      - { role: insulation, material: material.insulation.cellulose, thickness: 300 }
+      - { role: finish-int, material: material.board.plasterboard, thickness: 12.7 }
+    sources: [nahb, irc, masterformat:07 31 00, masterformat:06 17 00, uniclass:Ss_30_10_30, uniclass:Ss_30_40_10]
+  - id: assembly.roof.bitumen-shingle-osb
+    version: 1
+    label:
+      lt: "Bituminės čerpelės ant OSB, šiltintos gegnės"
+      en: "Bitumen shingles on OSB, insulated rafters"
+      de: Bitumenschindeln auf OSB
+    appliesTo: [roof-pitched]
+    system: roof.structure
+    periods: [1993-2009, 2010+]
+    regions: [LT]
+    layers:
+      - { role: covering, material: material.roof.bitumen-shingle-brown, thickness: 4 }
+      - { role: membrane, material: material.roof.roofing-felt, thickness: 1 }
+      - { role: board, material: material.board.osb3, thickness: 18 }
+      - { role: ventilation-gap, material: material.air.ventilated-cavity, thickness: 50 }
+      - { role: membrane, material: material.membrane.diffusion-roof, thickness: 0.5 }
+      - { role: structure, material: material.frame.timber-mineral-wool, thickness: 200, isCore: true }
+      - { role: vapor-barrier, material: material.membrane.vapour-barrier-pe, thickness: 0.2 }
+      - { role: finish-int, material: material.board.plasterboard, thickness: 12.5 }
+    sources: [aruodas, din276:363, masterformat:07 31 00, uniclass:Ss_30_40_10]
+  - id: assembly.roof.natural-slate-boarded
+    version: 1
+    label: { lt: Natūralus skalūnas ant lentų, en: Natural slate on boarding, de: Schiefer auf Vollschalung }
+    appliesTo: [roof-pitched]
+    system: roof.structure
+    periods: [pre1940, 1940-1959, 2010+]
+    regions: [DE]
+    layers:
+      - { role: covering, material: material.roof.natural-slate, thickness: 10 }
+      - { role: membrane, material: material.roof.roofing-felt, thickness: 1 }
+      - { role: board, material: material.wood.spruce-natural, thickness: 24 }
+      - { role: structure, material: material.frame.timber-mineral-wool, thickness: 180, isCore: true }
+      - { role: finish-int, material: material.board.plasterboard, thickness: 12.5 }
+    sources: [plan:8.7, din276:363, masterformat:07 31 00, uniclass:Ss_30_40_95]

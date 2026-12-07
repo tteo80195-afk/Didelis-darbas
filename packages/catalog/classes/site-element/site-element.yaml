@@ -1,0 +1,9 @@
+id: site-element
+version: 1
+level: system
+label: { lt: Sklypo elementai, en: Site elements, de: Außenanlagen }
+priority: P1
+periods: [all]
+props: {}
+sources: [aruodas, din276:500, masterformat:32 00 00, uniclass:Ss_30_14_90]
+planSection: "12.1"

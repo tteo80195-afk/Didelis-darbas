@@ -1,0 +1,23 @@
+id: interior.stair
+version: 1
+level: element
+parentClass: interior
+ifc: IfcStair
+elementKind: stair
+label: { lt: Laiptai, en: Stair, de: Treppe }
+priority: P0
+periods: [all]
+props:
+  rise: { type: mm, min: 140, max: 220, default: 175, label: { lt: Pakopos aukštis (h), en: Riser (h), de: Steigung (h) } }
+  going: { type: mm, min: 200, max: 350, default: 270, label: { lt: Pakopos plotis (b), en: Going (b), de: Auftritt (b) } }
+  width: { type: mm, min: 600, max: 2000, default: 900 }
+  nosing: { type: mm, min: 0, max: 40, default: 20 }
+sources:
+  - din276:351
+  - masterformat:06 43 00
+  - masterformat:05 51 00
+  - masterformat:03 30 00
+  - uniclass:Ss_35_10_40
+  - uniclass:Ss_35_10_85
+  - uniclass:Pr_25_30_90
+planSection: "10.5"

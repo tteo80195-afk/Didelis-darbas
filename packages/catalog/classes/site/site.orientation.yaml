@@ -1,0 +1,13 @@
+id: site.orientation
+version: 1
+level: component
+parentClass: site
+label: { lt: Orientacija, en: Orientation, de: Ausrichtung }
+priority: P1
+periods: [all]
+props:
+  northAngle: { type: deg, min: 0, max: 360, default: 0 }
+  latitude: { type: number, min: -90, max: 90, default: 54.9 }
+  longitude: { type: number, min: -180, max: 180, default: 23.9 }
+sources: [aruodas, plan:8.1]
+planSection: "8.1"

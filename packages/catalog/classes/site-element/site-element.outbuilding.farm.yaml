@@ -1,0 +1,13 @@
+id: site-element.outbuilding.farm
+version: 1
+level: variant
+parentClass: site-element.outbuilding
+label: { lt: Ūkiniai pastatai (sodyba), en: Farm buildings, de: Wirtschaftsgebäude }
+priority: P2
+periods: [pre1940, 1940-1959, 1960-1992]
+regions: [LT]
+props:
+  type: { type: enum, values: [barn, granary, stable, threshing-barn, cowshed, hay-shed], default: barn }
+  walls: { type: enum, values: [log, boards, fieldstone, brick], default: log }
+sources: [aruodas, uniclass:Pr_40_30_04]
+planSection: "12.5"

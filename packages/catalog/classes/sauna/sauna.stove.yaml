@@ -1,0 +1,12 @@
+id: sauna.stove
+version: 1
+level: component
+parentClass: sauna
+label: { lt: Pirties krosnelė, en: Sauna stove, de: Saunaofen }
+priority: P1
+periods: [all]
+props:
+  type: { type: enum, values: [electric, wood, mass-stove, wood-outside-feed, smoke-stove], default: wood }
+  power: { type: number, min: 3, max: 30, default: 9, unit: kW }
+sources: [masterformat:13 24 00, uniclass:Ss_40_15_77]
+planSection: "10.9"

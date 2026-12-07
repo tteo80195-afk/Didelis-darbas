@@ -1,0 +1,16 @@
+id: outdoor-space.terrace.base
+version: 1
+level: component
+parentClass: outdoor-space
+label: { lt: Terasos pagrindas, en: Terrace base, de: Terrassenunterbau }
+priority: P0
+periods: [all]
+props:
+  type: { type: enum, values: [on-grade, raised, roof, stepped], default: on-grade }
+  height: { type: mm, min: 0, max: 3000, default: 150 }
+  width: { type: mm, min: 1000, max: 12000, default: 3500 }
+  depth: { type: mm, min: 1000, max: 12000, default: 4000 }
+  edges: { type: enum, values: [open, clad, steps], default: open }
+  steps: { type: enum, values: [timber, concrete, stone, granite-blocks], default: timber, visibleIf: "edges == 'steps'" }
+sources: [din276:533, masterformat:06 15 00, uniclass:Ss_30_12_20]
+planSection: "9.7"

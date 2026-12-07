@@ -1,0 +1,30 @@
+id: roof.covering.standing-seam
+version: 1
+level: variant
+parentClass: roof.covering
+ifc: IfcCovering/ROOFING
+label: { lt: Stačiųjų siūlių skarda, en: Standing seam roofing, de: Stehfalzdeckung }
+priority: P0
+periods: [all]
+props:
+  material:
+    type: enum
+    values:
+      - { id: steel, material: material.roof.standing-seam-anthracite }
+      - { id: zinc, material: material.metal.zinc-titanium }
+      - { id: copper, material: material.metal.copper-new }
+      - { id: aluminium, material: material.metal.aluminium-anodised }
+    default: steel
+  seamHeight: { type: mm, min: 20, max: 65, default: 25 }
+  panelWidth: { type: mm, min: 300, max: 600, default: 500 }
+  seamType: { type: enum, values: [double-lock, click, angle], default: click }
+  color: { type: color, default: RAL7016, systems: [RAL], visibleIf: "material in [steel, aluminium]" }
+  copperState: { type: enum, values: [new, brown-oxidised, green-patina], default: new, visibleIf: "material == 'copper'" }
+  zincFinish:
+    type: enum
+    values: [natural, pre-weathered-blue-grey, pre-weathered-graphite]
+    default: pre-weathered-blue-grey
+    visibleIf: "material == 'zinc'"
+  condition: { type: enum, values: [new, weathered, mossy], default: new }
+sources: [aruodas, din276:363, masterformat:07 61 00, uniclass:Ss_30_40_50, uniclass:Pr_25_71_51, uniclass:Pr_20_29_14]
+planSection: "8.8"

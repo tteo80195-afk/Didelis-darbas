@@ -1,0 +1,16 @@
+id: exterior-door.handle
+version: 1
+level: component
+parentClass: exterior-door
+label: { lt: Durų rankena, en: Door handle, de: Türgriff }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [lever-plate, pull-bar, { id: knob, regions: [US] }, { id: historic-wrought, periods: [pre1940, 1940-1959, 1960-1992] }]
+    default: lever-plate
+  pullBarLength: { type: mm, min: 300, max: 2000, default: 1200, visibleIf: "type == 'pull-bar'" }
+  finish: { type: enum, values: [stainless, black, brass, bronze], default: stainless }
+sources: [masterformat:08 71 00, uniclass:Pr_30_36_59]
+planSection: "9.5"

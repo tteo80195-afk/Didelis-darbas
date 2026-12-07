@@ -1,0 +1,32 @@
+id: site-element.gate
+version: 1
+level: element
+parentClass: site-element
+label: { lt: Vartai ir varteliai, en: Gates, de: Tore und Pforten }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - swing.double
+      - swing.single
+      - sliding.rail
+      - sliding.cantilever
+      - { id: rustic-ledged, periods: [pre1940, 1940-1959, 1960-1992] }
+      - { id: rustic-poles, periods: [pre1940, 1940-1959, 1960-1992] }
+      - wicket
+    default: sliding.cantilever
+  width: { type: mm, min: 800, max: 8000, default: 4000 }
+  height: { type: mm, min: 800, max: 2500, default: 1500 }
+  automation: { type: bool, default: true }
+  color: { type: color, default: RAL7016, systems: [RAL, WOOD_STAIN] }
+sources:
+  - din276:541
+  - masterformat:32 31 00
+  - uniclass:Ss_25_32_35
+  - uniclass:Ss_25_32_60
+  - uniclass:Pr_30_59_33
+  - uniclass:Pr_30_59_34
+  - uniclass:Pr_35_31_68
+planSection: "12.1"

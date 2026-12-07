@@ -1,0 +1,22 @@
+id: facade.finish.fibre-cement
+version: 1
+level: variant
+parentClass: facade.finish
+ifc: IfcCovering/CLADDING
+label: { lt: Fibrocemento plokštės ir dailylentės, en: Fibre-cement cladding, de: Faserzementfassade }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: panel.visible-fix, material: material.fibre-cement.panel-grey }
+      - { id: panel.hidden-fix, material: material.fibre-cement.panel-grey }
+      - { id: lap.woodgrain, material: material.fibre-cement.lap-white }
+      - { id: lap.smooth, material: material.fibre-cement.lap-white }
+    default: panel.hidden-fix
+    regionDefaults: { US: lap.woodgrain }
+  exposure: { type: mm, min: 100, max: 250, default: 180, visibleIf: "startsWith(type, 'lap')" }
+  color: { type: color, default: RAL7037, systems: [RAL, MANUFACTURER] }
+sources: [din276:335, masterformat:07 46 00, uniclass:Pr_25_71_11, uniclass:Ss_25_20_70, uniclass:Pr_25_71_52]
+planSection: "9.2"

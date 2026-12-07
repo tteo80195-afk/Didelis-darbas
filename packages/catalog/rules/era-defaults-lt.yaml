@@ -1,0 +1,146 @@
+rules:
+  - id: era.lt.pre1940
+    scope: project
+    kind: defaultIf
+    when: "region == 'LT' and building.yearBuilt < 1940"
+    defaults:
+      wall.system: log.round.hand-hewn
+      wall.insulation-material: none
+      facade.finish: wood.painted-red
+      roof.shape: gable
+      roof.pitch.slopeDeg: 45
+      roof.covering: thatch.straw
+      window.frame.material: wood
+      window.glazing: single
+      exterior-door.leaf.material: wood.panel
+      roof.gutter: none
+      outdoor-space.porch: with-bench
+      site-element.fence: picket
+      site-element.paving: soil
+      interior.floor-covering: floorboards
+      mep.heat-source: stove-heating
+      mep.emitter: stove-only
+  - id: era.lt.1940-1959
+    scope: project
+    kind: defaultIf
+    when: "region == 'LT' and building.yearBuilt between 1940 and 1959"
+    defaults:
+      wall.system: log.squared
+      wall.insulation-material: none
+      facade.finish: wood.painted-yellow
+      roof.shape: gable
+      roof.pitch.slopeDeg: 45
+      roof.covering: asbestos-corrugated
+      window.frame.material: wood
+      window.glazing: double-separate-sash
+      exterior-door.leaf.material: wood.panel
+      roof.gutter: steel-galvanized
+      outdoor-space.porch: entrance-platform
+      site-element.fence: picket
+      site-element.paving: soil
+      interior.floor-covering: floorboards
+      mep.heat-source: stove-heating
+      mep.emitter: stove-only
+  - id: era.lt.1960-1979
+    scope: project
+    kind: defaultIf
+    when: "region == 'LT' and building.yearBuilt between 1960 and 1979"
+    defaults:
+      wall.system: masonry.brick.silicate
+      wall.insulation-material: none
+      facade.finish: brick.silicate
+      roof.shape: gable
+      roof.pitch.slopeDeg: 50
+      roof.covering: asbestos-corrugated
+      window.frame.material: wood
+      window.glazing: double-separate-sash
+      exterior-door.leaf.material: wood.solid
+      roof.gutter: steel-galvanized
+      exterior-door.canopy: rc-flat
+      site-element.fence: chain-link
+      site-element.paving: gravel
+      interior.floor-covering: floorboards
+      mep.heat-source: solid-fuel-boiler
+      mep.emitter: radiators
+  - id: era.lt.1980-1992
+    scope: project
+    kind: defaultIf
+    when: "region == 'LT' and building.yearBuilt between 1980 and 1992"
+    defaults:
+      wall.system: masonry.brick.ceramic
+      wall.insulation-material: stone-wool
+      facade.finish: brick.soviet-red-common
+      roof.shape: gable
+      roof.pitch.slopeDeg: 40
+      roof.covering: asbestos-corrugated
+      window.frame.material: wood
+      window.glazing: double-separate-sash
+      exterior-door.leaf.material: wood.solid
+      roof.gutter: steel-galvanized
+      site-element.fence: chain-link
+      site-element.paving: slabs.concrete
+      interior.floor-covering: mosaic-parquet
+      mep.heat-source: solid-fuel-boiler
+      mep.emitter: radiators
+  - id: era.lt.1993-2009
+    scope: project
+    kind: defaultIf
+    when: "region == 'LT' and building.yearBuilt between 1993 and 2009"
+    defaults:
+      wall.system: masonry.block.ceramic
+      wall.insulation-material: eps.white
+      facade.finish: brick.clinker-red
+      roof.shape: hip
+      roof.pitch.slopeDeg: 35
+      roof.covering: steel-tile.classic
+      window.frame.material: pvc
+      window.glazing: ig-1
+      exterior-door.leaf.material: steel
+      roof.gutter: pvc
+      site-element.fence: wrought
+      site-element.paving: pavers.concrete-reddish
+      interior.floor-covering: laminate
+      mep.heat-source: gas-boiler.condensing
+      mep.emitter: radiators
+  - id: era.lt.2010-2019
+    scope: project
+    kind: defaultIf
+    when: "region == 'LT' and building.yearBuilt between 2010 and 2019"
+    defaults:
+      wall.system: masonry.block.aac
+      wall.insulation-material: eps.graphite
+      facade.finish: render.silicone
+      roof.shape: gable
+      roof.pitch.slopeDeg: 30
+      roof.covering: steel-tile.classic
+      window.frame.material: pvc
+      window.glazing: ig-2
+      exterior-door.leaf.material: steel
+      roof.gutter: steel-coated
+      outdoor-space.decking: thermo
+      site-element.fence: welded-panel-3d
+      site-element.paving: pavers.concrete
+      interior.floor-covering: laminate
+      mep.heat-source: heat-pump.air-water
+      mep.emitter: underfloor
+  - id: era.lt.2020-plus
+    scope: project
+    kind: defaultIf
+    when: "region == 'LT' and building.yearBuilt >= 2020"
+    defaults:
+      wall.system: timber-frame.platform
+      wall.insulation-material: stone-wool
+      facade.finish: render.silicone
+      roof.shape: gable
+      roof.pitch.slopeDeg: 35
+      roof.covering: standing-seam.steel
+      window.frame.material: pvc
+      window.glazing: ig-3
+      exterior-door.leaf.material: aluminium
+      roof.gutter: steel-coated
+      outdoor-space.decking: composite
+      site-element.fence: metal-slats
+      site-element.paving: pavers.graphite
+      interior.floor-covering: vinyl
+      mep.heat-source: heat-pump.air-water
+      mep.emitter: underfloor

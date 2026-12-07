@@ -1,0 +1,21 @@
+id: roof.covering.thatch
+version: 1
+level: variant
+parentClass: roof.covering
+ifc: IfcCovering/ROOFING
+label: { lt: Šiaudų / nendrių stogas, en: Thatch, de: Reet- / Strohdach }
+priority: P0
+periods: [all]
+regions: [LT, DE]
+props:
+  material:
+    type: enum
+    values:
+      - { id: reed, material: material.roof.reed-thatch }
+      - { id: straw, periods: [pre1940, 1940-1959, 1960-1992], material: material.roof.straw-thatch }
+    default: reed
+  thickness: { type: mm, min: 200, max: 400, default: 300 }
+  ridge: { type: enum, values: [turf, wooden-saddles, copper-cap, ceramic-cap, reed-woven], default: wooden-saddles }
+  condition: { type: enum, values: [new, weathered, mossy, eroded], default: new }
+sources: [aruodas, din276:363, uniclass:Ss_30_40_92, uniclass:Pr_20_29_87]
+planSection: "8.8"

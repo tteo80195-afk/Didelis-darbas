@@ -1,0 +1,12 @@
+id: site-element.curb
+version: 1
+level: component
+parentClass: site-element
+label: { lt: Bortai, en: Curbs and edging, de: Bordsteine }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [concrete-curb, granite-curb, steel-edging, timber-edging, none], default: concrete-curb }
+  height: { type: mm, min: 0, max: 300, default: 50 }
+sources: [masterformat:32 16 00, uniclass:Ss_30_60_45, uniclass:Pr_25_93_45]
+planSection: "12.2"

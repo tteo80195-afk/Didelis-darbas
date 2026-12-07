@@ -1,0 +1,17 @@
+id: window.reveal
+version: 1
+level: component
+parentClass: window
+label: { lt: Angokraščiai, en: Window reveals, de: Fensterlaibung }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [render, plasterboard, pvc, wood, tile]
+    default: render
+    label: { lt: Vidinis angokraštis, en: Inside reveal, de: Innenlaibung }
+  outside: { type: enum, values: [render, plasterboard, pvc, wood, tile, brick], default: render }
+  splay: { type: deg, min: 0, max: 45, default: 0 }
+sources: [din276:336, masterformat:09 20 00]
+planSection: "9.4"

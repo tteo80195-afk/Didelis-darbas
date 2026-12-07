@@ -1,0 +1,16 @@
+id: exterior-door.canopy
+version: 1
+level: component
+parentClass: exterior-door
+label: { lt: Stogelis virš durų, en: Door canopy, de: Vordach }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [none, glass, polycarbonate, gable-timber, { id: rc-flat, periods: [pre1940, 1940-1959, 1960-1992] }, recessed-entry]
+    default: none
+  width: { type: mm, min: 800, max: 4000, default: 1600, visibleIf: "type != 'none'" }
+  depth: { type: mm, min: 500, max: 2500, default: 1000, visibleIf: "type != 'none'" }
+sources: [aruodas, masterformat:10 73 00]
+planSection: "9.5"

@@ -1,0 +1,25 @@
+id: roof.eave.overhang
+version: 1
+level: property
+parentClass: roof.eave
+label: { lt: Karnizo išsikišimas, en: Eave overhang, de: Dachüberstand }
+priority: P0
+periods: [all]
+props:
+  eaves:
+    type: mm
+    min: 0
+    max: 1500
+    default: 500
+    step: 10
+    label: { lt: Išsikišimas ties karnizu, en: Overhang at eaves, de: Traufüberstand }
+    regionDefaults: { LT: 500, DE: 500, US: 450 }
+  gable:
+    type: mm
+    min: 0
+    max: 1500
+    default: 400
+    step: 10
+    label: { lt: Išsikišimas ties frontonu, en: Overhang at gable, de: Ortgangüberstand }
+sources: [aruodas, din276:361, uniclass:Ss_30_10_30]
+planSection: "8.6"

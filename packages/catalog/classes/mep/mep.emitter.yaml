@@ -1,0 +1,33 @@
+id: mep.emitter
+version: 1
+level: component
+parentClass: mep
+label: { lt: Šildymo prietaisai, en: Heat emitters, de: Heizflächen }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - underfloor
+      - radiators
+      - combined
+      - fan-coils
+      - ceiling-wall-panels
+      - air-heating
+      - { id: baseboard-electric, regions: [US] }
+      - { id: stove-only, periods: [pre1940, 1940-1959, 1960-1992] }
+    default: underfloor
+    regionDefaults: { LT: underfloor, DE: radiators, US: air-heating }
+    periodDefaults: { pre1940: stove-only, 1940-1959: stove-only, 1960-1992: radiators, 1993-2009: radiators, 2010+: underfloor }
+sources:
+  - din276:422
+  - din276:423
+  - masterformat:23 82 00
+  - masterformat:23 83 00
+  - uniclass:Ss_60_40_92
+  - uniclass:Ss_60_40_13
+  - uniclass:Pr_70_60_36
+  - uniclass:Pr_70_60_14
+  - uniclass:Pr_70_60_82
+planSection: "11.1"

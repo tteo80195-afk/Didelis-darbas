@@ -1,0 +1,15 @@
+id: site-element.water.well
+version: 1
+level: component
+parentClass: site-element.water
+label: { lt: Šulinys, en: Well, de: Brunnen }
+priority: P2
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [concrete-rings, { id: stone, periods: [pre1940, 1940-1959, 1960-1992] }, timber-house, pump-only, decorative]
+    default: concrete-rings
+  roof: { type: bool, default: true }
+sources: [din276:552, masterformat:33 11 00, uniclass:Ss_55_15_95]
+planSection: "12.4"

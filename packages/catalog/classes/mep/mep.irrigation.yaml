@@ -1,0 +1,11 @@
+id: mep.irrigation
+version: 1
+level: component
+parentClass: mep
+label: { lt: Laistymo sistema, en: Irrigation, de: Bewässerung }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [none, sprinklers-popup, drip, hose-taps], default: none }
+sources: [din276:562, masterformat:32 84 00, uniclass:Ss_55_70_42]
+planSection: "11.3"

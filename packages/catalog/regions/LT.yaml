@@ -1,0 +1,55 @@
+id: LT
+version: 2
+label: { lt: Lietuva, en: Lithuania, de: Litauen }
+units: { length: mm, area: m2, currency: EUR, plotArea: a }
+codeSets: [LT-STR-2026]
+costStructure: lt-works
+defaults:
+  window.frame.material: pvc
+  wall.system: masonry.block.ceramic
+  wall.insulation-material: eps.graphite
+  facade.finish: render.silicone
+  roof.shape: gable
+  roof.covering: steel-tile.classic
+  roof.gutter: steel-coated
+  window.glazing: ig-2
+  exterior-door.leaf.material: aluminium
+  foundation.type: strip.monolithic
+  slab.floor-structure: precast-hollowcore
+  mep.heat-source: heat-pump.air-water
+  mep.emitter: underfloor
+  mep.ventilation: mvhr.central
+  site-element.fence: welded-panel-3d
+  site-element.paving: pavers.concrete
+  interior.floor-covering: laminate
+  storey.height: 3000
+priority:
+  roof.covering: [steel-tile.classic, standing-seam.steel, tile.concrete, tile.clay.flat, bitumen-shingle, asbestos-corrugated]
+  wall.system: [masonry.block.ceramic, masonry.block.aac, masonry.brick.silicate, timber-frame.platform, log.round.cylindrical]
+  facade.finish: [render.silicone, brick.clinker-red, wood.painted-white, fibre-cement.panel, brick.silicate, wood.painted-red]
+  window.glazing: [ig-2, ig-3, ig-1, double-separate-sash]
+  site-element.fence: [welded-panel-3d, trapezoid, metal-slats, euro-picket, chain-link, picket]
+  mep.heat-source: [heat-pump.air-water, gas-boiler.condensing, solid-fuel-boiler, district-heating]
+regionOnly:
+  - roof.covering.asbestos-corrugated
+  - roof.covering.steel-tile
+  - facade.trim.carved-crown
+  - site-element.fence.picket
+  - fireplace.brick-stove
+  - site-element.water.well-sweep
+  - site-element.outbuilding.farm
+  - site-element.outbuilding.cellar-earth
+archetypes: [LT-08]
+terms:
+  partial-finish: Dalinė apdaila
+  semi-detached: Sublokuotas namas
+  detached: Gyvenamasis namas
+  terraced: Kotedžas (blokuotas)
+  homestead: Sodyba
+  garden-house: Sodo namelis
+  attic-habitable: Mansarda
+  shell: Be apdailos (karkasas)
+  basement: Rūsys
+  pebbledash: Šuba (tinkas)
+  silicate-brick: Silikatinės plytos
+  carved-crown: Langų apvadai su karūna

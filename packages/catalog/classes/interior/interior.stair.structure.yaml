@@ -1,0 +1,29 @@
+id: interior.stair.structure
+version: 1
+level: component
+parentClass: interior.stair
+label: { lt: Laiptų konstrukcija, en: Stair structure, de: Treppenkonstruktion }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: double-stringer, material: material.wood.timber-c24 }
+      - { id: mono-stringer, material: material.metal.steel-structural }
+      - cantilever
+      - { id: rc, material: material.concrete.reinforced-c25 }
+      - wall-and-stringer
+      - { id: suspended, material: material.metal.stainless-steel }
+      - central-spine
+    default: double-stringer
+  openRisers: { type: bool, default: false }
+sources:
+  - din276:351
+  - masterformat:06 43 00
+  - masterformat:05 51 00
+  - masterformat:03 30 00
+  - uniclass:Ss_35_10_40
+  - uniclass:Ss_35_10_85
+  - uniclass:Pr_25_30_90
+planSection: "10.5"

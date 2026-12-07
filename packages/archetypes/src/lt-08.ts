@@ -39,9 +39,9 @@ export const LT08_DEFAULTS: LT08Params = {
   plinth: 600,
   wallAssembly: 'assembly.wall.silicate-brick-510@1',
   wallCore: 510,
-  basementAssembly: 'assembly.wall.basement-concrete-block-400@1',
+  basementAssembly: 'assembly.wall.fbs-basement-soviet@1',
   partitionAssembly: 'assembly.wall.partition-brick-120@1',
-  covering: 'asbestos-slate.wave',
+  covering: 'asbestos-corrugated',
   year: 1976,
 };
 
@@ -96,7 +96,7 @@ export function buildLT08(input: Partial<LT08Params> = {}): ProjectInput {
       id, kind: 'window', classRef: 'window@1', host,
       geometry: { type: 'opening', offset, width, height, sillHeight: sill, shape: 'rectangle' },
       components: {
-        frame: { classRef: 'window.frame@3', props: { material: 'wood', colorOutside: 'RAL9010', colorInside: 'RAL9010', ...(sections ? { sections } : {}) } },
+        frame: { classRef: 'window.frame@4', props: { material: 'wood', colorOutside: 'RAL9010', colorInside: 'RAL9010', ...(sections ? { sections } : {}) } },
         glazing: { classRef: 'window.glazing@1', props: { panes: 2 } },
       },
     } as Element);
@@ -129,14 +129,14 @@ export function buildLT08(input: Partial<LT08Params> = {}): ProjectInput {
     assembly: { assemblyId: assembly },
     components: {},
   } as Element);
-  slab('SL-B', 'SB', 'assembly.slab.ground-concrete@1');
-  slab('SL-0', 'S0', 'assembly.slab.hollowcore-220@1');
-  slab('SL-1', 'S1', 'assembly.slab.hollowcore-220@1');
+  slab('SL-B', 'SB', 'assembly.slab.ground-on-earth-soviet@1');
+  slab('SL-0', 'S0', 'assembly.slab.hollowcore-soviet-linoleum@1');
+  slab('SL-1', 'S1', 'assembly.slab.timber-joists@1');
 
   // reinforced-concrete entrance canopy above the door
   elements.push({
-    id: 'C-1', kind: 'canopy', classRef: 'canopy@1',
-    geometry: { type: 'generic', params: { x0: doorU - 1000, y0: -half - 1200, x1: doorU + 1000, y1: -half, zTop: el0 + 2500, thickness: 120, material: 'material.concrete.reinforced' } },
+    id: 'C-1', kind: 'canopy', classRef: 'outdoor-space.entrance-canopy@1',
+    geometry: { type: 'generic', params: { x0: doorU - 1000, y0: -half - 1200, x1: doorU + 1000, y1: -half, zTop: el0 + 2500, thickness: 120, material: 'material.concrete.reinforced-c25' } },
     components: {},
   } as Element);
 

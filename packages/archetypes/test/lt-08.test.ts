@@ -71,6 +71,7 @@ describe('archetype LT-08', () => {
     // 42° gable over 10.51 m deep footprint: ridge rises half the depth * tan(42°) above the wall plate
     expect(roof.ridgeZ - roof.wallPlateZ).toBeCloseTo((9510 / 2) * Math.tan((42 * Math.PI) / 180), 0);
     expect(roof.faces.filter((f) => f.vertical)).toHaveLength(2);
+    expect(b.roofs[0]!.coveringMaterial).toBe('material.roof.asbestos-slate-grey');
     snapshotFile('lt-08-model', {
       meta: LT08_META.id,
       walls: b.walls.map((w) => ({ id: w.elementId, storey: w.storeyId, pieces: w.pieces.length, volumeM3: r(w.pieces.reduce((s, p) => s + p.volumeM3, 0)) })),
@@ -87,5 +88,12 @@ describe('archetype LT-08', () => {
     expect(big.warnings).toEqual([]);
     const roof = big.buildings[0]!.roofs[0]!.roof;
     expect(roof.ridgeZ - roof.wallPlateZ).toBeCloseTo(9380 / 2, 0);
+  });
+
+  it('switching to a hip roof warns about gable windows that now reach above the wall', () => {
+    const p = structuredClone(res.project) as Project;
+    p.variants[0]!.buildings[0]!.volumes[0]!.roof.shape = 'hip';
+    const m = deriveModel(p, resolver);
+    expect(m.warnings).toEqual(expect.arrayContaining([expect.stringMatching(/opening O1-1 reaches above/), expect.stringMatching(/opening O1-2 reaches above/)]));
   });
 });

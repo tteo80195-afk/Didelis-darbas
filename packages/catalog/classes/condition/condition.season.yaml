@@ -1,0 +1,11 @@
+id: condition.season
+version: 1
+level: component
+parentClass: condition
+label: { lt: Sezonas vaizdui, en: Season, de: Jahreszeit }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [spring, summer, autumn, winter-snow], default: summer }
+sources: [aruodas]
+planSection: "13.2"

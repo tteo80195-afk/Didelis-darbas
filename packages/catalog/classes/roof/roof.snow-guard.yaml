@@ -1,0 +1,17 @@
+id: roof.snow-guard
+version: 1
+level: component
+parentClass: roof
+label: { lt: Sniego gaudyklės, en: Snow guards, de: Schneefang }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [tubular, grille, plate, none]
+    default: tubular
+    regionDefaults: { LT: tubular, DE: grille, US: none }
+  rows: { type: int, min: 1, max: 3, default: 1 }
+  color: { type: color, default: RAL8017, systems: [RAL] }
+sources: [aruodas, din276:369, masterformat:07 72 00, uniclass:Ss_30_60_70]
+planSection: "8.9"

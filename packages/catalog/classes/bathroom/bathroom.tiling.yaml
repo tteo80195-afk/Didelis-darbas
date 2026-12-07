@@ -1,0 +1,13 @@
+id: bathroom.tiling
+version: 1
+level: component
+parentClass: bathroom
+label: { lt: Vonios plytelės, en: Bathroom tiling, de: Badfliesen }
+priority: P1
+periods: [all]
+props:
+  walls: { type: enum, values: [full-height, to-1500, wet-zones-only, none], default: full-height }
+  wallTile: { type: ref, classPrefix: interior.wall-finish.tile, default: interior.wall-finish.tile }
+  floorTile: { type: ref, classPrefix: interior.floor-covering.tile, default: interior.floor-covering.tile }
+sources: [masterformat:09 30 00, uniclass:Ss_25_45_88, uniclass:Ss_30_42_32]
+planSection: "10.8"

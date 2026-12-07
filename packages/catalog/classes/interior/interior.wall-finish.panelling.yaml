@@ -1,0 +1,24 @@
+id: interior.wall-finish.panelling
+version: 1
+level: component
+parentClass: interior.wall-finish
+label: { lt: Medinės dailylentės ir lambris, en: Wood panelling and wainscot, de: Holzvertäfelung }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [boards-vertical, boards-horizontal, panel-frame, slat-acoustic, { id: beadboard, regions: [US] }]
+    default: boards-vertical
+  species:
+    type: enum
+    values:
+      - { id: pine, material: material.wood.pine-natural }
+      - { id: spruce, material: material.wood.spruce-natural }
+      - { id: oak, material: material.wood.oak-natural }
+      - { id: alder, material: material.wood.alder-sauna }
+    default: pine
+  finish: { type: enum, values: [natural, lacquer, stain, painted], default: lacquer }
+  height: { type: mm, min: 600, max: 3000, default: 1000 }
+sources: [masterformat:06 40 00, uniclass:Ss_25_25_45, uniclass:Pr_25_71_94]
+planSection: "10.1"

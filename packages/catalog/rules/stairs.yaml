@@ -1,0 +1,95 @@
+rules:
+  - id: stair.comfort.step-formula
+    scope: interior.stair
+    kind: codeCheck
+    assert: "(2 * rise + going) between 600 and 650"
+    severity: info
+    message:
+      lt: "Patogumo formulė: 2h + b turi būti 600–650 mm"
+      en: "Comfort rule: 2 risers + 1 going should be 600–650 mm"
+      de: "Schrittmaßregel: 2s + a = 600–650 mm"
+  - id: stair.lt.railing-height
+    scope: interior.stair
+    kind: codeCheck
+    codeSet: LT-STR-2026
+    when: "region == 'LT' and exists(railing.height)"
+    assert: "railing.height >= 900"
+    severity: warning
+    message:
+      lt: Laiptų turėklų aukštis turi būti ≥ 900 mm
+      en: Stair guard height must be ≥ 900 mm (LT)
+      de: Geländerhöhe ≥ 900 mm (LT)
+  - id: outdoor.lt.railing-height
+    scope: outdoor-space.railing
+    kind: codeCheck
+    codeSet: LT-STR-2026
+    when: "region == 'LT'"
+    assert: "height >= 900"
+    severity: warning
+    message:
+      lt: Balkono / terasos turėklų aukštis turi būti ≥ 900 mm
+      en: Balcony / terrace guard height must be ≥ 900 mm (LT)
+      de: Brüstungshöhe ≥ 900 mm (LT)
+  - id: stair.us-irc.max-riser
+    scope: interior.stair
+    kind: codeCheck
+    codeSet: US-IRC-2021
+    when: "region == 'US'"
+    assert: rise <= 196
+    severity: warning
+    message:
+      lt: "IRC R311.7.5.1: pakopos aukštis ≤ 7¾ in (196 mm)"
+      en: "IRC R311.7.5.1: riser height ≤ 7¾ in (196 mm)"
+      de: "IRC R311.7.5.1: Steigung ≤ 7¾ in (196 mm)"
+  - id: stair.us-irc.min-tread
+    scope: interior.stair
+    kind: codeCheck
+    codeSet: US-IRC-2021
+    when: "region == 'US'"
+    assert: "going >= 254"
+    severity: warning
+    message:
+      lt: "IRC R311.7.5.2: pakopos plotis ≥ 10 in (254 mm)"
+      en: "IRC R311.7.5.2: tread depth ≥ 10 in (254 mm)"
+      de: "IRC R311.7.5.2: Auftritt ≥ 10 in (254 mm)"
+  - id: guard.us-irc.min-height
+    scope: outdoor-space.railing
+    kind: codeCheck
+    codeSet: US-IRC-2021
+    when: "region == 'US' and dropHeight > 762"
+    assert: "height >= 914"
+    severity: warning
+    message:
+      lt: "IRC R312.1.2: apsauginiai turėklai ≥ 36 in (914 mm), kai aukštis > 30 in"
+      en: "IRC R312.1.2: guards ≥ 36 in (914 mm) where drop > 30 in"
+      de: "IRC R312.1.2: Absturzsicherung ≥ 36 in (914 mm) ab 30 in Höhe"
+  - id: guard.us-irc.baluster-gap
+    scope: outdoor-space.railing
+    kind: codeCheck
+    codeSet: US-IRC-2021
+    when: "region == 'US'"
+    assert: balusterGap < 102
+    severity: warning
+    message:
+      lt: "IRC R312.1.3: tarpas tarp baliasinų < 4 in (102 mm)"
+      en: "IRC R312.1.3: a 4 in (102 mm) sphere must not pass"
+      de: "IRC R312.1.3: Stababstand < 4 in (102 mm)"
+  - id: stair.de-din18065.riser
+    scope: interior.stair
+    kind: codeCheck
+    codeSet: DE-DIN-18065
+    when: "region == 'DE'"
+    assert: rise between 140 and 200
+    severity: warning
+    message:
+      lt: "DIN 18065: pakopos aukštis 140–200 mm"
+      en: "DIN 18065: riser 140–200 mm"
+      de: "DIN 18065: Steigung 140–200 mm"
+  - id: stair.de-din18065.going
+    scope: interior.stair
+    kind: codeCheck
+    codeSet: DE-DIN-18065
+    when: "region == 'DE'"
+    assert: going between 230 and 370
+    severity: warning
+    message: { lt: "DIN 18065: pakopos plotis 230–370 mm", en: "DIN 18065: going 230–370 mm", de: "DIN 18065: Auftritt 230–370 mm" }

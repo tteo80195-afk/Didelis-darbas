@@ -1,0 +1,62 @@
+materials:
+  - id: material.fibre-cement.panel-grey
+    version: 1
+    label:
+      lt: "Fibrocemento fasado plokštė, pilka"
+      en: "Fibre-cement facade panel, grey"
+      de: "Faserzement-Fassadentafel, grau"
+    category: cladding/fibre-cement
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#8d8f8f", roughness: 0.8 }
+    proceduralParams: { unit: { w: 1250, h: 3050, d: 8 }, jointMm: 8, jointColor: "#2a2a2a" }
+    physical: { densityKgM3: 1600, lambdaWmK: 0.39, fireClass: "A2-s1,d0", unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.fibre-cement.lap-white
+    version: 1
+    label: { lt: "Fibrocemento dailylentė, balta", en: "Fibre-cement lap siding, white", de: "Faserzement-Stülpschalung, weiß" }
+    category: cladding/fibre-cement
+    periods: [1993-2009, 2010+]
+    regions: [US, GENERIC]
+    pbr: { baseColor: "#ecebe6", roughness: 0.7 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 3660, h: 180, d: 8 } }
+    physical: { densityKgM3: 1300, lambdaWmK: 0.25, fireClass: "A2-s1,d0", unit: m2, wastePct: 10 }
+    sources: [plan:16.1]
+  - id: material.vinyl.siding-white
+    version: 1
+    label: { lt: "Vinilinis apmušimas, baltas", en: "Vinyl siding, white", de: "Vinyl-Fassadenpaneel, weiß" }
+    category: cladding/vinyl
+    periods: [1993-2009, 2010+]
+    regions: [US, LT]
+    pbr: { baseColor: "#f1efe8", roughness: 0.5 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 3660, h: 203, d: 12 } }
+    physical: { densityKgM3: 1400, lambdaWmK: 0.16, fireClass: E, unit: m2, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.vinyl.siding-beige
+    version: 1
+    label: { lt: "Vinilinis apmušimas, smėlio", en: "Vinyl siding, beige", de: "Vinyl-Fassadenpaneel, beige" }
+    category: cladding/vinyl
+    periods: [1993-2009, 2010+]
+    regions: [US, LT]
+    pbr: { baseColor: "#d9ccb1", roughness: 0.5 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 3660, h: 203, d: 12 } }
+    physical: { densityKgM3: 1400, lambdaWmK: 0.16, fireClass: E, unit: m2, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.vinyl.siding-grey
+    version: 1
+    label: { lt: "Vinilinis apmušimas, pilkas", en: "Vinyl siding, grey", de: "Vinyl-Fassadenpaneel, grau" }
+    category: cladding/vinyl
+    periods: [1993-2009, 2010+]
+    regions: [US, LT]
+    pbr: { baseColor: "#a3a6a4", roughness: 0.5 }
+    proceduralParams: { pattern: pattern.board.horizontal, unit: { w: 3660, h: 203, d: 12 } }
+    physical: { densityKgM3: 1400, lambdaWmK: 0.16, fireClass: E, unit: m2, wastePct: 8 }
+    sources: [aruodas]
+  - id: material.hpl.wood-decor
+    version: 1
+    label: { lt: "HPL plokštė, medienos imitacija", en: "HPL panel, wood decor", de: "HPL-Platte, Holzdekor" }
+    category: cladding/hpl
+    periods: [2010+]
+    pbr: { baseColor: "#9c6b45", roughness: 0.5 }
+    proceduralParams: { unit: { w: 1300, h: 3050, d: 8 }, jointMm: 8, jointColor: "#1e1e1e" }
+    physical: { densityKgM3: 1400, lambdaWmK: 0.3, fireClass: "B-s2,d0", unit: m2, wastePct: 10 }
+    sources: [aruodas]

@@ -1,0 +1,13 @@
+id: site-element.outbuilding.carport
+version: 1
+level: component
+parentClass: site-element.outbuilding
+label: { lt: Stoginė automobiliui, en: Carport, de: Carport }
+priority: P1
+periods: [all]
+props:
+  roof: { type: enum, values: [flat, mono, gable, arched-polycarbonate], default: flat }
+  structure: { type: enum, values: [timber, steel, aluminium], default: timber }
+  cars: { type: int, min: 1, max: 4, default: 2 }
+sources: [din276:545, masterformat:10 73 00, uniclass:Ss_20_10_70]
+planSection: "12.5"

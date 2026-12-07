@@ -1,0 +1,20 @@
+id: structure.retaining-wall
+version: 1
+level: component
+parentClass: structure
+label: { lt: Atraminė sienelė, en: Retaining wall, de: Stützmauer }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: concrete, material: material.concrete.fair-faced }
+      - { id: gabion, material: material.stone.gabion }
+      - { id: stone, material: material.stone.fieldstone }
+      - l-element
+      - { id: timber, material: material.wood.thermo-pine }
+    default: concrete
+  height: { type: mm, min: 200, max: 3000, default: 800 }
+sources: [din276:543, masterformat:32 32 00, uniclass:Ss_20_60_35, uniclass:Pr_20_93_71]
+planSection: "8.4"

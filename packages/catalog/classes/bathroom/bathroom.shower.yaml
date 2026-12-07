@@ -1,0 +1,18 @@
+id: bathroom.shower
+version: 1
+level: component
+parentClass: bathroom
+label: { lt: Dušas, en: Shower, de: Dusche }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [cabin.quadrant, cabin.pentagon, cabin.square, tray, walk-in, curtain, over-bath, none]
+    default: walk-in
+  enclosure: { type: enum, values: [glass-panel, glass-doors, curtain, none], default: glass-panel }
+  drain: { type: enum, values: [linear, point], default: linear }
+  width: { type: mm, min: 700, max: 2000, default: 900 }
+  depth: { type: mm, min: 700, max: 2000, default: 1200 }
+sources: [din276:412, masterformat:22 41 00, masterformat:10 28 00, uniclass:Pr_40_20_06, uniclass:Pr_40_20_60]
+planSection: "10.8"

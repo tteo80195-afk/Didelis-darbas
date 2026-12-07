@@ -1,0 +1,20 @@
+id: kitchen.hob
+version: 1
+level: component
+parentClass: kitchen
+label: { lt: Kaitlentė, en: Hob, de: Kochfeld }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - induction
+      - ceramic
+      - gas
+      - { id: electric-coil, periods: [pre1940, 1940-1959, 1960-1992] }
+      - { id: range-us, regions: [US] }
+    default: induction
+  width: { type: mm, min: 300, max: 900, default: 600 }
+sources: [din276:471, masterformat:11 31 00, uniclass:Pr_40_70_24]
+planSection: "10.7"

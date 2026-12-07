@@ -1,0 +1,13 @@
+id: facade.finish.tile
+version: 1
+level: variant
+parentClass: facade.finish
+ifc: IfcCovering/CLADDING
+label: { lt: Plytelių fasadas, en: Tiled facade, de: Fliesenfassade }
+priority: P0
+periods: [1993-2009, 2010+]
+props:
+  format: { type: enum, values: [300x600, 600x600, 600x1200, 1200x2400], default: 600x1200 }
+  fixing: { type: enum, values: [ventilated, adhered], default: ventilated }
+sources: [din276:335, masterformat:09 30 00, uniclass:Ss_25_45_88, uniclass:Ss_25_20_90]
+planSection: "9.2"

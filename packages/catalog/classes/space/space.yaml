@@ -1,0 +1,13 @@
+id: space
+version: 1
+level: element
+ifc: IfcSpace
+elementKind: space
+label: { lt: Patalpa, en: Space, de: Raum }
+priority: P0
+periods: [all]
+props:
+  name: { type: string, default: "" }
+  ceilingHeight: { type: mm, min: 1800, max: 6000, default: 2700 }
+sources: [aruodas, din276:340, masterformat:09 00 00, uniclass:Ss_25_10_30]
+planSection: "6.3"

@@ -1,0 +1,19 @@
+id: wall.log
+version: 1
+level: variant
+parentClass: wall
+label: { lt: Rąstų siena, en: Log wall, de: Blockwand }
+priority: P1
+periods: [all]
+props:
+  logDiameter: { type: mm, min: 150, max: 400, default: 240 }
+  profile: { type: enum, values: [round, squared, d-shaped, glulam-profiled], default: round }
+  cornerJoint: { type: enum, values: [saddle-notch, dovetail, lock-notch-overhang, no-overhang], default: saddle-notch }
+  cornerOverhang: { type: mm, min: 0, max: 500, default: 250, visibleIf: "cornerJoint in [saddle-notch, lock-notch-overhang]" }
+  chinking: { type: enum, values: [moss, jute, sealant], default: jute }
+  cladOutside:
+    type: bool
+    default: false
+    label: { lt: Apkalta lentomis iš lauko, en: Clad with boards outside, de: Außen verschalt }
+sources: [aruodas, din276:331, uniclass:Ss_25_11_90, uniclass:Pr_20_29_23]
+planSection: "8.3"

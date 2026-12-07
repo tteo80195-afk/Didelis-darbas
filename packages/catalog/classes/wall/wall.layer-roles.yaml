@@ -1,0 +1,42 @@
+id: wall.layer-roles
+version: 1
+level: property
+parentClass: wall
+label: { lt: Sienos sluoksnių paskirtys, en: Wall layer roles, de: Schichtfunktionen der Wand }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - finish-ext
+      - cladding
+      - ventilation-gap
+      - wind-barrier
+      - insulation
+      - structure
+      - vapor-barrier
+      - service-cavity
+      - board
+      - finish-int
+    default: structure
+  thickness: { type: mm, min: 0, max: 600, default: 100 }
+  material: { type: material }
+  windBarrier:
+    type: enum
+    values:
+      - { id: membrane, material: material.membrane.housewrap }
+      - { id: wood-fibre-board, material: material.insulation.wood-fibre }
+      - { id: gypsum-board, material: material.board.gypsum-fibre }
+      - none
+    default: membrane
+  vapourBarrier:
+    type: enum
+    values:
+      - { id: pe-film, material: material.membrane.vapour-barrier-pe }
+      - smart-membrane
+      - { id: osb-taped, material: material.board.osb3 }
+      - none
+    default: pe-film
+sources: [din276:331, din276:336, masterformat:07 25 00, masterformat:07 26 00, uniclass:Ss_25_25_95]
+planSection: "8.3"

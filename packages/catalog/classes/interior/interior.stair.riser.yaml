@@ -1,0 +1,11 @@
+id: interior.stair.riser
+version: 1
+level: component
+parentClass: interior.stair
+label: { lt: Laiptų pakopos priekis, en: Stair riser, de: Setzstufe }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [open, closed.same, closed.white, contrast, led], default: closed.same }
+sources: [masterformat:06 43 00]
+planSection: "10.5"

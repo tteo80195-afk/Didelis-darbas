@@ -1,0 +1,11 @@
+id: site-element.outbuilding.greenhouse
+version: 1
+level: component
+parentClass: site-element.outbuilding
+label: { lt: Šiltnamis, en: Greenhouse, de: Gewächshaus }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [polycarbonate-arch, glass-gable, film-tunnel, lean-to], default: polycarbonate-arch }
+sources: [masterformat:13 34 00, uniclass:Pr_20_65_50]
+planSection: "12.5"

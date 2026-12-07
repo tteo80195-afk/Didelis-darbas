@@ -1,0 +1,12 @@
+id: sauna.benches
+version: 1
+level: component
+parentClass: sauna
+label: { lt: Pirties gultai, en: Sauna benches, de: Saunabänke }
+priority: P1
+periods: [all]
+props:
+  levels: { type: int, min: 1, max: 4, default: 2 }
+  layout: { type: enum, values: [straight, l-shape, u-shape], default: straight }
+sources: [uniclass:Pr_40_30_29]
+planSection: "10.9"

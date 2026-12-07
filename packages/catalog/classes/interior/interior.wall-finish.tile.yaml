@@ -1,0 +1,37 @@
+id: interior.wall-finish.tile
+version: 1
+level: component
+parentClass: interior.wall-finish
+label: { lt: Sienų plytelės, en: Wall tiling, de: Wandfliesen }
+priority: P1
+periods: [all]
+props:
+  format:
+    type: enum
+    values:
+      - { id: 100x100, periods: [pre1940, 1940-1959, 1960-1992] }
+      - { id: 150x150, periods: [pre1940, 1940-1959, 1960-1992] }
+      - 75x150
+      - 100x200
+      - { id: 200x250, periods: [pre1940, 1940-1959, 1960-1992] }
+      - 300x600
+      - 600x1200
+      - 1200x2400
+      - mosaic-25
+    default: 300x600
+  material:
+    type: enum
+    values:
+      - { id: ceramic, material: material.tile.ceramic-white-subway }
+      - { id: porcelain, material: material.tile.porcelain-grey-600 }
+      - { id: marble-look, material: material.tile.porcelain-marble-1200 }
+      - { id: soviet-brown, periods: [pre1940, 1940-1959, 1960-1992], material: material.tile.ceramic-soviet-brown-150 }
+      - glass-mosaic
+      - { id: cement-encaustic, material: material.tile.cement-encaustic }
+    default: ceramic
+  pattern: { type: ref, classPrefix: interior.tile.pattern, default: interior.tile.pattern }
+  height: { type: enum, values: [full, to-1500, to-2100, splash-only], default: full }
+  groutColor: { type: color, default: RAL7035, systems: [RAL, MANUFACTURER] }
+  groutWidth: { type: mm, min: 1, max: 10, default: 2 }
+sources: [din276:345, masterformat:09 30 00, uniclass:Ss_25_45_88, uniclass:Pr_35_93_96]
+planSection: "10.1"

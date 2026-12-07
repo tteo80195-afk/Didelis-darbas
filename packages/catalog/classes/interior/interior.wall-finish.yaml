@@ -1,0 +1,60 @@
+id: interior.wall-finish
+version: 1
+level: component
+parentClass: interior
+label: { lt: Vidaus sienų apdaila, en: Interior wall finish, de: Wandbekleidung innen }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: paint, material: material.paint.emulsion-white }
+      - { id: decorative-plaster, material: material.render.venetian-white }
+      - wallpaper
+      - { id: wood-panelling, material: material.wood.pine-natural }
+      - { id: wainscot, material: material.wood.pine-board-painted-white }
+      - acoustic-slats
+      - mouldings
+      - { id: tiles, material: material.tile.ceramic-white-subway }
+      - { id: exposed-brick, material: material.brick.handmade-reclaimed-red }
+      - { id: stone, material: material.stone.sandstone }
+      - { id: cork, material: material.floor.cork }
+      - fabric
+      - mirror
+      - pvc-panel
+      - { id: mdf-panel, material: material.board.mdf }
+      - upholstered
+      - wall-rug
+      - unfinished
+      - { id: microcement, material: material.render.microcement-grey }
+      - { id: clay-plaster, material: material.render.clay-plaster }
+      - { id: exposed-concrete, material: material.concrete.fair-faced }
+      - { id: oil-paint-dado, periods: [pre1940, 1940-1959, 1960-1992], material: material.paint.oil-soviet-green }
+      - { id: lime-whitewash, periods: [pre1940, 1940-1959, 1960-1992], material: material.paint.limewash }
+      - { id: log-wall, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT], material: material.wood.log-pine }
+    default: paint
+    periodDefaults: { pre1940: lime-whitewash, 1940-1959: lime-whitewash, 1960-1992: wallpaper, 1993-2009: wallpaper, 2010+: paint }
+  color: { type: color, default: NCS S 0500-N, systems: [NCS, RAL, MANUFACTURER] }
+  sheen: { type: enum, values: [matt, satin, gloss], default: matt }
+  dadoHeight: { type: mm, min: 600, max: 1800, default: 1500, visibleIf: "type in [wainscot, oil-paint-dado]" }
+  condition: { type: enum, values: [new, worn, cracked, stained], default: new }
+sources:
+  - aruodas
+  - din276:345
+  - masterformat:09 91 00
+  - masterformat:09 72 00
+  - masterformat:09 30 00
+  - uniclass:Ss_32_46_65
+  - uniclass:Ss_25_45_74
+  - uniclass:Ss_25_25_75
+  - uniclass:Ss_25_25_05
+  - uniclass:Ss_25_25_85
+  - uniclass:Pr_35_57_22
+  - uniclass:Pr_35_31_22
+  - uniclass:Pr_25_71_43
+  - uniclass:Pr_25_71_18
+  - uniclass:Ss_25_45_02
+  - uniclass:Pr_35_31_65
+  - uniclass:Pr_35_31_66
+planSection: "10.1"

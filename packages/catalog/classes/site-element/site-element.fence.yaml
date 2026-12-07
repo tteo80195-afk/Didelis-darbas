@@ -1,0 +1,57 @@
+id: site-element.fence
+version: 1
+level: element
+parentClass: site-element
+ifc: IfcRailing/FENCE
+label: { lt: Tvora, en: Fence, de: Zaun }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: picket, periods: [pre1940, 1940-1959, 1960-1992], material: material.wood.pine-weathered-grey }
+      - { id: horizontal-boards, material: material.wood.thermo-pine }
+      - { id: double-sided-boards, material: material.wood.pine-natural }
+      - louvered
+      - lattice
+      - { id: wattle, periods: [pre1940, 1940-1959, 1960-1992], material: material.wood.pine-weathered-grey }
+      - { id: rail-rustic, material: material.wood.pine-weathered-grey }
+      - palisade
+      - { id: picket-us, regions: [US], material: material.wood.pine-board-painted-white }
+      - { id: split-rail-us, regions: [US] }
+      - { id: welded-panel, material: material.metal.welded-panel-ral6005 }
+      - { id: chain-link, material: material.metal.steel-galvanized }
+      - { id: wrought, material: material.metal.wrought-iron-black }
+      - { id: metal-slats, material: material.metal.aluminium-coated-ral7016 }
+      - { id: trapezoid, material: material.metal.steel-sheet-ral8017 }
+      - { id: euro-picket, material: material.metal.steel-sheet-ral8017 }
+      - perforated
+      - { id: corten, material: material.metal.corten }
+      - { id: masonry.brick, material: material.brick.clinker-red }
+      - { id: masonry.fieldstone, material: material.stone.fieldstone }
+      - { id: split-block, material: material.block.split-face }
+      - { id: gabion, material: material.stone.gabion }
+      - { id: rc-panel-soviet, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT], material: material.concrete.plain-c20 }
+      - combined
+      - { id: welded-panel-3d, material: material.metal.welded-panel-ral6005 }
+      - { id: wpc, material: material.composite.wpc-grey }
+      - none
+    default: welded-panel-3d
+    regionDefaults: { LT: welded-panel-3d, DE: welded-panel, US: none }
+    periodDefaults: { pre1940: picket, 1940-1959: picket, 1960-1992: chain-link, 1993-2009: wrought, 2010+: welded-panel-3d }
+  height: { type: mm, min: 300, max: 3000, default: 1500 }
+  postSpacing: { type: mm, min: 1000, max: 3500, default: 2500 }
+  posts: { type: enum, values: [steel, timber, brick, concrete, block, stone], default: steel }
+  plinth: { type: enum, values: [none, concrete-board, block], default: none }
+  color: { type: color, default: RAL7016, systems: [RAL, WOOD_STAIN] }
+sources:
+  - aruodas
+  - din276:541
+  - masterformat:32 31 00
+  - uniclass:Ss_25_14_30
+  - uniclass:Ss_25_14_55
+  - uniclass:Ss_25_14_63
+  - uniclass:Ss_25_14_67
+  - uniclass:Pr_20_76_64
+planSection: "12.1"

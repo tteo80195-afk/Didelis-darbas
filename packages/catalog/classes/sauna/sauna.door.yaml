@@ -1,0 +1,12 @@
+id: sauna.door
+version: 1
+level: component
+parentClass: sauna
+label: { lt: Pirties durys, en: Sauna door, de: Saunatür }
+priority: P1
+periods: [all]
+props:
+  type: { type: enum, values: [glass-full, glass-partial, wood], default: glass-full }
+  glassTint: { type: enum, values: [clear, bronze, grey, satin], default: bronze, visibleIf: "type != 'wood'" }
+sources: [masterformat:08 14 00, uniclass:Pr_30_59_23]
+planSection: "10.9"

@@ -1,0 +1,14 @@
+id: bathroom.fixtures-finish
+version: 1
+level: component
+parentClass: bathroom
+label: { lt: Santechnikos apdaila, en: Fixture finish, de: Armaturenoberfläche }
+priority: P2
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [chrome, matte-black, brushed-nickel, brass, gold, copper, white, brushed-steel, gunmetal]
+    default: chrome
+sources: [masterformat:22 41 00, uniclass:Pr_40_20_87]
+planSection: "10.8"

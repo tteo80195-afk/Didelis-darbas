@@ -18,7 +18,7 @@
     "coverage": "pnpm --filter @hc/standards coverage",
     "coverage:standards": "pnpm --filter @hc/standards coverage",
     "golden:update": "UPDATE_GOLDEN=1 pnpm --filter @hc/geometry --filter @hc/archetypes test",
-    "ci": "pnpm lint && pnpm typecheck && pnpm catalog:build && pnpm test && pnpm coverage"
+    "check": "pnpm lint && pnpm typecheck && pnpm catalog:build && pnpm test && pnpm coverage"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.0",

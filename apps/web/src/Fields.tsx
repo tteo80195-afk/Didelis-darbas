@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import type { PropDef } from './catalog.ts';
-import { enumLabel, enumValueId, label, visibleProps, allowedValues, getClass } from './catalog.ts';
+import { enumLabel, enumValueId, propLabel, visibleProps, allowedValues, getClass } from './catalog.ts';
 import { RAL, colorHex } from './colors.ts';
 
 export function Row({ title, children }: { title: string; children: ReactNode }) {
@@ -75,7 +75,7 @@ export function ClassProps({ classRef, values, onChange, only }: { classRef: str
   return (
     <div>
       {visibleProps(cls, withDefaults).filter(([k]) => !only || only.includes(k)).map(([k, def]) => (
-        <Row key={k} title={label(def.label, k)}>
+        <Row key={k} title={propLabel(def.label, k)}>
           <PropField def={def} name={k} cls={cls} value={values[k]} values={withDefaults} onChange={(v) => onChange(k, v)} />
         </Row>
       ))}

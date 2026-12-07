@@ -1,0 +1,9 @@
+id: bathroom
+version: 1
+level: system
+label: { lt: Vonios kambarys, en: Bathroom, de: Bad }
+priority: P0
+periods: [all]
+props: {}
+sources: [aruodas, din276:412, masterformat:22 41 00, uniclass:Ss_40_15_75]
+planSection: "10.8"

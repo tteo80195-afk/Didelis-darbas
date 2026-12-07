@@ -7,7 +7,7 @@ Naršyklinis statybų konfigūratorius: namas aprašomas parametrais (projekto J
 ```bash
 pnpm install
 pnpm dev        # http://localhost:5173
-pnpm ci         # lint + tipai + katalogas + testai + padengimas
+pnpm check      # lint + tipai + katalogas + testai + padengimas
 ```
 
 Reikia Node 22+ ir pnpm 10.

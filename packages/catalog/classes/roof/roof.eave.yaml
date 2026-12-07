@@ -1,0 +1,15 @@
+id: roof.eave
+version: 1
+level: component
+parentClass: roof
+label: { lt: Karnizas, en: Eaves, de: Traufe }
+priority: P0
+periods: [all]
+props:
+  fascia: { type: enum, values: [board, metal-clad, none], default: board }
+  fasciaHeight: { type: mm, min: 0, max: 400, default: 200 }
+  fasciaColor: { type: color, default: RAL8017, systems: [RAL, NCS, WOOD_STAIN] }
+  birdGuard: { type: bool, default: true }
+  ventilated: { type: bool, default: true }
+sources: [aruodas, din276:363, masterformat:06 20 00]
+planSection: "8.6"

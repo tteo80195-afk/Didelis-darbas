@@ -1,0 +1,13 @@
+id: roof.covering.glass
+version: 1
+level: variant
+parentClass: roof.covering
+ifc: IfcCovering/ROOFING
+label: { lt: Stiklo stogas, en: Glass roof, de: Glasdach }
+priority: P0
+periods: [all]
+props:
+  framing: { type: enum, values: [aluminium, timber, steel], default: aluminium }
+  glass: { type: enum, values: [laminated, tempered, laminated-solar-control], default: laminated }
+sources: [din276:363, masterformat:08 80 00, uniclass:Ss_30_40_34]
+planSection: "8.8"

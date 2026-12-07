@@ -1,0 +1,55 @@
+id: foundation.type
+version: 1
+level: component
+parentClass: foundation
+ifc: IfcFooting
+label: { lt: Pamatų tipas, en: Foundation type, de: Gründungsart }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - strip.monolithic
+      - strip.blocks
+      - slab.insulated
+      - slab.on-grade
+      - piles.bored
+      - piles.screw
+      - pier.concrete
+      - { id: pier.brick, periods: [pre1940, 1940-1959, 1960-1992] }
+      - { id: pier.stone, periods: [pre1940, 1940-1959, 1960-1992] }
+      - basement.full
+      - basement.partial
+      - { id: semi-basement, regions: [LT] }
+      - { id: crawlspace.vented, regions: [US] }
+      - { id: crawlspace.conditioned, regions: [US] }
+      - { id: basement.walkout, regions: [US] }
+      - { id: keller.wu-concrete, regions: [DE] }
+      - { id: keller.masonry, regions: [DE] }
+    default: strip.monolithic
+    regionDefaults: { LT: strip.monolithic, DE: keller.wu-concrete, US: slab.on-grade }
+    periodDefaults:
+      pre1940: pier.stone
+      1940-1959: strip.monolithic
+      1960-1992: strip.blocks
+      1993-2009: strip.monolithic
+      2010+: slab.insulated
+  width: { type: mm, min: 200, max: 1200, default: 400 }
+  depth: { type: mm, min: 300, max: 4000, default: 1200 }
+  basementHeight:
+    type: mm
+    min: 1800
+    max: 3500
+    default: 2500
+    visibleIf: "startsWith(type, 'basement') or startsWith(type, 'keller') or type == 'semi-basement'"
+sources:
+  - aruodas
+  - din276:322
+  - din276:323
+  - masterformat:03 30 00
+  - masterformat:31 60 00
+  - uniclass:Ss_20_05_15
+  - uniclass:Ss_20_05_65
+  - ifc:IfcFooting
+planSection: "8.2"

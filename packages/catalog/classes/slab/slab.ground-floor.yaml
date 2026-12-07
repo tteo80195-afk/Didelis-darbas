@@ -1,0 +1,23 @@
+id: slab.ground-floor
+version: 1
+level: component
+parentClass: slab
+label: { lt: Grindys ant grunto, en: Ground-bearing floor, de: Bodenplatte (Fußbodenaufbau) }
+priority: P1
+periods: [all]
+props:
+  base:
+    type: enum
+    values: [{ id: sand, material: material.aggregate.sand }, { id: crushed-stone, material: material.aggregate.crushed-stone }]
+    default: sand
+  insulation:
+    type: enum
+    values: [{ id: eps, material: material.insulation.eps-white }, { id: xps, material: material.insulation.xps }, none]
+    default: eps
+  insulationThickness: { type: mm, min: 0, max: 300, default: 150, step: 10, visibleIf: "insulation != 'none'" }
+  concreteThickness: { type: mm, min: 60, max: 300, default: 100 }
+  underfloorHeating: { type: bool, default: false }
+  dampProof: { type: bool, default: true }
+  assembly: { type: string, default: assembly.slab.ground-concrete }
+sources: [din276:322, din276:324, din276:325, masterformat:03 30 00, uniclass:Ss_32_20_30]
+planSection: "8.5"

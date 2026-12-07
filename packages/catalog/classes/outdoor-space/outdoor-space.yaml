@@ -1,0 +1,9 @@
+id: outdoor-space
+version: 1
+level: system
+label: { lt: "Balkonai, terasos, prieangiai", en: "Balconies, terraces, porches", de: "Balkone, Terrassen, Vorbauten" }
+priority: P0
+periods: [all]
+props: {}
+sources: [aruodas, din276:533, masterformat:06 15 00]
+planSection: "9.7"

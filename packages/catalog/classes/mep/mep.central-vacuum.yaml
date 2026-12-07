@@ -1,0 +1,13 @@
+id: mep.central-vacuum
+version: 1
+level: component
+parentClass: mep
+label: { lt: Centrinis dulkių siurblys, en: Central vacuum system, de: Zentralstaubsauger }
+priority: P2
+periods: [1993-2009, 2010+]
+props:
+  present: { type: bool, default: false }
+  inlets: { type: int, min: 0, max: 20, default: 4, visibleIf: present }
+  unitLocation: { type: enum, values: [garage, utility, basement], default: utility, visibleIf: present }
+sources: [din276:479, masterformat:11 31 00, uniclass:Ss_55_20_14, uniclass:Pr_40_70_13]
+planSection: "11.3"

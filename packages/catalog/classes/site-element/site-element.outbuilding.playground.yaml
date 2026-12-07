@@ -1,0 +1,12 @@
+id: site-element.outbuilding.playground
+version: 1
+level: component
+parentClass: site-element.outbuilding
+label: { lt: Vaikų žaidimų aikštelė, en: Playground, de: Spielplatz }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [swing, slide, sandbox, climbing-frame, trampoline, playhouse], multi: true }
+  surface: { type: enum, values: [sand, rubber, bark, grass], default: sand }
+sources: [din276:536, uniclass:Ss_40_70_55, uniclass:Pr_40_30_61, uniclass:Pr_40_70_71]
+planSection: "12.5"

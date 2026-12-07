@@ -1,0 +1,26 @@
+id: roof.covering.asbestos-corrugated
+version: 1
+level: variant
+parentClass: roof.covering
+ifc: IfcCovering/ROOFING
+label: { lt: Asbestinis banguotas šiferis, en: Asbestos-cement corrugated sheets, de: Asbestzement-Wellplatten }
+priority: P0
+periods: [pre1940, 1940-1959, 1960-1992]
+regions: [LT]
+props:
+  waves: { type: int, min: 7, max: 8, default: 8, label: { lt: Bangų skaičius, en: Number of waves, de: Wellenzahl } }
+  sheetLength: { type: mm, min: 1200, max: 1750, default: 1750 }
+  sheetWidth: { type: mm, min: 980, max: 1130, default: 1130 }
+  condition:
+    type: enum
+    values:
+      - { id: grey-natural, material: material.roof.asbestos-slate-grey }
+      - { id: mossy-lichen, material: material.roof.asbestos-slate-mossy }
+      - painted-red
+      - painted-green
+      - broken-sheets
+    default: grey-natural
+  mossCoverage: { type: number, min: 0, max: 1, default: 0.3, visibleIf: "condition == 'mossy-lichen'" }
+  paintColor: { type: color, default: RAL3009, systems: [RAL], visibleIf: "startsWith(condition, 'painted')" }
+sources: [aruodas, din276:363, masterformat:07 41 00, uniclass:Ss_30_40_65]
+planSection: "8.8"

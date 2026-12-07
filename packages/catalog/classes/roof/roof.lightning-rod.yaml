@@ -1,0 +1,11 @@
+id: roof.lightning-rod
+version: 1
+level: component
+parentClass: roof
+label: { lt: Žaibolaidis, en: Lightning protection, de: Blitzschutz }
+periods: [all]
+props:
+  present: { type: bool, default: false }
+  type: { type: enum, values: [rods-and-conductors, mesh, ese-terminal], default: rods-and-conductors, visibleIf: present }
+sources: [din276:446, uniclass:Ss_75_50_45]
+planSection: "8.9"

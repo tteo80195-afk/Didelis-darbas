@@ -1,0 +1,9 @@
+id: interior
+version: 1
+level: system
+label: { lt: Interjeras, en: Interior, de: Innenausbau }
+priority: P0
+periods: [all]
+props: {}
+sources: [aruodas, din276:340, din276:350, masterformat:09 00 00, uniclass:Ss_32_46_65]
+planSection: "10.1"

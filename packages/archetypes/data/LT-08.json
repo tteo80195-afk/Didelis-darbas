@@ -94,7 +94,7 @@
                 "covering": {
                   "classRef": "roof.covering@1",
                   "props": {
-                    "type": "asbestos-slate.wave"
+                    "type": "asbestos-corrugated"
                   }
                 },
                 "components": {}
@@ -149,7 +149,7 @@
                 "baseOffset": 0
               },
               "assembly": {
-                "assemblyId": "assembly.wall.basement-concrete-block-400@1"
+                "assemblyId": "assembly.wall.fbs-basement-soviet@1"
               },
               "components": {}
             },
@@ -173,7 +173,7 @@
                 "baseOffset": 0
               },
               "assembly": {
-                "assemblyId": "assembly.wall.basement-concrete-block-400@1"
+                "assemblyId": "assembly.wall.fbs-basement-soviet@1"
               },
               "components": {}
             },
@@ -197,7 +197,7 @@
                 "baseOffset": 0
               },
               "assembly": {
-                "assemblyId": "assembly.wall.basement-concrete-block-400@1"
+                "assemblyId": "assembly.wall.fbs-basement-soviet@1"
               },
               "components": {}
             },
@@ -221,7 +221,7 @@
                 "baseOffset": 0
               },
               "assembly": {
-                "assemblyId": "assembly.wall.basement-concrete-block-400@1"
+                "assemblyId": "assembly.wall.fbs-basement-soviet@1"
               },
               "components": {}
             },
@@ -504,7 +504,7 @@
               },
               "components": {
                 "frame": {
-                  "classRef": "window.frame@3",
+                  "classRef": "window.frame@4",
                   "props": {
                     "material": "wood",
                     "colorOutside": "RAL9010",
@@ -557,7 +557,7 @@
               },
               "components": {
                 "frame": {
-                  "classRef": "window.frame@3",
+                  "classRef": "window.frame@4",
                   "props": {
                     "material": "wood",
                     "colorOutside": "RAL9010",
@@ -588,7 +588,7 @@
               },
               "components": {
                 "frame": {
-                  "classRef": "window.frame@3",
+                  "classRef": "window.frame@4",
                   "props": {
                     "material": "wood",
                     "colorOutside": "RAL9010",
@@ -618,7 +618,7 @@
               },
               "components": {
                 "frame": {
-                  "classRef": "window.frame@3",
+                  "classRef": "window.frame@4",
                   "props": {
                     "material": "wood",
                     "colorOutside": "RAL9010",
@@ -648,7 +648,7 @@
               },
               "components": {
                 "frame": {
-                  "classRef": "window.frame@3",
+                  "classRef": "window.frame@4",
                   "props": {
                     "material": "wood",
                     "colorOutside": "RAL9010",
@@ -679,7 +679,7 @@
               },
               "components": {
                 "frame": {
-                  "classRef": "window.frame@3",
+                  "classRef": "window.frame@4",
                   "props": {
                     "material": "wood",
                     "colorOutside": "RAL9010",
@@ -709,7 +709,7 @@
               },
               "components": {
                 "frame": {
-                  "classRef": "window.frame@3",
+                  "classRef": "window.frame@4",
                   "props": {
                     "material": "wood",
                     "colorOutside": "RAL9010",
@@ -739,7 +739,7 @@
               },
               "components": {
                 "frame": {
-                  "classRef": "window.frame@3",
+                  "classRef": "window.frame@4",
                   "props": {
                     "material": "wood",
                     "colorOutside": "RAL9010",
@@ -770,7 +770,7 @@
               },
               "components": {
                 "frame": {
-                  "classRef": "window.frame@3",
+                  "classRef": "window.frame@4",
                   "props": {
                     "material": "wood",
                     "colorOutside": "RAL9010",
@@ -801,7 +801,7 @@
               },
               "components": {
                 "frame": {
-                  "classRef": "window.frame@3",
+                  "classRef": "window.frame@4",
                   "props": {
                     "material": "wood",
                     "colorOutside": "RAL9010",
@@ -831,7 +831,7 @@
               },
               "components": {
                 "frame": {
-                  "classRef": "window.frame@3",
+                  "classRef": "window.frame@4",
                   "props": {
                     "material": "wood",
                     "colorOutside": "RAL9010",
@@ -875,7 +875,7 @@
                 "topOffset": 0
               },
               "assembly": {
-                "assemblyId": "assembly.slab.ground-concrete@1"
+                "assemblyId": "assembly.slab.ground-on-earth-soviet@1"
               },
               "components": {}
             },
@@ -908,7 +908,7 @@
                 "topOffset": 0
               },
               "assembly": {
-                "assemblyId": "assembly.slab.hollowcore-220@1"
+                "assemblyId": "assembly.slab.hollowcore-soviet-linoleum@1"
               },
               "components": {}
             },
@@ -941,14 +941,14 @@
                 "topOffset": 0
               },
               "assembly": {
-                "assemblyId": "assembly.slab.hollowcore-220@1"
+                "assemblyId": "assembly.slab.timber-joists@1"
               },
               "components": {}
             },
             {
               "id": "C-1",
               "kind": "canopy",
-              "classRef": "canopy@1",
+              "classRef": "outdoor-space.entrance-canopy@1",
               "geometry": {
                 "type": "generic",
                 "params": {
@@ -958,7 +958,7 @@
                   "y1": -255,
                   "zTop": 3100,
                   "thickness": 120,
-                  "material": "material.concrete.reinforced"
+                  "material": "material.concrete.reinforced-c25"
                 }
               },
               "components": {}

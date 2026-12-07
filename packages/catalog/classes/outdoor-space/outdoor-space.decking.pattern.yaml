@@ -1,0 +1,11 @@
+id: outdoor-space.decking.pattern
+version: 1
+level: component
+parentClass: outdoor-space.decking
+label: { lt: Terasos lentų raštas, en: Decking pattern, de: Verlegemuster Terrasse }
+priority: P0
+periods: [all]
+props:
+  type: { type: enum, values: [lengthwise, crosswise, diagonal, herringbone, picture-frame], default: lengthwise }
+sources: [uniclass:Ss_30_20_30]
+planSection: "9.7"

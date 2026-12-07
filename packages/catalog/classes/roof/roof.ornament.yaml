@@ -1,0 +1,15 @@
+id: roof.ornament
+version: 1
+level: component
+parentClass: roof
+label: { lt: Stogo dekoras, en: Roof ornaments, de: Dachschmuck }
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [weathervane, { id: horse-heads, regions: [LT] }, cross, spire, { id: sun-motif, regions: [LT] }]
+    multi: true
+  material: { type: enum, values: [metal, wood], default: metal }
+  color: { type: color, default: RAL9005, systems: [RAL] }
+sources: [aruodas, din276:369, masterformat:10 74 00, uniclass:Ss_30_60_70]
+planSection: "8.9"

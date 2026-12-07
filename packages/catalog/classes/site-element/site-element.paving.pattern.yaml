@@ -1,0 +1,15 @@
+id: site-element.paving.pattern
+version: 1
+level: component
+parentClass: site-element.paving
+label: { lt: Trinkelių raštas, en: Paving pattern, de: Pflastermuster }
+priority: P2
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [herringbone, stretcher, basket, circles, framed, random-3-size, { id: fan, periods: [pre1940, 1940-1959, 1960-1992] }]
+    default: herringbone
+  pattern: { type: string, default: pattern.paver.herringbone }
+sources: [masterformat:32 14 00, uniclass:Ss_30_14_90]
+planSection: "12.2"

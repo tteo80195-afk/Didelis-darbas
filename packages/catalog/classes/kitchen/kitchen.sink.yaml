@@ -1,0 +1,15 @@
+id: kitchen.sink
+version: 1
+level: component
+parentClass: kitchen
+label: { lt: Plautuvė, en: Kitchen sink, de: Spüle }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [stainless-single, stainless-double, granite-composite, ceramic, farmhouse]
+    default: stainless-single
+  mount: { type: enum, values: [inset, undermount, integrated], default: inset }
+sources: [din276:412, masterformat:22 41 00, uniclass:Pr_40_20_96]
+planSection: "10.7"

@@ -1,0 +1,12 @@
+id: interior.floor-covering.concrete
+version: 1
+level: variant
+parentClass: interior.floor-covering
+label: { lt: Betoninės / mikrocementinės grindys, en: Concrete floor, de: Betonboden }
+priority: P1
+periods: [all]
+props:
+  type: { type: enum, values: [polished, microcement, epoxy, painted], default: polished }
+  color: { type: color, default: RAL7035, systems: [RAL] }
+sources: [masterformat:03 35 00, uniclass:Ss_30_42_54, uniclass:Ss_30_42_30, uniclass:Pr_35_31_77]
+planSection: "10.2"

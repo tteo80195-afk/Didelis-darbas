@@ -1,0 +1,14 @@
+id: window.grille-pattern
+version: 1
+level: component
+parentClass: window
+label: { lt: Šprosų raštas, en: Grille pattern, de: Sprossenmuster }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [6-lite, 8-lite, 9-lite, { id: georgian, regions: [US] }, cross, t, sunburst, { id: prairie, regions: [US] }]
+    default: cross
+sources: [masterformat:08 50 00]
+planSection: "9.4"

@@ -1,0 +1,21 @@
+id: site.ground-cover
+version: 1
+level: component
+parentClass: site
+label: { lt: Gruntas (vaizdinis), en: Ground cover, de: Bodenart (sichtbar) }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: soil, material: material.site.soil }
+      - { id: sand, material: material.aggregate.sand }
+      - clay
+      - { id: gravel, material: material.aggregate.gravel }
+      - stony
+      - leaf-litter
+      - wetland
+    default: soil
+sources: [aruodas, din276:571]
+planSection: "8.1"

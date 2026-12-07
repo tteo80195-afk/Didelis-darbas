@@ -1,0 +1,28 @@
+id: interior.floor-covering.floorboards
+version: 1
+level: variant
+parentClass: interior.floor-covering
+label: { lt: Lentų grindys, en: Floorboards, de: Dielenboden }
+priority: P1
+periods: [all]
+props:
+  species:
+    type: enum
+    values:
+      - { id: pine, material: material.wood.pine-natural }
+      - { id: spruce, material: material.wood.spruce-natural }
+      - { id: oak, material: material.wood.oak-natural }
+      - { id: larch, material: material.wood.larch-natural }
+    default: pine
+  boardWidth: { type: mm, min: 90, max: 300, default: 140 }
+  finish:
+    type: enum
+    values:
+      - natural-oil
+      - lacquer
+      - { id: painted-brown, periods: [pre1940, 1940-1959, 1960-1992], material: material.wood.pine-floorboard-painted }
+      - painted-grey
+      - white-oil
+    default: natural-oil
+sources: [masterformat:09 64 00, uniclass:Ss_30_20_90]
+planSection: "10.2"

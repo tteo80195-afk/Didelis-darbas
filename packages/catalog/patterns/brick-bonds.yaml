@@ -1,0 +1,121 @@
+# Pattern cells are in unit multiples. x, y = cell origin (lower-left before rotation), w, h = size,
+# rot = degrees counter-clockwise about the cell origin. Cells may overhang the repeat box and wrap
+# around it (running bonds). Units per kind:
+#   brick-bond  w 1 = one brick length incl. joint, h 1 = one course; a header is 0.5 wide.
+#               herringbone and basket use the brick width as the unit (brick = 2 x 1 on the bed face,
+#               4 x 1 on the stretcher face for herringbone panels).
+#   parquet     1 = stave width; stave lengths are given in widths.
+#   tile, paver 1 = the module (square tile / paver width); rectangular formats scale the cell.
+#   board       w = board length module, h = one board width (exposure).
+#   roof-tile   1 = one tile cover width / batten gauge.
+patterns:
+  - id: pattern.brick.stretcher
+    version: 1
+    label: { lt: Ilginis rišimas (pusės plytos poslinkis), en: Stretcher bond, de: Läuferverband }
+    kind: brick-bond
+    repeat: { w: 1, h: 2 }
+    cells:
+      - { x: 0, "y": 0, w: 1, h: 1, kind: stretcher }
+      - { x: 0.5, "y": 1, w: 1, h: 1, kind: stretcher }
+    periods: [all]
+    sources: [aruodas, masterformat:04 21 00]
+  - id: pattern.brick.stack
+    version: 1
+    label: { lt: Vertikalių siūlių (stack) rišimas, en: Stack bond, de: Kreuzfugenverband }
+    kind: brick-bond
+    repeat: { w: 1, h: 1 }
+    cells:
+      - { x: 0, "y": 0, w: 1, h: 1, kind: stretcher }
+    periods: [1993-2009, 2010+]
+    sources: [aruodas, masterformat:04 21 00]
+  - id: pattern.brick.flemish
+    version: 1
+    label: { lt: Flamandiškas rišimas, en: Flemish bond, de: Flämischer Verband }
+    kind: brick-bond
+    repeat: { w: 1.5, h: 2 }
+    cells:
+      - { x: 0, "y": 0, w: 1, h: 1, kind: stretcher }
+      - { x: 1, "y": 0, w: 0.5, h: 1, kind: header }
+      - { x: 0.25, "y": 1, w: 0.5, h: 1, kind: header }
+      - { x: 0.75, "y": 1, w: 1, h: 1, kind: stretcher }
+    periods: [all]
+    sources: [plan:9.2, masterformat:04 21 00]
+  - id: pattern.brick.english
+    version: 1
+    label: { lt: Angliškas (blokinis) rišimas, en: English bond, de: Blockverband }
+    kind: brick-bond
+    repeat: { w: 1, h: 2 }
+    cells:
+      - { x: 0, "y": 0, w: 1, h: 1, kind: stretcher }
+      - { x: 0.25, "y": 1, w: 0.5, h: 1, kind: header }
+      - { x: 0.75, "y": 1, w: 0.5, h: 1, kind: header }
+    periods: [all]
+    sources: [plan:9.2, masterformat:04 21 00]
+  - id: pattern.brick.cross
+    version: 1
+    label: { lt: Kryžminis rišimas, en: English cross bond, de: Kreuzverband }
+    kind: brick-bond
+    repeat: { w: 1, h: 4 }
+    cells:
+      - { x: 0, "y": 0, w: 1, h: 1, kind: stretcher }
+      - { x: 0.25, "y": 1, w: 0.5, h: 1, kind: header }
+      - { x: 0.75, "y": 1, w: 0.5, h: 1, kind: header }
+      - { x: 0.5, "y": 2, w: 1, h: 1, kind: stretcher }
+      - { x: 0.25, "y": 3, w: 0.5, h: 1, kind: header }
+      - { x: 0.75, "y": 3, w: 0.5, h: 1, kind: header }
+    periods: [all]
+    sources: [plan:9.2, masterformat:04 21 00]
+  - id: pattern.brick.gothic
+    version: 1
+    label: { lt: Gotikinis rišimas, en: Gothic (monk) bond, de: Klosterverband }
+    kind: brick-bond
+    repeat: { w: 2.5, h: 2 }
+    cells:
+      - { x: 0, "y": 0, w: 1, h: 1, kind: stretcher }
+      - { x: 1, "y": 0, w: 1, h: 1, kind: stretcher }
+      - { x: 2, "y": 0, w: 0.5, h: 1, kind: header }
+      - { x: 0.75, "y": 1, w: 0.5, h: 1, kind: header }
+      - { x: 1.25, "y": 1, w: 1, h: 1, kind: stretcher }
+      - { x: 2.25, "y": 1, w: 1, h: 1, kind: stretcher }
+    periods: [pre1940]
+    sources: [plan:9.2, masterformat:04 21 00]
+  - id: pattern.brick.herringbone
+    version: 1
+    label: { lt: Eglutės rišimas (plytų), en: Brick herringbone, de: Fischgrätverband }
+    kind: brick-bond
+    repeat: { w: 8, h: 8 }
+    cells:
+      - { x: 0, "y": 0, w: 4, h: 1, kind: h }
+      - { x: 0, "y": 1, w: 1, h: 4, kind: v }
+      - { x: 1, "y": 1, w: 4, h: 1, kind: h }
+      - { x: 1, "y": 2, w: 1, h: 4, kind: v }
+      - { x: 2, "y": 2, w: 4, h: 1, kind: h }
+      - { x: 2, "y": 3, w: 1, h: 4, kind: v }
+      - { x: 3, "y": 3, w: 4, h: 1, kind: h }
+      - { x: 3, "y": 4, w: 1, h: 4, kind: v }
+      - { x: 4, "y": 4, w: 4, h: 1, kind: h }
+      - { x: 4, "y": 5, w: 1, h: 4, kind: v }
+      - { x: 5, "y": 5, w: 4, h: 1, kind: h }
+      - { x: 5, "y": 6, w: 1, h: 4, kind: v }
+      - { x: 6, "y": 6, w: 4, h: 1, kind: h }
+      - { x: 6, "y": 7, w: 1, h: 4, kind: v }
+      - { x: 7, "y": 7, w: 4, h: 1, kind: h }
+      - { x: 7, "y": 8, w: 1, h: 4, kind: v }
+    periods: [all]
+    sources: [plan:9.2, masterformat:04 21 00]
+  - id: pattern.brick.basket
+    version: 1
+    label: { lt: Pintinis rišimas, en: Basket weave bond, de: Korbflechtverband }
+    kind: brick-bond
+    repeat: { w: 4, h: 4 }
+    cells:
+      - { x: 0, "y": 0, w: 2, h: 1, kind: h }
+      - { x: 0, "y": 1, w: 2, h: 1, kind: h }
+      - { x: 2, "y": 0, w: 1, h: 2, kind: v }
+      - { x: 3, "y": 0, w: 1, h: 2, kind: v }
+      - { x: 0, "y": 2, w: 1, h: 2, kind: v }
+      - { x: 1, "y": 2, w: 1, h: 2, kind: v }
+      - { x: 2, "y": 2, w: 2, h: 1, kind: h }
+      - { x: 2, "y": 3, w: 2, h: 1, kind: h }
+    periods: [all]
+    sources: [plan:9.2, masterformat:04 21 00]

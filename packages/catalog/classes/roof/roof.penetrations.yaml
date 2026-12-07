@@ -1,0 +1,16 @@
+id: roof.penetrations
+version: 1
+level: component
+parentClass: roof
+label: { lt: Stogo pralaidos, en: Roof penetrations, de: Dachdurchführungen }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [vent-pipe, soil-stack, hrv-terminal, antenna-mast, roof-ventilator, { id: turbine-vent, regions: [US] }]
+    multi: true
+  count: { type: int, min: 0, max: 12, default: 1 }
+  color: { type: color, default: RAL8017, systems: [RAL] }
+sources: [din276:362, masterformat:07 72 00, uniclass:Ss_30_30_73, uniclass:Pr_30_59_29, uniclass:Pr_30_59_58]
+planSection: "8.6"

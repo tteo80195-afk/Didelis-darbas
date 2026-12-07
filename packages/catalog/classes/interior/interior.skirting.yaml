@@ -1,0 +1,17 @@
+id: interior.skirting
+version: 1
+level: component
+parentClass: interior
+label: { lt: Grindjuostės, en: Skirting, de: Sockelleiste }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values: [none-shadow-gap, mdf, wood, pvc-cable, aluminium, tile, plaster, tall-classic, { id: baseboard-us, regions: [US] }]
+    default: mdf
+    regionDefaults: { US: baseboard-us }
+  height: { type: mm, min: 0, max: 250, default: 80 }
+  color: { type: color, default: RAL9016, systems: [RAL, NCS, WOOD_STAIN] }
+sources: [din276:353, masterformat:06 20 00, uniclass:Pr_35_90_07]
+planSection: "10.2"

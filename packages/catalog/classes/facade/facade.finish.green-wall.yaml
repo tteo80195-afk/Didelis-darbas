@@ -1,0 +1,14 @@
+id: facade.finish.green-wall
+version: 1
+level: variant
+parentClass: facade.finish
+ifc: IfcCovering/CLADDING
+label: { lt: Žalia siena (vijokliai), en: Green wall (climbers), de: Fassadenbegrünung }
+priority: P0
+periods: [all]
+props:
+  plants: { type: enum, values: [ivy, virginia-creeper, wild-vine, climbing-hydrangea], default: virginia-creeper }
+  support: { type: enum, values: [mesh, cables, direct], default: direct }
+  coverage: { type: number, min: 0, max: 1, default: 0.6 }
+sources: [din276:335, uniclass:Ss_45_40_95]
+planSection: "9.2"

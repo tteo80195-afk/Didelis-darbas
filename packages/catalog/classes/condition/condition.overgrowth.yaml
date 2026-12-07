@@ -1,0 +1,13 @@
+id: condition.overgrowth
+version: 1
+level: component
+parentClass: condition
+label: { lt: Apaugimas, en: Overgrowth, de: Bewuchs }
+priority: P2
+periods: [all]
+props:
+  moss: { type: number, min: 0, max: 1, default: 0 }
+  ivy: { type: number, min: 0, max: 1, default: 0 }
+  weeds: { type: number, min: 0, max: 1, default: 0 }
+sources: [aruodas]
+planSection: "13.1"

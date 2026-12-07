@@ -1,0 +1,21 @@
+id: foundation.material-visible
+version: 1
+level: component
+parentClass: foundation
+label: { lt: Matoma pamatų medžiaga, en: Visible foundation material, de: Sichtbares Gründungsmaterial }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: concrete, material: material.concrete.fair-faced }
+      - { id: fbs-blocks, periods: [pre1940, 1940-1959, 1960-1992], material: material.block.fbs }
+      - { id: expanded-clay-blocks, material: material.block.expanded-clay }
+      - { id: fieldstone, periods: [pre1940, 1940-1959, 1960-1992], material: material.stone.fieldstone }
+      - { id: split-stone, periods: [pre1940, 1940-1959, 1960-1992], material: material.stone.fieldstone-split }
+      - { id: red-brick, periods: [pre1940, 1940-1959, 1960-1992], material: material.brick.soviet-red-common }
+      - { id: icf, material: material.concrete.icf-block }
+    default: concrete
+sources: [aruodas, din276:322, masterformat:03 11 13, masterformat:04 22 00, uniclass:Ss_25_11_15]
+planSection: "8.2"

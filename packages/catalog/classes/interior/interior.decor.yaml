@@ -1,0 +1,21 @@
+id: interior.decor
+version: 1
+level: component
+parentClass: interior
+label: { lt: Dekoras, en: Decor, de: Dekoration }
+priority: P2
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - pictures
+      - mirror
+      - plants
+      - clock
+      - { id: carpet-on-wall, periods: [pre1940, 1940-1959, 1960-1992], regions: [LT] }
+      - shelves
+      - lamps
+    multi: true
+sources: [uniclass:Pr_40_50_05, uniclass:Pr_40_30_53, uniclass:Pr_40_50_13, uniclass:Ss_45_40_40, uniclass:Pr_45_30_04]
+planSection: "10.6"

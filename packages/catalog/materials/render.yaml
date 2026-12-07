@@ -1,0 +1,159 @@
+materials:
+  - id: material.render.mineral-white
+    version: 1
+    label: { lt: "Mineralinis tinkas, baltas", en: "Mineral render, white", de: "Mineralputz, weiß" }
+    category: render/mineral
+    periods: [all]
+    pbr: { baseColor: "#eeebe4", roughness: 0.9 }
+    physical: { densityKgM3: 1600, lambdaWmK: 0.8, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.render.silicone-white
+    version: 1
+    label: { lt: "Silikoninis tinkas, baltas", en: "Silicone render, white", de: "Silikonharzputz, weiß" }
+    category: render/silicone
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#f2f0ea", roughness: 0.85 }
+    physical: { densityKgM3: 1800, lambdaWmK: 0.7, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.render.silicone-dark-grey
+    version: 1
+    label: { lt: "Silikoninis tinkas, tamsiai pilkas", en: "Silicone render, dark grey", de: "Silikonharzputz, dunkelgrau" }
+    category: render/silicone
+    periods: [2010+]
+    pbr: { baseColor: "#4b4c4e", roughness: 0.85 }
+    physical: { densityKgM3: 1800, lambdaWmK: 0.7, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.render.scraped-white
+    version: 1
+    label: { lt: Žievagraužio (koroed) tinkas 2 mm, en: Scraped bark-effect render 2 mm, de: Rillenputz 2 mm }
+    category: render/mineral
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#f0ede6", roughness: 0.95 }
+    physical: { densityKgM3: 1700, lambdaWmK: 0.8, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.render.pebbledash-grey
+    version: 1
+    label: { lt: "„Šubos“ purkštas tinkas, pilkas", en: "Pebbledash (Spritzputz), grey", de: "Spritzputz, grau" }
+    category: render/cement
+    periods: [1940-1959, 1960-1992]
+    regions: [LT, DE, GENERIC]
+    pbr: { baseColor: "#b9b3a8", roughness: 0.98 }
+    proceduralParams: { colorVariation: 0.1 }
+    physical: { densityKgM3: 1800, lambdaWmK: 0.87, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.render.cement-grey
+    version: 1
+    label: { lt: "Cementinis tinkas, pilkas", en: "Cement render, grey", de: "Zementputz, grau" }
+    category: render/cement
+    periods: [pre1940, 1940-1959, 1960-1992]
+    pbr: { baseColor: "#a9a69f", roughness: 0.9 }
+    proceduralParams: { colorVariation: 0.08 }
+    physical: { densityKgM3: 1900, lambdaWmK: 1, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.render.lime-ochre
+    version: 1
+    label: { lt: "Kalkinis tinkas, ochra", en: "Lime render, ochre", de: "Kalkputz, ocker" }
+    category: render/lime
+    periods: [pre1940, 1940-1959]
+    pbr: { baseColor: "#d8b36a", roughness: 0.92 }
+    proceduralParams: { colorVariation: 0.1 }
+    physical: { densityKgM3: 1600, lambdaWmK: 0.7, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.render.stucco-us
+    version: 1
+    label:
+      lt: "Trijų sluoksnių tinkas (US stucco), smėlio"
+      en: "Three-coat stucco, sand"
+      de: Dreilagiger Außenputz (US-Stucco)
+    category: render/cement
+    periods: [all]
+    regions: [US]
+    pbr: { baseColor: "#d9cdb5", roughness: 0.9 }
+    physical: { densityKgM3: 1850, lambdaWmK: 0.72, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [nahb]
+  - id: material.render.mosaic-plinth
+    version: 1
+    label: { lt: Mozaikinis cokolinis tinkas, en: Mosaic plinth render, de: Buntsteinputz }
+    category: render/mosaic
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#8c7f72", roughness: 0.7 }
+    proceduralParams: { colorVariation: 0.4, mixPalette: ["#5d534b", "#a89a88", "#3f3a36", "#c2b6a3"] }
+    physical: { densityKgM3: 1800, lambdaWmK: 0.7, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.render.gypsum-plaster
+    version: 1
+    label: { lt: Gipsinis tinkas, en: Gypsum plaster, de: Gipsputz }
+    category: render/gypsum
+    periods: [1960-1992, 1993-2009, 2010+]
+    pbr: { baseColor: "#f4f2ee", roughness: 0.85 }
+    physical: { densityKgM3: 1200, lambdaWmK: 0.43, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.render.clay-plaster
+    version: 1
+    label: { lt: Molinis tinkas, en: Clay plaster, de: Lehmputz }
+    category: render/clay
+    periods: [pre1940, 2010+]
+    pbr: { baseColor: "#b89a76", roughness: 0.95 }
+    proceduralParams: { colorVariation: 0.08 }
+    physical: { densityKgM3: 1700, lambdaWmK: 0.81, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.render.microcement-grey
+    version: 1
+    label: { lt: "Mikrocementas, pilkas", en: "Microcement, grey", de: "Mikrozement, grau" }
+    category: render/microcement
+    periods: [2010+]
+    pbr: { baseColor: "#a19e98", roughness: 0.5 }
+    proceduralParams: { colorVariation: 0.1 }
+    physical: { densityKgM3: 2000, lambdaWmK: 1, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.render.venetian-white
+    version: 1
+    label: { lt: Venecijietiškas tinkas, en: Venetian plaster, de: Stucco veneziano }
+    category: render/lime
+    periods: [1993-2009, 2010+]
+    pbr: { baseColor: "#ece8df", roughness: 0.25 }
+    proceduralParams: { colorVariation: 0.06 }
+    physical: { densityKgM3: 1700, lambdaWmK: 0.7, fireClass: A1, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.paint.emulsion-white
+    version: 1
+    label: { lt: "Dispersiniai dažai, balti", en: "Emulsion paint, white", de: "Dispersionsfarbe, weiß" }
+    category: paint/emulsion
+    periods: [all]
+    pbr: { baseColor: "#f3f2ee", roughness: 0.85 }
+    physical: { densityKgM3: 1400, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.paint.oil-soviet-green
+    version: 1
+    label: { lt: "Aliejiniai dažai, žali (iki pusės sienos)", en: "Oil paint, soviet green (dado)", de: "Ölfarbe, grün (Sockel)" }
+    category: paint/oil
+    periods: [pre1940, 1940-1959, 1960-1992]
+    regions: [LT]
+    pbr: { baseColor: "#5f8a6e", roughness: 0.3 }
+    physical: { densityKgM3: 1300, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.paint.limewash
+    version: 1
+    label: { lt: Kalkių balinimas, en: Limewash, de: Kalkanstrich }
+    category: paint/lime
+    periods: [all]
+    pbr: { baseColor: "#f2efe6", roughness: 0.95 }
+    physical: { densityKgM3: 1300, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.paint.falu-red
+    version: 1
+    label: { lt: Falu raudoni dažai, en: Falu red paint, de: Schwedenrot }
+    category: paint/wood
+    periods: [all]
+    regions: [LT, GENERIC]
+    pbr: { baseColor: "#7e2a1f", roughness: 0.9 }
+    physical: { densityKgM3: 1300, unit: m2, wastePct: 10 }
+    sources: [aruodas]
+  - id: material.paint.wood-opaque-white
+    version: 1
+    label: { lt: "Dengiantys medienos dažai, balti", en: "Opaque wood paint, white", de: "Deckende Holzfarbe, weiß" }
+    category: paint/wood
+    periods: [all]
+    pbr: { baseColor: "#f4f3ee", roughness: 0.5 }
+    physical: { densityKgM3: 1300, unit: m2, wastePct: 10 }
+    sources: [aruodas]

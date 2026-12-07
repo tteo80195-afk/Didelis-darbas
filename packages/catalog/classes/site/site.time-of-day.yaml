@@ -1,0 +1,11 @@
+id: site.time-of-day
+version: 1
+level: component
+parentClass: site
+label: { lt: Paros metas, en: Time of day, de: Tageszeit }
+priority: P1
+periods: [all]
+props:
+  type: { type: enum, values: [day, golden-hour, evening, night], default: day }
+sources: [aruodas]
+planSection: "8.1"

@@ -1,0 +1,22 @@
+id: mep.security
+version: 1
+level: component
+parentClass: mep
+label: { lt: Apsaugos sistemos, en: Security systems, de: Sicherheitstechnik }
+priority: P2
+periods: [all]
+props:
+  type: { type: enum, values: [alarm, cctv, smoke-detectors, co-detectors, access-control, flood-sensors], multi: true }
+sources:
+  - din276:456
+  - din276:557
+  - masterformat:28 31 00
+  - masterformat:28 10 00
+  - uniclass:Ss_75_50_28
+  - uniclass:Ss_75_50_33
+  - uniclass:Ss_75_50_50
+  - uniclass:Ss_75_40_75
+  - uniclass:Ss_75_40_53
+  - uniclass:Ss_75_40_02
+  - uniclass:Pr_40_50_28
+planSection: "11.4"

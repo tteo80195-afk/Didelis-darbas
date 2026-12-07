@@ -1,0 +1,21 @@
+rules:
+  - id: slab.timber.max-span
+    scope: slab.floor-structure
+    kind: physics
+    when: "type == 'timber-joists'"
+    assert: spanMm <= 7000
+    severity: warning
+    message:
+      lt: "Medinių sijų tarpatramis > 7 m – reikia klijuotos medienos, I-sijų ar tarpinės atramos"
+      en: "Timber joist span > 7 m needs glulam, I-joists or an intermediate support"
+      de: "Holzbalken > 7 m Spannweite: BSH, Stegträger oder Zwischenauflager nötig"
+  - id: floor.underfloor-heating.min-screed
+    scope: interior.floor-layer
+    kind: requires
+    when: underfloorHeating == true
+    assert: "screedThickness >= 45"
+    severity: warning
+    message:
+      lt: Grindiniam šildymui reikia ≥ 45 mm išlyginamojo sluoksnio virš vamzdžių
+      en: Underfloor heating needs a screed of at least 45 mm
+      de: Fußbodenheizung braucht ≥ 45 mm Estrich

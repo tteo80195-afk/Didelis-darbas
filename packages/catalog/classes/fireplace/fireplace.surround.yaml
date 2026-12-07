@@ -1,0 +1,23 @@
+id: fireplace.surround
+version: 1
+level: component
+parentClass: fireplace
+label: { lt: Židinio apdaila, en: Fireplace surround, de: Kaminverkleidung }
+priority: P1
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: render, material: material.render.mineral-white }
+      - { id: brick, material: material.brick.handmade-reclaimed-red }
+      - { id: stone, material: material.stone.sandstone }
+      - { id: marble, material: material.stone.marble-white }
+      - tile
+      - steel
+      - { id: concrete, material: material.concrete.fair-faced }
+      - plasterboard-painted
+    default: plasterboard-painted
+  mantel: { type: bool, default: false }
+sources: [masterformat:10 31 00, uniclass:Ss_25_25_85, uniclass:Pr_25_71_80]
+planSection: "10.11"

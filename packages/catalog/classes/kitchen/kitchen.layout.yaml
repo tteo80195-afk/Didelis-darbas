@@ -1,0 +1,13 @@
+id: kitchen.layout
+version: 1
+level: component
+parentClass: kitchen
+label: { lt: Virtuvės išplanavimas, en: Kitchen layout, de: Küchenform }
+priority: P0
+periods: [all]
+props:
+  type: { type: enum, values: [single-wall, galley, l, u, g, island, island-l, niche, hidden, pantry, peninsula], default: l }
+  counterHeight: { type: mm, min: 800, max: 1000, default: 900, regionDefaults: { US: 914 } }
+  upperCabinets: { type: enum, values: [none, standard, to-ceiling, open-shelves], default: standard }
+sources: [din276:471, masterformat:12 35 00, uniclass:Ss_40_15_44, uniclass:Pr_40_30_87]
+planSection: "10.7"

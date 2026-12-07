@@ -12,6 +12,18 @@ export function label(l: { lt?: string; en?: string; de?: string } | undefined, 
   return l?.lt ?? l?.en ?? fallback;
 }
 
+/** Lithuanian fallbacks for common prop keys until every catalog prop carries its own label. */
+const PROP_LABELS: Record<string, string> = {
+  type: 'Tipas', color: 'Spalva', colorOutside: 'Spalva išorėje', colorInside: 'Spalva viduje', condition: 'Būklė',
+  material: 'Medžiaga', sections: 'Sekcijos', panes: 'Stiklų skaičius', profileDepth: 'Profilio gylis', finish: 'Apdaila',
+  woodSpecies: 'Medienos rūšis', aluType: 'Aliuminio tipas', gas: 'Dujos', coating: 'Danga', spacer: 'Distancinis rėmelis',
+  uValue: 'U vertė', depth: 'Gylis', thickness: 'Storis', width: 'Plotis', height: 'Aukštis', shape: 'Forma', operation: 'Atidarymas',
+};
+
+export function propLabel(l: { lt?: string; en?: string } | undefined, key: string): string {
+  return l?.lt ?? PROP_LABELS[key] ?? l?.en ?? key;
+}
+
 export function enumLabel(p: PropDef, id: string): string {
   if (p.type !== 'enum') return id;
   const v = p.values.find((x) => enumValueId(x) === id);

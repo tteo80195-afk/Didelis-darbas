@@ -1,0 +1,26 @@
+id: facade.finish.unfinished
+version: 1
+level: variant
+parentClass: facade.finish
+ifc: IfcCovering/CLADDING
+label: { lt: Nebaigta (be apdailos), en: Unfinished facade, de: Unfertige Fassade }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: eps-exposed, material: material.insulation.eps-white }
+      - { id: wool-exposed, material: material.insulation.stone-wool-facade }
+      - { id: mesh, material: material.render.cement-grey }
+      - { id: housewrap, material: material.membrane.housewrap }
+      - { id: osb, material: material.board.osb3 }
+      - { id: bare-blocks, material: material.block.ceramic }
+    default: bare-blocks
+  printedWrap:
+    type: bool
+    default: true
+    label: { lt: Plėvelė su užrašais, en: Printed housewrap, de: Bedruckte Bahn }
+    visibleIf: "type == 'housewrap'"
+sources: [aruodas, din276:335, masterformat:07 25 00, uniclass:Ss_25_25_95, uniclass:Pr_25_57_56]
+planSection: "9.2"

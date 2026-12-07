@@ -1,0 +1,23 @@
+id: facade.finish.stone
+version: 1
+level: variant
+parentClass: facade.finish
+ifc: IfcCovering/CLADDING
+label: { lt: Akmens apdaila, en: Stone cladding, de: Natursteinfassade }
+priority: P0
+periods: [all]
+props:
+  type:
+    type: enum
+    values:
+      - { id: granite, material: material.stone.granite-grey }
+      - { id: limestone, material: material.stone.limestone-dolomite }
+      - { id: sandstone, material: material.stone.sandstone }
+      - { id: slate, material: material.stone.slate-black }
+      - { id: fieldstone, periods: [pre1940, 1940-1959, 1960-1992], material: material.stone.fieldstone }
+      - { id: manufactured-stone, material: material.stone.manufactured }
+      - { id: gabion, material: material.stone.gabion }
+    default: granite
+  pattern: { type: enum, values: [irregular, coursed, slabs], default: slabs }
+sources: [din276:335, masterformat:04 40 00, masterformat:04 70 00, uniclass:Ss_25_20_85]
+planSection: "9.2"

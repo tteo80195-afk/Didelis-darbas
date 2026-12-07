@@ -1,0 +1,19 @@
+id: interior.floor-covering.linoleum
+version: 1
+level: variant
+parentClass: interior.floor-covering
+label: { lt: Linoleumas, en: Linoleum, de: Linoleum }
+priority: P1
+periods: [all]
+props:
+  pattern:
+    type: enum
+    values:
+      - plain
+      - marbled
+      - { id: parquet-print, periods: [pre1940, 1940-1959, 1960-1992] }
+      - { id: tile-print, periods: [pre1940, 1940-1959, 1960-1992] }
+    default: parquet-print
+  color: { type: color, default: RAL8011, systems: [RAL, MANUFACTURER] }
+sources: [masterformat:09 65 00, uniclass:Pr_35_57_71]
+planSection: "10.2"

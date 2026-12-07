@@ -1,0 +1,13 @@
+id: roof.covering.roofing-felt
+version: 1
+level: variant
+parentClass: roof.covering
+ifc: IfcCovering/ROOFING
+label: { lt: "Ruberoidas, bitumas", en: Roofing felt, de: Dachpappe }
+priority: P0
+periods: [pre1940, 1940-1959, 1960-1992]
+props:
+  battenStrips: { type: bool, default: true, label: { lt: Prispaudimo juostelės, en: Batten strips, de: Leistendeckung } }
+  condition: { type: enum, values: [new, patched, torn, mossy], default: patched }
+sources: [aruodas, masterformat:07 50 00, uniclass:Ss_30_40_30, uniclass:Pr_25_57_08]
+planSection: "8.8"

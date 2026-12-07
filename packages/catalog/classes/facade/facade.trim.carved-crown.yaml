@@ -1,0 +1,51 @@
+id: facade.trim.carved-crown
+version: 1
+level: variant
+parentClass: facade.trim
+label: { lt: Drožinėti langų apvadai su karūna, en: Carved window surround with crown, de: Geschnitzte Fensterumrahmung mit Krone }
+priority: P0
+periods: [all]
+regions: [LT]
+props:
+  ornament:
+    type: enum
+    values:
+      - sun
+      - sunrise
+      - rue-sprig
+      - tulip
+      - heart
+      - lily
+      - cross-star
+      - rhombus
+      - zigzag
+      - wave
+      - scallop
+      - fir-tree
+      - double-cross
+      - rooster
+      - horse-heads
+      - bird
+      - oak-leaf
+      - vine
+      - rosette
+      - fan
+      - lattice
+      - diamond-chain
+      - triangle-teeth
+      - arch-crown
+      - pediment-crown
+      - cogwheel-sun
+      - morning-star
+      - crescent
+      - snowflake
+      - custom-svg
+    default: sun
+    label: { lt: Ornamentas, en: Ornament, de: Ornament }
+  crownHeight: { type: mm, min: 100, max: 600, default: 250 }
+  sideBoardWidth: { type: mm, min: 80, max: 250, default: 120 }
+  apron: { type: bool, default: true, label: { lt: Apatinė lentelė po palange, en: Apron board below sill, de: Brüstungsbrett } }
+  color: { type: color, default: RAL9010, systems: [RAL, NCS] }
+  accentColor: { type: color, default: RAL5014, systems: [RAL, NCS] }
+sources: [aruodas, masterformat:06 40 00]
+planSection: "9.3"
