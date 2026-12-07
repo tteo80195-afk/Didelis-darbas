@@ -1,0 +1,804 @@
+# Standards coverage (level A)
+
+| System | Covered | Total | % |
+| --- | --- | --- | --- |
+| din276 | 2 | 88 | 2.3 |
+| masterformat | 1 | 105 | 1 |
+| uniclass-Ss | 1 | 328 | 0.3 |
+| uniclass-Pr | 1 | 267 | 0.4 |
+
+## Unknown Uniclass codes cited by the catalog
+
+- `uniclass:En_80` in `building.use`
+
+## Missing: din276 (86)
+
+- `311` Herstellung / Excavation
+- `322` Flachgründungen und Bodenplatten / Shallow foundations and ground slabs
+- `323` Tiefgründungen / Deep foundations (piles)
+- `324` Gründungsbeläge / Floor coverings on ground slab
+- `325` Abdichtungen und Bekleidungen / Waterproofing and claddings of substructure
+- `326` Dränagen / Drainage
+- `332` Nichttragende Außenwände / Non-load-bearing external walls
+- `333` Außenstützen / External columns
+- `335` Außenwandbekleidungen außen / External wall finishes outside
+- `336` Außenwandbekleidungen innen / External wall finishes inside
+- `337` Elementierte Außenwandkonstruktionen / Prefabricated external wall elements
+- `338` Lichtschutz zur KG 330 / Sun protection to external walls
+- `341` Tragende Innenwände / Load-bearing internal walls
+- `342` Nichttragende Innenwände / Non-load-bearing internal walls
+- `343` Innenstützen / Internal columns
+- `344` Innenwandöffnungen / Internal wall openings (doors)
+- `345` Innenwandbekleidungen / Internal wall finishes
+- `346` Elementierte Innenwandkonstruktionen / Prefabricated internal walls
+- `351` Deckenkonstruktionen / Floor structures
+- `352` Deckenöffnungen / Floor openings
+- `353` Deckenbeläge / Floor finishes
+- `354` Deckenbekleidungen / Ceiling finishes
+- `355` Elementierte Deckenkonstruktionen / Prefabricated floor elements
+- `359` Decken, sonstiges / Floors, other
+- `361` Dachkonstruktionen / Roof structures
+- `362` Dachöffnungen / Roof openings
+- `363` Dachbeläge / Roof coverings
+- `364` Dachbekleidungen / Roof linings (inside)
+- `365` Elementierte Dachkonstruktionen / Prefabricated roof elements
+- `366` Lichtschutz zur KG 360 / Sun protection to roofs
+- `369` Dächer, sonstiges / Roofs, other
+- `381` Allgemeine Einbauten / General built-in fittings
+- `382` Besondere Einbauten / Special built-in fittings
+- `386` Orientierungs- und Informationssysteme / Signage and information systems
+- `395` Instandsetzungen / Repairs
+- `411` Abwasseranlagen / Wastewater installations
+- `412` Wasseranlagen / Water installations
+- `413` Gasanlagen / Gas installations
+- `421` Wärmeerzeugungsanlagen / Heat generation
+- `422` Wärmeverteilnetze / Heat distribution
+- `423` Raumheizflächen / Space heating surfaces
+- `429` Wärmeversorgungsanlagen, sonstiges / Other
+- `431` Lüftungsanlagen / Ventilation systems
+- `432` Teilklimaanlagen / Partial air conditioning
+- `433` Klimaanlagen / Air conditioning
+- `442` Eigenstromversorgungsanlagen / Own power supply (PV/battery)
+- `443` Niederspannungsschaltanlagen / Low voltage switchgear
+- `444` Niederspannungsinstallationsanlagen / Low voltage installations
+- `445` Beleuchtungsanlagen / Lighting
+- `446` Blitzschutz- und Erdungsanlagen / Lightning protection and earthing
+- `451` Telekommunikationsanlagen / Telecommunications
+- `452` Such- und Signalanlagen / Paging and signalling (doorbell)
+- `455` Audiovisuelle Medien- und Antennenanlagen / Audio-visual and antenna systems
+- `456` Gefahrenmelde- und Alarmanlagen / Hazard detection and alarms
+- `457` Datenübertragungsnetze / Data networks
+- `471` Küchentechnische Anlagen / Kitchen equipment
+- `481` Automationseinrichtungen / Automation devices (smart home)
+- `511` Herstellung / Excavation (external)
+- `522` Gründungen und Bodenplatten / Foundations and base slabs (external)
+- `526` Dränagen / Drainage (external)
+- `531` Wege / Paths
+- `532` Straßen / Roads and driveways
+- `533` Plätze/Höfe/Terrassen / Squares, yards, terraces
+- `534` Stellplätze / Parking spaces
+- `535` Sportplatzflächen / Sports surfaces
+- `536` Spielplatzflächen / Playground surfaces
+- `541` Einfriedungen / Fences and enclosures
+- `542` Schutzkonstruktionen / Protective constructions
+- `543` Wandkonstruktionen / Walls (retaining)
+- `544` Rampen/Treppen/Tribünen / Ramps, steps
+- `545` Überdachungen / Canopies/carports
+- `546` Stege / Footbridges/boardwalks
+- `548` Wasserbecken / Water basins/pools
+- `551` Abwasseranlagen / Wastewater (external)
+- `552` Wasseranlagen / Water (wells)
+- `554` Wärmeversorgungsanlagen / Heat supply (external)
+- `556` Elektrische Anlagen / Electrical (external lighting)
+- `557` Kommunikations-/sicherheitstechnische Anlagen / Communication and security (external)
+- `561` Allgemeine Einbauten / General external fittings
+- `562` Besondere Einbauten / Special external fittings
+- `571` Vegetationstechnische Bodenbearbeitung / Soil preparation
+- `573` Pflanzflächen / Planting areas
+- `574` Rasen- und Saatflächen / Lawn and seeded areas
+- `581` Befestigungen / Water feature edges
+- `582` Abdichtungen / Water feature linings
+- `583` Bepflanzungen / Water feature planting
+
+## Missing: masterformat (104)
+
+- `03 30 00` Cast-in-Place Concrete
+- `03 40 00` Precast Concrete
+- `03 11 13` Structural Cast-in-Place Concrete Forming (ICF)
+- `04 20 00` Unit Masonry
+- `04 21 00` Clay Unit Masonry
+- `04 22 00` Concrete Unit Masonry
+- `04 40 00` Stone Assemblies
+- `04 70 00` Manufactured Masonry
+- `05 12 00` Structural Steel Framing
+- `05 40 00` Cold-Formed Metal Framing
+- `05 50 00` Metal Fabrications
+- `05 52 00` Metal Railings
+- `06 10 00` Rough Carpentry
+- `06 11 00` Wood Framing
+- `06 15 00` Wood Decking
+- `06 16 00` Sheathing
+- `06 17 00` Shop-Fabricated Structural Wood (trusses)
+- `06 18 00` Glued-Laminated Construction
+- `06 20 00` Finish Carpentry
+- `06 40 00` Architectural Woodwork
+- `06 70 00` Structural Composites
+- `07 10 00` Dampproofing and Waterproofing
+- `07 21 00` Thermal Insulation
+- `07 24 00` Exterior Insulation and Finish Systems
+- `07 25 00` Weather Barriers
+- `07 26 00` Vapor Retarders
+- `07 31 00` Shingles and Shakes
+- `07 32 00` Roof Tiles
+- `07 41 00` Roof Panels
+- `07 42 00` Wall Panels
+- `07 46 00` Siding
+- `07 50 00` Membrane Roofing
+- `07 55 00` Protected Membrane Roofing (green roof)
+- `07 60 00` Flashing and Sheet Metal
+- `07 61 00` Sheet Metal Roofing
+- `07 71 00` Roof Specialties (gutters)
+- `07 72 00` Roof Accessories
+- `07 92 00` Joint Sealants
+- `08 10 00` Doors and Frames
+- `08 14 00` Wood Doors
+- `08 16 00` Composite Doors
+- `08 32 00` Sliding Glass Doors
+- `08 36 00` Panel Doors (garage)
+- `08 53 00` Plastic Windows
+- `08 54 00` Composite Windows
+- `08 52 00` Wood Windows
+- `08 51 00` Metal Windows
+- `08 60 00` Roof Windows and Skylights
+- `08 71 00` Door Hardware
+- `08 80 00` Glazing
+- `09 20 00` Plaster and Gypsum Board
+- `09 24 00` Cement Plastering (stucco)
+- `09 30 00` Tiling
+- `09 51 00` Acoustical Ceilings
+- `09 54 00` Specialty Ceilings
+- `09 62 00` Specialty Flooring
+- `09 64 00` Wood Flooring
+- `09 65 00` Resilient Flooring
+- `09 66 00` Terrazzo Flooring
+- `09 68 00` Carpeting
+- `09 72 00` Wall Coverings
+- `09 91 00` Painting
+- `09 93 00` Staining and Transparent Finishing
+- `10 28 00` Toilet and Bath Accessories
+- `10 31 00` Manufactured Fireplaces
+- `10 73 00` Protective Covers (canopies)
+- `10 74 00` Manufactured Exterior Specialties
+- `11 31 00` Residential Appliances
+- `12 21 00` Window Blinds
+- `12 24 00` Window Shades
+- `12 35 30` Residential Casework
+- `12 36 00` Countertops
+- `12 50 00` Furniture
+- `13 12 00` Fountains
+- `13 11 00` Swimming Pools
+- `13 34 00` Fabricated Engineered Structures (sheds)
+- `22 11 00` Facility Water Distribution
+- `22 13 00` Facility Sanitary Sewerage
+- `22 33 00` Electric Domestic Water Heaters
+- `22 41 00` Residential Plumbing Fixtures
+- `23 00 00` HVAC
+- `23 52 00` Heating Boilers
+- `23 81 00` Decentralized Unitary HVAC Equipment
+- `23 82 00` Convection Heating and Cooling Units
+- `23 83 00` Radiant Heating Units
+- `26 05 00` Common Work Results for Electrical
+- `26 27 26` Wiring Devices
+- `26 51 00` Interior Lighting
+- `26 56 00` Exterior Lighting
+- `27 00 00` Communications
+- `28 31 00` Fire Detection and Alarm
+- `31 20 00` Earth Moving
+- `31 60 00` Special Foundations and Load-Bearing Elements
+- `32 12 00` Flexible Paving
+- `32 13 00` Rigid Paving
+- `32 14 00` Unit Paving
+- `32 31 00` Fences and Gates
+- `32 32 00` Retaining Walls
+- `32 84 00` Planting Irrigation
+- `32 92 00` Turf and Grasses
+- `32 93 00` Plants
+- `33 11 00` Groundwater Sources (wells)
+- `33 36 00` Utility Septic Tanks
+- `48 14 00` Solar Energy Electrical Power Generation Equipment
+
+## Missing: uniclass (593)
+
+- `Ss_15_10_30` Excavating, filling and erosion control systems
+- `Ss_15_10_33` Ground gas disposal systems
+- `Ss_15_10_35` Ground remediation systems
+- `Ss_15_10_45` Landfill systems
+- `Ss_15_10_76` Site waste disposal systems
+- `Ss_15_10_78` Slurry wall systems
+- `Ss_15_10_80` Stabilization systems
+- `Ss_20_05_15` Concrete foundation systems
+- `Ss_20_05_50` Minor concrete substructure systems
+- `Ss_20_05_65` Piling systems
+- `Ss_20_05_80` Structural grouting systems
+- `Ss_20_05_90` Underpinning systems
+- `Ss_20_10_30` Complete bridge structure systems
+- `Ss_20_10_60` Prefabricated framed and panelled structures
+- `Ss_20_10_65` Prefabricated room systems
+- `Ss_20_10_70` Shelter systems
+- `Ss_20_10_75` Structural framing systems
+- `Ss_20_20_75` Structural beam systems
+- `Ss_20_30_75` Structural column systems
+- `Ss_20_60_30` Embedded retaining wall systems
+- `Ss_20_60_35` Gravity retaining wall systems
+- `Ss_20_70_15` Concrete protection systems
+- `Ss_20_70_65` Protective painting systems
+- `Ss_20_70_80` Steel encasement systems
+- `Ss_25_10_20` Curtain walling systems
+- `Ss_25_10_30` Framed partition systems
+- `Ss_25_10_32` Framed wall structure systems
+- `Ss_25_10_35` Framed glazed wall systems
+- `Ss_25_11_13` Cob wall systems
+- `Ss_25_11_15` Concrete form masonry unit wall systems
+- `Ss_25_11_16` Concrete wall systems
+- `Ss_25_11_70` Rammed earth wall systems
+- `Ss_25_11_90` Timber wall systems
+- `Ss_25_12_10` Brick panel wall systems
+- `Ss_25_12_15` Concrete panel wall systems
+- `Ss_25_12_60` Panel enclosure systems
+- `Ss_25_12_65` Partitioning systems
+- `Ss_25_12_70` Retractable partition systems
+- `Ss_25_12_80` Structural glass wall systems
+- `Ss_25_12_85` Structural steel panel wall systems
+- `Ss_25_13_05` Adobe block wall systems
+- `Ss_25_13_24` Dry stone wall systems
+- `Ss_25_13_33` Glass wall systems
+- `Ss_25_13_35` Gypsum block wall systems
+- `Ss_25_13_45` Lead brick wall systems
+- `Ss_25_13_50` Masonry wall systems
+- `Ss_25_13_70` Reinforced masonry wall systems
+- `Ss_25_13_85` Straw bale wall systems
+- `Ss_25_14_30` Framed fence systems
+- `Ss_25_14_55` Monolithic fence systems
+- `Ss_25_14_63` Post, rail and board fence systems
+- `Ss_25_14_67` Post, wire and mesh fence systems
+- `Ss_25_15_60` Pedestrian safety barrier and guarding systems
+- `Ss_25_15_85` Sports barrier systems
+- `Ss_25_20_08` Board cladding systems
+- `Ss_25_20_14` Composite panel cladding systems
+- `Ss_25_20_15` Concrete cladding systems
+- `Ss_25_20_33` Glass fibre-reinforced concrete (GRC) cladding systems
+- `Ss_25_20_34` Glass fibre-reinforced gypsum (GRG) cladding systems
+- `Ss_25_20_35` Glass fibre-reinforced plastics (GRP) cladding systems
+- `Ss_25_20_50` Metal sheet fully supported wall-covering systems
+- `Ss_25_20_60` Panel and sheet cladding systems
+- `Ss_25_20_68` Profiled sheet self-supporting cladding systems
+- `Ss_25_20_70` Rainscreen cladding systems
+- `Ss_25_20_72` Sheet cladding systems
+- `Ss_25_20_85` Stone cladding systems
+- `Ss_25_20_90` Unit cladding systems
+- `Ss_25_25_05` Acoustic panel systems
+- `Ss_25_25_45` Lining and casing systems
+- `Ss_25_25_70` Radiation shielding lining systems
+- `Ss_25_25_75` Rigid sheet fine lining and panelling systems
+- `Ss_25_25_85` Stone lining systems
+- `Ss_25_25_95` Wall sheathing systems
+- `Ss_25_30_15` Concrete wall glazing systems
+- `Ss_25_30_20` Door, shutter and hatch systems
+- `Ss_25_30_29` Fire and smoke curtain systems
+- `Ss_25_32_35` Gate systems
+- `Ss_25_32_60` Access control gate systems
+- `Ss_25_32_70` Railway platform automated barrier systems
+- `Ss_25_45_02` Acoustic covering systems
+- `Ss_25_45_12` Cavity wall insulation systems
+- `Ss_25_45_25` Drapery systems
+- `Ss_25_45_70` Render and roughcast coating systems
+- `Ss_25_45_72` Wall insulation systems
+- `Ss_25_45_74` Rolled paper and fabric covering systems
+- `Ss_25_45_85` Sprayed coating systems
+- `Ss_25_45_86` Suspended render systems
+- `Ss_25_45_88` Tiling systems
+- `Ss_25_45_90` Unit facing systems
+- `Ss_25_50_05` Awning systems
+- `Ss_25_50_35` Grille systems
+- `Ss_25_50_45` Louvre and shading systems
+- `Ss_25_50_75` Screen systems
+- `Ss_25_50_80` Shutter systems
+- `Ss_25_60_05` Balustrade and handrail systems
+- `Ss_25_60_10` Cavity wall tie renewal and insertion systems
+- `Ss_25_60_30` Fire-stopping systems
+- `Ss_25_60_35` Glazing systems
+- `Ss_30_10_30` Framed roof structure systems
+- `Ss_30_10_50` Monolithic roof structure systems
+- `Ss_30_10_60` Air-pressurized panel roof structure systems
+- `Ss_30_10_90` Unit roof structure systems
+- `Ss_30_12_05` Beam and block floor systems
+- `Ss_30_12_15` Concrete plank floor systems
+- `Ss_30_12_20` Deck systems
+- `Ss_30_12_32` Framed decking systems
+- `Ss_30_12_33` Framed floor systems
+- `Ss_30_12_35` Glass unit masonry floor systems
+- `Ss_30_12_45` Lift-up concrete plank floor systems
+- `Ss_30_12_50` Masonry (flat arch) floor systems
+- `Ss_30_12_60` Pier and jetty structure systems
+- `Ss_30_12_64` Platform systems
+- `Ss_30_12_85` Structural deck systems
+- `Ss_30_14_02` Acrylic and resin bound aggregate paving systems
+- `Ss_30_14_05` Asphalt road and paving systems
+- `Ss_30_14_15` Concrete road and paving systems
+- `Ss_30_14_50` Mat and sheet paving systems
+- `Ss_30_14_80` Unbound aggregate paving systems
+- `Ss_30_14_90` Unit paving systems
+- `Ss_30_20_10` Board and rigid sheet floor systems
+- `Ss_30_20_22` Demountable athletics floor systems
+- `Ss_30_20_30` External deck and boardwalk systems
+- `Ss_30_20_70` Raised floor systems
+- `Ss_30_20_90` Wood and composite unit flooring systems
+- `Ss_30_20_95` Wood strip and board fine flooring systems
+- `Ss_30_25_10` Board and sheet ceiling systems
+- `Ss_30_25_22` Demountable suspended ceiling systems
+- `Ss_30_30_15` Concrete roof and floor glazing systems
+- `Ss_30_30_30` Floor hatch systems
+- `Ss_30_30_34` Glass unit masonry roof light systems
+- `Ss_30_30_71` Roof hatch systems
+- `Ss_30_30_72` Rooflight and roof window systems
+- `Ss_30_30_73` Roof ventilator systems
+- `Ss_30_40_10` Board roof covering systems
+- `Ss_30_40_30` Flat roof covering systems
+- `Ss_30_40_32` Framed glazed roof systems
+- `Ss_30_40_34` Glass roofing systems
+- `Ss_30_40_50` Metal sheet, fully supported roof and dormer covering systems
+- `Ss_30_40_55` Metal composite panel roof covering systems
+- `Ss_30_40_65` Profiled sheet self-supporting roof covering systems
+- `Ss_30_40_90` Tensile fabric roofing systems
+- `Ss_30_40_92` Thatch roof covering systems
+- `Ss_30_40_95` Unit roofing systems
+- `Ss_30_42_10` Calcium sulfate-based screed systems
+- `Ss_30_42_15` Cementitious screed systems
+- `Ss_30_42_20` Deck covering systems
+- `Ss_30_42_30` Floor paint systems
+- `Ss_30_42_32` Floor tiling systems
+- `Ss_30_42_40` Ice rink floor systems
+- `Ss_30_42_52` Mastic asphalt flooring and floor underlay systems
+- `Ss_30_42_54` Monolithic flooring systems
+- `Ss_30_42_56` Natural stone flooring systems
+- `Ss_30_42_72` Resilient and textile floor covering systems
+- `Ss_30_42_90` Terrazzo floor tiling and screed systems
+- `Ss_30_60_30` Floor feature systems
+- `Ss_30_60_45` Kerb and traffic separation systems
+- `Ss_30_60_70` Roof feature systems
+- `Ss_30_75_40` Surface drainage channel systems
+- `Ss_30_75_50` Metal sheet gutter lining systems
+- `Ss_32_20_20` Damp-proof course renewal and insertion systems
+- `Ss_32_20_30` Floor damp-proofing systems
+- `Ss_32_20_95` Wall damp-proofing systems
+- `Ss_32_30_30` Flashing systems
+- `Ss_32_30_90` Weathering  systems
+- `Ss_32_46_50` Metal lathing and anchored mesh reinforcement systems
+- `Ss_32_46_65` Plaster-coating systems
+- `Ss_32_80_03` Applied waterproofing and tanking systems
+- `Ss_32_80_79` Sheeted waterproofing and tanking systems
+- `Ss_32_80_90` Water feature and pond sheet lining systems
+- `Ss_35_10_25` External stair and ramp systems
+- `Ss_35_10_30` Fixed utilitarian access systems
+- `Ss_35_10_40` Internal stair and ramp systems
+- `Ss_35_10_50` Marine and waterside ramp systems
+- `Ss_35_10_85` Structural stair and ramp systems
+- `Ss_35_40_82` Stair carpeting systems
+- `Ss_37_17_13` Chimney systems
+- `Ss_37_17_35` Gantry systems
+- `Ss_37_17_45` Lattice tower and pylon systems
+- `Ss_37_17_50` Mast and pole systems
+- `Ss_37_17_90` Tower systems
+- `Ss_40_15_25` Catering FF&E systems
+- `Ss_40_15_35` General FF&E systems
+- `Ss_40_15_44` Joinery FF&E systems
+- `Ss_40_15_46` Laundry FF&E systems
+- `Ss_40_15_58` Office equipment systems
+- `Ss_40_15_75` Sanitary appliance systems
+- `Ss_40_15_77` Sauna FF&E systems
+- `Ss_40_15_85` Steam bath FF&E systems
+- `Ss_40_45_37` Hotel living space FF&E systems
+- `Ss_40_45_70` Residential living space FF&E systems
+- `Ss_40_70_20` Casino FF&E systems
+- `Ss_40_70_55` Play FF&E systems
+- `Ss_40_70_60` Pool FF&E systems
+- `Ss_40_70_65` Public house FF&E systems
+- `Ss_40_70_70` Restaurant FF&E systems
+- `Ss_40_70_75` Sports FF&E systems
+- `Ss_40_70_80` Stadium FF&E systems
+- `Ss_40_70_95` Wildlife, eco site and nature conservation FF&E systems
+- `Ss_40_90_05` Anodizing systems
+- `Ss_40_90_35` Galvanizing systems
+- `Ss_40_90_40` Intumescent systems
+- `Ss_40_90_60` Painting and clear finishing systems
+- `Ss_40_90_65` Powder-coating systems
+- `Ss_40_90_95` Wood preservative and fire retardant treatment systems
+- `Ss_45_35_05` Amenity and ornamental planting systems
+- `Ss_45_35_08` Biodiversity and environmental conservation systems
+- `Ss_45_35_30` Forestry, biomass, hedging and roadside planting systems
+- `Ss_45_35_45` Lawn and meadow planting systems
+- `Ss_45_40_28` External container planting systems
+- `Ss_45_40_40` Internal container planting systems
+- `Ss_45_40_47` Living roof systems
+- `Ss_45_40_95` Vertical planting systems
+- `Ss_50_30_02` Rainwater drainage systems
+- `Ss_50_30_04` Above-ground wastewater drainage systems
+- `Ss_50_35_06` Below-ground inspection systems
+- `Ss_50_35_08` Below-ground gravity drainage systems
+- `Ss_50_35_10` Below-ground pumped drainage systems
+- `Ss_50_35_45` Land drainage systems
+- `Ss_50_35_65` Pressure relief drainage systems
+- `Ss_50_35_80` Storm water gravity drainage systems
+- `Ss_50_35_82` Surface and wastewater gravity drainage systems
+- `Ss_50_70_05` Below-ground drainage disposal systems
+- `Ss_50_70_24` Drainage disposal systems
+- `Ss_50_70_60` Private drainage treatment systems
+- `Ss_50_70_83` Surface water tank systems
+- `Ss_50_70_85` Sustainable drainage systems (SuDS)
+- `Ss_50_75_01` Aeration systems
+- `Ss_50_75_03` Aquaculture disposal systems
+- `Ss_50_75_20` Decanting systems
+- `Ss_50_75_21` Desludging and sludge handling systems
+- `Ss_50_75_34` Grit treatment and removal systems
+- `Ss_50_75_41` Inlet works systems
+- `Ss_50_75_58` Odour control systems
+- `Ss_50_75_67` Primary sewage treatment and final settlement systems
+- `Ss_50_75_75` Scum removal systems
+- `Ss_50_75_77` Secondary sewage treatment systems
+- `Ss_50_75_92` Wastewater chemical dosing systems
+- `Ss_50_75_93` Wastewater filtration systems
+- `Ss_50_75_94` Wastewater screenings handling systems
+- `Ss_50_75_95` Wastewater systems
+- `Ss_50_75_98` Wastewater tank systems
+- `Ss_55_15_50` Pre-oxidation water treatment systems
+- `Ss_55_15_55` Clarification water treatment systems
+- `Ss_55_15_60` Polishing water treatment systems
+- `Ss_55_15_65` Potable water storage tank systems
+- `Ss_55_15_72` Water extraction and monitoring systems
+- `Ss_55_15_80` Disinfection water treatment systems
+- `Ss_55_15_85` Water treatment and purification systems
+- `Ss_55_15_95` Wet well systems
+- `Ss_55_20_14` Central vacuum systems
+- `Ss_55_20_33` Gas distribution network systems
+- `Ss_55_20_34` Gas supply systems
+- `Ss_55_20_40` Inert gas supply systems
+- `Ss_55_20_45` Laboratory gas supply systems
+- `Ss_55_20_51` Medical gas and vacuum systems
+- `Ss_55_20_60` Process gas systems
+- `Ss_55_20_85` Specialist and high purity gas supply systems
+- `Ss_55_70_03` Aquaculture supply and recirculation systems
+- `Ss_55_70_38` Hot and cold water supply systems
+- `Ss_55_70_39` Hydroelectric pressure water supply systems
+- `Ss_55_70_42` Irrigation systems
+- `Ss_55_70_94` Washing systems
+- `Ss_55_70_95` Water distribution network systems
+- `Ss_55_70_96` Water feature systems
+- `Ss_55_70_97` Water reclamation systems
+- `Ss_55_70_98` Water treatment systems
+- `Ss_55_70_99` Water management systems
+- `Ss_60_40_13` Climatic ceiling and beam systems
+- `Ss_60_40_15` Combined heating, cooling and power systems
+- `Ss_60_40_17` Cooling systems
+- `Ss_60_40_36` Heat pump systems
+- `Ss_60_40_37` Heating systems
+- `Ss_60_40_84` Space heating and cooling distribution network systems
+- `Ss_60_40_90` Trace heating systems
+- `Ss_60_40_92` Underfloor heating and cooling systems
+- `Ss_65_40_32` Fume extract systems
+- `Ss_65_40_33` General space ventilation systems
+- `Ss_65_40_42` Industrial fume extract systems
+- `Ss_65_40_80` Smoke extract and control systems
+- `Ss_65_40_94` Vehicular space ventilation systems
+- `Ss_65_80_05` Central air conditioning systems
+- `Ss_65_80_15` Controlled environment systems
+- `Ss_65_80_45` Local air conditioning systems
+- `Ss_70_10_30` Fossil fuel power generation systems
+- `Ss_70_10_35` High-voltage transmission systems
+- `Ss_70_10_70` Renewable power generation systems
+- `Ss_70_30_10` Cable management systems
+- `Ss_70_30_25` Protection systems
+- `Ss_70_30_35` High-voltage systems
+- `Ss_70_30_45` Low-voltage systems
+- `Ss_70_30_60` Overhead line traction power distribution systems
+- `Ss_70_30_80` Small power systems
+- `Ss_70_30_90` Conductor rail traction power distribution systems
+- `Ss_70_30_94` Vehicle charging systems
+- `Ss_70_80_01` Aeronautical lighting systems
+- `Ss_70_80_25` External lighting systems
+- `Ss_70_80_33` General lighting systems
+- `Ss_70_80_85` Submersible lighting systems
+- `Ss_75_10_21` Data distribution and telecommunications systems
+- `Ss_75_10_46` Listening systems
+- `Ss_75_10_68` Public communications systems
+- `Ss_75_10_70` Radio and television distribution systems
+- `Ss_75_10_72` Emergency communication systems
+- `Ss_75_10_88` Timing and scoring systems
+- `Ss_75_40_02` Access control systems
+- `Ss_75_40_53` Monitoring systems
+- `Ss_75_40_73` Security screening systems
+- `Ss_75_40_75` Security detection alarm systems
+- `Ss_75_50_11` Emergency call systems
+- `Ss_75_50_15` Cathodic protection systems
+- `Ss_75_50_26` Debris detection systems
+- `Ss_75_50_28` Fire and smoke detection and alarm systems
+- `Ss_75_50_33` Gas detection and alarm systems
+- `Ss_75_50_35` Healthcare imaging systems
+- `Ss_75_50_45` Electrical protection systems
+- `Ss_75_50_50` Liquid detection and alarm systems
+- `Ss_75_50_60` Patient monitoring and telemetry systems
+- `Ss_75_70_05` Airport control systems
+- `Ss_75_70_10` Bridge control systems
+- `Ss_75_70_20` Dam control systems
+- `Ss_75_70_50` Marine control systems
+- `Ss_75_70_52` Mechanical engineering services control and management systems
+- `Ss_75_70_54` Metering, monitoring and management systems
+- `Ss_75_70_85` Structural monitoring systems
+- `Ss_75_70_90` Transport management systems
+- `Ss_75_70_96` Water supply and wastewater control systems
+- `Ss_75_70_97` Waterway control systems
+- `Pr_20_29_03` Anchors and components
+- `Pr_20_29_04` Angle fasteners
+- `Pr_20_29_08` Bolts and accessories
+- `Pr_20_29_10` Bridge suspension cable accessories
+- `Pr_20_29_14` Clips, clamps and couplers
+- `Pr_20_29_23` Dowels and rods
+- `Pr_20_29_29` Ferrules and sleeves
+- `Pr_20_29_30` Fixing lugs
+- `Pr_20_29_31` Flat and folded plate fasteners
+- `Pr_20_29_34` Glass fixing plates, brackets and anchors
+- `Pr_20_29_56` Nails
+- `Pr_20_29_57` Nuts
+- `Pr_20_29_60` Packings, washers and spacers
+- `Pr_20_29_63` Plugs
+- `Pr_20_29_70` Rail fasteners
+- `Pr_20_29_71` Rivets
+- `Pr_20_29_76` Screws
+- `Pr_20_29_81` Soil nails
+- `Pr_20_29_85` Straw bale fixings
+- `Pr_20_29_87` Thatch roofing fasteners
+- `Pr_20_29_88` Tile and fabric fasteners
+- `Pr_20_29_97` Welding joint fillers
+- `Pr_20_65_34` Glazed structures
+- `Pr_20_65_50` Modular products
+- `Pr_20_65_60` Panelled and framed structure products
+- `Pr_20_65_78` Shelter structures
+- `Pr_20_65_95` Volumetric modules
+- `Pr_20_76_06` Balusters and newel posts
+- `Pr_20_76_08` Bollards and impact protectors
+- `Pr_20_76_51` Metal sections
+- `Pr_20_76_52` Metal tubes and hollow sections
+- `Pr_20_76_63` Plastics sections
+- `Pr_20_76_64` Posts and post accessories
+- `Pr_20_76_70` Rail track and ancillaries
+- `Pr_20_76_71` Railway junction works
+- `Pr_20_76_78` Shaft structure products
+- `Pr_20_76_88` Timber sections
+- `Pr_20_76_92` Tunnel structure products
+- `Pr_20_93_33` Glass blocks and panels
+- `Pr_20_93_37` Headwall and swale inlet products
+- `Pr_20_93_51` Masonry flooring units
+- `Pr_20_93_52` Masonry walling units
+- `Pr_20_93_71` Retaining wall units
+- `Pr_20_93_76` Shaft-lining products
+- `Pr_20_93_84` Structural roofing units
+- `Pr_20_93_85` Structural units
+- `Pr_20_93_90` Tunnel-lining products
+- `Pr_20_93_95` Tunnel opening products
+- `Pr_25_30_30` Floor plates, gratings and edgings
+- `Pr_25_30_36` Handrails
+- `Pr_25_30_75` Safety cages
+- `Pr_25_30_85` Stair and ladder units
+- `Pr_25_30_86` Surface-level traffic control products
+- `Pr_25_30_90` Treads and landing units
+- `Pr_25_57_06` Batt and quilt products
+- `Pr_25_57_08` Bitumen-based membranes, sheets and fabrics
+- `Pr_25_57_10` Building papers and vapour-permeable sheets
+- `Pr_25_57_21` Damp-proof courses and cavity trays
+- `Pr_25_57_51` Membranes, liners, flexible sheets and fabrics
+- `Pr_25_57_53` Moisture retention sheets
+- `Pr_25_57_56` Netting and non-reinforcement mesh
+- `Pr_25_57_61` Plant fibre-based membranes, liners, flexible sheet and fabrics
+- `Pr_25_57_65` Plastics membranes
+- `Pr_25_57_85` Synthetic filter fabrics
+- `Pr_25_57_90` Tensile, stretch and suspended fabrics
+- `Pr_25_71_11` Cement boards and sheets
+- `Pr_25_71_14` Cladding and lining panels
+- `Pr_25_71_18` Composite sound insulating panels
+- `Pr_25_71_22` Decorative sectional finishing products
+- `Pr_25_71_29` Falsework and formwork
+- `Pr_25_71_33` Glass and glazing sheets and profiles
+- `Pr_25_71_35` Gypsum boards and sheets
+- `Pr_25_71_42` Infill panels
+- `Pr_25_71_43` Interior linings
+- `Pr_25_71_44` Joint fillers
+- `Pr_25_71_50` Metal panels
+- `Pr_25_71_51` Metal sheets and strips
+- `Pr_25_71_52` Mineral-based boards and sheets
+- `Pr_25_71_53` Mirrored sheets
+- `Pr_25_71_57` Non-metal barrier panels
+- `Pr_25_71_63` Plastics-based boards and sheets
+- `Pr_25_71_80` Silicate boards and sheets
+- `Pr_25_71_94` Veneers and facings
+- `Pr_25_71_97` Wood-based boards
+- `Pr_25_93_45` Kerb units
+- `Pr_25_93_47` Level crossing surfacing products
+- `Pr_25_93_50` Masonry capping and coping units
+- `Pr_25_93_51` Masonry dressing units
+- `Pr_25_93_52` Masonry openings units
+- `Pr_25_93_54` Metal capping and coping units
+- `Pr_25_93_55` Metal sills
+- `Pr_25_93_60` Paving units
+- `Pr_25_93_70` Rail track paving
+- `Pr_25_93_72` Roofing and cladding units
+- `Pr_30_36_08` Bolting, latching and locking hardware
+- `Pr_30_36_33` General hardware
+- `Pr_30_36_36` Hinges and hanging hardware
+- `Pr_30_36_59` Opening hardware
+- `Pr_30_59_01` Access ramps
+- `Pr_30_59_07` Blinds and shading devices
+- `Pr_30_59_09` Brise-soleils and components
+- `Pr_30_59_12` Canal lock gate components
+- `Pr_30_59_15` Controlled pedestrian access gates
+- `Pr_30_59_23` Door frames and leaves
+- `Pr_30_59_24` Doorsets
+- `Pr_30_59_28` Escape products
+- `Pr_30_59_29` Fixed roof ventilators, terminals and accessories
+- `Pr_30_59_33` Gate surrounds and leaves
+- `Pr_30_59_34` Gates and turnstiles
+- `Pr_30_59_36` Hatches and access panels
+- `Pr_30_59_46` Lift barriers
+- `Pr_30_59_48` Louvres and components
+- `Pr_30_59_57` Opening security and protection products
+- `Pr_30_59_58` Operable roof ventilators
+- `Pr_30_59_59` Operable vehicular barriers
+- `Pr_30_59_60` Passenger boarding bridges
+- `Pr_30_59_61` Pavement and floorlight and venting products
+- `Pr_30_59_72` Rooflights
+- `Pr_30_59_84` Shutters and grilles
+- `Pr_30_59_94` Ventilation grilles
+- `Pr_30_59_95` Water control gates
+- `Pr_30_59_96` Wall venting products
+- `Pr_30_59_97` Window panels
+- `Pr_30_59_99` Window walls
+- `Pr_35_31_05` Asphalt, bitumen and resin mixtures
+- `Pr_35_31_06` Bedding and underlay compounds
+- `Pr_35_31_22` Decorative coatings
+- `Pr_35_31_64` Plasters and renders
+- `Pr_35_31_65` Preparation materials, fillers and stoppers
+- `Pr_35_31_66` Preparatory coatings
+- `Pr_35_31_67` Preservative, additives and fire-retardant treatments
+- `Pr_35_31_68` Protective coatings
+- `Pr_35_31_77` Surface sealers
+- `Pr_35_31_85` Specialist coatings
+- `Pr_35_31_95` Wood stains, dyes and oils
+- `Pr_35_57_11` Carpets, carpet tiles, coverings, underlays and mats
+- `Pr_35_57_15` Composite surfacing and underlay products
+- `Pr_35_57_22` Decorative papers and roll coverings
+- `Pr_35_57_71` Resilient floor coverings
+- `Pr_35_57_88` Textiles
+- `Pr_35_90_07` Beads, stops and fillets
+- `Pr_35_90_09` Bridge expansion joints
+- `Pr_35_90_15` Concrete construction joint accessories
+- `Pr_35_90_22` Dividing and edge strips
+- `Pr_35_90_27` Expansion joints
+- `Pr_35_90_28` External trims and sills
+- `Pr_35_90_30` Flashings
+- `Pr_35_90_31` Floor and stair trims
+- `Pr_35_90_33` Gaskets, weatherstrips and baffles
+- `Pr_35_90_43` Interior wall and ceiling trims
+- `Pr_35_90_50` Masonry walling ancillary products
+- `Pr_35_90_53` Movement joints
+- `Pr_35_90_60` Paving studs and inserts
+- `Pr_35_90_87` Tapes, strips and profile fillers
+- `Pr_35_90_93` Unit roofing fittings
+- `Pr_35_93_13` Ceiling infill units
+- `Pr_35_93_96` Wall and floor tile units
+- `Pr_35_93_97` Wood block units
+- `Pr_40_20_06` Bathing fittings
+- `Pr_40_20_27` Emergency shower products
+- `Pr_40_20_60` Packaged sanitary fittings
+- `Pr_40_20_76` Sanitary accessories
+- `Pr_40_20_87` Taps and water supply outlet fittings
+- `Pr_40_20_93` Urinal and WC fittings
+- `Pr_40_20_96` Washbasins, sinks and troughs
+- `Pr_40_30_04` Animal housing
+- `Pr_40_30_20` Curtains and screens
+- `Pr_40_30_21` Cycle stands and lockers
+- `Pr_40_30_22` Deterrents and traps
+- `Pr_40_30_25` Display and presentation fittings
+- `Pr_40_30_26` Drying lines
+- `Pr_40_30_28` External storage units
+- `Pr_40_30_29` Fitted chairs, seats and benches
+- `Pr_40_30_30` Fitted desks, tables and worktops
+- `Pr_40_30_31` Flagpoles
+- `Pr_40_30_50` Mail fittings
+- `Pr_40_30_53` Mirrors
+- `Pr_40_30_55` Musical instruments
+- `Pr_40_30_61` Play equipment
+- `Pr_40_30_65` Point of sale fittings
+- `Pr_40_30_66` Poster display units
+- `Pr_40_30_71` Religious fittings
+- `Pr_40_30_75` Safes and security cabinets
+- `Pr_40_30_78` Shelves, hangers and racks
+- `Pr_40_30_80` Skateboard installations
+- `Pr_40_30_83` Sports fittings
+- `Pr_40_30_84` Sports goals
+- `Pr_40_30_85` Sports netting
+- `Pr_40_30_86` Swimming pool fittings
+- `Pr_40_30_87` Storage units and cupboards
+- `Pr_40_50_05` Artworks
+- `Pr_40_50_06` Beds
+- `Pr_40_50_07` Bins and buckets
+- `Pr_40_50_12` Chairs, seats and benches
+- `Pr_40_50_13` Clocks
+- `Pr_40_50_21` Desks and tables
+- `Pr_40_50_28` Extinguishers and fire blankets
+- `Pr_40_50_31` Furniture booths
+- `Pr_40_50_33` Garden furnishings
+- `Pr_40_50_51` Medical chairs and couches
+- `Pr_40_50_52` Medical desks, tables and worktops
+- `Pr_40_50_53` Medical trolleys
+- `Pr_40_50_81` Soft furnishings
+- `Pr_40_50_83` Sports furnishings
+- `Pr_40_50_84` Stands and holders
+- `Pr_40_50_86` Swimming pool furnishings
+- `Pr_40_50_90` Trolleys
+- `Pr_40_50_96` Wheels
+- `Pr_40_70_13` Cleaning equipment
+- `Pr_40_70_15` Cold water supply sources
+- `Pr_40_70_17` Commercial cooking equipment
+- `Pr_40_70_21` Dishwashers
+- `Pr_40_70_22` Dispensers and acceptance units
+- `Pr_40_70_23` Commercial display and service catering products
+- `Pr_40_70_24` Domestic cooking equipment
+- `Pr_40_70_25` Domestic laundry equipment
+- `Pr_40_70_26` Domestic refrigerators and freezers
+- `Pr_40_70_27` Environmental protection equipment
+- `Pr_40_70_29` Fire simulation equipment
+- `Pr_40_70_31` Commercial food refrigerators and freezers
+- `Pr_40_70_35` General workshop equipment
+- `Pr_40_70_46` Laundry fittings and equipment
+- `Pr_40_70_47` Laundry washers and dryers
+- `Pr_40_70_50` Mail equipment
+- `Pr_40_70_51` Medical and laboratory equipment
+- `Pr_40_70_53` Medical, laboratory and pharmacy refrigerators and freezers
+- `Pr_40_70_55` Mooring, docking and flotation equipment
+- `Pr_40_70_58` Office equipment
+- `Pr_40_70_62` Personal dryers
+- `Pr_40_70_63` Photographic equipment
+- `Pr_40_70_65` Preparation catering equipment
+- `Pr_40_70_66` Process equipment
+- `Pr_40_70_67` Projectors
+- `Pr_40_70_71` Recreation equipment
+- `Pr_40_70_73` Rolling stock depot equipment
+- `Pr_40_70_75` Safety equipment
+- `Pr_40_70_84` Sports equipment
+- `Pr_40_70_85` Stage equipment
+- `Pr_40_70_86` Swimming pool equipment
+- `Pr_40_70_96` Water control equipment
+- `Pr_40_70_99` Weighing equipment
+- `Pr_45_30_04` Artificial plants
+- `Pr_45_30_10` Bulbs, corms, tubers and dormant roots
+- `Pr_45_30_36` Herbaceous and aquatic plants
+- `Pr_45_30_76` Seeds
+- `Pr_45_30_80` Shrubs and woody climbers
+- `Pr_45_30_90` Trees
+- `Pr_60_60_08` Boilers
+- `Pr_60_60_10` Burners
+- `Pr_60_60_13` Chillers and cooling towers
+- `Pr_60_60_36` Heat recovery distribution equipment
+- `Pr_60_60_38` Calorifiers and plate heat exchangers
+- `Pr_60_60_81` Solar heat collectors
+- `Pr_60_60_83` Solid fuel and waste handling equipment
+- `Pr_60_60_84` Steam generators
+- `Pr_60_60_96` Water heaters
+- `Pr_65_50_35` Gutters and accessories
+- `Pr_70_60_14` Climatic beams and ceilings
+- `Pr_70_60_36` Heat emitters
+- `Pr_70_60_37` Heat pumps
+- `Pr_70_60_60` Pavement heating products
+- `Pr_70_60_82` Space heating fittings and equipment
+- `Pr_70_70_46` Lamps
+- `Pr_70_70_47` Lighting controls and lighting distribution products
+- `Pr_70_70_48` Luminaires, lighting track and lighting accessories
+- `Pr_70_70_70` Rail power products

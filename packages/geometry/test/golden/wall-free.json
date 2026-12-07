@@ -1,0 +1,14 @@
+{
+ "joins": [
+  "free:A",
+  "free:A"
+ ],
+ "volumeM3": 8.904,
+ "perWall": {
+  "A": 8.904
+ },
+ "pieces": [
+  "A/0/structure o[-255,255] u1[0,6000] u2[0,6000]",
+  "A/1/finish-int o[255,275] u1[0,6000] u2[0,6000]"
+ ]
+}

@@ -1,0 +1,106 @@
+code,title,residential
+03 30 00,Cast-in-Place Concrete,1
+03 40 00,Precast Concrete,1
+03 11 13,Structural Cast-in-Place Concrete Forming (ICF),1
+04 20 00,Unit Masonry,1
+04 21 00,Clay Unit Masonry,1
+04 22 00,Concrete Unit Masonry,1
+04 40 00,Stone Assemblies,1
+04 70 00,Manufactured Masonry,1
+05 12 00,Structural Steel Framing,1
+05 40 00,Cold-Formed Metal Framing,1
+05 50 00,Metal Fabrications,1
+05 52 00,Metal Railings,1
+06 10 00,Rough Carpentry,1
+06 11 00,Wood Framing,1
+06 15 00,Wood Decking,1
+06 16 00,Sheathing,1
+06 17 00,Shop-Fabricated Structural Wood (trusses),1
+06 18 00,Glued-Laminated Construction,1
+06 20 00,Finish Carpentry,1
+06 40 00,Architectural Woodwork,1
+06 70 00,Structural Composites,1
+07 10 00,Dampproofing and Waterproofing,1
+07 21 00,Thermal Insulation,1
+07 24 00,Exterior Insulation and Finish Systems,1
+07 25 00,Weather Barriers,1
+07 26 00,Vapor Retarders,1
+07 31 00,Shingles and Shakes,1
+07 32 00,Roof Tiles,1
+07 41 00,Roof Panels,1
+07 42 00,Wall Panels,1
+07 46 00,Siding,1
+07 50 00,Membrane Roofing,1
+07 55 00,Protected Membrane Roofing (green roof),1
+07 60 00,Flashing and Sheet Metal,1
+07 61 00,Sheet Metal Roofing,1
+07 71 00,Roof Specialties (gutters),1
+07 72 00,Roof Accessories,1
+07 92 00,Joint Sealants,1
+08 10 00,Doors and Frames,1
+08 14 00,Wood Doors,1
+08 16 00,Composite Doors,1
+08 32 00,Sliding Glass Doors,1
+08 36 00,Panel Doors (garage),1
+08 50 00,Windows,1
+08 53 00,Plastic Windows,1
+08 54 00,Composite Windows,1
+08 52 00,Wood Windows,1
+08 51 00,Metal Windows,1
+08 60 00,Roof Windows and Skylights,1
+08 71 00,Door Hardware,1
+08 80 00,Glazing,1
+09 20 00,Plaster and Gypsum Board,1
+09 24 00,Cement Plastering (stucco),1
+09 30 00,Tiling,1
+09 51 00,Acoustical Ceilings,1
+09 54 00,Specialty Ceilings,1
+09 62 00,Specialty Flooring,1
+09 64 00,Wood Flooring,1
+09 65 00,Resilient Flooring,1
+09 66 00,Terrazzo Flooring,1
+09 68 00,Carpeting,1
+09 72 00,Wall Coverings,1
+09 91 00,Painting,1
+09 93 00,Staining and Transparent Finishing,1
+10 28 00,Toilet and Bath Accessories,1
+10 31 00,Manufactured Fireplaces,1
+10 73 00,Protective Covers (canopies),1
+10 74 00,Manufactured Exterior Specialties,1
+11 31 00,Residential Appliances,1
+12 21 00,Window Blinds,1
+12 24 00,Window Shades,1
+12 35 30,Residential Casework,1
+12 36 00,Countertops,1
+12 50 00,Furniture,1
+13 12 00,Fountains,1
+13 11 00,Swimming Pools,1
+13 34 00,Fabricated Engineered Structures (sheds),1
+22 11 00,Facility Water Distribution,1
+22 13 00,Facility Sanitary Sewerage,1
+22 33 00,Electric Domestic Water Heaters,1
+22 41 00,Residential Plumbing Fixtures,1
+23 00 00,HVAC,1
+23 52 00,Heating Boilers,1
+23 81 00,Decentralized Unitary HVAC Equipment,1
+23 82 00,Convection Heating and Cooling Units,1
+23 83 00,Radiant Heating Units,1
+26 05 00,Common Work Results for Electrical,1
+26 27 26,Wiring Devices,1
+26 51 00,Interior Lighting,1
+26 56 00,Exterior Lighting,1
+27 00 00,Communications,1
+28 31 00,Fire Detection and Alarm,1
+31 20 00,Earth Moving,1
+31 60 00,Special Foundations and Load-Bearing Elements,1
+32 12 00,Flexible Paving,1
+32 13 00,Rigid Paving,1
+32 14 00,Unit Paving,1
+32 31 00,Fences and Gates,1
+32 32 00,Retaining Walls,1
+32 84 00,Planting Irrigation,1
+32 92 00,Turf and Grasses,1
+32 93 00,Plants,1
+33 11 00,Groundwater Sources (wells),1
+33 36 00,Utility Septic Tanks,1
+48 14 00,Solar Energy Electrical Power Generation Equipment,1

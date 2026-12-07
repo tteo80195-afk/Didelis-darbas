@@ -1,0 +1,156 @@
+code,title_de,title_en,residential
+310,Baugrube/Erdbau,Excavation/earthworks,1
+311,Herstellung,Excavation,1
+312,Umschließung,Excavation shoring,0
+313,Wasserhaltung,Dewatering,0
+314,Vortrieb,Tunnelling,0
+319,"Baugrube/Erdbau, sonstiges","Earthworks, other",0
+320,Gründung/Unterbau,Foundations/substructure,1
+321,Baugrundverbesserung,Ground improvement,0
+322,Flachgründungen und Bodenplatten,Shallow foundations and ground slabs,1
+323,Tiefgründungen,Deep foundations (piles),1
+324,Gründungsbeläge,Floor coverings on ground slab,1
+325,Abdichtungen und Bekleidungen,Waterproofing and claddings of substructure,1
+326,Dränagen,Drainage,1
+329,"Gründung, sonstiges","Foundations, other",0
+330,Außenwände/Vertikale Baukonstruktionen außen,External walls,1
+331,Tragende Außenwände,Load-bearing external walls,1
+332,Nichttragende Außenwände,Non-load-bearing external walls,1
+333,Außenstützen,External columns,1
+334,Außenwandöffnungen,External wall openings (windows/doors),1
+335,Außenwandbekleidungen außen,External wall finishes outside,1
+336,Außenwandbekleidungen innen,External wall finishes inside,1
+337,Elementierte Außenwandkonstruktionen,Prefabricated external wall elements,1
+338,Lichtschutz zur KG 330,Sun protection to external walls,1
+339,"Außenwände, sonstiges","External walls, other",0
+340,Innenwände/Vertikale Baukonstruktionen innen,Internal walls,1
+341,Tragende Innenwände,Load-bearing internal walls,1
+342,Nichttragende Innenwände,Non-load-bearing internal walls,1
+343,Innenstützen,Internal columns,1
+344,Innenwandöffnungen,Internal wall openings (doors),1
+345,Innenwandbekleidungen,Internal wall finishes,1
+346,Elementierte Innenwandkonstruktionen,Prefabricated internal walls,1
+347,Lichtschutz zur KG 340,Sun protection to internal walls,0
+349,"Innenwände, sonstiges","Internal walls, other",0
+350,Decken/Horizontale Baukonstruktionen,Floors/ceilings,1
+351,Deckenkonstruktionen,Floor structures,1
+352,Deckenöffnungen,Floor openings,1
+353,Deckenbeläge,Floor finishes,1
+354,Deckenbekleidungen,Ceiling finishes,1
+355,Elementierte Deckenkonstruktionen,Prefabricated floor elements,1
+359,"Decken, sonstiges","Floors, other",1
+360,Dächer,Roofs,1
+361,Dachkonstruktionen,Roof structures,1
+362,Dachöffnungen,Roof openings,1
+363,Dachbeläge,Roof coverings,1
+364,Dachbekleidungen,Roof linings (inside),1
+365,Elementierte Dachkonstruktionen,Prefabricated roof elements,1
+366,Lichtschutz zur KG 360,Sun protection to roofs,1
+369,"Dächer, sonstiges","Roofs, other",1
+370,Infrastrukturanlagen,Infrastructure installations,0
+380,Baukonstruktive Einbauten,Built-in fittings,1
+381,Allgemeine Einbauten,General built-in fittings,1
+382,Besondere Einbauten,Special built-in fittings,1
+383,Landschaftsgestalterische Einbauten,Landscape built-ins,0
+384,Mechanische Einbauten,Mechanical built-ins,0
+385,Einbauten in Konstruktionen,Built-ins in constructions,0
+386,Orientierungs- und Informationssysteme,Signage and information systems,1
+389,"Baukonstruktive Einbauten, sonstiges","Built-ins, other",0
+390,Sonstige Maßnahmen für Baukonstruktionen,Other measures for construction,0
+391,Baustelleneinrichtung,Site setup,0
+392,Gerüste,Scaffolding,0
+393,Sicherungsmaßnahmen,Safety measures,0
+394,Abbruchmaßnahmen,Demolition,0
+395,Instandsetzungen,Repairs,1
+396,Materialentsorgung,Waste disposal,0
+397,Zusätzliche Maßnahmen,Additional measures,0
+398,Provisorische Baukonstruktionen,Temporary constructions,0
+399,"Sonstige Maßnahmen für Baukonstruktionen, sonstiges",Other,0
+410,"Abwasser-, Wasser-, Gasanlagen","Wastewater, water and gas installations",1
+411,Abwasseranlagen,Wastewater installations,1
+412,Wasseranlagen,Water installations,1
+413,Gasanlagen,Gas installations,1
+419,"Abwasser-, Wasser-, Gasanlagen, sonstiges",Other,0
+420,Wärmeversorgungsanlagen,Heat supply installations,1
+421,Wärmeerzeugungsanlagen,Heat generation,1
+422,Wärmeverteilnetze,Heat distribution,1
+423,Raumheizflächen,Space heating surfaces,1
+424,Verkehrsheizflächen,Heated traffic surfaces,0
+429,"Wärmeversorgungsanlagen, sonstiges",Other,1
+430,Raumlufttechnische Anlagen,Ventilation and air conditioning,1
+431,Lüftungsanlagen,Ventilation systems,1
+432,Teilklimaanlagen,Partial air conditioning,1
+433,Klimaanlagen,Air conditioning,1
+434,Kälteanlagen,Refrigeration,0
+439,"Raumlufttechnische Anlagen, sonstiges",Other,0
+440,Elektrische Anlagen,Electrical installations,1
+441,Hoch- und Mittelspannungsanlagen,High/medium voltage,0
+442,Eigenstromversorgungsanlagen,Own power supply (PV/battery),1
+443,Niederspannungsschaltanlagen,Low voltage switchgear,1
+444,Niederspannungsinstallationsanlagen,Low voltage installations,1
+445,Beleuchtungsanlagen,Lighting,1
+446,Blitzschutz- und Erdungsanlagen,Lightning protection and earthing,1
+447,Fahrleitungssysteme,Overhead contact lines,0
+449,"Elektrische Anlagen, sonstiges",Other,0
+450,"Kommunikations-, sicherheits- und informationstechnische Anlagen","Communication, security and IT",1
+451,Telekommunikationsanlagen,Telecommunications,1
+452,Such- und Signalanlagen,Paging and signalling (doorbell),1
+453,Zeitdienstanlagen,Time service,0
+454,Elektroakustische Anlagen,Electro-acoustic systems,0
+455,Audiovisuelle Medien- und Antennenanlagen,Audio-visual and antenna systems,1
+456,Gefahrenmelde- und Alarmanlagen,Hazard detection and alarms,1
+457,Datenübertragungsnetze,Data networks,1
+458,Verkehrsbeeinflussungsanlagen,Traffic control,0
+459,"Kommunikationsanlagen, sonstiges",Other,0
+460,Förderanlagen,Conveying systems,0
+461,Aufzugsanlagen,Lifts,0
+470,Nutzungsspezifische und verfahrenstechnische Anlagen,Use-specific installations,1
+471,Küchentechnische Anlagen,Kitchen equipment,1
+475,Feuerlöschanlagen,Fire extinguishing,0
+480,Gebäude- und Anlagenautomation,Building automation,1
+481,Automationseinrichtungen,Automation devices (smart home),1
+482,Schaltschränke,Control cabinets,0
+483,Automationsmanagement,Automation management,0
+490,Sonstige Maßnahmen für technische Anlagen,Other technical measures,0
+510,Erdbau,Earthworks (external),1
+511,Herstellung,Excavation (external),1
+520,Gründung/Unterbau,Foundations (external),1
+522,Gründungen und Bodenplatten,Foundations and base slabs (external),1
+526,Dränagen,Drainage (external),1
+530,Oberbau/Deckschichten,Paving and surfaces,1
+531,Wege,Paths,1
+532,Straßen,Roads and driveways,1
+533,Plätze/Höfe/Terrassen,"Squares, yards, terraces",1
+534,Stellplätze,Parking spaces,1
+535,Sportplatzflächen,Sports surfaces,1
+536,Spielplatzflächen,Playground surfaces,1
+537,Gleisanlagen,Track systems,0
+538,Flugplatzflächen,Airfield surfaces,0
+540,Baukonstruktionen,External constructions,1
+541,Einfriedungen,Fences and enclosures,1
+542,Schutzkonstruktionen,Protective constructions,1
+543,Wandkonstruktionen,Walls (retaining),1
+544,Rampen/Treppen/Tribünen,"Ramps, steps",1
+545,Überdachungen,Canopies/carports,1
+546,Stege,Footbridges/boardwalks,1
+547,Kanal- und Schachtkonstruktionen,Channels and shafts,0
+548,Wasserbecken,Water basins/pools,1
+550,Technische Anlagen,Technical installations (external),1
+551,Abwasseranlagen,Wastewater (external),1
+552,Wasseranlagen,Water (wells),1
+553,Anlagen für Gase und Flüssigkeiten,Gas and liquid installations,0
+554,Wärmeversorgungsanlagen,Heat supply (external),1
+556,Elektrische Anlagen,Electrical (external lighting),1
+557,Kommunikations-/sicherheitstechnische Anlagen,Communication and security (external),1
+560,Einbauten in Außenanlagen,External fittings,1
+561,Allgemeine Einbauten,General external fittings,1
+562,Besondere Einbauten,Special external fittings,1
+570,Vegetationsflächen,Vegetation areas,1
+571,Vegetationstechnische Bodenbearbeitung,Soil preparation,1
+573,Pflanzflächen,Planting areas,1
+574,Rasen- und Saatflächen,Lawn and seeded areas,1
+580,Wasserflächen,Water features,1
+581,Befestigungen,Water feature edges,1
+582,Abdichtungen,Water feature linings,1
+583,Bepflanzungen,Water feature planting,1
+590,Sonstige Maßnahmen für Außenanlagen,Other external measures,0

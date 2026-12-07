@@ -1,0 +1,13 @@
+# Uniclass subgroups relevant to dwellings (houses, garden houses, farmsteads, outbuildings).
+# Coverage level A checks every section (Ss_xx_yy_zz / Pr_xx_yy_zz) inside these subgroups,
+# except the excluded codes below.
+Ss: [Ss_15_10, Ss_20_05, Ss_20_10, Ss_20_20, Ss_20_30, Ss_20_60, Ss_20_70, Ss_25_10, Ss_25_11, Ss_25_12, Ss_25_13,
+     Ss_25_14, Ss_25_15, Ss_25_20, Ss_25_25, Ss_25_30, Ss_25_32, Ss_25_45, Ss_25_50, Ss_25_60, Ss_30_10, Ss_30_12,
+     Ss_30_14, Ss_30_20, Ss_30_25, Ss_30_30, Ss_30_40, Ss_30_42, Ss_30_45, Ss_30_47, Ss_30_60, Ss_30_75, Ss_32_20,
+     Ss_32_30, Ss_32_46, Ss_32_80, Ss_35_10, Ss_35_40, Ss_37_17, Ss_40_15, Ss_40_45, Ss_40_70, Ss_40_90, Ss_45_35,
+     Ss_45_40, Ss_50_30, Ss_50_35, Ss_50_70, Ss_50_75, Ss_55_15, Ss_55_20, Ss_55_70, Ss_60_40, Ss_65_40, Ss_65_80,
+     Ss_70_10, Ss_70_30, Ss_70_80, Ss_75_10, Ss_75_40, Ss_75_50, Ss_75_70]
+Pr: [Pr_20_29, Pr_20_65, Pr_20_76, Pr_20_93, Pr_25_30, Pr_25_57, Pr_25_71, Pr_25_93, Pr_30_36, Pr_30_59, Pr_35_31,
+     Pr_35_57, Pr_35_90, Pr_35_93, Pr_40_20, Pr_40_30, Pr_40_50, Pr_40_70, Pr_45_30, Pr_60_60, Pr_65_50, Pr_70_60,
+     Pr_70_70]
+exclude: []

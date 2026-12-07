@@ -1,0 +1,34 @@
+{
+  "name": "house-configurator",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Construction configurator: a parametric digital twin of a house, from foundations to the socket cover.",
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22.12" },
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter @hc/web dev",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "lint": "eslint .",
+    "catalog:build": "pnpm --filter @hc/catalog build:catalog",
+    "catalog:validate": "pnpm --filter @hc/catalog validate",
+    "schema:json": "pnpm --filter @hc/schema json-schema",
+    "coverage": "pnpm --filter @hc/standards coverage",
+    "coverage:standards": "pnpm --filter @hc/standards coverage",
+    "golden:update": "UPDATE_GOLDEN=1 pnpm --filter @hc/geometry --filter @hc/archetypes test",
+    "ci": "pnpm lint && pnpm typecheck && pnpm catalog:build && pnpm test && pnpm coverage"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@types/node": "^22.20.7",
+    "eslint": "^10.16.0",
+    "globals": "^17.0.0",
+    "tsx": "^4.23.15",
+    "turbo": "^2.11.14",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,986 @@
+{
+  "id": "archetype-lt-08",
+  "schemaVersion": 1,
+  "catalogVersion": "2026.12.0",
+  "region": "LT",
+  "units": "metric",
+  "codeSet": [
+    "LT-STR"
+  ],
+  "variants": [
+    {
+      "id": "existing",
+      "name": "Esama būklė",
+      "site": {
+        "boundary": [
+          {
+            "x": -8000,
+            "y": -10000
+          },
+          {
+            "x": 22000,
+            "y": -10000
+          },
+          {
+            "x": 22000,
+            "y": 34000
+          },
+          {
+            "x": -8000,
+            "y": 34000
+          }
+        ],
+        "northAngle": 0,
+        "terrain": {
+          "kind": "flat",
+          "groundCover": []
+        },
+        "context": {
+          "neighbors": []
+        },
+        "elements": []
+      },
+      "buildings": [
+        {
+          "id": "house",
+          "name": "Gyvenamasis namas",
+          "use": "building.use@1",
+          "yearBuilt": 1976,
+          "placement": {
+            "origin": {
+              "x": 0,
+              "y": 0
+            },
+            "rotationDeg": 0,
+            "baseElevation": 0
+          },
+          "volumes": [
+            {
+              "id": "main",
+              "role": "main",
+              "footprint": [
+                {
+                  "x": -255,
+                  "y": -255
+                },
+                {
+                  "x": 10255,
+                  "y": -255
+                },
+                {
+                  "x": 10255,
+                  "y": 9255
+                },
+                {
+                  "x": -255,
+                  "y": 9255
+                }
+              ],
+              "storeyIds": [
+                "SB",
+                "S0",
+                "S1"
+              ],
+              "roof": {
+                "shape": "gable",
+                "pitchDeg": 42,
+                "eaveOverhang": 450,
+                "vergeOverhang": 250,
+                "ridgeEdge": 0,
+                "thickness": 250,
+                "assembly": {
+                  "assemblyId": "assembly.roof.rafters-insulated-200@1"
+                },
+                "covering": {
+                  "classRef": "roof.covering@1",
+                  "props": {
+                    "type": "asbestos-slate.wave"
+                  }
+                },
+                "components": {}
+              }
+            }
+          ],
+          "storeys": [
+            {
+              "id": "SB",
+              "name": "Rūsys",
+              "kind": "basement",
+              "elevation": -1700,
+              "height": 2300,
+              "spaces": []
+            },
+            {
+              "id": "S0",
+              "name": "1 aukštas",
+              "kind": "ground",
+              "elevation": 600,
+              "height": 2800,
+              "spaces": []
+            },
+            {
+              "id": "S1",
+              "name": "Mansarda",
+              "kind": "attic-habitable",
+              "elevation": 3400,
+              "height": 2500,
+              "kneeWall": 1000,
+              "spaces": []
+            }
+          ],
+          "elements": [
+            {
+              "id": "WB1",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 10000,
+                  "y": 0
+                },
+                "storeyId": "SB",
+                "height": 2300,
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.basement-concrete-block-400@1"
+              },
+              "components": {}
+            },
+            {
+              "id": "WB2",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 10000,
+                  "y": 0
+                },
+                "end": {
+                  "x": 10000,
+                  "y": 9000
+                },
+                "storeyId": "SB",
+                "height": 2300,
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.basement-concrete-block-400@1"
+              },
+              "components": {}
+            },
+            {
+              "id": "WB3",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 10000,
+                  "y": 9000
+                },
+                "end": {
+                  "x": 0,
+                  "y": 9000
+                },
+                "storeyId": "SB",
+                "height": 2300,
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.basement-concrete-block-400@1"
+              },
+              "components": {}
+            },
+            {
+              "id": "WB4",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 0,
+                  "y": 9000
+                },
+                "end": {
+                  "x": 0,
+                  "y": 0
+                },
+                "storeyId": "SB",
+                "height": 2300,
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.basement-concrete-block-400@1"
+              },
+              "components": {}
+            },
+            {
+              "id": "W01",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 10000,
+                  "y": 0
+                },
+                "storeyId": "S0",
+                "height": 2800,
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.silicate-brick-510@1"
+              },
+              "components": {}
+            },
+            {
+              "id": "W02",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 10000,
+                  "y": 0
+                },
+                "end": {
+                  "x": 10000,
+                  "y": 9000
+                },
+                "storeyId": "S0",
+                "height": 2800,
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.silicate-brick-510@1"
+              },
+              "components": {}
+            },
+            {
+              "id": "W03",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 10000,
+                  "y": 9000
+                },
+                "end": {
+                  "x": 0,
+                  "y": 9000
+                },
+                "storeyId": "S0",
+                "height": 2800,
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.silicate-brick-510@1"
+              },
+              "components": {}
+            },
+            {
+              "id": "W04",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 0,
+                  "y": 9000
+                },
+                "end": {
+                  "x": 0,
+                  "y": 0
+                },
+                "storeyId": "S0",
+                "height": 2800,
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.silicate-brick-510@1"
+              },
+              "components": {}
+            },
+            {
+              "id": "W11",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 10000,
+                  "y": 0
+                },
+                "storeyId": "S1",
+                "height": 1000,
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.silicate-brick-510@1"
+              },
+              "components": {}
+            },
+            {
+              "id": "W12",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 10000,
+                  "y": 0
+                },
+                "end": {
+                  "x": 10000,
+                  "y": 9000
+                },
+                "storeyId": "S1",
+                "height": "roof",
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.silicate-brick-510@1"
+              },
+              "components": {}
+            },
+            {
+              "id": "W13",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 10000,
+                  "y": 9000
+                },
+                "end": {
+                  "x": 0,
+                  "y": 9000
+                },
+                "storeyId": "S1",
+                "height": 1000,
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.silicate-brick-510@1"
+              },
+              "components": {}
+            },
+            {
+              "id": "W14",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 0,
+                  "y": 9000
+                },
+                "end": {
+                  "x": 0,
+                  "y": 0
+                },
+                "storeyId": "S1",
+                "height": "roof",
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.silicate-brick-510@1"
+              },
+              "components": {}
+            },
+            {
+              "id": "W0-spine",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 0,
+                  "y": 4950
+                },
+                "end": {
+                  "x": 10000,
+                  "y": 4950
+                },
+                "storeyId": "S0",
+                "height": 2800,
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.partition-brick-120@1"
+              },
+              "components": {}
+            },
+            {
+              "id": "W0-cross",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 4500,
+                  "y": 0
+                },
+                "end": {
+                  "x": 4500,
+                  "y": 4950
+                },
+                "storeyId": "S0",
+                "height": 2800,
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.partition-brick-120@1"
+              },
+              "components": {}
+            },
+            {
+              "id": "W1-cross",
+              "kind": "wall",
+              "classRef": "wall.system@1",
+              "geometry": {
+                "type": "wall",
+                "start": {
+                  "x": 5000,
+                  "y": 0
+                },
+                "end": {
+                  "x": 5000,
+                  "y": 9000
+                },
+                "storeyId": "S1",
+                "height": "roof",
+                "axisRef": "core-center",
+                "baseOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.wall.partition-brick-120@1"
+              },
+              "components": {}
+            },
+            {
+              "id": "O0-1",
+              "kind": "window",
+              "classRef": "window@1",
+              "host": "W01",
+              "geometry": {
+                "type": "opening",
+                "offset": 2000,
+                "width": 1500,
+                "height": 1450,
+                "sillHeight": 850,
+                "shape": "rectangle"
+              },
+              "components": {
+                "frame": {
+                  "classRef": "window.frame@3",
+                  "props": {
+                    "material": "wood",
+                    "colorOutside": "RAL9010",
+                    "colorInside": "RAL9010",
+                    "sections": 2
+                  }
+                },
+                "glazing": {
+                  "classRef": "window.glazing@1",
+                  "props": {
+                    "panes": 2
+                  }
+                }
+              }
+            },
+            {
+              "id": "D0-1",
+              "kind": "door",
+              "classRef": "exterior-door@1",
+              "host": "W01",
+              "geometry": {
+                "type": "opening",
+                "offset": 5400,
+                "width": 1000,
+                "height": 2100,
+                "sillHeight": 0,
+                "shape": "rectangle"
+              },
+              "components": {
+                "leaf": {
+                  "classRef": "exterior-door@1",
+                  "props": {
+                    "colorOutside": "RAL8017"
+                  }
+                }
+              }
+            },
+            {
+              "id": "O0-2",
+              "kind": "window",
+              "classRef": "window@1",
+              "host": "W01",
+              "geometry": {
+                "type": "opening",
+                "offset": 8000,
+                "width": 1500,
+                "height": 1450,
+                "sillHeight": 850,
+                "shape": "rectangle"
+              },
+              "components": {
+                "frame": {
+                  "classRef": "window.frame@3",
+                  "props": {
+                    "material": "wood",
+                    "colorOutside": "RAL9010",
+                    "colorInside": "RAL9010",
+                    "sections": 2
+                  }
+                },
+                "glazing": {
+                  "classRef": "window.glazing@1",
+                  "props": {
+                    "panes": 2
+                  }
+                }
+              }
+            },
+            {
+              "id": "O0-3",
+              "kind": "window",
+              "classRef": "window@1",
+              "host": "W02",
+              "geometry": {
+                "type": "opening",
+                "offset": 2700,
+                "width": 1200,
+                "height": 1450,
+                "sillHeight": 850,
+                "shape": "rectangle"
+              },
+              "components": {
+                "frame": {
+                  "classRef": "window.frame@3",
+                  "props": {
+                    "material": "wood",
+                    "colorOutside": "RAL9010",
+                    "colorInside": "RAL9010"
+                  }
+                },
+                "glazing": {
+                  "classRef": "window.glazing@1",
+                  "props": {
+                    "panes": 2
+                  }
+                }
+              }
+            },
+            {
+              "id": "O0-4",
+              "kind": "window",
+              "classRef": "window@1",
+              "host": "W02",
+              "geometry": {
+                "type": "opening",
+                "offset": 6750,
+                "width": 900,
+                "height": 1200,
+                "sillHeight": 1100,
+                "shape": "rectangle"
+              },
+              "components": {
+                "frame": {
+                  "classRef": "window.frame@3",
+                  "props": {
+                    "material": "wood",
+                    "colorOutside": "RAL9010",
+                    "colorInside": "RAL9010"
+                  }
+                },
+                "glazing": {
+                  "classRef": "window.glazing@1",
+                  "props": {
+                    "panes": 2
+                  }
+                }
+              }
+            },
+            {
+              "id": "O0-5",
+              "kind": "window",
+              "classRef": "window@1",
+              "host": "W03",
+              "geometry": {
+                "type": "opening",
+                "offset": 3000,
+                "width": 1500,
+                "height": 1450,
+                "sillHeight": 850,
+                "shape": "rectangle"
+              },
+              "components": {
+                "frame": {
+                  "classRef": "window.frame@3",
+                  "props": {
+                    "material": "wood",
+                    "colorOutside": "RAL9010",
+                    "colorInside": "RAL9010",
+                    "sections": 2
+                  }
+                },
+                "glazing": {
+                  "classRef": "window.glazing@1",
+                  "props": {
+                    "panes": 2
+                  }
+                }
+              }
+            },
+            {
+              "id": "O0-6",
+              "kind": "window",
+              "classRef": "window@1",
+              "host": "W03",
+              "geometry": {
+                "type": "opening",
+                "offset": 7500,
+                "width": 600,
+                "height": 900,
+                "sillHeight": 1350,
+                "shape": "rectangle"
+              },
+              "components": {
+                "frame": {
+                  "classRef": "window.frame@3",
+                  "props": {
+                    "material": "wood",
+                    "colorOutside": "RAL9010",
+                    "colorInside": "RAL9010"
+                  }
+                },
+                "glazing": {
+                  "classRef": "window.glazing@1",
+                  "props": {
+                    "panes": 2
+                  }
+                }
+              }
+            },
+            {
+              "id": "O0-7",
+              "kind": "window",
+              "classRef": "window@1",
+              "host": "W04",
+              "geometry": {
+                "type": "opening",
+                "offset": 4500,
+                "width": 1200,
+                "height": 1450,
+                "sillHeight": 850,
+                "shape": "rectangle"
+              },
+              "components": {
+                "frame": {
+                  "classRef": "window.frame@3",
+                  "props": {
+                    "material": "wood",
+                    "colorOutside": "RAL9010",
+                    "colorInside": "RAL9010"
+                  }
+                },
+                "glazing": {
+                  "classRef": "window.glazing@1",
+                  "props": {
+                    "panes": 2
+                  }
+                }
+              }
+            },
+            {
+              "id": "O1-1",
+              "kind": "window",
+              "classRef": "window@1",
+              "host": "W12",
+              "geometry": {
+                "type": "opening",
+                "offset": 4500,
+                "width": 1200,
+                "height": 1200,
+                "sillHeight": 900,
+                "shape": "rectangle"
+              },
+              "components": {
+                "frame": {
+                  "classRef": "window.frame@3",
+                  "props": {
+                    "material": "wood",
+                    "colorOutside": "RAL9010",
+                    "colorInside": "RAL9010",
+                    "sections": 2
+                  }
+                },
+                "glazing": {
+                  "classRef": "window.glazing@1",
+                  "props": {
+                    "panes": 2
+                  }
+                }
+              }
+            },
+            {
+              "id": "O1-2",
+              "kind": "window",
+              "classRef": "window@1",
+              "host": "W14",
+              "geometry": {
+                "type": "opening",
+                "offset": 4500,
+                "width": 1200,
+                "height": 1200,
+                "sillHeight": 900,
+                "shape": "rectangle"
+              },
+              "components": {
+                "frame": {
+                  "classRef": "window.frame@3",
+                  "props": {
+                    "material": "wood",
+                    "colorOutside": "RAL9010",
+                    "colorInside": "RAL9010",
+                    "sections": 2
+                  }
+                },
+                "glazing": {
+                  "classRef": "window.glazing@1",
+                  "props": {
+                    "panes": 2
+                  }
+                }
+              }
+            },
+            {
+              "id": "OB-1",
+              "kind": "window",
+              "classRef": "window@1",
+              "host": "WB1",
+              "geometry": {
+                "type": "opening",
+                "offset": 2000,
+                "width": 800,
+                "height": 400,
+                "sillHeight": 1750,
+                "shape": "rectangle"
+              },
+              "components": {
+                "frame": {
+                  "classRef": "window.frame@3",
+                  "props": {
+                    "material": "wood",
+                    "colorOutside": "RAL9010",
+                    "colorInside": "RAL9010"
+                  }
+                },
+                "glazing": {
+                  "classRef": "window.glazing@1",
+                  "props": {
+                    "panes": 2
+                  }
+                }
+              }
+            },
+            {
+              "id": "OB-2",
+              "kind": "window",
+              "classRef": "window@1",
+              "host": "WB3",
+              "geometry": {
+                "type": "opening",
+                "offset": 7000,
+                "width": 800,
+                "height": 400,
+                "sillHeight": 1750,
+                "shape": "rectangle"
+              },
+              "components": {
+                "frame": {
+                  "classRef": "window.frame@3",
+                  "props": {
+                    "material": "wood",
+                    "colorOutside": "RAL9010",
+                    "colorInside": "RAL9010"
+                  }
+                },
+                "glazing": {
+                  "classRef": "window.glazing@1",
+                  "props": {
+                    "panes": 2
+                  }
+                }
+              }
+            },
+            {
+              "id": "SL-B",
+              "kind": "slab",
+              "classRef": "slab@1",
+              "geometry": {
+                "type": "slab",
+                "storeyId": "SB",
+                "outline": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 10000,
+                    "y": 0
+                  },
+                  {
+                    "x": 10000,
+                    "y": 9000
+                  },
+                  {
+                    "x": 0,
+                    "y": 9000
+                  }
+                ],
+                "holes": [],
+                "topOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.slab.ground-concrete@1"
+              },
+              "components": {}
+            },
+            {
+              "id": "SL-0",
+              "kind": "slab",
+              "classRef": "slab@1",
+              "geometry": {
+                "type": "slab",
+                "storeyId": "S0",
+                "outline": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 10000,
+                    "y": 0
+                  },
+                  {
+                    "x": 10000,
+                    "y": 9000
+                  },
+                  {
+                    "x": 0,
+                    "y": 9000
+                  }
+                ],
+                "holes": [],
+                "topOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.slab.hollowcore-220@1"
+              },
+              "components": {}
+            },
+            {
+              "id": "SL-1",
+              "kind": "slab",
+              "classRef": "slab@1",
+              "geometry": {
+                "type": "slab",
+                "storeyId": "S1",
+                "outline": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 10000,
+                    "y": 0
+                  },
+                  {
+                    "x": 10000,
+                    "y": 9000
+                  },
+                  {
+                    "x": 0,
+                    "y": 9000
+                  }
+                ],
+                "holes": [],
+                "topOffset": 0
+              },
+              "assembly": {
+                "assemblyId": "assembly.slab.hollowcore-220@1"
+              },
+              "components": {}
+            },
+            {
+              "id": "C-1",
+              "kind": "canopy",
+              "classRef": "canopy@1",
+              "geometry": {
+                "type": "generic",
+                "params": {
+                  "x0": 4400,
+                  "y0": -1455,
+                  "x1": 6400,
+                  "y1": -255,
+                  "zTop": 3100,
+                  "thickness": 120,
+                  "material": "material.concrete.reinforced"
+                }
+              },
+              "components": {}
+            }
+          ],
+          "facade": {
+            "zones": []
+          }
+        }
+      ],
+      "condition": {
+        "age": "40y+",
+        "maintenance": "maintained",
+        "completion": "finished"
+      },
+      "stylePackIds": []
+    }
+  ],
+  "activeVariantId": "existing",
+  "meta": {
+    "title": "LT-08 Sovietinis individualus namas su mansarda",
+    "createdAt": "2026-12-07T00:00:00Z",
+    "archetype": "LT-08"
+  }
+}
