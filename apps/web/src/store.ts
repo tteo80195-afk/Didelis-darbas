@@ -35,10 +35,13 @@ interface State {
   toggleRoof(): void;
   select(sel: Selection): void;
   setStorey(id: string): void;
-  /** Apply an edit to a copy of the project (one undo step; `transient` edits join the current gesture). */
-  edit(fn: (b: Building, p: Project) => void, opts?: { transient?: boolean }): void;
-  /** Start a drag gesture: the state before it becomes one undo step. */
-  beginGesture(): void;
+  /** Apply an edit to a copy of the project as one undo step; false if it was rejected or changed nothing. */
+  edit(fn: (b: Building, p: Project) => void): boolean;
+  /**
+   * Drag gestures: apply `fn` to a copy of `base` (the project when the gesture started). The first change of a
+   * gesture records `base` as one undo step (`record`); a plain click records nothing. False if rejected.
+   */
+  applyGesture(base: Project, fn: (b: Building, p: Project) => void, record: boolean): boolean;
   tool: Tool;
   setTool(t: Tool): void;
   wallAssembly: string;
@@ -63,6 +66,18 @@ export function findVolume(p: Project, id: string): Volume | undefined {
   return building(p).volumes.find((v) => v.id === id);
 }
 
+/**
+ * Keep the view consistent with the project shown: the storey must exist in the active building (undo,
+ * variant switch and version restore can remove it) and the selection must still point at something.
+ */
+export function fixView(p: Project, v: { storeyId: string; selection: Selection }): { storeyId: string; selection: Selection } {
+  const b = building(p);
+  const storeyId = b.storeys.some((s) => s.id === v.storeyId) ? v.storeyId : (b.storeys.find((s) => s.kind === 'ground') ?? b.storeys[0]!).id;
+  const sel = v.selection;
+  const ok = !sel || (sel.kind === 'roof' ? b.volumes.some((x) => x.id === sel.volumeId) : b.elements.some((e) => e.id === sel.id));
+  return { storeyId, selection: ok ? sel : null };
+}
+
 const initial = loadStored() ?? fromArchetype('LT-08');
 
 export const useStore = create<State>((set, get) => ({
@@ -80,33 +95,41 @@ export const useStore = create<State>((set, get) => ({
   setTool: (tool) => set({ tool }),
   wallAssembly: 'assembly.wall.partition-brick-120@1',
   setWallAssembly: (wallAssembly) => set({ wallAssembly }),
-  beginGesture() {
-    set({ past: [...get().past, get().project].slice(-HISTORY), future: [] });
-  },
-  edit(fn, opts) {
+  edit(fn) {
     const cur = get().project;
     const next = structuredClone(cur);
     fn(building(next), next);
+    if (JSON.stringify(next) === JSON.stringify(cur)) return false;
     const res = validateProject(next);
     if (!res.ok) {
       set({ message: res.issues.filter((i) => i.severity === 'error').map((i) => `${i.path}: ${i.message}`).join('; ') });
-      return;
+      return false;
     }
-    if (opts?.transient) set({ project: res.project as Project, message: undefined });
-    else set({ project: res.project as Project, past: [...get().past, cur].slice(-HISTORY), future: [], message: undefined });
+    const project = res.project as Project;
+    set({ project, past: [...get().past, cur].slice(-HISTORY), future: [], message: undefined, ...fixView(project, get()) });
+    return true;
+  },
+  applyGesture(base, fn, record) {
+    const next = structuredClone(base);
+    fn(building(next), next);
+    const res = validateProject(next);
+    if (!res.ok) return false; // keep the last valid state of the gesture; the drag simply does not go further
+    const project = res.project as Project;
+    set({ project, message: undefined, ...(record ? { past: [...get().past, base].slice(-HISTORY), future: [] } : {}), ...fixView(project, get()) });
+    return true;
   },
   replace(p, message) {
-    set({ project: p, past: [...get().past, get().project].slice(-HISTORY), future: [], selection: null, message });
+    set({ project: p, past: [...get().past, get().project].slice(-HISTORY), future: [], message, ...fixView(p, { storeyId: get().storeyId, selection: null }) });
   },
   undo() {
     const { past, project, future } = get();
     const prev = past[past.length - 1];
-    if (prev) set({ project: prev, past: past.slice(0, -1), future: [project, ...future] });
+    if (prev) set({ project: prev, past: past.slice(0, -1), future: [project, ...future], ...fixView(prev, get()) });
   },
   redo() {
     const { past, project, future } = get();
     const next = future[0];
-    if (next) set({ project: next, past: [...past, project], future: future.slice(1) });
+    if (next) set({ project: next, past: [...past, project], future: future.slice(1), ...fixView(next, get()) });
   },
   importJson(text) {
     try {
@@ -116,8 +139,6 @@ export const useStore = create<State>((set, get) => ({
         return;
       }
       get().replace(res.project as Project, 'Projektas įkeltas');
-      const b = building(res.project as Project);
-      set({ storeyId: b.storeys[0]!.id });
     } catch (e) {
       set({ message: `Nepavyko perskaityti JSON: ${(e as Error).message}` });
     }
@@ -125,8 +146,7 @@ export const useStore = create<State>((set, get) => ({
   createFromArchetype(id, params) {
     const p = fromArchetype(id, params);
     get().replace(p, `Sukurta iš archetipo ${id}`);
-    const b = building(p);
-    set({ storeyId: b.storeys.find((s) => s.kind === 'ground')?.id ?? b.storeys[0]!.id });
+    set({ storeyId: (building(p).storeys.find((s) => s.kind === 'ground') ?? building(p).storeys[0]!).id });
   },
 }));
 

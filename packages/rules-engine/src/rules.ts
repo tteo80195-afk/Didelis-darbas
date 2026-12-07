@@ -35,8 +35,21 @@ export interface RuleResult {
   allowed: Record<string, Value[]>;
 }
 
+/** Path segments that must never be read or written (prototype pollution). */
+const FORBIDDEN = new Set(['__proto__', 'prototype', 'constructor']);
+
+/** A dotted target path is valid when every segment is a plain identifier that is not a prototype key. */
+export function isSafePath(path: string): boolean {
+  return path.split('.').every((k) => /^[A-Za-z_][A-Za-z0-9_-]*$/.test(k) && !FORBIDDEN.has(k));
+}
+
 function getPath(obj: Scope, path: string): unknown {
-  return path.split('.').reduce<unknown>((o, k) => (o && typeof o === 'object' ? (o as Record<string, unknown>)[k] : undefined), obj);
+  let cur: unknown = obj;
+  for (const k of path.split('.')) {
+    if (FORBIDDEN.has(k) || !cur || typeof cur !== 'object' || !Object.hasOwn(cur, k)) return undefined;
+    cur = (cur as Record<string, unknown>)[k];
+  }
+  return cur;
 }
 
 /**
@@ -77,10 +90,11 @@ export function evaluateRules(rules: Rule[], scope: Scope, opts: { userSet?: Set
 }
 
 function setPath(obj: Scope, path: string, v: unknown): void {
+  if (!isSafePath(path)) return; // checkRuleSyntax reports these; never write through a prototype
   const keys = path.split('.');
   let cur = obj as Record<string, unknown>;
   for (const k of keys.slice(0, -1)) {
-    if (typeof cur[k] !== 'object' || cur[k] === null) cur[k] = {};
+    if (!Object.hasOwn(cur, k) || typeof cur[k] !== 'object' || cur[k] === null) cur[k] = {};
     cur = cur[k] as Record<string, unknown>;
   }
   cur[keys[keys.length - 1]!] = v;
@@ -140,7 +154,11 @@ export function checkRuleSyntax(rule: Rule): string[] {
   if (!/^[a-z0-9][a-z0-9.-]*$/.test(rule.id)) errs.push(`id "${rule.id}" must be lowercase dotted`);
   tryParse('when', rule.when);
   tryParse('assert', rule.assert);
-  for (const [k, v] of Object.entries(rule.derive ?? {})) tryParse(`derive.${k}`, v);
+  for (const [k, v] of Object.entries(rule.derive ?? {})) {
+    if (!isSafePath(k)) errs.push(`derive target "${k}" is not a valid property path`);
+    tryParse(`derive.${k}`, v);
+  }
+  for (const k of Object.keys(rule.defaults ?? {})) if (!isSafePath(k)) errs.push(`defaults target "${k}" is not a valid property path`);
   if (!rule.assert && !rule.derive && !rule.defaults && !rule.allow) errs.push('rule needs one of assert / derive / defaults / allow');
   if (rule.assert && !rule.message) errs.push('assert rules need a message');
   return errs;

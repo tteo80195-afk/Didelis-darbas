@@ -152,6 +152,16 @@ describe('archetype-specific checks', () => {
     expect(roof.eaveZ).toBeCloseTo(roof.wallPlateZ, 6);
   });
 
+  it('LT-16: the sliding terrace door opens onto the terrace deck', () => {
+    const b = derive('LT-16');
+    const door = b.openings.find((o) => o.elementId === 'D0-2')!;
+    const w = b.walls.find((x) => x.elementId === door.hostId)!.frame;
+    const x0 = w.origin.x + w.u.x * door.u0, x1 = w.origin.x + w.u.x * door.u1;
+    const deck = b.boxes[0]!.mesh.positions.filter((_, i) => i % 3 === 0);
+    expect(Math.min(x0, x1)).toBeGreaterThanOrEqual(Math.min(...deck));
+    expect(Math.max(x0, x1)).toBeLessThanOrEqual(Math.max(...deck));
+  });
+
   it('LT-16: terrace deck can be switched off', () => {
     expect(derive('LT-16').boxes).toHaveLength(1);
     expect(derive('LT-16', { terrace: false }).boxes).toHaveLength(0);

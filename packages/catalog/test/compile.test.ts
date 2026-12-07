@@ -31,7 +31,7 @@ props:
   extra: { type: bool, default: false, visibleIf: "kind == 'b'" }
 rules:
   - when: "kind == 'c'"
-    set: { size: [100] }
+    set: { kind: [c] }
 sources: [aruodas, din276:334]
 `;
 
@@ -190,6 +190,24 @@ sources: [aruodas]
     expect(failed.message).toMatch(/small/);
     const untested = fixture({ 'rules/r.yaml': rules });
     expect(errorsOf(untested).length + compileCatalog(untested).diagnostics.filter((d) => d.severity === 'warning').length).toBeGreaterThan(0);
+  });
+});
+
+describe('review regressions: values the compiler used to accept silently', () => {
+  it('rule `set` values must be enum values of an enum prop', () => {
+    const bad = baseClass.replace("    set: { kind: [c] }", "    set: { kind: [a, zz] }");
+    const errs = errorsOf(fixture({ 'classes/thing.yaml': bad }));
+    expect(errs.map((e) => e.message)).toEqual(['"zz" is not a value of "kind"']);
+    const onNumber = errorsOf(fixture({ 'classes/thing.yaml': baseClass }));
+    expect(onNumber.map((e) => e.message)).toEqual([]);
+    const nonEnum = errorsOf(fixture({ 'classes/thing.yaml': baseClass.replace("    set: { kind: [c] }", "    set: { size: [100] }") }));
+    expect(nonEnum[0]!.message).toMatch(/only works on enum props/);
+  });
+  it('region and period defaults are range- and value-checked', () => {
+    const num = baseClass.replace('default: 500 }', 'default: 500, regionDefaults: { LT: 1999 }, periodDefaults: { 2010+: 50 } }');
+    expect(errorsOf(fixture({ 'classes/thing.yaml': num })).map((e) => e.message)).toEqual(['region default 1999 outside [100, 1000]', 'period default 50 outside [100, 1000]']);
+    const en = baseClass.replace('    default: a', '    default: a\n    periodDefaults: { pre1940: q }');
+    expect(errorsOf(fixture({ 'classes/thing.yaml': en })).map((e) => e.message)).toEqual(['period default "q" is not one of the values']);
   });
 });
 

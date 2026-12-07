@@ -113,8 +113,10 @@ export function compileCatalog(root: string, opts: CompileOptions = {}): Compile
         const dup = ids.find((v, i) => ids.indexOf(v) !== i);
         if (dup !== undefined) diag(item, [...at, 'values'], `duplicate enum value "${dup}"`);
         if (p.default !== undefined && !ids.includes(String(p.default))) diag(item, [...at, 'default'], `default "${p.default}" is not one of the values`);
-        for (const [reg, v] of Object.entries(p.regionDefaults ?? {})) {
-          if (!ids.includes(String(v))) diag(item, [...at, 'regionDefaults', reg], `region default "${String(v)}" is not one of the values`);
+        for (const kind of ['regionDefaults', 'periodDefaults'] as const) {
+          for (const [key, v] of Object.entries(p[kind] ?? {})) {
+            if (!ids.includes(String(v))) diag(item, [...at, kind, key], `${kind === 'regionDefaults' ? 'region' : 'period'} default "${String(v)}" is not one of the values`);
+          }
         }
         p.values.forEach((v, vi) => {
           if (typeof v === 'object' && v.material && !out.materials[v.material]) diag(item, [...at, 'values', vi, 'material'], `unknown material "${v.material}"`);
@@ -123,6 +125,11 @@ export function compileCatalog(root: string, opts: CompileOptions = {}): Compile
       if (p.type === 'mm' || p.type === 'deg' || p.type === 'int' || p.type === 'number') {
         if (p.min > p.max) diag(item, [...at, 'min'], `min ${p.min} > max ${p.max}`);
         if (p.default !== undefined && (p.default < p.min || p.default > p.max)) diag(item, [...at, 'default'], `default ${p.default} outside [${p.min}, ${p.max}]`);
+        for (const kind of ['regionDefaults', 'periodDefaults'] as const) {
+          for (const [key, v] of Object.entries(p[kind] ?? {})) {
+            if (typeof v !== 'number' || v < p.min || v > p.max) diag(item, [...at, kind, key], `${kind === 'regionDefaults' ? 'region' : 'period'} default ${String(v)} outside [${p.min}, ${p.max}]`);
+          }
+        }
       }
       if (p.type === 'ref' && !classIds.some((id) => id === p.classPrefix || id.startsWith(p.classPrefix + '.'))) {
         diag(item, [...at, 'classPrefix'], `no class matches prefix "${p.classPrefix}"`);
@@ -132,7 +139,13 @@ export function compileCatalog(root: string, opts: CompileOptions = {}): Compile
     c.rules.forEach((r, i) => {
       const rule = toRule({ ...r, id: r.id ?? `${c.id}.rule-${i}`, scope: r.scope ?? c.id });
       for (const e of checkRuleSyntax(rule)) diag(item, ['rules', i], e);
-      for (const prop of Object.keys(r.set ?? {})) if (!c.props[prop]) diag(item, ['rules', i, 'set', prop], `rule sets unknown prop "${prop}"`);
+      for (const [prop, values] of Object.entries(r.set ?? {})) {
+        const def = c.props[prop];
+        if (!def) { diag(item, ['rules', i, 'set', prop], `rule sets unknown prop "${prop}"`); continue; }
+        if (def.type !== 'enum') { diag(item, ['rules', i, 'set', prop], `"set" only works on enum props; "${prop}" is ${def.type}`); continue; }
+        const ids = def.values.map(enumValueId);
+        values.forEach((v, vi) => { if (!ids.includes(String(v))) diag(item, ['rules', i, 'set', prop, vi], `"${String(v)}" is not a value of "${prop}"`); });
+      }
       out.rules.push(rule);
     });
   }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { generateRoof, rad, signedArea } from '../src/index.ts';
+import { generateRoof, rad, signedArea, type RoofResult } from '../src/index.ts';
 import { checkInvariants, summary } from './roofcheck.ts';
 import type { RoofSpec } from '@hc/schema';
 import { CONTOURS } from './contours.ts';
@@ -104,5 +104,35 @@ describe('roof analytic checks', () => {
     const cw = [...CONTOURS['L-12x12-6']!].reverse();
     const r = generateRoof(cw, spec({ shape: 'hip' }), 3000);
     expect(r.areaM2).toBeCloseTo(generateRoof(CONTOURS['L-12x12-6']!, spec({ shape: 'hip' }), 3000).areaM2, 6);
+  });
+});
+
+describe('edge indices refer to the footprint as entered (review regression)', () => {
+  const cw = [{ x: 0, y: 0 }, { x: 0, y: 6000 }, { x: 10000, y: 6000 }, { x: 10000, y: 0 }]; // clockwise
+  /** Which side the low eave of the (single) sloped face is on. */
+  const slopedSide = (r: RoofResult) => {
+    const f = r.faces.find((x) => !x.vertical)!;
+    const low = f.outline.filter((p) => p.z < r.eaveZ + 1);
+    const y = low.reduce((sum, p) => sum + p.y, 0) / low.length;
+    return y < 0 ? 'south' : y > 6000 ? 'north' : 'other';
+  };
+  it('mono-pitch ridgeEdge on a clockwise footprint slopes that input edge', () => {
+    const r = generateRoof(cw, spec({ shape: 'mono-pitch', pitchDeg: 15, ridgeEdge: 1 }), 3000); // input edge 1 = north side
+    expect(slopedSide(r)).toBe('north');
+  });
+  it('a collinear vertex does not shift later edge indices', () => {
+    const withMid = [{ x: 0, y: 0 }, { x: 5000, y: 0 }, { x: 10000, y: 0 }, { x: 10000, y: 6000 }, { x: 0, y: 6000 }];
+    const r = generateRoof(withMid, spec({ shape: 'mono-pitch', pitchDeg: 15, ridgeEdge: 3 }), 3000); // edge 3 = north
+    expect(slopedSide(r)).toBe('north');
+    const r0 = generateRoof(withMid, spec({ shape: 'mono-pitch', pitchDeg: 15, ridgeEdge: 1 }), 3000); // edge 1 = second half of south
+    expect(slopedSide(r0)).toBe('south');
+  });
+  it('custom edges on a clockwise footprint with a collinear vertex', () => {
+    const cwMid = [{ x: 0, y: 0 }, { x: 0, y: 6000 }, { x: 5000, y: 6000 }, { x: 10000, y: 6000 }, { x: 10000, y: 0 }];
+    const e = (slope: number) => ({ profile: [{ fromHeight: 0, slopeDeg: slope }], overhang: 300 });
+    // edges 1 and 2 are the north side, 4 the south side: slope north only
+    const r = generateRoof(cwMid, spec({ shape: 'custom', edges: [e(90), e(20), e(20), e(90), e(90)] }), 3000);
+    expect(slopedSide(r)).toBe('north');
+    expect(() => generateRoof(cwMid, spec({ shape: 'custom', edges: [e(90), e(20)] }), 3000)).toThrow(/5 edge specs/);
   });
 });

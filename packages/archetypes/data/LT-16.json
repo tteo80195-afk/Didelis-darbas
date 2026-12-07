@@ -517,7 +517,7 @@
               "host": "W03",
               "geometry": {
                 "type": "opening",
-                "offset": 3750,
+                "offset": 11250,
                 "width": 3000,
                 "height": 2300,
                 "sillHeight": 0,
@@ -540,7 +540,7 @@
               "host": "W03",
               "geometry": {
                 "type": "opening",
-                "offset": 9000,
+                "offset": 4500,
                 "width": 2400,
                 "height": 1500,
                 "sillHeight": 800,

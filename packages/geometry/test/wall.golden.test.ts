@@ -218,3 +218,20 @@ describe('joins at other angles', () => {
     it(`L ${ang}° with mixed assemblies`, () => { run(`L${ang}-etics-brick`, lCorner(ang, A.etics!, A.brick510), { noOverlap: false }); });
   }
 });
+
+describe('review regressions', () => {
+  it('partition meeting two collinear walls that run in opposite directions splits the layers on its own side', () => {
+    const lay = run('T-collinear-opposite', [
+      W('H1', P(5000, 0), P(0, 0), A.etics!), W('H2', P(5000, 0), P(10000, 0), A.etics!), W('P', P(5000, 0), P(5000, 4000), A.partition!),
+    ], { noOverlap: false });
+    // both hosts start at the node (u = 0); the partition (core 120 mm) stands on +y
+    for (const id of ['H1', 'H2']) {
+      const f = lay.frames[id]!;
+      const startU = (role: string) => Math.min(...lay.pieces.filter((p) => p.wallId === id && p.role === role).map((p) => Math.min(p.u1[0], p.u2[0])));
+      const facing = f.n.y > 0 ? ['finish-int'] : ['finish-ext', 'insulation'];
+      const away = f.n.y > 0 ? ['finish-ext', 'insulation'] : ['finish-int'];
+      for (const r of facing) expect(startU(r), `${id} ${r} stops at the partition`).toBeGreaterThan(59);
+      for (const r of away) expect(startU(r), `${id} ${r} runs to the node`).toBeLessThan(1);
+    }
+  });
+});

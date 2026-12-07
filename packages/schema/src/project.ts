@@ -203,7 +203,7 @@ export const RoofSpec = z.object({
   mansard: z.object({ breakHeight: Mm.positive(), upperSlopeDeg: Deg.min(0).max(75) }).optional(),
   /** Explicit per-edge specs; required for shape 'custom', overrides presets otherwise. */
   edges: z.array(RoofEdgeSpec).optional(),
-  /** Level of the eave line (top of wall plate) relative to the volume's base elevation. */
+  /** Absolute level of the wall plate (top of the wall the roof bears on), mm; defaults from the storeys. */
   eaveElevation: Mm.optional(),
   thickness: Mm.positive().default(300),
   assembly: AssemblyRef.optional(),
@@ -270,7 +270,7 @@ export const Building = z.object({
   yearRenovated: z.number().int().min(1000).max(2100).optional(),
   placement: z.object({ origin: Vec2, rotationDeg: Deg, baseElevation: Mm }),
   volumes: z.array(Volume),
-  storeys: z.array(Storey),
+  storeys: z.array(Storey).min(1),
   elements: z.array(Element),
   facade: FacadeLayout.default({ zones: [] }),
 });
@@ -313,7 +313,7 @@ export const Variant = z.object({
   name: z.string(),
   parentId: Id.optional(),
   site: Site,
-  buildings: z.array(Building),
+  buildings: z.array(Building).min(1),
   condition: Condition,
   stylePackIds: z.array(CatalogRef).default([]),
 });

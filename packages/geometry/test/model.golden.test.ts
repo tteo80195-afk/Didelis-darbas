@@ -200,3 +200,18 @@ describe('slab extrusion', () => {
     expect(s.volumeM3).toBeCloseTo((108 - 3 - 1) * 0.25, 6);
   });
 });
+
+describe('review regressions: deriveModel never throws', () => {
+  it('unknown variant id falls back to the active variant with a warning', () => {
+    const m = deriveModel(house({ elements: ring('W', 'S0', 10000, 8000, 'assembly.wall.brick-500', [3000, 3000, 3000, 3000]) }), resolver, 'nope');
+    expect(m.variantId).toBe('A');
+    expect(m.warnings).toEqual([expect.stringMatching(/unknown variant nope/)]);
+  });
+  it('a non-numeric number of sections falls back and warns instead of dropping the glass', () => {
+    const els = ring('W', 'S0', 10000, 8000, 'assembly.wall.brick-500', [3000, 3000, 3000, 3000]);
+    els.push({ id: 'O', kind: 'window', classRef: 'window@1', host: 'W1', geometry: { type: 'opening', offset: 5000, width: 1500, height: 1400, sillHeight: 900 }, components: { frame: { classRef: 'window.frame@4', props: { sections: 'two' } } } } as El);
+    const m = deriveModel(house({ elements: els }), resolver);
+    expect(m.warnings).toEqual([expect.stringMatching(/sections "two" is not a number, using 2/)]);
+    expect(m.buildings[0]!.openings[0]!.parts.filter((p) => p.material.kind === 'glass')).toHaveLength(2);
+  });
+});

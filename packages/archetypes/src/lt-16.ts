@@ -57,8 +57,10 @@ export function buildLT16(input: Partial<LT16Params> = {}): ProjectInput {
     .window('O0-3', 'W01', Math.round(W * 0.85), 1500, 1500, 900, win, 'ig-3')
     .window('O0-4', 'W02', Math.round(D * 0.25), 1200, 1500, 900, win, 'ig-3')
     .window('O0-5', 'W02', Math.round(D * 0.75), 1200, 1500, 900, win, 'ig-3')
-    .door('D0-2', 'W03', Math.round(W * 0.25), 3000, 2300, { type: 'lift-slide-glass', colorOutside: p.windowColor })
-    .window('O0-6', 'W03', Math.round(W * 0.6), 2400, 1500, 800, { ...win, sections: 2 }, 'ig-3')
+    // W03 runs from x = W back to x = 0 (offsets are measured from its start): the sliding door opens onto
+    // the terrace at x = 0.25 W, the living-room window sits at x = 0.7 W
+    .door('D0-2', 'W03', Math.round(W * 0.75), 3000, 2300, { type: 'lift-slide-glass', colorOutside: p.windowColor })
+    .window('O0-6', 'W03', Math.round(W * 0.3), 2400, 1500, 800, { ...win, sections: 2 }, 'ig-3')
     .window('O0-7', 'W04', Math.round(D * 0.5), 1500, 1500, 900, win, 'ig-3')
     .slab('SL-0', 'S0', axis, 'assembly.slab.ground-underfloor-heating@1')
     .slab('SL-A', 'SA', axis, 'assembly.slab.timber-joists-modern@1');

@@ -2,15 +2,17 @@ import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as
 import type { DerivedBuilding } from '@hc/geometry';
 import { building, useStore, type Tool } from './store.ts';
 import { assembliesFor, label, materialColor } from './catalog.ts';
-import { addOpening, addWall, deleteElement, moveNode, moveOpening, snapPoint, type Pt, type Snap } from './editing.ts';
+import { addOpening, addWall, applyNodeGrab, deleteElement, grabNode, moveOpening, snapPoint, translateWall, type NodeGrab, type Pt, type Snap } from './editing.ts';
+import type { Project } from '@hc/schema';
 import { Select } from './Fields.tsx';
 
 const pts = (ps: Pt[]) => ps.map((p) => `${p.x},${p.y}`).join(' ');
 type Box = { minX: number; minY: number; w: number; h: number };
+/** Drags keep the project as it was at pointer-down and recompute from it on every move. */
 type Drag =
-  | { kind: 'node'; from: Pt; ignore: string[] }
-  | { kind: 'wall-body'; wallId: string; last: Pt }
-  | { kind: 'opening'; id: string }
+  | { kind: 'node'; base: Project; grab: NodeGrab; ignore: string[]; recorded: boolean }
+  | { kind: 'wall-body'; base: Project; wallId: string; start: Pt; recorded: boolean }
+  | { kind: 'opening'; base: Project; id: string; recorded: boolean }
   | { kind: 'pan'; start: Pt; box: Box; client: Pt };
 
 const TOOLS: { id: Tool; label: string; key: string }[] = [
@@ -35,7 +37,7 @@ export function Plan2D({ derived }: { derived: DerivedBuilding }) {
   const selection = useStore((s) => s.selection);
   const select = useStore((s) => s.select);
   const edit = useStore((s) => s.edit);
-  const beginGesture = useStore((s) => s.beginGesture);
+  const applyGesture = useStore((s) => s.applyGesture);
   const tool = useStore((s) => s.tool);
   const setTool = useStore((s) => s.setTool);
   const wallAssembly = useStore((s) => s.wallAssembly);
@@ -126,24 +128,16 @@ export function Plan2D({ derived }: { derived: DerivedBuilding }) {
       setBox({ ...d.box, minX: d.box.minX - (e.clientX - d.client.x) * scale, minY: d.box.minY + (e.clientY - d.client.y) * scale });
     } else if (d.kind === 'node') {
       const s = snapPoint(b, storeyId, p, { ignore: d.ignore });
-      if (s.p.x === d.from.x && s.p.y === d.from.y) return;
-      const from = d.from;
-      edit((bb) => moveNode(bb, storeyId, from, s.p), { transient: true });
-      d.from = s.p;
+      const grab = d.grab;
+      if (applyGesture(d.base, (bb) => applyNodeGrab(bb, grab, s.p), !d.recorded)) d.recorded = true;
       setCursor(s);
     } else if (d.kind === 'wall-body') {
-      const dx = Math.round((p.x - d.last.x) / 50) * 50, dy = Math.round((p.y - d.last.y) / 50) * 50;
-      if (!dx && !dy) return;
-      const w = b.elements.find((x) => x.id === d.wallId);
-      if (!w || w.geometry.type !== 'wall') return;
-      const { start, end } = w.geometry;
-      edit((bb) => {
-        moveNode(bb, storeyId, start, { x: start.x + dx, y: start.y + dy });
-        moveNode(bb, storeyId, end, { x: end.x + dx, y: end.y + dy });
-      }, { transient: true });
-      d.last = { x: d.last.x + dx, y: d.last.y + dy };
+      const dx = Math.round((p.x - d.start.x) / 50) * 50, dy = Math.round((p.y - d.start.y) / 50) * 50;
+      const id = d.wallId;
+      if ((dx || dy || d.recorded) && applyGesture(d.base, (bb) => translateWall(bb, storeyId, id, dx, dy), !d.recorded)) d.recorded = true;
     } else if (d.kind === 'opening') {
-      edit((bb) => moveOpening(bb, d.id, p), { transient: true });
+      const id = d.id;
+      if (applyGesture(d.base, (bb) => moveOpening(bb, id, p), !d.recorded)) d.recorded = true;
     }
   };
 
@@ -152,10 +146,8 @@ export function Plan2D({ derived }: { derived: DerivedBuilding }) {
   const startNodeDrag = (e: RPointerEvent, at: Pt) => {
     e.stopPropagation();
     if (tool !== 'select') return;
-    beginGesture();
-    const attached = b.elements.filter((x) => x.geometry.type === 'wall' && x.geometry.storeyId === storeyId
-      && ((Math.abs(x.geometry.start.x - at.x) < 1 && Math.abs(x.geometry.start.y - at.y) < 1) || (Math.abs(x.geometry.end.x - at.x) < 1 && Math.abs(x.geometry.end.y - at.y) < 1))).map((x) => x.id);
-    drag.current = { kind: 'node', from: { ...at }, ignore: attached };
+    const grab = grabNode(b, storeyId, at);
+    drag.current = { kind: 'node', base: project, grab, ignore: grab.ends.map((x) => x.wallId), recorded: false };
     svgRef.current?.setPointerCapture(e.pointerId);
   };
 
@@ -170,8 +162,7 @@ export function Plan2D({ derived }: { derived: DerivedBuilding }) {
       return;
     }
     if (selId === wallId) {
-      beginGesture();
-      drag.current = { kind: 'wall-body', wallId, last: toPlan(e) };
+      drag.current = { kind: 'wall-body', base: project, wallId, start: toPlan(e), recorded: false };
       svgRef.current?.setPointerCapture(e.pointerId);
     }
     select({ kind: 'element', id: wallId });
@@ -181,8 +172,7 @@ export function Plan2D({ derived }: { derived: DerivedBuilding }) {
     if (tool !== 'select') return;
     e.stopPropagation();
     select({ kind: 'element', id });
-    beginGesture();
-    drag.current = { kind: 'opening', id };
+    drag.current = { kind: 'opening', base: project, id, recorded: false };
     svgRef.current?.setPointerCapture(e.pointerId);
   };
 

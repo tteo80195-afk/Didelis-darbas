@@ -27,8 +27,14 @@ jobs:
         run: pnpm coverage
       - name: Web build
         run: pnpm --filter @hc/web build
+      - name: E2E (Playwright)
+        run: |
+          pnpm --filter @hc/web exec playwright install --with-deps chromium
+          pnpm --filter @hc/web e2e
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: coverage-report
-          path: reports/
+          name: reports
+          path: |
+            tools/standards/reports/
+            apps/web/test-results/

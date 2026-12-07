@@ -5,7 +5,7 @@
  */
 import type { RoofSpec } from '@hc/schema';
 import {
-  EPS, cross, dist, dot, ensureCCW, norm, offsetPolygonPerEdge, rad, signedArea, simplifyPolygon, sub, type P2, type P3,
+  EPS, cross, dist, dot, norm, offsetPolygonPerEdge, rad, signedArea, sub, type P2, type P3,
 } from '../math.ts';
 import { weightedStraightSkeleton, type Fragment, type SkeletonEdgeSpec } from './skeleton.ts';
 
@@ -125,10 +125,16 @@ export function generateRoof(
   /** Replace the profile of individual edges (given in the CCW, simplified footprint), e.g. where a volume abuts a higher one. */
   edgeOverride?: (a: P2, b: P2) => RoofEdgeProfile | undefined,
 ): RoofResult {
-  const ccw = signedArea(footprintIn) > 0;
-  const footprint = simplifyPolygon(ensureCCW(footprintIn));
-  let edges = roofEdgeProfiles(footprint, spec);
-  if (!ccw && spec.edges) edges = reverseEdgeSpecs(edges);
+  // Edge indices in the spec (ridgeEdge, custom edges) refer to the footprint AS ENTERED; the skeleton works on
+  // the counter-clockwise, simplified polygon, so map them through the reversal and the removed vertices.
+  const { footprint, origEdges } = normalizeFootprint(footprintIn);
+  if (spec.edges && spec.edges.length !== footprintIn.length) throw new Error(`custom roof needs ${footprintIn.length} edge specs, got ${spec.edges.length}`);
+  const mapped: RoofSpec = {
+    ...spec,
+    ridgeEdge: Math.max(0, origEdges.findIndex((l) => l.includes(spec.ridgeEdge ?? 0))),
+    edges: spec.edges ? origEdges.map((l) => spec.edges![l[0]!]!) : undefined,
+  };
+  let edges = roofEdgeProfiles(footprint, mapped);
   if (edgeOverride) edges = edges.map((e, i) => edgeOverride(footprint[i]!, footprint[(i + 1) % footprint.length]!) ?? e);
   const eaveOutline = offsetPolygonPerEdge(footprint, edges.map((e) => e.overhang));
   // The roof plane over the footprint line of a sloped eave sits at the wall plate height:
@@ -157,10 +163,31 @@ export function generateRoof(
   };
 }
 
-function reverseEdgeSpecs(edges: RoofEdgeProfile[]): RoofEdgeProfile[] {
-  // Footprint was clockwise: edge i (p_i -> p_i+1) becomes edge (n-2-i) mod n after reversal.
-  const n = edges.length;
-  return edges.map((_, j) => edges[(n - 2 - j + n) % n]!);
+/**
+ * Counter-clockwise, simplified footprint plus, for each of its edges, the input edges it is made of
+ * (input edge i runs from point i to point i+1).
+ */
+export function normalizeFootprint(fpIn: readonly P2[]): { footprint: P2[]; origEdges: number[][] } {
+  const n = fpIn.length;
+  const ccw = signedArea(fpIn) > 0;
+  let items = ccw
+    ? fpIn.map((p, i) => ({ p, edges: [i] }))
+    : fpIn.map((_, j) => ({ p: fpIn[n - 1 - j]!, edges: [(n - 2 - j + n) % n] })); // reversed: edge j is input edge n-2-j
+  let changed = true;
+  while (changed && items.length > 3) {
+    changed = false;
+    for (let i = 0; i < items.length; i++) {
+      const prev = (i - 1 + items.length) % items.length;
+      const a = items[prev]!.p, b = items[i]!.p, c = items[(i + 1) % items.length]!.p;
+      if (dist(a, b) < EPS || Math.abs(cross(sub(b, a), sub(c, b))) / Math.max(dist(a, c), EPS) < EPS) {
+        items[prev] = { p: a, edges: [...items[prev]!.edges, ...items[i]!.edges] };
+        items = items.filter((_, k) => k !== i);
+        changed = true;
+        break;
+      }
+    }
+  }
+  return { footprint: items.map((x) => x.p), origEdges: items.map((x) => x.edges) };
 }
 
 function polyArea3(pts: readonly P3[]): number {

@@ -66,7 +66,7 @@
     {
       "id": "D0-1",
       "host": "W01",
-      "parts": 4,
+      "parts": 10,
       "u": [
         9420,
         10420
@@ -79,7 +79,7 @@
     {
       "id": "O0-2",
       "host": "W01",
-      "parts": 17,
+      "parts": 23,
       "u": [
         2000,
         4400
@@ -92,7 +92,7 @@
     {
       "id": "O0-3",
       "host": "W01",
-      "parts": 11,
+      "parts": 17,
       "u": [
         13000,
         14200
@@ -105,7 +105,7 @@
     {
       "id": "O0-1",
       "host": "W02",
-      "parts": 23,
+      "parts": 29,
       "u": [
         1400,
         5600
@@ -118,7 +118,7 @@
     {
       "id": "D0-2",
       "host": "W03",
-      "parts": 4,
+      "parts": 10,
       "u": [
         3600,
         6000
@@ -131,7 +131,7 @@
     {
       "id": "O0-4",
       "host": "W03",
-      "parts": 11,
+      "parts": 17,
       "u": [
         11400,
         12600
@@ -144,7 +144,7 @@
     {
       "id": "O0-5",
       "host": "W04",
-      "parts": 11,
+      "parts": 17,
       "u": [
         3000,
         4000
@@ -157,7 +157,7 @@
     {
       "id": "O1-1",
       "host": "W12",
-      "parts": 17,
+      "parts": 23,
       "u": [
         2600,
         4400
@@ -170,7 +170,7 @@
     {
       "id": "O1-2",
       "host": "W14",
-      "parts": 11,
+      "parts": 17,
       "u": [
         3000,
         4000
@@ -290,6 +290,30 @@
       "unit": "m3",
       "net": 3.157,
       "source": "wall"
+    },
+    {
+      "materialId": "roof-line.eave",
+      "unit": "m",
+      "net": 32.686,
+      "source": "roof"
+    },
+    {
+      "materialId": "roof-line.gable-base",
+      "unit": "m",
+      "net": 14.686,
+      "source": "roof"
+    },
+    {
+      "materialId": "roof-line.ridge",
+      "unit": "m",
+      "net": 16.343,
+      "source": "roof"
+    },
+    {
+      "materialId": "roof-line.verge",
+      "unit": "m",
+      "net": 20.769,
+      "source": "roof"
     }
   ]
 }

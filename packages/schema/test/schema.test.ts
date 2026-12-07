@@ -221,3 +221,14 @@ describe('JSON Schema', () => {
     expect(Project.safeParse(makeProject()).success).toBe(true);
   });
 });
+
+describe('review regressions', () => {
+  it('a variant needs a building and a building needs a storey', () => {
+    const noBuildings = makeProject();
+    noBuildings.variants[0]!.buildings = [];
+    expect(validateProject(noBuildings).ok).toBe(false);
+    const noStoreys = makeProject();
+    noStoreys.variants[0]!.buildings[0]!.storeys = [];
+    expect(validateProject(noStoreys).ok).toBe(false);
+  });
+});

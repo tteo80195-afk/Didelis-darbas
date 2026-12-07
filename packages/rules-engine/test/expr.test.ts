@@ -50,3 +50,27 @@ describe('expression language', () => {
     expect(freeVariables('a.b + c > 3 and d in [x, y]').sort()).toEqual(['a.b', 'c', 'd']);
   });
 });
+
+describe('prototype safety (review findings)', async () => {
+  const { evaluateRules, checkRuleSyntax, isSafePath } = await import('../src/rules.ts');
+  const { parseExpr, evaluate } = await import('../src/expr.ts');
+  it('derive targets can never write through __proto__', () => {
+    evaluateRules([{ id: 'x.y', scope: 'x', derive: { '__proto__.polluted': '"yes"' } }], {});
+    evaluateRules([{ id: 'x.z', scope: 'x', derive: { 'a.constructor.prototype.polluted': '"yes"' } }], { a: {} });
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+    expect(isSafePath('a.b-c.d_1')).toBe(true);
+    expect(isSafePath('__proto__.x')).toBe(false);
+  });
+  it('checkRuleSyntax rejects unsafe derive and defaults targets', () => {
+    expect(checkRuleSyntax({ id: 'x.y', scope: 'x', derive: { '__proto__.a': '1' } })).toEqual([expect.stringMatching(/not a valid property path/)]);
+    expect(checkRuleSyntax({ id: 'x.y', scope: 'x', defaults: { constructor: 1 } })).toEqual([expect.stringMatching(/not a valid property path/)]);
+  });
+  it('functions inherited from Object.prototype are unknown', () => {
+    for (const f of ['constructor', 'valueOf', '__proto__', 'toString', 'hasOwnProperty']) expect(() => parseExpr(`${f}(1)`)).toThrow(/Unknown function/);
+  });
+  it('defaults named like prototype members are still applied', () => {
+    const r = evaluateRules([{ id: 'x.d', scope: 'x', defaults: { toString: 'x', valueOf: 1 } }], {}, { userSet: new Set() });
+    expect(r.defaults).toEqual({ toString: 'x', valueOf: 1 });
+    void evaluate;
+  });
+});

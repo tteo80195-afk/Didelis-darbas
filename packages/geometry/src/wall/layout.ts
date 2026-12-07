@@ -314,8 +314,14 @@ function tJoin(seg: W, which: 'start' | 'end', hosts: W[]): void {
   const hi = Math.max(...sStruct.map((l) => l.o2));
   const a = lineAt(fs, lo), b = lineAt(fs, hi);
   for (const h of hosts) {
+    // side and structure face in THIS host's frame: collinear hosts may run in opposite directions
+    const hSide = Math.sign(dot(sub(far, h.start), h.frame.n)) || 1;
+    const hStruct = h.frame.layers.filter((l) => !FINISH_ROLES.has(l.role));
+    const hFace = hStruct.length
+      ? (hSide > 0 ? Math.max(...hStruct.map((l) => l.o2)) : Math.min(...hStruct.map((l) => l.o1)))
+      : (hSide > 0 ? h.frame.intFace : h.frame.extFace);
     h.frame.layers.forEach((L, k) => {
-      const inZone = side > 0 ? L.o1 >= structFace - EPS : L.o2 <= structFace + EPS;
+      const inZone = hSide > 0 ? L.o1 >= hFace - EPS : L.o2 <= hFace + EPS;
       if (!inZone) return;
       // only split if the attached wall actually overlaps this host segment
       const ua = uAt(h.frame, (L.o1 + L.o2) / 2, a), ub = uAt(h.frame, (L.o1 + L.o2) / 2, b);

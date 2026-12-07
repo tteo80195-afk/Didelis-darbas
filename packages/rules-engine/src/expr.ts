@@ -195,7 +195,7 @@ class Parser {
       if (t.v === 'null') return { t: 'null', pos: t.pos };
       if (KEYWORDS.has(t.v)) throw new ExprError(`Unexpected keyword "${t.v}"`, t.pos, this.src);
       if (this.isOp('(')) {
-        if (!(t.v in FUNCTIONS)) throw new ExprError(`Unknown function "${t.v}"`, t.pos, this.src);
+        if (!Object.hasOwn(FUNCTIONS, t.v)) throw new ExprError(`Unknown function "${t.v}"`, t.pos, this.src);
         this.next();
         const args: Node[] = [];
         if (!this.isOp(')')) { do { args.push(this.or()); } while (this.isOp(',') && this.next()); }

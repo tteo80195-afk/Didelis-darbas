@@ -881,6 +881,7 @@
             ]
           },
           "buildings": {
+            "minItems": 1,
             "type": "array",
             "items": {
               "type": "object",
@@ -1388,6 +1389,7 @@
                   }
                 },
                 "storeys": {
+                  "minItems": 1,
                   "type": "array",
                   "items": {
                     "type": "object",
@@ -3486,7 +3488,6 @@
                                 ]
                               },
                               "depthFromExterior": {
-                                "default": 0,
                                 "type": "number",
                                 "minimum": 0
                               }

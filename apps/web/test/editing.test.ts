@@ -126,3 +126,57 @@ describe('storeys', async () => {
     expect(porch.roof.eaveElevation).toBe(e);
   });
 });
+
+describe('review regressions: plan editing', async () => {
+  const { grabNode, applyNodeGrab, translateWall } = await import('../src/editing.ts');
+  const worldX = (b: Building, openingId: string) => {
+    const o = b.elements.find((e) => e.id === openingId)!;
+    const w = b.elements.find((e) => e.id === o.host)!.geometry as { start: { x: number; y: number }; end: { x: number; y: number } };
+    const len = Math.hypot(w.end.x - w.start.x, w.end.y - w.start.y);
+    const t = (o.geometry as { offset: number }).offset / len;
+    return { x: w.start.x + (w.end.x - w.start.x) * t, y: w.start.y + (w.end.y - w.start.y) * t };
+  };
+
+  it('a dragged node never picks up another wall it passes over', () => {
+    const b = fresh();
+    const spineEnd = { ...wall(b, 'W0-spine').end };
+    const grab = grabNode(b, 'S0', { x: 10000, y: 0 });
+    // the drag passes exactly over the spine's end, then goes on
+    applyNodeGrab(b, grab, spineEnd);
+    const b2 = fresh();
+    applyNodeGrab(b2, grabNode(b2, 'S0', { x: 10000, y: 0 }), { x: 10000, y: -200 });
+    expect(wall(b2, 'W0-spine').end).toEqual(spineEnd);
+    expect(grab.ends.some((e) => e.wallId === 'W0-spine')).toBe(false);
+  });
+
+  it('windows on other storeys stay in place when a stacked wall start moves', () => {
+    const b = fresh();
+    const before = worldX(b, 'O1-1'); // attic gable window on W12, which starts at (10000, 0)
+    moveNode(b, 'S0', { x: 10000, y: 0 }, { x: 10000, y: -1000 });
+    expect(worldX(b, 'O1-1').y).toBeCloseTo(before.y, 6);
+    expect(worldX(b, 'O0-3').y).toBeCloseTo(2700, 6);
+  });
+
+  it('dragging a whole wall carries its openings and stretches the neighbours', () => {
+    const b = fresh();
+    const w0 = worldX(b, 'O0-1');
+    const off = (b.elements.find((e) => e.id === 'O0-1')!.geometry as { offset: number }).offset;
+    translateWall(b, 'S0', 'W01', 0, -500);
+    expect((b.elements.find((e) => e.id === 'O0-1')!.geometry as { offset: number }).offset).toBe(off);
+    expect(worldX(b, 'O0-1').y).toBeCloseTo(w0.y - 500, 6);
+    expect(wall(b, 'W02').start).toEqual({ x: 10000, y: -500 });
+    expect(wall(b, 'W04').end).toEqual({ x: 0, y: -500 });
+    // windows on the side walls keep their world position
+    expect(worldX(b, 'O0-3').y).toBeCloseTo(2700, 6);
+    expect(validateProject({ ...(validateProject(ARCHETYPES['LT-08']!.build()).project as Project) }).ok).toBe(true);
+  });
+});
+
+describe('review regressions: store view state', async () => {
+  const { fixView } = await import('../src/store.ts');
+  it('falls back to an existing storey and drops a dangling selection', () => {
+    const p = validateProject(ARCHETYPES['LT-08']!.build()).project as Project;
+    expect(fixView(p, { storeyId: 'SA', selection: { kind: 'element', id: 'W-99' } })).toEqual({ storeyId: 'S0', selection: null });
+    expect(fixView(p, { storeyId: 'S1', selection: { kind: 'roof', volumeId: 'main' } })).toEqual({ storeyId: 'S1', selection: { kind: 'roof', volumeId: 'main' } });
+  });
+});

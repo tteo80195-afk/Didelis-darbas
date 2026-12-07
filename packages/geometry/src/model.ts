@@ -67,8 +67,12 @@ export function activeVariant(p: Project): Variant {
 }
 
 export function deriveModel(project: Project, catalog: CatalogResolver, variantId?: string): DerivedModel {
-  const variant = variantId ? project.variants.find((v) => v.id === variantId)! : activeVariant(project);
   const warnings: string[] = [];
+  let variant = variantId ? project.variants.find((v) => v.id === variantId) : activeVariant(project);
+  if (!variant) {
+    warnings.push(`unknown variant ${variantId}; showing the active one`);
+    variant = activeVariant(project);
+  }
   const buildings = variant.buildings.map((b) => deriveBuilding(b, catalog, warnings));
   return { variantId: variant.id, buildings, warnings, quantities: quantities(buildings) };
 }
@@ -160,7 +164,7 @@ export function deriveBuilding(b: Building, catalog: CatalogResolver, warnings: 
         const z0 = storey.elevation + og.sillHeight;
         const cut = { id: op.id, u0: og.offset - og.width / 2, u1: og.offset + og.width / 2, z0, z1: z0 + og.height };
         cuts.push(cut);
-        openings.push({ elementId: op.id, hostId: e.id, kind: op.kind, parts: fillParts(op, frame, cut), ...cut });
+        openings.push({ elementId: op.id, hostId: e.id, kind: op.kind, parts: fillParts(op, frame, cut, warnings), ...cut });
       }
       // an opening must stay below the wall top (e.g. a gable window after switching to a hip roof)
       for (const c of cuts) {
@@ -229,7 +233,7 @@ function prop(e: Element, comp: string, key: string): unknown {
   return e.components?.[comp]?.props?.[key];
 }
 
-function fillParts(op: Element, frame: WallFrame, cut: WallOpeningCut): Part[] {
+function fillParts(op: Element, frame: WallFrame, cut: WallOpeningCut, warnings: string[]): Part[] {
   const og = op.geometry as Extract<Element['geometry'], { type: 'opening' }>;
   const isWindow = op.kind === 'window' || op.kind === 'skylight';
   const frameDepth = Number(prop(op, 'frame', 'profileDepth') ?? (isWindow ? 82 : 70));
@@ -241,7 +245,13 @@ function fillParts(op: Element, frame: WallFrame, cut: WallOpeningCut): Part[] {
     if (v && typeof v === 'object' && 'code' in v) return String((v as { system: string; code: string }).system === 'RAL' ? `RAL${(v as { code: string }).code}` : (v as { code: string }).code);
     return dflt;
   };
-  const sections = Number(op.components?.layout?.props?.sections ?? prop(op, 'frame', 'sections') ?? (og.width > 1200 ? 2 : 1));
+  const fallbackSections = og.width > 1200 ? 2 : 1;
+  const rawSections = op.components?.layout?.props?.sections ?? prop(op, 'frame', 'sections');
+  let sections = rawSections === undefined ? fallbackSections : Number(rawSections);
+  if (!Number.isFinite(sections) || sections < 1) {
+    warnings.push(`opening ${op.id}: sections "${String(rawSections)}" is not a number, using ${fallbackSections}`);
+    sections = fallbackSections;
+  }
   const kind = op.kind === 'door' ? 'door' : op.kind === 'garage-door' ? 'garage-door' : op.kind === 'skylight' ? 'skylight' : 'window';
   return openingParts(frame, {
     kind, ...cut,

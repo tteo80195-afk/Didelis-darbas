@@ -17,7 +17,7 @@
       "id": "W03",
       "storey": "S0",
       "pieces": 5,
-      "volumeM3": 16.589
+      "volumeM3": 16.583
     },
     {
       "id": "W04",
@@ -60,7 +60,7 @@
     {
       "id": "O0-1",
       "host": "W01",
-      "parts": 17,
+      "parts": 23,
       "u": [
         1500,
         3000
@@ -73,7 +73,7 @@
     {
       "id": "O0-2",
       "host": "W01",
-      "parts": 11,
+      "parts": 17,
       "u": [
         4500,
         5100
@@ -86,7 +86,7 @@
     {
       "id": "D0-1",
       "host": "W01",
-      "parts": 4,
+      "parts": 10,
       "u": [
         6950,
         8050
@@ -99,7 +99,7 @@
     {
       "id": "O0-3",
       "host": "W01",
-      "parts": 17,
+      "parts": 23,
       "u": [
         12000,
         13500
@@ -112,7 +112,7 @@
     {
       "id": "O0-4",
       "host": "W02",
-      "parts": 11,
+      "parts": 17,
       "u": [
         1775,
         2975
@@ -125,7 +125,7 @@
     {
       "id": "O0-5",
       "host": "W02",
-      "parts": 11,
+      "parts": 17,
       "u": [
         6525,
         7725
@@ -138,10 +138,10 @@
     {
       "id": "D0-2",
       "host": "W03",
-      "parts": 4,
+      "parts": 10,
       "u": [
-        2250,
-        5250
+        9750,
+        12750
       ],
       "z": [
         300,
@@ -151,10 +151,10 @@
     {
       "id": "O0-6",
       "host": "W03",
-      "parts": 17,
+      "parts": 23,
       "u": [
-        7800,
-        10200
+        3300,
+        5700
       ],
       "z": [
         1100,
@@ -164,7 +164,7 @@
     {
       "id": "O0-7",
       "host": "W04",
-      "parts": 17,
+      "parts": 23,
       "u": [
         4000,
         5500
@@ -240,7 +240,7 @@
     {
       "materialId": "material.render.gypsum-plaster",
       "unit": "m3",
-      "net": 3.757,
+      "net": 3.752,
       "source": "wall"
     },
     {
@@ -272,6 +272,30 @@
       "unit": "m3",
       "net": 3.938,
       "source": "terrace"
+    },
+    {
+      "materialId": "roof-line.eave",
+      "unit": "m",
+      "net": 32.84,
+      "source": "roof"
+    },
+    {
+      "materialId": "roof-line.gable-base",
+      "unit": "m",
+      "net": 22.24,
+      "source": "roof"
+    },
+    {
+      "materialId": "roof-line.ridge",
+      "unit": "m",
+      "net": 16.42,
+      "source": "roof"
+    },
+    {
+      "materialId": "roof-line.verge",
+      "unit": "m",
+      "net": 25.681,
+      "source": "roof"
     }
   ]
 }

@@ -55,46 +55,86 @@ export function snapPoint(b: Building, storeyId: string, p: Pt, opts: { from?: P
   return { p: { x: roundTo(p.x), y: roundTo(p.y) }, kind: 'grid' };
 }
 
+/** One end of a wall, by id (stable during a drag, unlike positions). */
+export interface EndRef { wallId: string; which: 'start' | 'end' }
+
+/** Every wall end at `p`, on all storeys (walls stacked above / below move together). */
+export function endsAt(b: Building, p: Pt): EndRef[] {
+  const out: EndRef[] = [];
+  for (const e of b.elements) {
+    if (e.geometry.type !== 'wall') continue;
+    if (same(e.geometry.start, p)) out.push({ wallId: e.id, which: 'start' });
+    if (same(e.geometry.end, p)) out.push({ wallId: e.id, which: 'end' });
+  }
+  return out;
+}
+
 /**
- * Move every wall end of a storey that sits at `from` to `to` (connected walls follow), keep the hosted
- * openings at the same distance from the fixed end, and move the nearest footprint corner of each volume
- * by the same amount so the roof follows the walls.
+ * Move the given wall ends by (dx, dy). A wall whose two ends both move is translated and its openings stay
+ * on it; if only its start moves, its openings keep their place in the world (offsets are measured from the start).
  */
-export function moveNode(b: Building, storeyId: string, from: Pt, to: Pt, opts: { onlyWall?: string } = {}): void {
-  const dx = to.x - from.x, dy = to.y - from.y;
+export function moveEnds(b: Building, ends: readonly EndRef[], dx: number, dy: number): void {
   if (dx === 0 && dy === 0) return;
-  const corner = isCorner(b, storeyId, from);
-  const walls = wallsOf(b, storeyId).filter((w) => !opts.onlyWall || w.id === opts.onlyWall);
-  for (const w of walls) {
+  const byWall = new Map<string, Set<'start' | 'end'>>();
+  for (const e of ends) { const s = byWall.get(e.wallId) ?? new Set(); s.add(e.which); byWall.set(e.wallId, s); }
+  for (const [id, which] of byWall) {
+    const w = b.elements.find((x) => x.id === id);
+    if (!w || w.geometry.type !== 'wall') continue;
     const g = w.geometry;
-    if (same(g.start, from)) {
-      // openings are measured from the start: keep them where they are on the wall
-      const oldLen = Math.hypot(g.end.x - g.start.x, g.end.y - g.start.y);
-      g.start = { ...to };
+    const oldLen = Math.hypot(g.end.x - g.start.x, g.end.y - g.start.y);
+    if (which.has('start')) g.start = { x: g.start.x + dx, y: g.start.y + dy };
+    if (which.has('end')) g.end = { x: g.end.x + dx, y: g.end.y + dy };
+    if (which.has('start') && !which.has('end')) {
       const newLen = Math.hypot(g.end.x - g.start.x, g.end.y - g.start.y);
-      for (const o of b.elements) if (o.host === w.id && o.geometry.type === 'opening') o.geometry.offset = Math.round(o.geometry.offset + (newLen - oldLen));
-    } else if (same(g.end, from)) {
-      g.end = { ...to };
+      for (const o of b.elements) if (o.host === id && o.geometry.type === 'opening') o.geometry.offset = Math.round(o.geometry.offset + (newLen - oldLen));
     }
   }
-  // the same node on the other storeys of the same volume (walls stacked above / below)
-  for (const s of b.storeys) {
-    if (s.id === storeyId) continue;
-    for (const w of wallsOf(b, s.id)) {
-      if (same(w.geometry.start, from)) w.geometry.start = { ...to };
-      if (same(w.geometry.end, from)) w.geometry.end = { ...to };
-    }
-  }
-  // only a building corner (two non-collinear walls meeting) drags the roof footprint with it
-  if (corner && !opts.onlyWall) for (const v of b.volumes) {
+}
+
+/** Move the roof footprint corner next to a building corner, and slab outline vertices at a point. */
+function moveOutlines(b: Building, from: Pt, dx: number, dy: number, corner: boolean): void {
+  if (corner) for (const v of b.volumes) {
     let bi = -1, bd = 1200 ** 2;
     v.footprint.forEach((c, i) => { const d = d2(c, from); if (d < bd) { bd = d; bi = i; } });
     if (bi >= 0) v.footprint[bi] = { x: v.footprint[bi]!.x + dx, y: v.footprint[bi]!.y + dy };
   }
   for (const e of b.elements) {
     if (e.geometry.type !== 'slab') continue;
-    e.geometry.outline = e.geometry.outline.map((c) => (same(c, from) ? { ...to } : c));
+    e.geometry.outline = e.geometry.outline.map((c) => (same(c, from) ? { x: c.x + dx, y: c.y + dy } : c));
   }
+}
+
+/** What a node drag moves, captured once at the start of the gesture. */
+export interface NodeGrab { from: Pt; ends: EndRef[]; corner: boolean }
+
+export function grabNode(b: Building, storeyId: string, at: Pt): NodeGrab {
+  return { from: { ...at }, ends: endsAt(b, at), corner: isCorner(b, storeyId, at) };
+}
+
+/** Apply a node drag to `to` (call on a copy of the state at the start of the gesture). */
+export function applyNodeGrab(b: Building, g: NodeGrab, to: Pt): void {
+  const dx = to.x - g.from.x, dy = to.y - g.from.y;
+  moveEnds(b, g.ends, dx, dy);
+  moveOutlines(b, g.from, dx, dy, g.corner);
+}
+
+/**
+ * Move every wall end of a storey at `from` to `to` (connected walls and walls stacked on other storeys follow),
+ * keep hosted openings in place, and move the roof footprint corner if `from` is a building corner.
+ */
+export function moveNode(b: Building, storeyId: string, from: Pt, to: Pt): void {
+  applyNodeGrab(b, grabNode(b, storeyId, from), to);
+}
+
+/** Translate a whole wall: its neighbours' ends follow (and their openings stay put), its own openings ride along. */
+export function translateWall(b: Building, storeyId: string, wallId: string, dx: number, dy: number): void {
+  const w = b.elements.find((x) => x.id === wallId);
+  if (!w || w.geometry.type !== 'wall') return;
+  const a = { ...w.geometry.start }, c = { ...w.geometry.end };
+  const grabs = [grabNode(b, storeyId, a), grabNode(b, storeyId, c)];
+  const ends = [...grabs[0]!.ends, ...grabs[1]!.ends];
+  moveEnds(b, ends, dx, dy);
+  for (const g of grabs) moveOutlines(b, g.from, dx, dy, g.corner);
 }
 
 /** Two or more walls end at p and they are not all collinear. */
