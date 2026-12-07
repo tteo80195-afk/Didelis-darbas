@@ -1,0 +1,13 @@
+{
+ "faces": 1,
+ "verticalFaces": 0,
+ "eaveZ": 3000,
+ "ridgeZ": 3000,
+ "areaM2": 194.56,
+ "lines": {
+  "eave": 12
+ },
+ "lineLengths": {
+  "eave": 73.6
+ }
+}

@@ -26,3 +26,17 @@ Reikia Node 22+ ir pnpm 10.
 | Stogų generatorius (svertinis straight skeleton), 22 kontūrai | `packages/geometry/src/roof`, `test/roof.golden.test.ts` |
 | Web: 2D planas + 3D + parametrų skydelis | `apps/web` |
 | Archetipas LT-08 + snapshot testas | `packages/archetypes` |
+
+## 1 etapas – „Dėžutė su stogu“
+
+| Punktas | Būsena |
+| --- | --- |
+| Sienos su sluoksniais, L/T/X sankirtos, aukštai, perdangos | ✔ |
+| Angos sluoksniuotose sienose, parametriniai langai ir durys (LOD 200) | ✔ |
+| Stogai: plokščias, vienšlaitis, dvišlaitis, keturšlaitis, pusvalminis, mansardinis; sudėtiniai planai; karnizai | ✔ (sudėtiniai – `roof/composite.ts`) |
+| 2D plano redaktorius + 3D peržiūra + parametrų skydas pasirinkus modelyje | ✔ |
+| Projekto saugojimas, versijos, variantai | ✔ (naršyklėje + JSON) |
+| Pirmos 100 medžiagų | ✔ (213) |
+| Priėmimas: LT-07, LT-08, LT-16, LT-17 iš galerijos | ✔ |
+| Priėmimas: 200 geometrijos golden testų | ✔ (204) |
+| Priėmimas: 60 FPS | ~30 piešimo kvietimų, < 8 tūkst. trikampių; tikrinti su GPU |

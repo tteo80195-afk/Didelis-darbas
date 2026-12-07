@@ -39,9 +39,9 @@ UI tekstai – i18n raktai (lt, en, de). Kodo komentarai ir commit'ai – angli�
 - `packages/catalog` – YAML katalogas, kompiliatorius, validatorius; formatas aprašytas `docs/catalog-guide.md`.
   Naršyklėje importuok `@hc/catalog/browser` (be `node:fs`).
 - `packages/geometry` – sienų sluoksniai ir sankirtos, angos, perdangos, stogai (svertinis straight skeleton), tinklai, išvestas modelis.
-- `packages/archetypes` – archetipų generatoriai (LT-08) + patikrintas JSON `data/*.json`.
+- `packages/archetypes` – archetipų generatoriai (LT-07, LT-08, LT-16, LT-17, bendri `helpers.ts`) + patikrintas JSON `data/*.json`.
 - `tools/standards` – Uniclass / DIN 276 / MasterFormat sąrašai ir A lygio padengimo ataskaita (`reports/`).
-- `apps/web` – React + R3F: 2D planas, 3D vaizdas, parametrų skydelis; katalogas kompiliuojamas Vite įskiepiu (`virtual:catalog`).
+- `apps/web` – React + R3F: 2D plano redaktorius (`editing.ts` – grynos operacijos), 3D vaizdas (`scene.ts` – paketai pagal medžiagą), parametrų skydelis, archetipų galerija, variantai ir versijos; katalogas kompiliuojamas Vite įskiepiu (`virtual:catalog`).
 - `docs/adr` – architektūriniai sprendimai.
 
 ## Pastabos

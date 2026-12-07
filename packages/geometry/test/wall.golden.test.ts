@@ -201,3 +201,20 @@ describe('sloped tops (gable walls follow the roof)', () => {
   it('gable wall with attic window', () => { run('gable-top-window', [W('G', P(0, 0), P(8000, 0), A.brick510!)], { top: gableTop, openings: { G: [{ id: 'a', u0: 3400, u1: 4600, z0: 3600, z1: 4800 }] } }); });
   it('gable walls in an L corner', () => { run('gable-top-corner', lCorner(90, A.etics!), { top: gableTop }); });
 });
+
+describe('joins at other angles', () => {
+  for (const ang of [30, 45, 120, 150]) {
+    it(`T at ${ang}°`, () => {
+      run(`T-${ang}`, [W('H', P(0, 0), P(10000, 0), A.etics!), W('P', P(5000, 0), P(5000 + 4000 * Math.cos(rad(ang)), 4000 * Math.sin(rad(ang))), A.partition!)]);
+    });
+  }
+  for (const ang of [30, 60]) {
+    it(`X at ${ang}°`, () => {
+      const c = Math.cos(rad(ang)) * 3000, s = Math.sin(rad(ang)) * 3000;
+      run(`X-${ang}`, [W('A', P(-4000, 0), P(4000, 0), A.partition!), W('B', P(-c, -s), P(c, s), A.plasterboard!)]);
+    });
+  }
+  for (const ang of [60, 120]) {
+    it(`L ${ang}° with mixed assemblies`, () => { run(`L${ang}-etics-brick`, lCorner(ang, A.etics!, A.brick510), { noOverlap: false }); });
+  }
+});
