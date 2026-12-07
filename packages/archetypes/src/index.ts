@@ -1,3 +1,4 @@
+import type { ProjectInput } from '@hc/schema';
 import { buildLT07, LT07_DEFAULTS, LT07_META } from './lt-07.ts';
 import { buildLT08, LT08_DEFAULTS, LT08_META } from './lt-08.ts';
 import { buildLT16, LT16_DEFAULTS, LT16_META } from './lt-16.ts';
@@ -23,7 +24,7 @@ export interface ArchetypeMeta {
 export interface ArchetypeEntry {
   meta: ArchetypeMeta;
   defaults: Record<string, unknown>;
-  build: (params?: Record<string, unknown>) => import('@hc/schema').ProjectInput;
+  build: (params?: Record<string, unknown>) => ProjectInput;
 }
 
 /** Registry used by the template gallery (plan 18). */

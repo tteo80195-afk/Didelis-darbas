@@ -68,7 +68,7 @@ export function generateVolumeRoofs(inputs: readonly VolumeRoofInput[]): VolumeR
       }
       return undefined;
     };
-    let roof = first;
+    let roof: RoofResult;
     try {
       roof = generateRoof(fp, v.spec, v.wallPlateZ, override);
     } catch (e) {
