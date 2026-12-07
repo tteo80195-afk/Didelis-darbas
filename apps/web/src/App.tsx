@@ -5,6 +5,7 @@ import { Plan2D } from './Plan2D.tsx';
 import { View3D } from './View3D.tsx';
 import { Panel } from './Panel.tsx';
 import { Gallery } from './Gallery.tsx';
+import { Variants } from './Variants.tsx';
 
 const btn = 'rounded border border-stone-300 bg-white px-2 py-1 text-sm hover:bg-stone-100 disabled:opacity-40';
 
@@ -41,6 +42,7 @@ export function App() {
         <button className={btn} onClick={undo} disabled={!past.length} title="Ctrl+Z">↶ Atšaukti</button>
         <button className={btn} onClick={redo} disabled={!future.length} title="Ctrl+Shift+Z">↷ Grąžinti</button>
         <button className={btn} onClick={toggleRoof}>{showRoof ? 'Slėpti stogą' : 'Rodyti stogą'}</button>
+        <Variants />
         <span className="flex-1" />
         <button className={btn} onClick={() => setGallery(true)}>Naujas iš archetipo…</button>
         <button className={btn} onClick={() => fileRef.current?.click()}>Importuoti JSON</button>

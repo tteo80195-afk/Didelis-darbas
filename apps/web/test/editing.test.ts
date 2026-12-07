@@ -1,0 +1,102 @@
+import { describe, expect, it } from 'vitest';
+import { validateProject, type Building, type Project } from '@hc/schema';
+import { ARCHETYPES } from '@hc/archetypes';
+import { addOpening, addWall, deleteElement, isCorner, moveNode, moveOpening, snapPoint, wallsOf } from '../src/editing.ts';
+
+const fresh = (id = 'LT-08'): Building => (validateProject(ARCHETYPES[id]!.build()).project as Project).variants[0]!.buildings[0]!;
+const wall = (b: Building, id: string) => b.elements.find((e) => e.id === id)!.geometry as Extract<Building['elements'][number]['geometry'], { type: 'wall' }>;
+
+describe('snapPoint', () => {
+  const b = fresh();
+  it('snaps to wall endpoints first', () => {
+    expect(snapPoint(b, 'S0', { x: 120, y: -90 })).toMatchObject({ kind: 'endpoint', p: { x: 0, y: 0 } });
+  });
+  it('snaps onto a wall axis for T-joins', () => {
+    expect(snapPoint(b, 'S0', { x: 2345, y: 180 })).toMatchObject({ kind: 'wall', p: { x: 2345, y: 0 } });
+  });
+  it('falls back to orthogonal and grid', () => {
+    expect(snapPoint(b, 'S0', { x: 5023, y: 3020 }, { from: { x: 2000, y: 3000 } })).toMatchObject({ kind: 'ortho', p: { x: 5000, y: 3000 } });
+    expect(snapPoint(b, 'S0', { x: 5023, y: 3377 })).toMatchObject({ kind: 'grid', p: { x: 5000, y: 3400 } });
+  });
+});
+
+describe('moveNode', () => {
+  it('moves both walls at a corner, the walls above and the roof footprint corner', () => {
+    const b = fresh();
+    expect(isCorner(b, 'S0', { x: 10000, y: 0 })).toBe(true);
+    const fpBefore = b.volumes[0]!.footprint[1]!;
+    moveNode(b, 'S0', { x: 10000, y: 0 }, { x: 11000, y: 0 });
+    expect(wall(b, 'W01').end).toEqual({ x: 11000, y: 0 });
+    expect(wall(b, 'W02').start).toEqual({ x: 11000, y: 0 });
+    expect(wall(b, 'W11').end).toEqual({ x: 11000, y: 0 }); // attic storey follows
+    expect(b.volumes[0]!.footprint[1]).toEqual({ x: fpBefore.x + 1000, y: fpBefore.y });
+  });
+  it('keeps openings fixed when the wall start moves', () => {
+    const b = fresh();
+    const o = b.elements.find((e) => e.id === 'O0-3')!; // on W02, which starts at (10000, 0)
+    const before = (o.geometry as { offset: number }).offset;
+    moveNode(b, 'S0', { x: 10000, y: 0 }, { x: 10000, y: -1000 });
+    expect((o.geometry as { offset: number }).offset).toBe(before + 1000);
+  });
+  it('a T-join end is not a corner and leaves the footprint alone', () => {
+    const b = fresh();
+    const fp = structuredClone(b.volumes[0]!.footprint);
+    const p = wall(b, 'W0-cross').start;
+    expect(isCorner(b, 'S0', p)).toBe(false);
+    moveNode(b, 'S0', p, { x: p.x + 500, y: p.y });
+    expect(b.volumes[0]!.footprint).toEqual(fp);
+  });
+  it('result stays a valid project', () => {
+    const p = validateProject(ARCHETYPES['LT-16']!.build()).project as Project;
+    moveNode(p.variants[0]!.buildings[0]!, 'S0', { x: 15000, y: 9500 }, { x: 16000, y: 10000 });
+    expect(validateProject(p).ok).toBe(true);
+  });
+});
+
+describe('add / move / delete', () => {
+  it('adds a wall and rejects zero-length walls', () => {
+    const b = fresh();
+    const n = wallsOf(b, 'S0').length;
+    expect(addWall(b, 'S0', { x: 0, y: 3000 }, { x: 0, y: 3100 }, 'assembly.wall.partition-brick-120@1', 2800)).toBeUndefined();
+    const id = addWall(b, 'S0', { x: 3000, y: 0 }, { x: 3000, y: 4950 }, 'assembly.wall.partition-brick-120@1', 2800)!;
+    expect(wallsOf(b, 'S0')).toHaveLength(n + 1);
+    expect(wall(b, id).end).toEqual({ x: 3000, y: 4950 });
+  });
+  it('adds a window clamped inside the wall and slides it', () => {
+    const b = fresh();
+    const id = addOpening(b, 'W03', { x: 200, y: 9000 }, 'window')!;
+    const o = b.elements.find((e) => e.id === id)!.geometry as { offset: number; width: number };
+    expect(o.offset).toBe(9300); // W03 runs from x=10000 to x=0: clamped half width + 100 mm before its end
+    moveOpening(b, id, { x: 5000, y: 9100 });
+    expect(o.offset).toBe(5000); // W03 runs from (10000, 9000) to (0, 9000)
+  });
+  it('deleting a wall removes its openings', () => {
+    const b = fresh();
+    deleteElement(b, 'W01');
+    expect(b.elements.some((e) => e.id === 'W01' || e.host === 'W01')).toBe(false);
+  });
+});
+
+describe('variants', async () => {
+  const { duplicateVariant, deleteVariant } = await import('../src/variants.ts');
+  it('duplicates the active variant as a child and keeps the project valid', () => {
+    const p = validateProject(ARCHETYPES['LT-08']!.build()).project as Project;
+    const id = duplicateVariant(p, 'existing', 'Po renovacijos');
+    expect(p.activeVariantId).toBe(id);
+    expect(p.variants.find((v) => v.id === id)!.parentId).toBe('existing');
+    const r = validateProject(p);
+    expect(r.issues.filter((i) => i.severity === 'error')).toEqual([]);
+    // editing the copy leaves the original alone
+    p.variants[1]!.buildings[0]!.elements = [];
+    expect(p.variants[0]!.buildings[0]!.elements.length).toBeGreaterThan(10);
+  });
+  it('never deletes the last variant and re-parents children', () => {
+    const p = validateProject(ARCHETYPES['LT-08']!.build()).project as Project;
+    expect(deleteVariant(p, 'existing')).toBe(false);
+    const a = duplicateVariant(p, 'existing', 'A');
+    const b = duplicateVariant(p, a, 'B');
+    expect(deleteVariant(p, a)).toBe(true);
+    expect(p.variants.find((v) => v.id === b)!.parentId).toBeUndefined();
+    expect(validateProject(p).ok).toBe(true);
+  });
+});

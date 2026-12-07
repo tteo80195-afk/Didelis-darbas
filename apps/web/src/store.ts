@@ -2,6 +2,8 @@ import { create } from 'zustand';
 import { validateProject, type Building, type Element, type Project, type Volume } from '@hc/schema';
 import { ARCHETYPES } from '@hc/archetypes';
 
+export type Tool = 'select' | 'wall' | 'window' | 'door';
+
 export type Selection = { kind: 'element'; id: string } | { kind: 'roof'; volumeId: string } | null;
 
 const STORAGE_KEY = 'hc.project.v1';
@@ -33,8 +35,14 @@ interface State {
   toggleRoof(): void;
   select(sel: Selection): void;
   setStorey(id: string): void;
-  /** Apply an edit to a copy of the project (one undo step). */
-  edit(fn: (b: Building, p: Project) => void): void;
+  /** Apply an edit to a copy of the project (one undo step; `transient` edits join the current gesture). */
+  edit(fn: (b: Building, p: Project) => void, opts?: { transient?: boolean }): void;
+  /** Start a drag gesture: the state before it becomes one undo step. */
+  beginGesture(): void;
+  tool: Tool;
+  setTool(t: Tool): void;
+  wallAssembly: string;
+  setWallAssembly(id: string): void;
   replace(p: Project, message?: string): void;
   undo(): void;
   redo(): void;
@@ -68,7 +76,14 @@ export const useStore = create<State>((set, get) => ({
   toggleRoof: () => set({ showRoof: !get().showRoof }),
   select: (selection) => set({ selection }),
   setStorey: (storeyId) => set({ storeyId }),
-  edit(fn) {
+  tool: 'select',
+  setTool: (tool) => set({ tool }),
+  wallAssembly: 'assembly.wall.partition-brick-120@1',
+  setWallAssembly: (wallAssembly) => set({ wallAssembly }),
+  beginGesture() {
+    set({ past: [...get().past, get().project].slice(-HISTORY), future: [] });
+  },
+  edit(fn, opts) {
     const cur = get().project;
     const next = structuredClone(cur);
     fn(building(next), next);
@@ -77,7 +92,8 @@ export const useStore = create<State>((set, get) => ({
       set({ message: res.issues.filter((i) => i.severity === 'error').map((i) => `${i.path}: ${i.message}`).join('; ') });
       return;
     }
-    set({ project: res.project as Project, past: [...get().past, cur].slice(-HISTORY), future: [], message: undefined });
+    if (opts?.transient) set({ project: res.project as Project, message: undefined });
+    else set({ project: res.project as Project, past: [...get().past, cur].slice(-HISTORY), future: [], message: undefined });
   },
   replace(p, message) {
     set({ project: p, past: [...get().past, get().project].slice(-HISTORY), future: [], selection: null, message });

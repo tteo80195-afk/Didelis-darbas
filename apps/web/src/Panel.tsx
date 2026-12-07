@@ -1,6 +1,7 @@
 import type { DerivedModel } from '@hc/geometry';
 import type { Element, RoofSpec } from '@hc/schema';
 import { building, findElement, findVolume, useStore } from './store.ts';
+import { deleteElement } from './editing.ts';
 import { assembliesFor, catalog, label, materialLabel, refId, resolver } from './catalog.ts';
 import { ClassProps, NumberField, Row, Select } from './Fields.tsx';
 
@@ -13,6 +14,15 @@ const ROOF_SHAPES: { id: RoofSpec['shape']; label: string }[] = [
 
 function H({ children }: { children: string }) {
   return <h2 className="mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-stone-500">{children}</h2>;
+}
+
+function DeleteButton({ id, what }: { id: string; what: string }) {
+  const edit = useStore((s) => s.edit);
+  const select = useStore((s) => s.select);
+  return (
+    <button className="mt-3 rounded border border-red-300 px-2 py-1 text-xs text-red-700 hover:bg-red-50"
+      onClick={() => { edit((b) => deleteElement(b, id)); select(null); }}>Ištrinti {what}</button>
+  );
 }
 
 function WallPanel({ el }: { el: Element }) {
@@ -47,6 +57,7 @@ function WallPanel({ el }: { el: Element }) {
           <span>Iš viso</span><span className="tabular-nums">{layers.reduce((s, l) => s + l.thickness, 0)} mm</span>
         </div>
       </div>
+      <DeleteButton id={el.id} what="sieną (ir jos angas)" />
     </div>
   );
 }
@@ -80,6 +91,7 @@ function OpeningPanel({ el }: { el: Element }) {
           <ClassProps classRef={el.components.glazing.classRef} values={el.components.glazing.props} onChange={comp('glazing')} />
         </>
       )}
+      <DeleteButton id={el.id} what={isDoor ? 'duris' : 'langą'} />
     </div>
   );
 }
